@@ -833,3 +833,55 @@ body {
     background: var(--surface);
     font-size: var(--fs-sm);
 }
+
+/* ---------- review page: same rhythm as the lesson ---------- */
+.prose > h2 {
+    margin-top: var(--s-7);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.35rem;
+}
+
+.summary-part {
+    padding: 2px 0 2px 14px;
+    border-inline-start: 2px solid var(--line);
+    padding-inline-start: 14px;
+}
+
+.summary-part h3 {
+    margin: 14px 0 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.summary-part ul {
+    margin: 0 0 6px;
+}
+
+.qa {
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    padding: 10px 14px;
+    transition: border-color 0.15s var(--ease);
+}
+
+.qa[open] {
+    border-color: var(--accent-line);
+    background: var(--surface-2);
+}
+
+.qa summary::marker {
+    color: var(--accent);
+}
+
+.qa-why {
+    border-inline-start: 2px solid var(--accent-line);
+}
+
+/* sheet and lab pages reuse the same blocks */
+.idea {
+    border-inline-start: 2px solid var(--example-line);
+    color: var(--ink-2);
+}
