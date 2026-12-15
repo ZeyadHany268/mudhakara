@@ -6,8 +6,8 @@ import { Diagram } from '../Diagrams';
  * A run of Latin letters/digits and the punctuation that travels with them.
  * Arabic letters are deliberately absent: they end the run.
  */
-const LTR_RUN = /[A-Za-z0-9][A-Za-z0-9 .,:;=+\-*/()[\]{}<>_%#&|~^$@!'"×÷→←≥≤α-ωΑ-Ω]*/g;
-const RUN_TRAIL = /[ .,:;]+$/;
+const LTR_RUN = /[A-Za-z0-9][A-Za-z0-9 .,:;،؛=+\-*/()[\]{}<>_%#&|~^$@!'"×÷→←≥≤α-ωΑ-Ω]*/g;
+const RUN_TRAIL = /[ .,:;،؛]+$/;
 
 /**
  * Wraps every Latin run in a bidi isolate, so English terms, identifiers and
