@@ -2,13 +2,61 @@ import React from 'react';
 import type { Block } from '../content/types';
 import { Diagram } from '../Diagrams';
 
-/** Renders **term** as bold so a technical term can be emphasised the first time it appears. */
+/**
+ * A run of Latin letters/digits and the punctuation that travels with them.
+ * Arabic letters are deliberately absent: they end the run.
+ */
+const LTR_RUN = /[A-Za-z0-9][A-Za-z0-9 .,:;=+\-*/()[\]{}<>_%#&|~^$@!'"×÷→←≥≤α-ωΑ-Ω]*/g;
+const RUN_TRAIL = /[ .,:;]+$/;
+
+/**
+ * Wraps every Latin run in a bidi isolate, so English terms, identifiers and
+ * numbers keep their own order inside an Arabic sentence instead of being
+ * reordered by the RTL paragraph direction.
+ */
+function isolateLatin(text: string, keyBase: string): React.ReactNode[] {
+    const out: React.ReactNode[] = [];
+    let last = 0;
+    const re = new RegExp(LTR_RUN.source, 'g');
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(text)) !== null) {
+        const run = m[0];
+        const core = run.replace(RUN_TRAIL, '');
+        const trail = run.slice(core.length);
+        if (m.index > last) out.push(text.slice(last, m.index));
+        if (core) {
+            out.push(
+                <span key={`${keyBase}-b${m.index}`} className="bidi-ltr">
+                    {core}
+                </span>,
+            );
+        }
+        if (trail) out.push(trail);
+        last = m.index + run.length;
+    }
+    if (last < text.length) out.push(text.slice(last));
+    return out;
+}
+
+/** Renders **term** as bold and `code` as a chip, and keeps Latin runs intact inside Arabic. */
 export function rich(text: string): React.ReactNode {
-    if (!text.includes('**') && !text.includes('`')) return text;
-    return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) => {
-        if (part.startsWith('**') && part.endsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
-        if (part.length > 1 && part.startsWith('`') && part.endsWith('`')) return <code key={i} className="inline-code">{part.slice(1, -1)}</code>;
-        return <React.Fragment key={i}>{part}</React.Fragment>;
+    const parts = text.includes('**') || text.includes('`') ? text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g) : [text];
+    return parts.map((part, i) => {
+        if (part.startsWith('**') && part.endsWith('**')) {
+            return (
+                <strong key={i}>
+                    {isolateLatin(part.slice(2, -2), `s${i}`)}
+                </strong>
+            );
+        }
+        if (part.length > 1 && part.startsWith('`') && part.endsWith('`')) {
+            return (
+                <code key={i} className="inline-code">
+                    {part.slice(1, -1)}
+                </code>
+            );
+        }
+        return <React.Fragment key={i}>{isolateLatin(part, `p${i}`)}</React.Fragment>;
     });
 }
 

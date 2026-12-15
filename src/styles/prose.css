@@ -884,3 +884,9 @@ table.data td {
     direction: ltr;
     unicode-bidi: embed;
 }
+
+/* Latin runs inside Arabic text keep their own order (see rich() in Blocks.tsx). */
+.bidi-ltr {
+    unicode-bidi: isolate;
+    direction: ltr;
+}
