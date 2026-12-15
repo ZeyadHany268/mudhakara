@@ -418,14 +418,16 @@
 
 .calc-steps li {
     position: relative;
-    padding-inline-start: 26px;
+    padding-right: 26px;
+    padding-left: 0;
     counter-increment: cs;
 }
 
 .calc-steps li::before {
     content: counter(cs);
     position: absolute;
-    inset-inline-start: 0;
+    right: 0;
+    left: auto;
     top: 2px;
     width: 17px;
     height: 17px;
@@ -452,6 +454,7 @@
 }
 
 .calc-answer {
+    direction: rtl;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
