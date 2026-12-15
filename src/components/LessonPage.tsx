@@ -248,7 +248,7 @@ export function ReviewPage({ subject, lesson }: { subject: SubjectRef; lesson: L
                             <thead>
                                 <tr>
                                     {cmp.head.map((h) => (
-                                        <th key={h}>{h}</th>
+                                        <th key={h}>{rich(h)}</th>
                                     ))}
                                 </tr>
                             </thead>

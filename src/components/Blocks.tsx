@@ -73,7 +73,7 @@ export function BlockView({ block }: { block: Block }) {
                                 <tr>
                                     {block.head.map((h) => (
                                         <th key={h} scope="col">
-                                            {h}
+                                            {rich(h)}
                                         </th>
                                     ))}
                                 </tr>
