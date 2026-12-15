@@ -890,3 +890,32 @@ table.data td {
     unicode-bidi: isolate;
     direction: ltr;
 }
+
+/* Labelled alternatives read one per row, with the label in a fixed LTR slot. */
+.prose-multi > p:first-child {
+    margin-top: 0;
+}
+.opts {
+    list-style: none;
+    margin: 0.6rem 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+}
+.opts li {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+.opt-label {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    opacity: 0.72;
+}
+.opt-body {
+    min-width: 0;
+}

@@ -4,6 +4,7 @@ import type { FullSubject } from '../site-types';
 import { BlockList } from '../components/Blocks';
 import { LessonBlock } from './LessonPage';
 import { rich } from './Blocks';
+import { Prose } from './Prose';
 import { Link, scrollToId } from '../router';
 
 export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: Sheet }) {
@@ -42,7 +43,7 @@ export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: She
             {sheet.problems.map((p) => (
                 <section id={`p-${p.n}`} className="section" key={p.n}>
                     <h2>{`مسألة ${p.n}`}</h2>
-                    <p>{rich(p.q)}</p>
+                    <Prose text={p.q} />
                     <p className="idea">{rich(`الفكرة: ${p.idea}`)}</p>
                     <ol>
                         {p.steps.map((step, i) => (
@@ -51,7 +52,7 @@ export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: She
                     </ol>
                     <div className="callout">
                         <b>الإجابة</b>
-                        {rich(p.answer)}
+                        <Prose text={p.answer} />
                     </div>
                 </section>
             ))}
