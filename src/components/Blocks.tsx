@@ -117,8 +117,8 @@ export function BlockView({ block }: { block: Block }) {
         case 'table':
             return (
                 <figure className="table-wrap">
-                    <div className="scroll">
-                        <table className="data">
+                    <div className="scroll" dir={block.ltr ? 'ltr' : undefined}>
+                        <table className="data" dir={block.ltr ? 'ltr' : undefined}>
                             <thead>
                                 <tr>
                                     {block.head.map((h) => (

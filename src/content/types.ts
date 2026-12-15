@@ -34,7 +34,7 @@ export type Block =
     | { k: 'terms'; items: { en: string; ar: string }[] }
     | { k: 'fig'; id: DiagramId; caption?: string; data?: any }
     | { k: 'code'; t: string; caption?: string }
-    | { k: 'table'; head: string[]; rows: string[][]; caption?: string };
+    | { k: 'table'; head: string[]; rows: string[][]; caption?: string; ltr?: boolean };
 
 export type Stop = { slides: string; title: string; blocks: Block[] };
 
