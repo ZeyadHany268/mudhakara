@@ -39,8 +39,7 @@ export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: She
 
             {sheet.problems.map((p) => (
                 <section id={`p-${p.n}`} className="section" key={p.n}>
-                    <p className="sec-label">{`مسألة ${p.n}`}</p>
-                    <h2>{`المسألة ${p.n}`}</h2>
+                    <h2>{`مسألة ${p.n}`}</h2>
                     <p>{p.q}</p>
                     <p className="idea">{`الفكرة: ${p.idea}`}</p>
                     <ol>
