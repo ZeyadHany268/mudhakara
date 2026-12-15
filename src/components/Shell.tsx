@@ -242,7 +242,6 @@ export function Sidebar({
                                         className={`side-link${isActive(path, to, true) ? ' is-active' : ''}${done ? ' is-done' : ''}`}
                                         onClick={onClose}
                                     >
-                                        <span className="side-num">{item.num ?? '·'}</span>
                                         <span className="side-txt">{item.title}</span>
                                         <span className="side-tick">✓</span>
                                     </Link>

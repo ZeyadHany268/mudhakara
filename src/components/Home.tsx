@@ -286,7 +286,6 @@ export function GroupIndex({ subject, groupKey }: { subject: OutlineSubject; gro
             <div className="list">
                 {group.items.map((item) => (
                     <Link key={item.id} className="list-row" to={`/${subject.id}/doc/${item.id}`}>
-                        <span className="list-num">{item.num ?? '—'}</span>
                         <span className="list-name">{item.title}</span>
                         <span className="list-detail">{item.outline?.length ? `${item.outline.length} سلايد` : 'ملف'}</span>
                         <span className="list-value">{marks[`deck:${subject.id}/${item.id}`] ? 'مقروء ✓' : 'فتح ←'}</span>

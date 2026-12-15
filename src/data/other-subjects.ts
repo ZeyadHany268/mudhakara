@@ -17,7 +17,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
     "note": "تسع محاضرات. العناوين مأخوذة من السلايدات نفسها.",
     "items": [
      {
-      "id": "محاضرة-1",
+      "id": "deck-1",
       "num": "1",
       "title": "محاضرة 1",
       "file": "Lecture 1 | Network",
@@ -159,7 +159,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-2",
+      "id": "deck-2",
       "num": "2",
       "title": "محاضرة 2",
       "file": "Lecture 2 | Network",
@@ -289,7 +289,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-3",
+      "id": "deck-3",
       "num": "3",
       "title": "محاضرة 3",
       "file": "Lecture 3 | Network",
@@ -475,7 +475,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-4",
+      "id": "deck-4",
       "num": "4",
       "title": "محاضرة 4",
       "file": "Lecture 4 | Network",
@@ -573,7 +573,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-5",
+      "id": "deck-5",
       "num": "5",
       "title": "محاضرة 5",
       "file": "Lecture 5 | Network",
@@ -711,7 +711,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-6",
+      "id": "deck-6",
       "num": "6",
       "title": "محاضرة 6",
       "file": "Lecture 6 | Network",
@@ -817,7 +817,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-7",
+      "id": "deck-7",
       "num": "7",
       "title": "محاضرة 7",
       "file": "Lecture 7 | Network",
@@ -987,7 +987,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-8",
+      "id": "deck-8",
       "num": "8",
       "title": "محاضرة 8",
       "file": "Lecture 8 | Network",
@@ -1157,7 +1157,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-9",
+      "id": "deck-9",
       "num": "9",
       "title": "محاضرة 9",
       "file": "Lecture 9 | Network",
@@ -1242,7 +1242,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
     "note": "تسع لابات على HCIA و eNSP.",
     "items": [
      {
-      "id": "لاب-1",
+      "id": "lab-1",
       "num": "1",
       "title": "لاب 1",
       "file": "Lab 1 | Network",
@@ -1424,7 +1424,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-2",
+      "id": "lab-2",
       "num": "2",
       "title": "لاب 2",
       "file": "Lab 2 | Network",
@@ -1574,7 +1574,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-3",
+      "id": "lab-3",
       "num": "3",
       "title": "لاب 3",
       "file": "Lab 3 | Network",
@@ -1800,7 +1800,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-4",
+      "id": "lab-4",
       "num": "4",
       "title": "لاب 4",
       "file": "Lab 4 | Network",
@@ -1914,7 +1914,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-5",
+      "id": "lab-5",
       "num": "5",
       "title": "لاب 5",
       "file": "Lab 5 | Network",
@@ -2032,7 +2032,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-6",
+      "id": "lab-6",
       "num": "6",
       "title": "لاب 6",
       "file": "Lab 6 | Network",
@@ -2270,7 +2270,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-7",
+      "id": "lab-7",
       "num": "7",
       "title": "لاب 7",
       "file": "Lab 7 | Network",
@@ -2452,7 +2452,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-8",
+      "id": "lab-8",
       "num": "8",
       "title": "لاب 8",
       "file": "Lab 8 | Network",
@@ -2570,7 +2570,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-9",
+      "id": "lab-9",
       "num": "9",
       "title": "لاب 9",
       "file": "Lab 9 | Network",
@@ -2846,7 +2846,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
     "note": "المحاضرة 9 ليها ملف أمثلة وملف توتوريال زيادة، موجودين تحت.",
     "items": [
      {
-      "id": "lecture-1",
+      "id": "deck-1",
       "num": "1",
       "title": "محاضرة 1",
       "file": "Lecture 1 | Dsp",
@@ -3012,7 +3012,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "lecture-2",
+      "id": "deck-2",
       "num": "2",
       "title": "محاضرة 2",
       "file": "Lecture 2 | Dsp",
@@ -3186,7 +3186,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "lecture-3",
+      "id": "deck-3",
       "num": "3",
       "title": "محاضرة 3",
       "file": "Lecture 3 | Dsp",
@@ -3364,7 +3364,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "lecture-4",
+      "id": "deck-4",
       "num": "4",
       "title": "محاضرة 4",
       "file": "Lecture 4 | Dsp",
@@ -3586,7 +3586,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "lecture-5",
+      "id": "deck-5",
       "num": "5",
       "title": "محاضرة 5",
       "file": "Lecture 5 | Dsp",
@@ -3760,7 +3760,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "lecture-6",
+      "id": "deck-6",
       "num": "6",
       "title": "محاضرة 6",
       "file": "Lecture 6 | Dsp",
@@ -3922,7 +3922,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "lecture-7",
+      "id": "deck-7",
       "num": "7",
       "title": "محاضرة 7",
       "file": "Lecture 7 | Dsp",
@@ -4060,7 +4060,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "lecture-8",
+      "id": "deck-8",
       "num": "8",
       "title": "محاضرة 8",
       "file": "Lecture 8 | Dsp",
@@ -4206,7 +4206,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "lecture-9",
+      "id": "deck-9",
       "num": "9",
       "title": "محاضرة 9",
       "file": "Lecture 9 | Dsp",
@@ -4792,7 +4792,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
     "label": "المحاضرات",
     "items": [
      {
-      "id": "محاضرة-1",
+      "id": "deck-1",
       "num": "1",
       "title": "محاضرة 1",
       "file": "Lecture 1 | Numerical Computing",
@@ -4862,7 +4862,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-2",
+      "id": "deck-2",
       "num": "2",
       "title": "محاضرة 2",
       "file": "Lecture 2 | Numerical Computing",
@@ -4968,7 +4968,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-3",
+      "id": "deck-3",
       "num": "3",
       "title": "محاضرة 3",
       "file": "Lecture 3 | Numerical Computing",
@@ -5098,7 +5098,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-4",
+      "id": "deck-4",
       "num": "4",
       "title": "محاضرة 4",
       "file": "Lecture 4 | Numerical Computing",
@@ -5252,7 +5252,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-5",
+      "id": "deck-5",
       "num": "5",
       "title": "محاضرة 5",
       "file": "Lecture 5 | Numerical Computing",
@@ -5334,7 +5334,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-6",
+      "id": "deck-6",
       "num": "6",
       "title": "محاضرة 6",
       "file": "Lecture 6 | Numerical Computing",
@@ -5343,7 +5343,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       "outline": []
      },
      {
-      "id": "محاضرة-7",
+      "id": "deck-7",
       "num": "7",
       "title": "محاضرة 7",
       "file": "Lecture 7 | Numerical Computing",
@@ -5485,7 +5485,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-8",
+      "id": "deck-8",
       "num": "8",
       "title": "محاضرة 8",
       "file": "Lecture 8 | Numerical Computing",
@@ -5683,7 +5683,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
     "label": "المحاضرات",
     "items": [
      {
-      "id": "محاضرة-0",
+      "id": "deck-0",
       "num": "0",
       "title": "محاضرة 0 (تعريف بالمادة)",
       "file": "SA-Lecture-0-Orientation.pptx",
@@ -5733,7 +5733,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-1",
+      "id": "deck-1",
       "num": "1",
       "title": "محاضرة 1",
       "file": "SA-Lecture-1-Introduction-BA.pptx",
@@ -5911,7 +5911,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-2",
+      "id": "deck-2",
       "num": "2",
       "title": "محاضرة 2",
       "file": "SA-Lecture-2-Project-planning.pptx",
@@ -6121,7 +6121,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-3",
+      "id": "deck-3",
       "num": "3",
       "title": "محاضرة 3",
       "file": "SA-Lecture-3-Requirments Engineering I.pptx",
@@ -6331,7 +6331,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-4",
+      "id": "deck-4",
       "num": "4",
       "title": "محاضرة 4",
       "file": "SA-Lecture-4-Requirements-Engineering-II.pptx",
@@ -6553,7 +6553,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-5",
+      "id": "deck-5",
       "num": "5",
       "title": "محاضرة 5",
       "file": "SA-Lecture-5-System-Modelling.pptx",
@@ -6787,7 +6787,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-6",
+      "id": "deck-6",
       "num": "6",
       "title": "محاضرة 6",
       "file": "SA-Lecture-6-Scrum-I.pptx",
@@ -6973,7 +6973,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-7",
+      "id": "deck-7",
       "num": "7",
       "title": "محاضرة 7",
       "file": "SA-Lecture-7-Scrum-II (1).pptx",
@@ -7171,7 +7171,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-8",
+      "id": "deck-8",
       "num": "8",
       "title": "محاضرة 8",
       "file": "SA-Lecture-8-Product-Management.pptx",
@@ -7337,7 +7337,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "محاضرة-9",
+      "id": "deck-9",
       "num": "9",
       "title": "محاضرة 9",
       "file": "SA Lecture 9 Design Specification.pptx",
@@ -7565,7 +7565,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
     "label": "اللابات",
     "items": [
      {
-      "id": "لاب-1",
+      "id": "lab-1",
       "num": "1",
       "title": "لاب 1",
       "file": "[2026] System analysis and design Lab 1.pptx",
@@ -7755,7 +7755,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-2",
+      "id": "lab-2",
       "num": "2",
       "title": "لاب 2",
       "file": "[Fall 2026] System analysis and design Lab 2.pptx",
@@ -7929,7 +7929,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-3",
+      "id": "lab-3",
       "num": "3",
       "title": "لاب 3",
       "file": "[Fall 2026] System analysis and design Lab 3 .pptx",
@@ -8103,7 +8103,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-4",
+      "id": "lab-4",
       "num": "4",
       "title": "لاب 4",
       "file": "[Fall 2026] System analysis and design Lab 4.pptx",
@@ -8401,7 +8401,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-5",
+      "id": "lab-5",
       "num": "5",
       "title": "لاب 5",
       "file": "[Fall 2026] System analysis and design Lab 5.pptx",
@@ -8567,7 +8567,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-6",
+      "id": "lab-6",
       "num": "6",
       "title": "لاب 6",
       "file": "[Fall 2026] System analysis and design Lab 6.pptx",
@@ -8733,7 +8733,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-7",
+      "id": "lab-7",
       "num": "7",
       "title": "لاب 7",
       "file": "[Fall 2026] System analysis and design Lab 7.pptx",
@@ -8895,7 +8895,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-8",
+      "id": "lab-8",
       "num": "8",
       "title": "لاب 8",
       "file": "System_Analysis_and_Design_Lab_8.pptx",
@@ -9073,7 +9073,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-9",
+      "id": "lab-9",
       "num": "9",
       "title": "لاب 9",
       "file": "[Fall 2026] System analysis and design Lab 9 - Refactoring (2)-1.pptx",
@@ -9263,7 +9263,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
       ]
      },
      {
-      "id": "لاب-10",
+      "id": "lab-10",
       "num": "10",
       "title": "لاب 10",
       "file": "[Fall 2026] System analysis and design Lab 10.pptx",
