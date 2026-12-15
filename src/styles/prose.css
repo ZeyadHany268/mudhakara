@@ -885,10 +885,18 @@ table.data td {
     unicode-bidi: embed;
 }
 
-/* Latin runs inside Arabic text keep their own order (see rich() in Blocks.tsx). */
+/* Latin runs inside Arabic text keep their own order (see rich() in Blocks.tsx).
+   inline-block, not isolation: an atomic inline-level box is a hard boundary the
+   surrounding RTL paragraph cannot reorder across, while isolation alone is only
+   advisory. Shrink-to-fit keeps a long run inside the line width. */
 .bidi-ltr {
-    unicode-bidi: isolate;
+    display: inline-block;
     direction: ltr;
+    text-align: left;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    max-width: 100%;
+    vertical-align: baseline;
 }
 
 /* Labelled alternatives read one per row, with the label in a fixed LTR slot. */
