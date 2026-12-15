@@ -32,6 +32,7 @@ export type FullSubject = {
     sheets: Sheet[];
     labs: Lab[];
     searchIndex: SearchItem[];
+    driveFolder?: string;
 };
 
 export type OutlineSubject = {
@@ -44,6 +45,7 @@ export type OutlineSubject = {
     status: string;
     groups: SourceGroup[];
     searchIndex: SearchItem[];
+    driveFolder?: string;
 };
 
 export type Subject = FullSubject | OutlineSubject;

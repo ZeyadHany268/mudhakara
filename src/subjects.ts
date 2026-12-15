@@ -11,6 +11,7 @@ export const osSubject: FullSubject = {
     intro:
         'شرح بالعربي البسيط مع المصطلحات بالإنجليزي، مبني على سلايدات المحاضرات وشيتات ولابات الكورس نفسها. كل صفحة بتقول مأخوذة من أنهي ملف وأنهي سلايدات، والسلايدات المخفية مش مشروحة.',
     sourceNote: 'فولدر OS من درايفك',
+    driveFolder: '1XwQ3RO41wvrtbCrNvGKpUNcsq4rYYBQj',
     lectures: osLectures,
     sheets: osSheets,
     labs: osLabs,
@@ -69,4 +70,8 @@ export function subjectSize(subject: Subject): string {
 
 export function driveUrl(id: string): string {
     return `https://drive.google.com/file/d/${id}/view`;
+}
+
+export function driveFolderUrl(id: string): string {
+    return `https://drive.google.com/drive/folders/${id}`;
 }

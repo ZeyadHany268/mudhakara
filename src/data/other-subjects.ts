@@ -2829,7 +2829,8 @@ export const otherSubjects: OutlineSubjectBase[] = [
      }
     ]
    }
-  ]
+  ],
+  "driveFolder": "1yTzFPbmMZ88qYBnwfL90Oym-mnfP4p5w"
  },
  {
   "kind": "outline",
@@ -4776,7 +4777,8 @@ export const otherSubjects: OutlineSubjectBase[] = [
      }
     ]
    }
-  ]
+  ],
+  "driveFolder": "1KDy4Xyxa8Nu76sbhybeguEPgYlIOfnD7"
  },
  {
   "kind": "outline",
@@ -5667,7 +5669,8 @@ export const otherSubjects: OutlineSubjectBase[] = [
      }
     ]
    }
-  ]
+  ],
+  "driveFolder": "1I7m8BaosssDiD9dRBG5kLA477hROzjCk"
  },
  {
   "kind": "outline",
@@ -9522,6 +9525,7 @@ export const otherSubjects: OutlineSubjectBase[] = [
      }
     ]
    }
-  ]
+  ],
+  "driveFolder": "1a3-BLzuxpaFlZYnkRKHVyaZuAdAVt6oB"
  }
 ];

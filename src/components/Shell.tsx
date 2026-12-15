@@ -2,7 +2,7 @@ import React from 'react';
 import type { Subject } from '../site-types';
 import { lectureKey, useProgress } from '../progress';
 import { isActive, Link, navigate } from '../router';
-import { allSearchHits, subjects } from '../subjects';
+import { allSearchHits, driveFolderUrl, subjects } from '../subjects';
 import { subjectProgress } from '../stats';
 import { useTheme } from '../theme';
 
@@ -157,6 +157,16 @@ export function Sidebar({
                     </div>
                     <span>{progress.total ? `${progress.done} من ${progress.total} متعلّم · ${pct}%` : 'خريطة المادة من ملفاتك'}</span>
                 </div>
+                {subject.driveFolder ? (
+                    <a
+                        className="side-drive"
+                        href={driveFolderUrl(subject.driveFolder)}
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        فولدر المادة على الدرايف ↗
+                    </a>
+                ) : null}
             </div>
 
             <nav>

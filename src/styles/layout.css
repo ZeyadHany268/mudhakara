@@ -254,6 +254,20 @@
     color: var(--ink-3);
 }
 
+.side-drive {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: var(--fs-2xs);
+    color: var(--ink-3);
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 1px;
+}
+
+.side-drive:hover {
+    color: var(--accent);
+    border-color: var(--accent-line);
+}
+
 .side-group {
     margin-bottom: var(--s-5);
 }
