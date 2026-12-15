@@ -9,7 +9,13 @@ import { rich } from './Blocks';
  */
 const OPT_LINE = /^(\(?[أ-يa-zA-Z0-9]{1,3}\)|[أ-يa-zA-Z0-9]{1,3}[).])\s+(.+)$/;
 
-type Group = { kind: 'p'; text: string } | { kind: 'opts'; items: { label: string; body: string }[] };
+type Group =
+    | { kind: 'p'; text: string }
+    | { kind: 'seq'; text: string }
+    | { kind: 'opts'; items: { label: string; body: string }[] };
+
+/** Arabic letters (not the comma, not the semicolon: those are safe inside an LTR line). */
+const ARABIC_LETTER = /[\u0621-\u064A\u0660-\u0669]/;
 
 function group(text: string): Group[] {
     const lines = text
@@ -18,6 +24,10 @@ function group(text: string): Group[] {
         .filter((line) => line.length > 0);
     const out: Group[] = [];
     for (const line of lines) {
+        if (!ARABIC_LETTER.test(line) && /[A-Za-z0-9]/.test(line)) {
+            out.push({ kind: 'seq', text: line });
+            continue;
+        }
         const m = OPT_LINE.exec(line);
         if (m) {
             const last = out[out.length - 1];
@@ -35,12 +45,22 @@ function group(text: string): Group[] {
 export function Prose({ text }: { text: string }) {
     const groups = group(text);
     if (groups.length === 1 && groups[0].kind === 'p') return <p>{rich(groups[0].text)}</p>;
+    if (groups.length === 1 && groups[0].kind === 'seq')
+        return (
+            <div className="seq" dir="ltr">
+                {rich(groups[0].text)}
+            </div>
+        );
     if (groups.length === 0) return <p>{rich(text)}</p>;
     return (
         <div className="prose-multi">
             {groups.map((g, i) =>
                 g.kind === 'p' ? (
                     <p key={i}>{rich(g.text)}</p>
+                ) : g.kind === 'seq' ? (
+                    <div className="seq" dir="ltr" key={i}>
+                        {rich(g.text)}
+                    </div>
                 ) : (
                     <ul className="opts" key={i}>
                         {g.items.map((item, j) => (

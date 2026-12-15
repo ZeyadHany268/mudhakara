@@ -919,3 +919,13 @@ table.data td {
 .opt-body {
     min-width: 0;
 }
+
+/* A sequence (safe order, vectors, per-process numbers) gets its own LTR block:
+   one sequence per line, laid out left to right with certainty. */
+.seq {
+    direction: ltr;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+    margin: 0.35rem 0;
+    line-height: 1.9;
+}
