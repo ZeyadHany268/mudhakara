@@ -3,6 +3,7 @@ import { networkL01 } from './content/lessons/network-l01';
 import { osL01 } from './content/lessons/os-l01';
 import { osL01CoreConcepts, osL01CoreReview } from './content/lessons/os-l01-core';
 import { osL01Concepts } from './content/lessons/os-l01-v2';
+import { osL02 } from './content/lessons/os-l02';
 
 function pick(list: Concept[], id: string): Concept {
     const found = list.find((concept) => concept.id === id);
@@ -31,6 +32,7 @@ export const osL01Lesson: Lesson = {
 /** Keyed by `${subjectId}/${slug}`. A deck with a lesson here is explained, not just mapped. */
 export const lessons: Record<string, Lesson> = {
     'os/l01': osL01Lesson,
+    'os/l02': osL02,
     'network/l01': networkL01,
 };
 

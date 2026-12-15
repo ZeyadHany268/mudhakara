@@ -35,7 +35,7 @@ export function BlockView({ block }: { block: Block }) {
         case 'note':
             return (
                 <div className={`callout${block.tone === 'warning' ? ' callout--warning' : ''}`}>
-                    <b>{block.title}</b>
+                    <b>{rich(block.title)}</b>
                     {rich(block.t)}
                 </div>
             );
@@ -54,14 +54,14 @@ export function BlockView({ block }: { block: Block }) {
             return (
                 <figure className="figure fig">
                     <Diagram id={block.id} data={block.data} />
-                    {block.caption ? <figcaption>{block.caption}</figcaption> : null}
+                    {block.caption ? <figcaption>{rich(block.caption)}</figcaption> : null}
                 </figure>
             );
         case 'code':
             return (
                 <figure className="code-block">
                     <pre dir="ltr">{block.t}</pre>
-                    {block.caption ? <figcaption>{block.caption}</figcaption> : null}
+                    {block.caption ? <figcaption>{rich(block.caption)}</figcaption> : null}
                 </figure>
             );
         case 'table':
@@ -82,14 +82,14 @@ export function BlockView({ block }: { block: Block }) {
                                 {block.rows.map((row, i) => (
                                     <tr key={i}>
                                         {row.map((cell, j) => (
-                                            <td key={j}>{cell}</td>
+                                            <td key={j}>{rich(cell)}</td>
                                         ))}
                                     </tr>
                                 ))}
                             </tbody>
                         </table>
                     </div>
-                    {block.caption ? <figcaption>{block.caption}</figcaption> : null}
+                    {block.caption ? <figcaption>{rich(block.caption)}</figcaption> : null}
                 </figure>
             );
         default:
