@@ -280,6 +280,9 @@ table.data td {
     border-top: 1px solid var(--line-soft);
     color: var(--ink-2);
     line-height: 1.7;
+    /* each cell takes its direction from its own first strong character,
+       so Latin-only cells (page numbers, sets) stay left to right */
+    unicode-bidi: plaintext;
 }
 
 .table-wrap figcaption,

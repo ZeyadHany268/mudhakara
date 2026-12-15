@@ -91,9 +91,13 @@ export type Sheet = {
     problems: {
         n: number;
         q: string;
+        /** Optional blocks shown right after the question (code, tables). */
+        qBlocks?: Block[];
         idea: string;
         steps: string[];
         answer: string;
+        /** Optional blocks shown inside the answer box (tables, traces). */
+        answerBlocks?: Block[];
     }[];
 };
 

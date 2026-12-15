@@ -44,6 +44,7 @@ export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: She
                 <section id={`p-${p.n}`} className="section" key={p.n}>
                     <h2>{`مسألة ${p.n}`}</h2>
                     <Prose text={p.q} />
+                    {p.qBlocks && <BlockList blocks={p.qBlocks} />}
                     <p className="idea">{rich(`الفكرة: ${p.idea}`)}</p>
                     <ol>
                         {p.steps.map((step, i) => (
@@ -53,6 +54,7 @@ export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: She
                     <div className="callout">
                         <b>الإجابة</b>
                         <Prose text={p.answer} />
+                        {p.answerBlocks && <BlockList blocks={p.answerBlocks} />}
                     </div>
                 </section>
             ))}
