@@ -1,0 +1,54 @@
+import type { Block } from './types';
+
+/** Blocks the lesson format adds on top of the OS blocks: a text flow and a worked calculation. */
+export type FlowBlock = { k: 'flow'; steps: { label: string; detail?: string }[]; caption?: string };
+export type CalcBlock = {
+    k: 'calc';
+    title: string;
+    given: string[];
+    wanted: string;
+    steps: { do: string; why: string }[];
+    answer: string;
+    mistakes?: string[];
+};
+export type LBlock = Block | FlowBlock | CalcBlock;
+
+export type Concept = {
+    id: string;
+    title: string;
+    blocks: LBlock[];
+    /** One sentence that fixes the concept in memory. */
+    fix: string;
+};
+
+export type DiscussionQ = { q: string; a: string; why: string };
+export type ShortQ = { q: string; a: string };
+export type TestQ = { q: string; options: string[]; correct: number; why: string };
+
+export type ReviewDoc = {
+    summary: { heading: string; points: string[] }[];
+    terms: { en: string; ar: string }[];
+    comparisons: { title: string; head: string[]; rows: string[][] }[];
+    laws: { name: string; statement: string; why: string }[];
+    discussion: DiscussionQ[];
+    whyHow: ShortQ[];
+    applied: ShortQ[];
+    test: TestQ[];
+};
+
+export type Lesson = {
+    slug: string;
+    num: string;
+    titleAr: string;
+    titleEn: string;
+    /** Where the lesson comes from: file name and what part of it it covers. */
+    source: string;
+    /** Anything the file contains that the lesson cannot read or cover, stated plainly. */
+    sourceGaps?: string[];
+    slides: number;
+    minutes: number;
+    intro: string;
+    concepts: Concept[];
+    close: string;
+    review: ReviewDoc;
+};

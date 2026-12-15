@@ -1,8 +1,10 @@
 import React from 'react';
+import type { Lesson } from '../content/lesson-types';
 import type { OutlineSubject, SourceItem } from '../site-types';
 import { deckKey, useProgress } from '../progress';
 import { Link } from '../router';
 import { driveUrl } from '../subjects';
+import { lessonForDeck } from '../lessons';
 
 function honest(text: string) {
     return (
@@ -66,7 +68,11 @@ export function OutlineSubjectPage({ subject }: { subject: OutlineSubject }) {
                             <Link key={item.id} className="list-row" to={`/${subject.id}/doc/${item.id}`}>
                                 <span className="list-name">{item.title}</span>
                                 <span className="list-detail">
-                                    {item.outline?.length ? `${item.outline.length} سلايد` : 'ملف'}
+                                    {lessonForDeck(subject.id, item.id)
+                                        ? 'مشروح بالكامل'
+                                        : item.outline?.length
+                                          ? `${item.outline.length} سلايد`
+                                          : 'ملف'}
                                 </span>
                                 <span className="list-value">فتح ←</span>
                             </Link>
@@ -82,7 +88,15 @@ export function OutlineSubjectPage({ subject }: { subject: OutlineSubject }) {
     );
 }
 
-export function OutlineDocPage({ subject, item }: { subject: OutlineSubject; item: SourceItem }) {
+export function OutlineDocPage({
+    subject,
+    item,
+    lesson,
+}: {
+    subject: OutlineSubject;
+    item: SourceItem;
+    lesson?: Lesson;
+}) {
     const { marks, toggle } = useProgress();
     const key = deckKey(subject.id, item.id);
     const read = Boolean(marks[key]);
@@ -108,12 +122,24 @@ export function OutlineDocPage({ subject, item }: { subject: OutlineSubject; ite
                 </div>
             </header>
 
-            {honest(
-                'الشرح المكتوب للملف ده لسه متعملش. اللي تحت هو خريطة السلايدات: عنوان كل سلايد بالترتيب زي ما هو في الملف، عشان تعرف الملف بيغطي إيه قبل ما تفتحه.',
+            {lesson ? (
+                <div className="lesson-callout">
+                    <div>
+                        <b>المحاضرة دي مشروحة بالكامل</b>
+                        <span>{`${lesson.concepts.length} مفاهيم، من الفكرة والسبب لحد الأمثلة والحسابات، ومعاها ورقة مراجعة.`}</span>
+                    </div>
+                    <Link className="btn btn--accent" to={`/${subject.id}/lesson/${lesson.slug}`}>
+                        افتح الشرح
+                    </Link>
+                </div>
+            ) : (
+                honest(
+                    'الشرح المكتوب للملف ده لسه متعملش. اللي تحت هو خريطة السلايدات: عنوان كل سلايد بالترتيب زي ما هو في الملف، عشان تعرف الملف بيغطي إيه قبل ما تفتحه.',
+                )
             )}
 
             <div className="row">
-                <a className="btn btn--accent" href={driveUrl(item.driveId)} target="_blank" rel="noreferrer">
+                <a className="btn" href={driveUrl(item.driveId)} target="_blank" rel="noreferrer">
                     افتح الملف الأصلي على الدرايف ↗
                 </a>
                 <button type="button" className={`btn${read ? ' is-done' : ''}`} onClick={() => toggle(key)}>

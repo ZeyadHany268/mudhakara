@@ -1,0 +1,328 @@
+import React from 'react';
+import type { CalcBlock, Concept, FlowBlock, LBlock, Lesson } from '../content/lesson-types';
+import type { Block } from '../content/types';
+import { BlockView } from './Blocks';
+import { Link, scrollToId } from '../router';
+import { setLast } from '../progress';
+import type { OutlineSubject } from '../site-types';
+
+function Flow({ block }: { block: FlowBlock }) {
+    return (
+        <figure className="flow">
+            <ol className="flow-steps">
+                {block.steps.map((step, i) => (
+                    <li key={i}>
+                        <b>{step.label}</b>
+                        {step.detail ? <span>{step.detail}</span> : null}
+                    </li>
+                ))}
+            </ol>
+            {block.caption ? <figcaption>{block.caption}</figcaption> : null}
+        </figure>
+    );
+}
+
+function Calc({ block }: { block: CalcBlock }) {
+    return (
+        <div className="calc">
+            <p className="calc-title">{block.title}</p>
+            <div className="calc-given">
+                <div>
+                    <span className="calc-k">المعطى</span>
+                    <ul>
+                        {block.given.map((g, i) => (
+                            <li key={i}>{g}</li>
+                        ))}
+                    </ul>
+                </div>
+                <div>
+                    <span className="calc-k">المطلوب</span>
+                    <p>{block.wanted}</p>
+                </div>
+            </div>
+            <ol className="calc-steps">
+                {block.steps.map((step, i) => (
+                    <li key={i}>
+                        <p className="calc-do" dir="auto">
+                            {step.do}
+                        </p>
+                        <p className="calc-why">{step.why}</p>
+                    </li>
+                ))}
+            </ol>
+            <p className="calc-answer">
+                <span>الإجابة</span>
+                {block.answer}
+            </p>
+            {block.mistakes?.length ? (
+                <div className="callout callout--warning">
+                    <b>أخطاء بتتكرر</b>
+                    <ul>
+                        {block.mistakes.map((m, i) => (
+                            <li key={i}>{m}</li>
+                        ))}
+                    </ul>
+                </div>
+            ) : null}
+        </div>
+    );
+}
+
+function LessonBlock({ block }: { block: LBlock }) {
+    if (block.k === 'flow') return <Flow block={block} />;
+    if (block.k === 'calc') return <Calc block={block} />;
+    return <BlockView block={block as Block} />;
+}
+
+export function LessonPage({ subject, lesson, itemId }: { subject: OutlineSubject; lesson: Lesson; itemId: string }) {
+    const path = `/${subject.id}/lesson/${lesson.slug}`;
+
+    React.useEffect(() => {
+        setLast({ path, title: lesson.titleAr, sub: subject.name, at: Date.now() });
+    }, [path, lesson.titleAr, subject.name]);
+
+    return (
+        <article className="prose lesson">
+            <header className="page-head">
+                <div className="crumb">
+                    <Link to={`/${subject.id}`}>{subject.name}</Link>
+                    <span>/</span>
+                    <Link to={`/${subject.id}/doc/${itemId}`}>محاضرة {lesson.num}</Link>
+                    <span>/</span>
+                    <span>الشرح</span>
+                </div>
+                <h1>{lesson.titleAr}</h1>
+                <p className="sub">{lesson.titleEn}</p>
+                <div className="page-meta">
+                    <span>
+                        <b>{lesson.concepts.length}</b> مفاهيم
+                    </span>
+                    <span>
+                        حوالي <b>{lesson.minutes}</b> دقيقة
+                    </span>
+                    <span>{`مبني على ${lesson.slides} سلايد من ملف المحاضرة`}</span>
+                </div>
+            </header>
+
+            <p className="lead">{lesson.intro}</p>
+
+            <nav className="chips" aria-label="مفاهيم المحاضرة">
+                {lesson.concepts.map((concept, i) => (
+                    <button key={concept.id} type="button" className="chip" onClick={() => scrollToId(`c-${concept.id}`)}>
+                        {`${i + 1}. ${concept.title}`}
+                    </button>
+                ))}
+                <button type="button" className="chip" onClick={() => scrollToId('close')}>
+                    خلاصة
+                </button>
+            </nav>
+
+            {lesson.concepts.map((concept: Concept, i) => (
+                <section id={`c-${concept.id}`} className="section concept" key={concept.id}>
+                    <p className="sec-label">{`المفهوم ${i + 1}`}</p>
+                    <h2>{concept.title}</h2>
+                    {concept.blocks.map((block, bi) => (
+                        <LessonBlock key={bi} block={block} />
+                    ))}
+                    <p className="fix">
+                        <span>الجملة اللي تثبّت الفكرة</span>
+                        {concept.fix}
+                    </p>
+                </section>
+            ))}
+
+            <section id="close" className="section">
+                <div className="section-rule" />
+                <h2>خلاصة المحاضرة</h2>
+                <p>{lesson.close}</p>
+            </section>
+
+            {lesson.sourceGaps?.length ? (
+                <div className="callout callout--warning">
+                    <b>حاجات في الملف مش قادر أقراها</b>
+                    <ul>
+                        {lesson.sourceGaps.map((gap, i) => (
+                            <li key={i}>{gap}</li>
+                        ))}
+                    </ul>
+                </div>
+            ) : null}
+
+            <nav className="pager">
+                <Link className="pager-link" to={`/${subject.id}/doc/${itemId}`}>
+                    <span>المصدر</span>
+                    <b>ملف المحاضرة وخريطة السلايدات</b>
+                </Link>
+                <Link className="pager-link is-next" to={`/${subject.id}/lesson/${lesson.slug}/review`}>
+                    <span>بعد ما تخلص</span>
+                    <b>ورقة المراجعة الكاملة</b>
+                </Link>
+            </nav>
+        </article>
+    );
+}
+
+export function ReviewPage({ subject, lesson, itemId }: { subject: OutlineSubject; lesson: Lesson; itemId: string }) {
+    const review = lesson.review;
+    const [answers, setAnswers] = React.useState<Record<number, number>>({});
+    const answered = Object.keys(answers).length;
+    const correct = Object.entries(answers).filter(([i, choice]) => review.test[Number(i)].correct === choice).length;
+
+    return (
+        <article className="prose">
+            <header className="page-head">
+                <div className="crumb">
+                    <Link to={`/${subject.id}`}>{subject.name}</Link>
+                    <span>/</span>
+                    <Link to={`/${subject.id}/lesson/${lesson.slug}`}>محاضرة {lesson.num}</Link>
+                    <span>/</span>
+                    <span>مراجعة</span>
+                </div>
+                <h1>مراجعة: {lesson.titleAr}</h1>
+                <p className="sub">ورقة مراجعة منفصلة عن الشرح — تتقرا بعد ما تخلص المحاضرة، مش بدالها.</p>
+            </header>
+
+            <h2>ملخص منظم</h2>
+            {review.summary.map((part) => (
+                <div className="summary-part" key={part.heading}>
+                    <h3>{part.heading}</h3>
+                    <ul>
+                        {part.points.map((point, i) => (
+                            <li key={i}>{point}</li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+
+            <h2>جدول المصطلحات</h2>
+            <div className="term-list">
+                {review.terms.map((term) => (
+                    <div className="term" key={term.en}>
+                        <b>{term.en}</b>
+                        <span>{term.ar}</span>
+                    </div>
+                ))}
+            </div>
+
+            <h2>مقارنات لازم تكون في دماغك</h2>
+            {review.comparisons.map((cmp) => (
+                <figure className="table-wrap" key={cmp.title}>
+                    <div className="scroll">
+                        <table className="data">
+                            <thead>
+                                <tr>
+                                    {cmp.head.map((h) => (
+                                        <th key={h}>{h}</th>
+                                    ))}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {cmp.rows.map((row, i) => (
+                                    <tr key={i}>
+                                        {row.map((cell, j) => (
+                                            <td key={j}>{cell}</td>
+                                        ))}
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>{cmp.title}</figcaption>
+                </figure>
+            ))}
+
+            <h2>قوانين وأرقام</h2>
+            {review.laws.map((law) => (
+                <div className="eq" key={law.name}>
+                    <p className="eq-name">{law.name}</p>
+                    <p className="eq-line" dir="auto">
+                        {law.statement}
+                    </p>
+                    <p className="eq-line">{`ليه: ${law.why}`}</p>
+                </div>
+            ))}
+
+            <h2>أسئلة مناقشة متوقعة</h2>
+            <div className="qa-list">
+                {review.discussion.map((qa, i) => (
+                    <details key={i} className="qa">
+                        <summary>{qa.q}</summary>
+                        <p>{qa.a}</p>
+                        <p className="qa-why">{`ليه ده الجواب: ${qa.why}`}</p>
+                    </details>
+                ))}
+            </div>
+
+            <h2>أسئلة ليه وإزاي</h2>
+            <div className="qa-list">
+                {review.whyHow.map((qa, i) => (
+                    <details key={i} className="qa">
+                        <summary>{qa.q}</summary>
+                        <p>{qa.a}</p>
+                    </details>
+                ))}
+            </div>
+
+            <h2>أسئلة تطبيقية</h2>
+            <div className="qa-list">
+                {review.applied.map((qa, i) => (
+                    <details key={i} className="qa">
+                        <summary>{qa.q}</summary>
+                        <p>{qa.a}</p>
+                    </details>
+                ))}
+            </div>
+
+            <h2>اختبار نهائي</h2>
+            <div className="quiz">
+                {review.test.map((q, qi) => {
+                    const picked = answers[qi];
+                    const done = picked !== undefined;
+                    return (
+                        <div className="quiz-item" key={qi}>
+                            <p className="quiz-q">
+                                <span className="quiz-n">{qi + 1}</span>
+                                <span>{q.q}</span>
+                            </p>
+                            <div className="quiz-opts">
+                                {q.options.map((opt, oi) => {
+                                    const state = !done ? '' : oi === q.correct ? ' is-right' : oi === picked ? ' is-wrong' : '';
+                                    return (
+                                        <button
+                                            key={oi}
+                                            type="button"
+                                            className={`quiz-opt${state}`}
+                                            onClick={() =>
+                                                setAnswers((prev) => (prev[qi] === undefined ? { ...prev, [qi]: oi } : prev))
+                                            }
+                                        >
+                                            {opt}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                            {done ? <p className="quiz-why">{q.why}</p> : null}
+                        </div>
+                    );
+                })}
+                <div className="callout">
+                    <b>درجتك</b>
+                    {answered === 0
+                        ? 'جاوب وهتلاقي التصحيح والسبب تحت كل سؤال.'
+                        : `${correct} من ${review.test.length} صح. اللي غلطت فيه ارجع للشرح بتاعه.`}
+                </div>
+            </div>
+
+            <nav className="pager">
+                <Link className="pager-link" to={`/${subject.id}/lesson/${lesson.slug}`}>
+                    <span>رجوع</span>
+                    <b>الشرح الكامل</b>
+                </Link>
+                <Link className="pager-link is-next" to={`/${subject.id}`}>
+                    <span>كمّل</span>
+                    <b>{subject.name}</b>
+                </Link>
+            </nav>
+        </article>
+    );
+}

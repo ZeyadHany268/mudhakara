@@ -3,6 +3,8 @@ import { Home, FullSubjectHome, GroupIndex, LabsIndex, LecturesIndex, NotFound, 
 import { LecturePage } from './components/LecturePage';
 import { OutlineDocPage, OutlineSubjectPage } from './components/OutlinePage';
 import { LabPage, SheetPage } from './components/SheetPage';
+import { LessonPage, ReviewPage } from './components/LessonPage';
+import { lessonDeck, lessonFor, lessonForDeck } from './lessons';
 import { Navbar, SearchPalette, Sidebar } from './components/Shell';
 import { defaultSubject, subjects } from './subjects';
 import type { Subject } from './site-types';
@@ -73,14 +75,28 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
         return { subject, node: <NotFound /> };
     }
 
-    const [, section, value] = segments;
+    const [, section, value, extra] = segments;
+    if (section === 'lesson' && value) {
+        const lesson = lessonFor(subject.id, value);
+        if (!lesson) return { subject, node: <NotFound /> };
+        const deckId = Object.keys(lessonDeck).find((key) => key === `${subject.id}/${lessonDeck[key]}` && lessonDeck[key] === value);
+        const itemId = deckId ? deckId.split('/')[1] : '';
+        return {
+            subject,
+            node: extra === 'review' ? (
+                <ReviewPage subject={subject} lesson={lesson} itemId={itemId} />
+            ) : (
+                <LessonPage subject={subject} lesson={lesson} itemId={itemId} />
+            ),
+        };
+    }
     if (section === 'g' && value) {
         return { subject, node: <GroupIndex subject={subject} groupKey={value} /> };
     }
     if (section === 'doc' && value) {
         for (const group of subject.groups) {
             const item = group.items.find((entry) => entry.id === value);
-            if (item) return { subject, node: <OutlineDocPage subject={subject} item={item} /> };
+            if (item) return { subject, node: <OutlineDocPage subject={subject} item={item} lesson={lessonForDeck(subject.id, item.id)} /> };
         }
     }
     return { subject, node: <NotFound /> };
