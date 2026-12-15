@@ -1,0 +1,108 @@
+export type DiagramId =
+    | 'os-layers'
+    | 'os-roles'
+    | 'process-states'
+    | 'thread-vs-process'
+    | 'memory-map'
+    | 'addr-translate'
+    | 'dual-mode'
+    | 'interrupt-cycle'
+    | 'pcb-switch'
+    | 'gantt'
+    | 'gantt-multi'
+    | 'page-table'
+    | 'tlb-path'
+    | 'page-fault'
+    | 'replace-steps'
+    | 'producer-consumer'
+    | 'semaphore'
+    | 'deadlock-rag'
+    | 'bankers'
+    | 'sync-hw'
+    | 'thread-cs'
+    | 'multi-cpu'
+    | 'lab-thread';
+
+export type Block =
+    | { k: 'p'; t: string }
+    | { k: 'key'; t: string }
+    | { k: 'ul'; items: string[] }
+    | { k: 'ol'; items: string[] }
+    | { k: 'note'; title: string; t: string; tone?: 'note' | 'warning' }
+    | { k: 'terms'; items: { en: string; ar: string }[] }
+    | { k: 'fig'; id: DiagramId; caption?: string; data?: any }
+    | { k: 'code'; t: string; caption?: string }
+    | { k: 'table'; head: string[]; rows: string[][]; caption?: string };
+
+export type Stop = { slides: string; title: string; blocks: Block[] };
+
+export type Section = {
+    id: string;
+    label: string;
+    title: string;
+    blocks: Block[];
+    stops?: Stop[];
+    /** Optional hand-written recap. When absent the page derives it from the section's own blocks. */
+    summary?: string;
+    /** Optional hand-written check question. When absent the page asks a recall prompt for the section type. */
+    check?: { q: string; a: string };
+};
+
+export type Equation = {
+    name: string;
+    formula: string;
+    symbols: { sym: string; mean: string }[];
+    when: string;
+    example: string;
+};
+
+export type QuizQ = { q: string; options: string[]; correct: number; why: string };
+
+export type Lecture = {
+    slug: string;
+    num: string;
+    titleAr: string;
+    titleEn: string;
+    source: string;
+    slideCount: number;
+    hiddenCount: number;
+    hiddenList: string;
+    visibleCount: number;
+    minutes: number;
+    sections: Section[];
+    review: {
+        summary: string[];
+        terms: { en: string; ar: string }[];
+        equations: Equation[];
+        questions: string[];
+        quiz: QuizQ[];
+    };
+};
+
+export type Sheet = {
+    slug: string;
+    num: string;
+    titleAr: string;
+    titleEn: string;
+    source: string;
+    covers: string;
+    problems: {
+        n: number;
+        q: string;
+        idea: string;
+        steps: string[];
+        answer: string;
+    }[];
+};
+
+export type Lab = {
+    slug: string;
+    num: string;
+    titleAr: string;
+    titleEn: string;
+    source: string;
+    goal: string;
+    language: string;
+    tasks: { n: number; title: string; blocks: Block[] }[];
+    gotchas: string[];
+};

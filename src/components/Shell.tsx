@@ -1,0 +1,385 @@
+import React from 'react';
+import type { Subject } from '../site-types';
+import { lectureKey, useProgress } from '../progress';
+import { isActive, Link, navigate } from '../router';
+import { allSearchHits, subjects } from '../subjects';
+import { subjectProgress } from '../stats';
+import { useTheme } from '../theme';
+
+function IconSearch() {
+    return (
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" strokeLinecap="round" />
+        </svg>
+    );
+}
+
+function IconMenu() {
+    return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+        </svg>
+    );
+}
+
+function IconSun() {
+    return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" strokeLinecap="round" />
+        </svg>
+    );
+}
+
+function IconMoon() {
+    return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z" strokeLinejoin="round" />
+        </svg>
+    );
+}
+
+export function Navbar({
+    subject,
+    onOpenSearch,
+    onToggleSidebar,
+}: {
+    subject: Subject;
+    onOpenSearch: () => void;
+    onToggleSidebar: () => void;
+}) {
+    const { resolved, toggle } = useTheme();
+    const [open, setOpen] = React.useState(false);
+    const ref = React.useRef<HTMLDivElement>(null);
+
+    React.useEffect(() => {
+        if (!open) return;
+        const onDown = (event: MouseEvent) => {
+            if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
+        };
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setOpen(false);
+        };
+        document.addEventListener('mousedown', onDown);
+        document.addEventListener('keydown', onKey);
+        return () => {
+            document.removeEventListener('mousedown', onDown);
+            document.removeEventListener('keydown', onKey);
+        };
+    }, [open]);
+
+    return (
+        <header className="nav">
+            <button type="button" className="nav-burger" onClick={onToggleSidebar} aria-label="افتح القايمة">
+                <IconMenu />
+            </button>
+            <Link to="/" className="brand" aria-label="مذكرة — الرئيسية">
+                <span className="brand-mark">م</span>
+                <span className="brand-text">
+                    مذكرة
+                    <em>شرح موادك من ملفاتك</em>
+                </span>
+            </Link>
+
+            <div className="switcher" ref={ref}>
+                <button
+                    type="button"
+                    className="switcher-btn"
+                    aria-expanded={open}
+                    aria-haspopup="menu"
+                    onClick={() => setOpen((v) => !v)}
+                >
+                    <b>{subject.name}</b>
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+                        <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                </button>
+                {open ? (
+                    <div className="switcher-menu" role="menu">
+                        <p className="switcher-head">المواد</p>
+                        {subjects.map((item) => (
+                            <Link
+                                key={item.id}
+                                to={`/${item.id}`}
+                                className={`switcher-item${item.id === subject.id ? ' is-current' : ''}`}
+                                onClick={() => setOpen(false)}
+                                role="menuitem"
+                            >
+                                <b>{item.name}</b>
+                                <span>{item.nameEn}</span>
+                            </Link>
+                        ))}
+                    </div>
+                ) : null}
+            </div>
+
+            <span className="nav-spacer" />
+
+            <button type="button" className="nav-search" onClick={onOpenSearch} aria-label="ابحث في المحتوى">
+                <IconSearch />
+                <span>بحث</span>
+                <kbd>⌘K</kbd>
+            </button>
+            <button type="button" className="nav-icon" onClick={toggle} aria-label="بدّل الوضع الليلي">
+                {resolved === 'dark' ? <IconSun /> : <IconMoon />}
+            </button>
+        </header>
+    );
+}
+
+export function Sidebar({
+    subject,
+    path,
+    open,
+    onClose,
+}: {
+    subject: Subject;
+    path: string;
+    open: boolean;
+    onClose: () => void;
+}) {
+    const { marks } = useProgress();
+    const progress = subjectProgress(subject, marks);
+    const pct = progress.total ? Math.round((progress.done / progress.total) * 100) : 0;
+    const others = subjects.filter((item) => item.id !== subject.id);
+
+    return (
+        <aside className="side" data-open={open ? 'true' : 'false'} aria-label={`تصفح ${subject.name}`}>
+            <div className="side-head">
+                <Link className="side-subject" to={`/${subject.id}`} onClick={onClose}>
+                    {subject.name}
+                    <span>{subject.nameEn}</span>
+                </Link>
+                <div className="side-progress">
+                    <div className="bar">
+                        <i style={{ width: `${pct}%` }} />
+                    </div>
+                    <span>{progress.total ? `${progress.done} من ${progress.total} متعلّم · ${pct}%` : 'خريطة المادة من ملفاتك'}</span>
+                </div>
+            </div>
+
+            <nav>
+                {subject.kind === 'full' ? (
+                    <>
+                        <div className="side-group">
+                            <p className="side-label">
+                                <span>المحاضرات</span>
+                                <i>{subject.lectures.length}</i>
+                            </p>
+                            {subject.lectures.map((lecture) => {
+                                const to = `/${subject.id}/lecture/${lecture.slug}`;
+                                const done = Boolean(marks[lectureKey(subject.id, lecture.slug)]);
+                                return (
+                                    <Link
+                                        key={lecture.slug}
+                                        to={to}
+                                        className={`side-link${isActive(path, to, true) ? ' is-active' : ''}${done ? ' is-done' : ''}`}
+                                        onClick={onClose}
+                                    >
+                                        <span className="side-num">{lecture.num}</span>
+                                        <span className="side-txt">{lecture.titleAr}</span>
+                                        <span className="side-tick">✓</span>
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                        <div className="side-group">
+                            <p className="side-label">
+                                <span>الشيتات</span>
+                                <i>{subject.sheets.length}</i>
+                            </p>
+                            {subject.sheets.map((sheet) => {
+                                const to = `/${subject.id}/sheet/${sheet.slug}`;
+                                return (
+                                    <Link
+                                        key={sheet.slug}
+                                        to={to}
+                                        className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
+                                        onClick={onClose}
+                                    >
+                                        <span className="side-num">{sheet.num}</span>
+                                        <span className="side-txt">{sheet.titleAr}</span>
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                        <div className="side-group">
+                            <p className="side-label">
+                                <span>اللابات</span>
+                                <i>{subject.labs.length}</i>
+                            </p>
+                            {subject.labs.map((lab) => {
+                                const to = `/${subject.id}/lab/${lab.slug}`;
+                                return (
+                                    <Link
+                                        key={lab.slug}
+                                        to={to}
+                                        className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
+                                        onClick={onClose}
+                                    >
+                                        <span className="side-num">{lab.num}</span>
+                                        <span className="side-txt">{lab.titleAr}</span>
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                    </>
+                ) : (
+                    subject.groups.map((group) => (
+                        <div className="side-group" key={group.key}>
+                            <p className="side-label">
+                                <span>{group.label}</span>
+                                <i>{group.items.length}</i>
+                            </p>
+                            {group.items.map((item) => {
+                                const to = `/${subject.id}/doc/${item.id}`;
+                                const done = Boolean(marks[`deck:${subject.id}/${item.id}`]);
+                                return (
+                                    <Link
+                                        key={item.id}
+                                        to={to}
+                                        className={`side-link${isActive(path, to, true) ? ' is-active' : ''}${done ? ' is-done' : ''}`}
+                                        onClick={onClose}
+                                    >
+                                        <span className="side-num">{item.num ?? '·'}</span>
+                                        <span className="side-txt">{item.title}</span>
+                                        <span className="side-tick">✓</span>
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                    ))
+                )}
+
+                <div className="side-group">
+                    <p className="side-label">
+                        <span>مواد تانية</span>
+                    </p>
+                    {others.map((item) => (
+                        <Link
+                            key={item.id}
+                            to={`/${item.id}`}
+                            className={`side-link${item.id === subject.id ? ' is-active' : ''}`}
+                            onClick={onClose}
+                        >
+                            <span className="side-txt">{item.name}</span>
+                        </Link>
+                    ))}
+                </div>
+            </nav>
+
+            <p className="side-foot">التقدم بيتحفظ على الجهاز ده لوحده. المحتوى كله من ملفات موادك.</p>
+        </aside>
+    );
+}
+
+export function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
+    const [query, setQuery] = React.useState('');
+    const [active, setActive] = React.useState(0);
+    const inputRef = React.useRef<HTMLInputElement>(null);
+
+    const hits = React.useMemo(() => {
+        const text = query.trim().toLowerCase();
+        if (!text) return allSearchHits.slice(0, 8);
+        const words = text.split(/\s+/).filter(Boolean);
+        return allSearchHits
+            .map((hit) => {
+                const hay = `${hit.hay} ${hit.title} ${hit.meta}`.toLowerCase();
+                let score = 0;
+                words.forEach((word) => {
+                    if (hit.title.toLowerCase().includes(word)) score += 6;
+                    if (hay.includes(word)) score += 2;
+                });
+                return { hit, score };
+            })
+            .filter((row) => row.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 30)
+            .map((row) => row.hit);
+    }, [query]);
+
+    React.useEffect(() => {
+        if (!open) return;
+        setQuery('');
+        setActive(0);
+        const t = window.setTimeout(() => inputRef.current?.focus(), 30);
+        return () => window.clearTimeout(t);
+    }, [open]);
+
+    React.useEffect(() => {
+        setActive(0);
+    }, [query]);
+
+    if (!open) return null;
+
+    const go = (index: number) => {
+        const hit = hits[index];
+        if (!hit) return;
+        navigate(hit.path);
+        onClose();
+    };
+
+    return (
+        <div
+            className="search-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="بحث"
+            onMouseDown={(event) => {
+                if (event.target === event.currentTarget) onClose();
+            }}
+        >
+            <div className="search-box">
+                <div className="search-input">
+                    <IconSearch />
+                    <input
+                        ref={inputRef}
+                        value={query}
+                        placeholder="ابحث في كل المواد: page fault، جدولة، Scrum، z-transform…"
+                        onChange={(event) => setQuery(event.target.value)}
+                        onKeyDown={(event) => {
+                            if (event.key === 'ArrowDown') {
+                                event.preventDefault();
+                                setActive((i) => Math.min(i + 1, hits.length - 1));
+                            } else if (event.key === 'ArrowUp') {
+                                event.preventDefault();
+                                setActive((i) => Math.max(i - 1, 0));
+                            } else if (event.key === 'Enter') {
+                                event.preventDefault();
+                                go(active);
+                            } else if (event.key === 'Escape') {
+                                onClose();
+                            }
+                        }}
+                        aria-label="كلمة البحث"
+                    />
+                    <kbd>esc</kbd>
+                </div>
+                <div className="search-results">
+                    {hits.length === 0 ? (
+                        <p className="search-empty">مفيش نتيجة. جرّب كلمة أقصر أو المصطلح الإنجليزي.</p>
+                    ) : (
+                        hits.map((hit, index) => (
+                            <button
+                                key={`${hit.path}-${hit.title}-${index}`}
+                                type="button"
+                                className={`search-hit${index === active ? ' is-active' : ''}`}
+                                onMouseEnter={() => setActive(index)}
+                                onClick={() => go(index)}
+                            >
+                                <b>{hit.title}</b>
+                                <span>{`${hit.subjectName} · ${hit.kind} · ${hit.meta}`}</span>
+                            </button>
+                        ))
+                    )}
+                </div>
+                <div className="search-foot">
+                    <span>↑↓ للتنقل</span>
+                    <span>Enter للفتح</span>
+                    <span>Esc للخروج</span>
+                </div>
+            </div>
+        </div>
+    );
+}

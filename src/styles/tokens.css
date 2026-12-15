@@ -1,0 +1,100 @@
+:root {
+    --font-ar: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, 'Noto Sans Arabic', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --fs-2xs: 0.72rem;
+    --fs-xs: 0.78rem;
+    --fs-sm: 0.86rem;
+    --fs-md: 0.95rem;
+    --fs-base: 1rem;
+    --fs-lg: 1.1rem;
+    --fs-xl: 1.32rem;
+    --fs-2xl: clamp(1.45rem, 1.15rem + 1.1vw, 1.85rem);
+    --fs-3xl: clamp(1.85rem, 1.4rem + 1.7vw, 2.4rem);
+
+    --lh-body: 1.95;
+    --lh-tight: 1.35;
+
+    --s-1: 4px;
+    --s-2: 8px;
+    --s-3: 12px;
+    --s-4: 16px;
+    --s-5: 24px;
+    --s-6: 32px;
+    --s-7: 48px;
+    --s-8: 64px;
+
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 14px;
+    --r-xl: 20px;
+
+    --side-w: 286px;
+    --nav-h: 58px;
+    --content-w: 768px;
+
+    --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+html[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #0b0e12;
+    --bg-glow: rgba(45, 212, 191, 0.07);
+    --surface: #11151b;
+    --surface-2: #161b23;
+    --surface-3: #1c222b;
+    --paper: #f7f6f2;
+    --ink: #e9ecf1;
+    --ink-2: #a9b2c0;
+    --ink-3: #78818f;
+    --line: #232a34;
+    --line-soft: #1a2028;
+    --accent: #2dd4bf;
+    --accent-2: #34d399;
+    --accent-ink: #052e2b;
+    --accent-soft: rgba(45, 212, 191, 0.12);
+    --accent-line: rgba(45, 212, 191, 0.32);
+    --warn: #f0b429;
+    --warn-soft: rgba(240, 180, 41, 0.1);
+    --danger: #f87171;
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-2: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+    --nav-bg: rgba(11, 14, 18, 0.82);
+}
+
+html[data-theme='light'] {
+    color-scheme: light;
+    --bg: #f6f5f1;
+    --bg-glow: rgba(15, 118, 110, 0.06);
+    --surface: #ffffff;
+    --surface-2: #f4f2ed;
+    --surface-3: #ecebe5;
+    --paper: #ffffff;
+    --ink: #171a20;
+    --ink-2: #4b5361;
+    --ink-3: #717a88;
+    --line: #e2ded4;
+    --line-soft: #edeae3;
+    --accent: #0f766e;
+    --accent-2: #0d9488;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(15, 118, 110, 0.09);
+    --accent-line: rgba(15, 118, 110, 0.28);
+    --warn: #a16207;
+    --warn-soft: rgba(161, 98, 7, 0.08);
+    --danger: #b42318;
+    --shadow-1: 0 1px 2px rgba(20, 22, 28, 0.06);
+    --shadow-2: 0 18px 40px -24px rgba(20, 22, 28, 0.28);
+    --nav-bg: rgba(246, 245, 241, 0.86);
+}
+
+/* Figures are printed-paper objects: they keep their own light palette in both themes. */
+.fig,
+.paper-fig {
+    --ds-ink: #1a1d23;
+    --ds-ink-2: #5a6472;
+    --ds-hairline: #d9d6cd;
+    --ds-teal: #0f766e;
+    --ds-raised: #f2f1ec;
+    --ds-red: #b42318;
+}

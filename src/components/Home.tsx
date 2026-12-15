@@ -1,0 +1,320 @@
+import React from 'react';
+import type { FullSubject, OutlineSubject, Subject } from '../site-types';
+import { useProgress } from '../progress';
+import { Link } from '../router';
+import { subjectById, subjects, subjectSize } from '../subjects';
+import { lectureProgress, subjectProgress, totalSlides } from '../stats';
+
+function Continue({ subject }: { subject?: Subject }) {
+    const { last } = useProgress();
+    if (!last) return null;
+    return (
+        <Link className="continue" to={last.path}>
+            <b>كمّل من هنا</b>
+            <span>{last.title}</span>
+            <i>{`${last.sub} · آخر مرة فتحتها ${new Date(last.at).toLocaleDateString('ar-EG')}`}</i>
+        </Link>
+    );
+}
+
+export function Home() {
+    const { marks } = useProgress();
+    const totalFiles = subjects.reduce((sum, subject) => {
+        if (subject.kind === 'full') return sum + subject.lectures.length + subject.sheets.length + subject.labs.length;
+        return sum + subject.groups.reduce((s, group) => s + group.items.length, 0);
+    }, 0);
+    const slides = subjects.reduce((sum, subject) => sum + totalSlides(subject), 0);
+
+    return (
+        <article className="prose">
+            <header className="page-head">
+                <h1>مذكرة</h1>
+                <p className="sub">شرح موادك من ملفاتك — مكتوب بالعربي، مربوط بالسلايدات الأصلية.</p>
+            </header>
+
+            <div className="stat-row">
+                <div className="stat">
+                    <b>{subjects.length}</b>
+                    <span>مواد</span>
+                </div>
+                <div className="stat">
+                    <b>{totalFiles}</b>
+                    <span>ملف في الخريطة</span>
+                </div>
+                <div className="stat">
+                    <b>{slides}</b>
+                    <span>سلايد مفهرس</span>
+                </div>
+            </div>
+
+            <Continue />
+
+            <h2>المواد</h2>
+            <div className="card-grid">
+                {subjects.map((subject) => {
+                    const progress = subjectProgress(subject, marks);
+                    const pct = progress.total ? Math.round((progress.done / progress.total) * 100) : 0;
+                    return (
+                        <Link key={subject.id} className="card" to={`/${subject.id}`}>
+                            <b>{subject.name}</b>
+                            <span>{subject.nameEn}</span>
+                            <span style={{ marginTop: 8 }}>{subjectSize(subject)}</span>
+                            <span style={{ marginTop: 8, color: 'var(--accent)' }}>
+                                {progress.total ? `${pct}% من المحتوى متعلّم` : 'لسه محتاج شرح'}
+                            </span>
+                        </Link>
+                    );
+                })}
+            </div>
+
+            <h2>الوضع بصراحة</h2>
+            <p>
+                مادة <b>نظام التشغيل</b> مكتوبة بالكامل: كل محاضرة مشروحة جزء جزء، مع الشيتات محلولة واللابات خطوة خطوة، وحزمة مراجعة وكويز
+                في آخر كل محاضرة.
+            </p>
+            <p>
+                باقي المواد — شبكات الحاسب، معالجة الإشارات، الحساب العددي، وتحليل وتصميم النظم — اتبنت لها خريطة كاملة من ملفاتك: كل
+                محاضرة وكل لاب بعدد سلايداته وعنوان كل سلايد، ولينك الملف على الدرايف. الشرح المكتوب ليهم لسه متعملش، ودي الحقيقة من غير
+                تجميل.
+            </p>
+
+            <p className="footer-note">
+                المحتوى كله مبني على ملفات المواد بتاعتك. السلايدات المخفية مش مشروحة. التقدم بيتحفظ على الجهاز اللي بتفتح منه بس.
+            </p>
+        </article>
+    );
+}
+
+export function SubjectsPage() {
+    const { marks } = useProgress();
+    return (
+        <article className="prose">
+            <header className="page-head">
+                <h1>كل المواد</h1>
+                <p className="sub">كل مادة بنفس الشكل: محاضرات، شيتات، لابات، وتقدم.</p>
+            </header>
+            <div className="list">
+                {subjects.map((subject) => {
+                    const progress = subjectProgress(subject, marks);
+                    return (
+                        <Link key={subject.id} className="list-row" to={`/${subject.id}`}>
+                            <span className="list-name">{subject.name}</span>
+                            <span className="list-detail">{subject.nameEn}</span>
+                            <span className="list-value">
+                                {progress.total ? `${progress.done}/${progress.total}` : 'خريطة'}
+                            </span>
+                        </Link>
+                    );
+                })}
+            </div>
+        </article>
+    );
+}
+
+export function FullSubjectHome({ subject }: { subject: FullSubject }) {
+    const { marks } = useProgress();
+    const progress = subjectProgress(subject, marks);
+
+    return (
+        <article className="prose">
+            <header className="page-head">
+                <div className="crumb">
+                    <Link to="/">مذكرة</Link>
+                    <span>/</span>
+                    <span>{subject.name}</span>
+                </div>
+                <h1>{subject.name}</h1>
+                <p className="sub">{subject.nameEn}</p>
+                <div className="page-meta">
+                    <span>{`${subject.lectures.length} محاضرة`}</span>
+                    <span>{`${subject.sheets.length} شيت`}</span>
+                    <span>{`${subject.labs.length} لاب`}</span>
+                    <span>{`${progress.done} من ${progress.total} جزء متعلّم`}</span>
+                </div>
+            </header>
+
+            <p className="lead">{subject.intro}</p>
+            <Continue subject={subject} />
+
+            <h2>المحاضرات</h2>
+            <div className="list">
+                {subject.lectures.map((lecture) => {
+                    const p = lectureProgress(subject.id, lecture, marks);
+                    return (
+                        <Link key={lecture.slug} className="list-row" to={`/${subject.id}/lecture/${lecture.slug}`}>
+                            <span className="list-num">{lecture.num}</span>
+                            <span className="list-name">{lecture.titleAr}</span>
+                            <span className="list-detail">{`${lecture.visibleCount} سلايد`}</span>
+                            <span className="list-value">
+                                {p.complete ? 'خلصت ✓' : p.done ? `${p.done}/${p.total}` : `${lecture.minutes} د`}
+                            </span>
+                        </Link>
+                    );
+                })}
+            </div>
+
+            <h2>الشيتات</h2>
+            <div className="list">
+                {subject.sheets.map((sheet) => (
+                    <Link key={sheet.slug} className="list-row" to={`/${subject.id}/sheet/${sheet.slug}`}>
+                        <span className="list-num">{sheet.num}</span>
+                        <span className="list-name">{sheet.titleAr}</span>
+                        <span className="list-detail">{`${sheet.problems.length} مسألة`}</span>
+                        <span className="list-value">حل ←</span>
+                    </Link>
+                ))}
+            </div>
+
+            <h2>اللابات</h2>
+            <div className="list">
+                {subject.labs.map((lab) => (
+                    <Link key={lab.slug} className="list-row" to={`/${subject.id}/lab/${lab.slug}`}>
+                        <span className="list-num">{lab.num}</span>
+                        <span className="list-name">{lab.titleAr}</span>
+                        <span className="list-detail">{lab.language}</span>
+                        <span className="list-value">فتح ←</span>
+                    </Link>
+                ))}
+            </div>
+
+            <p className="footer-note">
+                {`المحتوى مبني على ${subject.sourceNote}. السلايدات المخفية مش مشروحة، والشيتات محلولة من نص الشيت.`}
+            </p>
+        </article>
+    );
+}
+
+export function LecturesIndex({ subject }: { subject: FullSubject }) {
+    const { marks } = useProgress();
+    const progress = subjectProgress(subject, marks);
+    return (
+        <article className="prose">
+            <header className="page-head">
+                <div className="crumb">
+                    <Link to={`/${subject.id}`}>{subject.name}</Link>
+                    <span>/</span>
+                    <span>المحاضرات</span>
+                </div>
+                <h1>المحاضرات بالترتيب</h1>
+                <p className="sub">{`${progress.done} من ${progress.total} جزء متعلّم`}</p>
+            </header>
+            <div className="list">
+                {subject.lectures.map((lecture) => {
+                    const p = lectureProgress(subject.id, lecture, marks);
+                    return (
+                        <Link key={lecture.slug} className="list-row" to={`/${subject.id}/lecture/${lecture.slug}`}>
+                            <span className="list-num">{lecture.num}</span>
+                            <span className="list-name">{lecture.titleAr}</span>
+                            <span className="list-detail">{lecture.titleEn}</span>
+                            <span className="list-value">{p.complete ? 'خلصت ✓' : p.done ? `${p.done}/${p.total}` : `${lecture.minutes} د`}</span>
+                        </Link>
+                    );
+                })}
+            </div>
+        </article>
+    );
+}
+
+export function SheetsIndex({ subject }: { subject: FullSubject }) {
+    return (
+        <article className="prose">
+            <header className="page-head">
+                <div className="crumb">
+                    <Link to={`/${subject.id}`}>{subject.name}</Link>
+                    <span>/</span>
+                    <span>الشيتات</span>
+                </div>
+                <h1>الشيتات وحلها</h1>
+                <p className="sub">كل شيت مقسوم مسائل: السؤال، الفكرة، الخطوات، والإجابة.</p>
+            </header>
+            <div className="list">
+                {subject.sheets.map((sheet) => (
+                    <Link key={sheet.slug} className="list-row" to={`/${subject.id}/sheet/${sheet.slug}`}>
+                        <span className="list-num">{sheet.num}</span>
+                        <span className="list-name">{sheet.titleAr}</span>
+                        <span className="list-detail">{sheet.titleEn}</span>
+                        <span className="list-value">{`${sheet.problems.length} مسألة`}</span>
+                    </Link>
+                ))}
+            </div>
+        </article>
+    );
+}
+
+export function LabsIndex({ subject }: { subject: FullSubject }) {
+    return (
+        <article className="prose">
+            <header className="page-head">
+                <div className="crumb">
+                    <Link to={`/${subject.id}`}>{subject.name}</Link>
+                    <span>/</span>
+                    <span>اللابات</span>
+                </div>
+                <h1>اللابات</h1>
+                <p className="sub">كل لاب: المطلوب بالظبط، وإزاي تعمله خطوة خطوة، والأخطاء اللي بتضيّع وقت.</p>
+            </header>
+            <div className="list">
+                {subject.labs.map((lab) => (
+                    <Link key={lab.slug} className="list-row" to={`/${subject.id}/lab/${lab.slug}`}>
+                        <span className="list-num">{lab.num}</span>
+                        <span className="list-name">{lab.titleAr}</span>
+                        <span className="list-detail">{lab.titleEn}</span>
+                        <span className="list-value">{lab.language}</span>
+                    </Link>
+                ))}
+            </div>
+        </article>
+    );
+}
+
+export function GroupIndex({ subject, groupKey }: { subject: OutlineSubject; groupKey: string }) {
+    const { marks } = useProgress();
+    const group = subject.groups.find((g) => g.key === groupKey);
+    if (!group) return <NotFound />;
+    return (
+        <article className="prose">
+            <header className="page-head">
+                <div className="crumb">
+                    <Link to={`/${subject.id}`}>{subject.name}</Link>
+                    <span>/</span>
+                    <span>{group.label}</span>
+                </div>
+                <h1>{group.label}</h1>
+                <p className="sub">{`${group.items.length} ملف · ${subject.sourceNote}`}</p>
+            </header>
+            {group.note ? <p className="lead">{group.note}</p> : null}
+            <div className="list">
+                {group.items.map((item) => (
+                    <Link key={item.id} className="list-row" to={`/${subject.id}/doc/${item.id}`}>
+                        <span className="list-num">{item.num ?? '—'}</span>
+                        <span className="list-name">{item.title}</span>
+                        <span className="list-detail">{item.outline?.length ? `${item.outline.length} سلايد` : 'ملف'}</span>
+                        <span className="list-value">{marks[`deck:${subject.id}/${item.id}`] ? 'مقروء ✓' : 'فتح ←'}</span>
+                    </Link>
+                ))}
+            </div>
+        </article>
+    );
+}
+
+export function NotFound() {
+    return (
+        <article className="prose">
+            <header className="page-head">
+                <h1>الصفحة دي مش موجودة</h1>
+                <p className="sub">يمكن اللينك قديم أو اتكتب غلط.</p>
+            </header>
+            <div className="row">
+                <Link className="btn btn--accent" to="/">
+                    رجوع للرئيسية
+                </Link>
+            </div>
+        </article>
+    );
+}
+
+export function subjectOr404(id: string): Subject | undefined {
+    return subjects.find((subject) => subject.id === id);
+}
+
+export { subjectById };

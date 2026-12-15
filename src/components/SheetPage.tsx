@@ -1,0 +1,134 @@
+import React from 'react';
+import type { Lab, Sheet } from '../content/types';
+import type { FullSubject } from '../site-types';
+import { BlockList } from '../components/Blocks';
+import { Link, scrollToId } from '../router';
+
+export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: Sheet }) {
+    return (
+        <article className="prose">
+            <header className="page-head">
+                <div className="crumb">
+                    <Link to={`/${subject.id}`}>{subject.name}</Link>
+                    <span>/</span>
+                    <Link to={`/${subject.id}/sheets`}>الشيتات</Link>
+                    <span>/</span>
+                    <span>{`شيت ${sheet.num}`}</span>
+                </div>
+                <h1>{sheet.titleAr}</h1>
+                <p className="sub">{sheet.titleEn}</p>
+                <div className="page-meta">
+                    <span>
+                        <b>{sheet.problems.length}</b> مسألة محلولة
+                    </span>
+                </div>
+            </header>
+
+            <div className="callout">
+                <b>المصدر</b>
+                {`${sheet.source} — ${sheet.covers}`}
+            </div>
+
+            <nav className="chips" aria-label="مسائل الشيت">
+                {sheet.problems.map((p) => (
+                    <button key={p.n} type="button" className="chip" onClick={() => scrollToId(`p-${p.n}`)}>
+                        {`مسألة ${p.n}`}
+                    </button>
+                ))}
+            </nav>
+
+            {sheet.problems.map((p) => (
+                <section id={`p-${p.n}`} className="section" key={p.n}>
+                    <p className="sec-label">{`مسألة ${p.n}`}</p>
+                    <h2>{`المسألة ${p.n}`}</h2>
+                    <p>{p.q}</p>
+                    <p className="idea">{`الفكرة: ${p.idea}`}</p>
+                    <ol>
+                        {p.steps.map((step, i) => (
+                            <li key={i}>{step}</li>
+                        ))}
+                    </ol>
+                    <div className="callout">
+                        <b>الإجابة</b>
+                        {p.answer}
+                    </div>
+                </section>
+            ))}
+
+            <nav className="pager">
+                <Link className="pager-link" to={`/${subject.id}/sheets`}>
+                    <span>رجوع</span>
+                    <b>كل الشيتات</b>
+                </Link>
+                <span />
+            </nav>
+        </article>
+    );
+}
+
+export function LabPage({ subject, lab }: { subject: FullSubject; lab: Lab }) {
+    return (
+        <article className="prose">
+            <header className="page-head">
+                <div className="crumb">
+                    <Link to={`/${subject.id}`}>{subject.name}</Link>
+                    <span>/</span>
+                    <Link to={`/${subject.id}/labs`}>اللابات</Link>
+                    <span>/</span>
+                    <span>{`لاب ${lab.num}`}</span>
+                </div>
+                <h1>{lab.titleAr}</h1>
+                <p className="sub">{lab.titleEn}</p>
+                <div className="page-meta">
+                    <span>{lab.language}</span>
+                    <span>
+                        <b>{lab.tasks.length}</b> تاسكات
+                    </span>
+                </div>
+            </header>
+
+            <div className="callout">
+                <b>المصدر</b>
+                {`${lab.source} — ${lab.goal}`}
+            </div>
+
+            <nav className="chips" aria-label="تاسكات اللاب">
+                {lab.tasks.map((t) => (
+                    <button key={t.n} type="button" className="chip" onClick={() => scrollToId(`t-${t.n}`)}>
+                        {`تاسك ${t.n}`}
+                    </button>
+                ))}
+                <button type="button" className="chip" onClick={() => scrollToId('gotchas')}>
+                    قبل التسليم
+                </button>
+            </nav>
+
+            {lab.tasks.map((t) => (
+                <section id={`t-${t.n}`} className="section" key={t.n}>
+                    <p className="sec-label">{`تاسك ${t.n}`}</p>
+                    <h2>{t.title}</h2>
+                    <BlockList blocks={t.blocks} />
+                </section>
+            ))}
+
+            <section id="gotchas" className="section">
+                <div className="section-rule" />
+                <p className="sec-label">قبل التسليم</p>
+                <h2>أخطاء بتتكرر</h2>
+                <ul>
+                    {lab.gotchas.map((g, i) => (
+                        <li key={i}>{g}</li>
+                    ))}
+                </ul>
+            </section>
+
+            <nav className="pager">
+                <Link className="pager-link" to={`/${subject.id}/labs`}>
+                    <span>رجوع</span>
+                    <b>كل اللابات</b>
+                </Link>
+                <span />
+            </nav>
+        </article>
+    );
+}

@@ -1,0 +1,124 @@
+import React from 'react';
+import { Home, FullSubjectHome, GroupIndex, LabsIndex, LecturesIndex, NotFound, SheetsIndex, SubjectsPage } from './components/Home';
+import { LecturePage } from './components/LecturePage';
+import { OutlineDocPage, OutlineSubjectPage } from './components/OutlinePage';
+import { LabPage, SheetPage } from './components/SheetPage';
+import { Navbar, SearchPalette, Sidebar } from './components/Shell';
+import { defaultSubject, subjects } from './subjects';
+import type { Subject } from './site-types';
+import { usePath } from './router';
+
+function SearchPage() {
+    return (
+        <article className="prose">
+            <header className="page-head">
+                <h1>بحث</h1>
+                <p className="sub">دوس ⌘K أو Ctrl+K من أي مكان، أو اكتب في خانة البحث فوق.</p>
+            </header>
+        </article>
+    );
+}
+
+function renderRoute(path: string): { subject: Subject; node: React.ReactNode } {
+    const segments = path.split('/').filter(Boolean);
+    if (segments.length === 0) {
+        return { subject: defaultSubject, node: <Home /> };
+    }
+    if (segments[0] === 'subjects') {
+        return { subject: defaultSubject, node: <SubjectsPage /> };
+    }
+    if (segments[0] === 'search') {
+        return { subject: defaultSubject, node: <SearchPage /> };
+    }
+
+    const subject = subjects.find((item) => item.id === segments[0]);
+    if (!subject) return { subject: defaultSubject, node: <NotFound /> };
+
+    if (segments.length === 1) {
+        return {
+            subject,
+            node: subject.kind === 'full' ? <FullSubjectHome subject={subject} /> : <OutlineSubjectPage subject={subject} />,
+        };
+    }
+
+    if (subject.kind === 'full') {
+        const [, section, slug] = segments;
+        if (section === 'lectures') return { subject, node: <LecturesIndex subject={subject} /> };
+        if (section === 'sheets') return { subject, node: <SheetsIndex subject={subject} /> };
+        if (section === 'labs') return { subject, node: <LabsIndex subject={subject} /> };
+        if (section === 'lecture' && slug) {
+            const index = subject.lectures.findIndex((lecture) => lecture.slug === slug);
+            const lecture = subject.lectures[index];
+            if (!lecture) return { subject, node: <NotFound /> };
+            return {
+                subject,
+                node: (
+                    <LecturePage
+                        subject={subject}
+                        lecture={lecture}
+                        prev={subject.lectures[index - 1]}
+                        next={subject.lectures[index + 1]}
+                    />
+                ),
+            };
+        }
+        if (section === 'sheet' && slug) {
+            const sheet = subject.sheets.find((item) => item.slug === slug);
+            return { subject, node: sheet ? <SheetPage subject={subject} sheet={sheet} /> : <NotFound /> };
+        }
+        if (section === 'lab' && slug) {
+            const lab = subject.labs.find((item) => item.slug === slug);
+            return { subject, node: lab ? <LabPage subject={subject} lab={lab} /> : <NotFound /> };
+        }
+        return { subject, node: <NotFound /> };
+    }
+
+    const [, section, value] = segments;
+    if (section === 'g' && value) {
+        return { subject, node: <GroupIndex subject={subject} groupKey={value} /> };
+    }
+    if (section === 'doc' && value) {
+        for (const group of subject.groups) {
+            const item = group.items.find((entry) => entry.id === value);
+            if (item) return { subject, node: <OutlineDocPage subject={subject} item={item} /> };
+        }
+    }
+    return { subject, node: <NotFound /> };
+}
+
+export function App() {
+    const path = usePath();
+    const [sidebarOpen, setSidebarOpen] = React.useState(false);
+    const [searchOpen, setSearchOpen] = React.useState(false);
+    const { subject, node } = renderRoute(path);
+
+    React.useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        setSidebarOpen(false);
+    }, [path]);
+
+    React.useEffect(() => {
+        const onKey = (event: KeyboardEvent) => {
+            if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+                event.preventDefault();
+                setSearchOpen((value) => !value);
+            }
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, []);
+
+    return (
+        <>
+            <Navbar subject={subject} onOpenSearch={() => setSearchOpen(true)} onToggleSidebar={() => setSidebarOpen((v) => !v)} />
+            <div className="layout">
+                <Sidebar subject={subject} path={path} open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+                {sidebarOpen ? <div className="backdrop" onClick={() => setSidebarOpen(false)} /> : null}
+                <main className="main">
+                    <div className="page">{node}</div>
+                </main>
+            </div>
+            <SearchPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
+        </>
+    );
+}

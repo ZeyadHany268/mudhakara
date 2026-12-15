@@ -1,0 +1,53 @@
+import type { Lecture, Sheet, Lab } from './content/types';
+import type { SearchItem } from './content';
+
+export type SlideLine = { n: number; t: string };
+
+/** One real file from the user's Drive, with the slide titles read out of it. */
+export type SourceItem = {
+    id: string;
+    num?: string;
+    title: string;
+    file: string;
+    driveId: string;
+    pages: number;
+    outline?: SlideLine[];
+};
+
+export type SourceGroup = {
+    key: string;
+    label: string;
+    note?: string;
+    items: SourceItem[];
+};
+
+export type FullSubject = {
+    kind: 'full';
+    id: string;
+    name: string;
+    nameEn: string;
+    intro: string;
+    sourceNote: string;
+    lectures: Lecture[];
+    sheets: Sheet[];
+    labs: Lab[];
+    searchIndex: SearchItem[];
+};
+
+export type OutlineSubject = {
+    kind: 'outline';
+    id: string;
+    name: string;
+    nameEn: string;
+    intro: string;
+    sourceNote: string;
+    status: string;
+    groups: SourceGroup[];
+    searchIndex: SearchItem[];
+};
+
+export type Subject = FullSubject | OutlineSubject;
+
+export type OutlineSubjectBase = Omit<OutlineSubject, 'searchIndex'>;
+
+export type SearchHit = SearchItem & { subjectId: string; subjectName: string };

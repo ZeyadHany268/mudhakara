@@ -1,0 +1,152 @@
+import React from 'react';
+import type { OutlineSubject, SourceItem } from '../site-types';
+import { deckKey, useProgress } from '../progress';
+import { Link } from '../router';
+import { driveUrl } from '../subjects';
+
+function honest(text: string) {
+    return (
+        <div className="honest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8v5M12 16.5v.5" strokeLinecap="round" />
+            </svg>
+            <span>{text}</span>
+        </div>
+    );
+}
+
+export function OutlineSubjectPage({ subject }: { subject: OutlineSubject }) {
+    const totalItems = subject.groups.reduce((sum, group) => sum + group.items.length, 0);
+    const totalSlides = subject.groups.reduce(
+        (sum, group) => sum + group.items.reduce((s, item) => s + (item.outline?.length ?? 0), 0),
+        0,
+    );
+
+    return (
+        <article className="prose">
+            <header className="page-head">
+                <div className="crumb">
+                    <Link to="/">مذكرة</Link>
+                    <span>/</span>
+                    <span>{subject.name}</span>
+                </div>
+                <h1>{subject.name}</h1>
+                <p className="sub">{subject.nameEn}</p>
+                <div className="page-meta">
+                    <span>{subject.sourceNote}</span>
+                </div>
+            </header>
+
+            <p className="lead">{subject.intro}</p>
+
+            <div className="stat-row">
+                <div className="stat">
+                    <b>{totalItems}</b>
+                    <span>ملف في الفولدر</span>
+                </div>
+                <div className="stat">
+                    <b>{totalSlides}</b>
+                    <span>سلايد مفهرس بعنوانه</span>
+                </div>
+                <div className="stat">
+                    <b>{subject.groups.length}</b>
+                    <span>أقسام</span>
+                </div>
+            </div>
+
+            {honest(subject.status)}
+
+            {subject.groups.map((group) => (
+                <section key={group.key} className="section">
+                    <h2>{group.label}</h2>
+                    {group.note ? <p className="muted">{group.note}</p> : null}
+                    <div className="list">
+                        {group.items.map((item) => (
+                            <Link key={item.id} className="list-row" to={`/${subject.id}/doc/${item.id}`}>
+                                {item.num ? <span className="list-num">{item.num}</span> : <span className="list-num" />}
+                                <span className="list-name">{item.title}</span>
+                                <span className="list-detail">
+                                    {item.outline?.length ? `${item.outline.length} سلايد` : 'ملف'}
+                                </span>
+                                <span className="list-value">فتح ←</span>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
+            ))}
+
+            <p className="footer-note">
+                كل اللي في الصفحة دي مقروء من ملفاتك نفسها: أسماء الملفات وعدد السلايدات وعناوينها. مفيش حاجة مكتوبة من دماغ حد.
+            </p>
+        </article>
+    );
+}
+
+export function OutlineDocPage({ subject, item }: { subject: OutlineSubject; item: SourceItem }) {
+    const { marks, toggle } = useProgress();
+    const key = deckKey(subject.id, item.id);
+    const read = Boolean(marks[key]);
+    const group = subject.groups.find((g) => g.items.some((i) => i.id === item.id));
+
+    return (
+        <article className="prose">
+            <header className="page-head">
+                <div className="crumb">
+                    <Link to={`/${subject.id}`}>{subject.name}</Link>
+                    <span>/</span>
+                    <span>{group?.label ?? 'ملف'}</span>
+                </div>
+                <h1>{item.title}</h1>
+                <p className="sub" dir="ltr" style={{ textAlign: 'start' }}>
+                    {item.file}
+                </p>
+                <div className="page-meta">
+                    {item.outline?.length ? (
+                        <span>
+                            <b>{item.outline.length}</b> سلايد
+                        </span>
+                    ) : null}
+                    <span>{subject.sourceNote}</span>
+                </div>
+            </header>
+
+            {honest(
+                'الشرح المكتوب للملف ده لسه متعملش. اللي تحت هو خريطة السلايدات: عنوان كل سلايد بالترتيب زي ما هو في الملف، عشان تعرف الملف بيغطي إيه قبل ما تفتحه.',
+            )}
+
+            <div className="row">
+                <a className="btn btn--accent" href={driveUrl(item.driveId)} target="_blank" rel="noreferrer">
+                    افتح الملف الأصلي على الدرايف ↗
+                </a>
+                <button type="button" className={`btn${read ? ' is-done' : ''}`} onClick={() => toggle(key)}>
+                    {read ? 'متعلّم كمقروء ✓' : 'علّمه كمقروء'}
+                </button>
+            </div>
+
+            {item.outline?.length ? (
+                <>
+                    <h2>السلايدات بالترتيب</h2>
+                    <div className="outline-list">
+                        {item.outline.map((line) => (
+                            <div className="outline-row" key={line.n}>
+                                <span className="outline-n">{line.n}</span>
+                                <span className="outline-t">{line.t || '—'}</span>
+                            </div>
+                        ))}
+                    </div>
+                </>
+            ) : (
+                <p className="muted">الملف ده مش سلايدات (زيب أو أداة)، فمفيش خريطة سلايدات له.</p>
+            )}
+
+            <nav className="pager">
+                <Link className="pager-link" to={`/${subject.id}`}>
+                    <span>رجوع</span>
+                    <b>{subject.name}</b>
+                </Link>
+                <span />
+            </nav>
+        </article>
+    );
+}
