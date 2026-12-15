@@ -4,10 +4,12 @@ import { Diagram } from '../Diagrams';
 
 /** Renders **term** as bold so a technical term can be emphasised the first time it appears. */
 export function rich(text: string): React.ReactNode {
-    if (!text.includes('**')) return text;
-    return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-        part.startsWith('**') && part.endsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong> : <React.Fragment key={i}>{part}</React.Fragment>,
-    );
+    if (!text.includes('**') && !text.includes('`')) return text;
+    return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) => {
+        if (part.startsWith('**') && part.endsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
+        if (part.length > 1 && part.startsWith('`') && part.endsWith('`')) return <code key={i} className="inline-code">{part.slice(1, -1)}</code>;
+        return <React.Fragment key={i}>{part}</React.Fragment>;
+    });
 }
 
 export function BlockView({ block }: { block: Block }) {
