@@ -110,7 +110,7 @@ export function LessonPage({
                     <span>
                         حوالي <b>{lesson.minutes}</b> دقيقة
                     </span>
-                    <span>{`مبني على ${lesson.slides} سلايد من ملف المحاضرة`}</span>
+                    <span>مبني على ملف المحاضرة كامل</span>
                 </div>
             </header>
 
