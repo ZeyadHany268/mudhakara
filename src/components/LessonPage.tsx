@@ -1,7 +1,7 @@
 import React from 'react';
-import type { CalcBlock, Concept, FlowBlock, LBlock, Lesson } from '../content/lesson-types';
+import type { CalcBlock, Concept, FlowBlock, LBlock, Lesson, StepsBlock } from '../content/lesson-types';
 import type { Block } from '../content/types';
-import { BlockView } from './Blocks';
+import { BlockView, rich } from './Blocks';
 import { Link, scrollToId } from '../router';
 import { setLast } from '../progress';
 type SubjectRef = { id: string; name: string };
@@ -68,9 +68,24 @@ function Calc({ block }: { block: CalcBlock }) {
     );
 }
 
+function Steps({ block }: { block: StepsBlock }) {
+    return (
+        <ol className="steps">
+            {block.items.map((item, i) => (
+                <li key={i}>
+                    <b>{rich(item.label)}</b>
+                    {item.detail ? <span>{rich(item.detail)}</span> : null}
+                </li>
+            ))}
+        </ol>
+    );
+}
+
 function LessonBlock({ block }: { block: LBlock }) {
     if (block.k === 'flow') return <Flow block={block} />;
     if (block.k === 'calc') return <Calc block={block} />;
+    if (block.k === 'stage') return <h3 className="stage-h">{block.t}</h3>;
+    if (block.k === 'steps') return <Steps block={block} />;
     return <BlockView block={block as Block} />;
 }
 
@@ -131,6 +146,7 @@ export function LessonPage({
                 <section id={`c-${concept.id}`} className="section concept" key={concept.id}>
                     <p className="sec-label">{`المفهوم ${i + 1}`}</p>
                     <h2>{concept.title}</h2>
+                    {concept.subtitle ? <p className="concept-sub">{concept.subtitle}</p> : null}
                     {concept.blocks.map((block, bi) => (
                         <LessonBlock key={bi} block={block} />
                     ))}

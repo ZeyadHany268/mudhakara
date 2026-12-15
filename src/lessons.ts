@@ -2,6 +2,7 @@ import type { Concept, Lesson } from './content/lesson-types';
 import { networkL01 } from './content/lessons/network-l01';
 import { osL01 } from './content/lessons/os-l01';
 import { osL01CoreConcepts, osL01CoreReview } from './content/lessons/os-l01-core';
+import { osL01Concepts } from './content/lessons/os-l01-v2';
 
 function pick(list: Concept[], id: string): Concept {
     const found = list.find((concept) => concept.id === id);
@@ -9,7 +10,7 @@ function pick(list: Concept[], id: string): Concept {
     return found;
 }
 
-const osBase = [...osL01.concepts, ...osL01CoreConcepts];
+const osBase = osL01Concepts;
 const osOrder = ['problem', 'illusionist', 'governor', 'history', 'evolution', 'process', 'addressspace', 'thread', 'kernel', 'switch'];
 
 /** OS lecture 1 in the teaching format: the old slide-by-slide text is replaced, not appended to. */

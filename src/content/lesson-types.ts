@@ -11,11 +11,15 @@ export type CalcBlock = {
     answer: string;
     mistakes?: string[];
 };
-export type LBlock = Block | FlowBlock | CalcBlock;
+export type StageBlock = { k: 'stage'; t: string };
+export type StepsBlock = { k: 'steps'; items: { label: string; detail?: string }[] };
+export type LBlock = Block | FlowBlock | CalcBlock | StageBlock | StepsBlock;
 
 export type Concept = {
     id: string;
     title: string;
+    /** Arabic line under the English title. Arabic explains; the English name stays the title. */
+    subtitle?: string;
     blocks: LBlock[];
     /** One sentence that fixes the concept in memory. */
     fix: string;

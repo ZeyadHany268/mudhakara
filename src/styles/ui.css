@@ -537,3 +537,155 @@
     font-size: var(--fs-xs);
     color: var(--ink-2);
 }
+
+/* ---------- four levels of hierarchy ---------- */
+.lesson .concept {
+    margin-top: var(--s-8);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line);
+}
+
+.lesson .concept:first-of-type {
+    border-top: 0;
+}
+
+.lesson .concept .sec-label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+}
+
+/* level 1 */
+.lesson .concept h2 {
+    font-size: clamp(1.6rem, 1.25rem + 1.1vw, 2.05rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 var(--s-4);
+    letter-spacing: -0.01em;
+}
+
+/* level 2 */
+.stage-h {
+    position: relative;
+    margin: 34px 0 10px;
+    padding: 14px 14px 0 0;
+    padding-inline-start: 14px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 1.3rem !important;
+    font-weight: 600;
+    color: var(--ink) !important;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+}
+
+.lesson .concept .stage-h:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.lesson .concept .stage-h:first-of-type::before {
+    top: 0.62em;
+}
+
+.stage-h::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: var(--accent);
+}
+
+/* level 3 */
+.lesson .keyline {
+    margin: var(--s-3) 0;
+    padding: 12px 15px;
+    border: 1px solid var(--accent-line);
+    border-inline-start-width: 3px;
+    border-radius: var(--r-md);
+    background: var(--accent-soft);
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.75;
+}
+
+/* level 4 */
+.lesson .concept p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--ink-2);
+    margin-bottom: 10px;
+}
+
+.lesson .concept strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* numbered steps: bold label, at most one line */
+.steps {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    margin: var(--s-3) 0;
+    padding: 0;
+    counter-reset: st;
+}
+
+.steps li {
+    position: relative;
+    padding-inline-start: 30px;
+    counter-increment: st;
+}
+
+.steps li::before {
+    content: counter(st);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 1px;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--accent);
+}
+
+.steps b {
+    display: block;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+.steps span {
+    display: block;
+    font-size: var(--fs-sm);
+    color: var(--ink-3);
+    line-height: 1.6;
+}
+
+/* headings follow the reading edge, not the centre */
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.lesson .concept h2,
+.stage-h {
+    text-align: start;
+}
+
+.concept-sub {
+    margin: -6px 0 var(--s-4);
+    font-size: 1rem;
+    color: var(--ink-3);
+    line-height: 1.7;
+}
