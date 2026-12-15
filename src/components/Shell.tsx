@@ -44,10 +44,12 @@ export function Navbar({
     subject,
     onOpenSearch,
     onToggleSidebar,
+    sidebarHidden,
 }: {
     subject: Subject;
     onOpenSearch: () => void;
     onToggleSidebar: () => void;
+    sidebarHidden?: boolean;
 }) {
     const { resolved, toggle } = useTheme();
     const [open, setOpen] = React.useState(false);
@@ -71,7 +73,13 @@ export function Navbar({
 
     return (
         <header className="nav">
-            <button type="button" className="nav-burger" onClick={onToggleSidebar} aria-label="افتح القايمة">
+            <button
+                type="button"
+                className="nav-burger"
+                onClick={onToggleSidebar}
+                aria-label={sidebarHidden ? 'اظهر القايمة' : 'اخفي القايمة'}
+                aria-pressed={!sidebarHidden}
+            >
                 <IconMenu />
             </button>
             <Link to="/" className="brand" aria-label="مذكرة — الرئيسية">

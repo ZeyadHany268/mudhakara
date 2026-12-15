@@ -1,5 +1,5 @@
 import React from 'react';
-import type { CalcBlock, Concept, FlowBlock, LBlock, Lesson, StepsBlock } from '../content/lesson-types';
+import type { CalcBlock, Concept, ExampleBlock, FlowBlock, LBlock, Lesson, StepsBlock } from '../content/lesson-types';
 import type { Block } from '../content/types';
 import { BlockView, rich } from './Blocks';
 import { Link, scrollToId } from '../router';
@@ -68,6 +68,15 @@ function Calc({ block }: { block: CalcBlock }) {
     );
 }
 
+function Example({ block }: { block: ExampleBlock }) {
+    return (
+        <div className="example">
+            <span>{block.label ?? 'مثال'}</span>
+            {rich(block.t)}
+        </div>
+    );
+}
+
 function Steps({ block }: { block: StepsBlock }) {
     return (
         <ol className="steps">
@@ -86,6 +95,7 @@ function LessonBlock({ block }: { block: LBlock }) {
     if (block.k === 'calc') return <Calc block={block} />;
     if (block.k === 'stage') return <h3 className="stage-h">{block.t}</h3>;
     if (block.k === 'steps') return <Steps block={block} />;
+    if (block.k === 'ex') return <Example block={block} />;
     return <BlockView block={block as Block} />;
 }
 

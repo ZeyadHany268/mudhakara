@@ -2,7 +2,7 @@
     --font-ar: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, 'Noto Sans Arabic', sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    --fs-2xs: 0.72rem;
+    --fs-2xs: 0.7rem;
     --fs-xs: 0.78rem;
     --fs-sm: 0.86rem;
     --fs-md: 0.95rem;
@@ -11,6 +11,7 @@
     --fs-xl: 1.32rem;
     --fs-2xl: clamp(1.45rem, 1.15rem + 1.1vw, 1.85rem);
     --fs-3xl: clamp(1.85rem, 1.4rem + 1.7vw, 2.4rem);
+    --fs-concept: clamp(1.65rem, 1.3rem + 1.2vw, 2.1rem);
 
     --lh-body: 1.95;
     --lh-tight: 1.35;
@@ -37,6 +38,9 @@
 }
 
 html[data-theme='dark'] {
+    --example: #9db8ff;
+    --example-soft: rgba(157, 184, 255, 0.08);
+    --example-line: rgba(157, 184, 255, 0.28);
     color-scheme: dark;
     --bg: #0b0e12;
     --bg-glow: rgba(45, 212, 191, 0.07);
@@ -63,6 +67,9 @@ html[data-theme='dark'] {
 }
 
 html[data-theme='light'] {
+    --example: #3b5bdb;
+    --example-soft: rgba(59, 91, 219, 0.06);
+    --example-line: rgba(59, 91, 219, 0.22);
     color-scheme: light;
     --bg: #f6f5f1;
     --bg-glow: rgba(15, 118, 110, 0.06);

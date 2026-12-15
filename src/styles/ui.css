@@ -689,3 +689,147 @@
     color: var(--ink-3);
     line-height: 1.7;
 }
+
+/* ---------- app shell: own scroll, chrome stays put ---------- */
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+.layout {
+    height: calc(100dvh - var(--nav-h));
+}
+
+.nav-burger {
+    display: grid;
+    color: var(--ink-3);
+}
+
+.nav-burger:hover {
+    color: var(--ink);
+}
+
+/* ---------- semantic blocks: colour carries meaning ---------- */
+/* 1. key idea: the accent */
+.lesson .keyline,
+.keyline {
+    border: 0;
+    border-inline-start: 3px solid var(--accent);
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+    background: var(--accent-soft);
+    padding: 12px 15px;
+    font-weight: 600;
+}
+
+/* 2. warning / mistake: amber */
+.callout--warning {
+    border: 1px solid color-mix(in oklab, var(--warn) 34%, transparent);
+    border-inline-start: 3px solid var(--warn);
+    background: var(--warn-soft);
+}
+
+.callout--warning b {
+    color: var(--warn);
+}
+
+/* 3. example: its own quiet blue-grey surface, never the accent */
+.example {
+    margin: var(--s-3) 0;
+    padding: 12px 15px;
+    border: 1px solid var(--example-line);
+    border-inline-start: 3px solid var(--example);
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+    background: var(--example-soft);
+    font-size: 0.98rem;
+    line-height: 1.85;
+    color: var(--ink-2);
+}
+
+.example span {
+    display: block;
+    margin-bottom: 3px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--example);
+}
+
+/* 4. worked calculation: neutral, technical, mono numbers */
+.lesson .calc {
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+}
+
+.lesson .calc-title {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.02em;
+    color: var(--ink-2);
+}
+
+.lesson .calc-answer {
+    background: transparent;
+    border-top: 1px dashed var(--line);
+    border-radius: 0;
+    padding: 10px 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--fs-md);
+}
+
+/* 5. tables: hairlines, mono headers, zebra */
+.lesson .table-wrap {
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+}
+
+.lesson table.data th {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--ink-3);
+    background: transparent;
+    border-bottom: 1px solid var(--line);
+}
+
+.lesson table.data tbody tr:nth-child(even) {
+    background: color-mix(in oklab, var(--surface-2) 55%, transparent);
+}
+
+.lesson table.data td {
+    border-top: 1px solid var(--line-soft);
+    font-size: var(--fs-sm);
+}
+
+/* 6. fixing sentence: quiet, no fill */
+.fix {
+    margin-top: var(--s-4);
+    padding: 10px 0 0;
+    border: 0;
+    border-top: 1px dashed var(--line);
+    border-radius: 0;
+    background: none;
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    line-height: 1.85;
+}
+
+.fix span {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+}
+
+/* 7. plain note: neutral */
+.lesson .callout {
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--line);
+    background: var(--surface);
+    font-size: var(--fs-sm);
+}

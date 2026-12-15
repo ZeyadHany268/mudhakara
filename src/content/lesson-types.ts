@@ -12,8 +12,9 @@ export type CalcBlock = {
     mistakes?: string[];
 };
 export type StageBlock = { k: 'stage'; t: string };
+export type ExampleBlock = { k: 'ex'; t: string; label?: string };
 export type StepsBlock = { k: 'steps'; items: { label: string; detail?: string }[] };
-export type LBlock = Block | FlowBlock | CalcBlock | StageBlock | StepsBlock;
+export type LBlock = Block | FlowBlock | CalcBlock | StageBlock | StepsBlock | ExampleBlock;
 
 export type Concept = {
     id: string;

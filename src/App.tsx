@@ -8,7 +8,17 @@ import { lessonDeck, lessonFor, lessonForDeck } from './lessons';
 import { Navbar, SearchPalette, Sidebar } from './components/Shell';
 import { defaultSubject, subjects } from './subjects';
 import type { Subject } from './site-types';
-import { usePath } from './router';
+import { scrollPaneTop, usePath } from './router';
+
+const SIDE_KEY = 'mudhakara.sidebar';
+
+function readSidebar(): boolean {
+    try {
+        return localStorage.getItem(SIDE_KEY) === 'hidden';
+    } catch {
+        return false;
+    }
+}
 
 function SearchPage() {
     return (
@@ -133,11 +143,27 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
 export function App() {
     const path = usePath();
     const [sidebarOpen, setSidebarOpen] = React.useState(false);
+    const [collapsed, setCollapsed] = React.useState<boolean>(() => readSidebar());
+    const toggleSidebar = React.useCallback(() => {
+        if (window.matchMedia('(max-width: 1080px)').matches) {
+            setSidebarOpen((value) => !value);
+            return;
+        }
+        setCollapsed((value) => {
+            const next = !value;
+            try {
+                localStorage.setItem(SIDE_KEY, next ? 'hidden' : 'shown');
+            } catch {
+                /* ignore */
+            }
+            return next;
+        });
+    }, []);
     const [searchOpen, setSearchOpen] = React.useState(false);
     const { subject, node } = renderRoute(path);
 
     React.useEffect(() => {
-        window.scrollTo({ top: 0, behavior: 'auto' });
+        scrollPaneTop();
         setSidebarOpen(false);
     }, [path]);
 
@@ -154,8 +180,13 @@ export function App() {
 
     return (
         <>
-            <Navbar subject={subject} onOpenSearch={() => setSearchOpen(true)} onToggleSidebar={() => setSidebarOpen((v) => !v)} />
-            <div className="layout">
+            <Navbar
+                subject={subject}
+                onOpenSearch={() => setSearchOpen(true)}
+                onToggleSidebar={toggleSidebar}
+                sidebarHidden={collapsed}
+            />
+            <div className="layout" data-side={collapsed ? 'hidden' : 'shown'}>
                 <Sidebar subject={subject} path={path} open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
                 {sidebarOpen ? <div className="backdrop" onClick={() => setSidebarOpen(false)} /> : null}
                 <main className="main">
