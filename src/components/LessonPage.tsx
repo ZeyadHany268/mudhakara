@@ -4,7 +4,7 @@ import type { Block } from '../content/types';
 import { BlockView } from './Blocks';
 import { Link, scrollToId } from '../router';
 import { setLast } from '../progress';
-import type { OutlineSubject } from '../site-types';
+type SubjectRef = { id: string; name: string };
 
 function Flow({ block }: { block: FlowBlock }) {
     return (
@@ -74,7 +74,17 @@ function LessonBlock({ block }: { block: LBlock }) {
     return <BlockView block={block as Block} />;
 }
 
-export function LessonPage({ subject, lesson, itemId }: { subject: OutlineSubject; lesson: Lesson; itemId: string }) {
+export function LessonPage({
+    subject,
+    lesson,
+    back,
+    reviewHref,
+}: {
+    subject: SubjectRef;
+    lesson: Lesson;
+    back: { href: string; label: string };
+    reviewHref?: string;
+}) {
     const path = `/${subject.id}/lesson/${lesson.slug}`;
 
     React.useEffect(() => {
@@ -87,7 +97,7 @@ export function LessonPage({ subject, lesson, itemId }: { subject: OutlineSubjec
                 <div className="crumb">
                     <Link to={`/${subject.id}`}>{subject.name}</Link>
                     <span>/</span>
-                    <Link to={`/${subject.id}/doc/${itemId}`}>محاضرة {lesson.num}</Link>
+                    <Link to={back.href}>{back.label}</Link>
                     <span>/</span>
                     <span>الشرح</span>
                 </div>
@@ -149,11 +159,11 @@ export function LessonPage({ subject, lesson, itemId }: { subject: OutlineSubjec
             ) : null}
 
             <nav className="pager">
-                <Link className="pager-link" to={`/${subject.id}/doc/${itemId}`}>
-                    <span>المصدر</span>
-                    <b>ملف المحاضرة وخريطة السلايدات</b>
+                <Link className="pager-link" to={back.href}>
+                    <span>رجوع</span>
+                    <b>{back.label}</b>
                 </Link>
-                <Link className="pager-link is-next" to={`/${subject.id}/lesson/${lesson.slug}/review`}>
+                <Link className="pager-link is-next" to={reviewHref ?? `/${subject.id}/lesson/${lesson.slug}/review`}>
                     <span>بعد ما تخلص</span>
                     <b>ورقة المراجعة الكاملة</b>
                 </Link>
@@ -162,7 +172,7 @@ export function LessonPage({ subject, lesson, itemId }: { subject: OutlineSubjec
     );
 }
 
-export function ReviewPage({ subject, lesson, itemId }: { subject: OutlineSubject; lesson: Lesson; itemId: string }) {
+export function ReviewPage({ subject, lesson }: { subject: SubjectRef; lesson: Lesson }) {
     const review = lesson.review;
     const [answers, setAnswers] = React.useState<Record<number, number>>({});
     const answered = Object.keys(answers).length;

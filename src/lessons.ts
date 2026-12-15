@@ -1,8 +1,35 @@
-import type { Lesson } from './content/lesson-types';
+import type { Concept, Lesson } from './content/lesson-types';
 import { networkL01 } from './content/lessons/network-l01';
+import { osL01 } from './content/lessons/os-l01';
+import { osL01CoreConcepts, osL01CoreReview } from './content/lessons/os-l01-core';
+
+function pick(list: Concept[], id: string): Concept {
+    const found = list.find((concept) => concept.id === id);
+    if (!found) throw new Error(`missing concept ${id}`);
+    return found;
+}
+
+const osBase = [...osL01.concepts, ...osL01CoreConcepts];
+const osOrder = ['problem', 'illusionist', 'governor', 'history', 'evolution', 'process', 'addressspace', 'thread', 'kernel', 'switch'];
+
+/** OS lecture 1 in the teaching format: the old slide-by-slide text is replaced, not appended to. */
+export const osL01Lesson: Lesson = {
+    ...osL01,
+    concepts: osOrder.map((id) => pick(osBase, id)),
+    review: {
+        ...osL01.review,
+        terms: [...osL01.review.terms, ...(osL01CoreReview.terms ?? [])],
+        comparisons: [...osL01.review.comparisons, ...(osL01CoreReview.comparisons ?? [])],
+        discussion: [...osL01.review.discussion, ...(osL01CoreReview.discussion ?? [])],
+        whyHow: [...osL01.review.whyHow, ...(osL01CoreReview.whyHow ?? [])],
+        applied: [...osL01.review.applied, ...(osL01CoreReview.applied ?? [])],
+        test: [...osL01.review.test, ...(osL01CoreReview.test ?? [])],
+    },
+};
 
 /** Keyed by `${subjectId}/${slug}`. A deck with a lesson here is explained, not just mapped. */
 export const lessons: Record<string, Lesson> = {
+    'os/l01': osL01Lesson,
     'network/l01': networkL01,
 };
 

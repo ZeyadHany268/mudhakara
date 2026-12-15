@@ -44,11 +44,29 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
     }
 
     if (subject.kind === 'full') {
-        const [, section, slug] = segments;
+        const [, section, slug, extra] = segments;
         if (section === 'lectures') return { subject, node: <LecturesIndex subject={subject} /> };
         if (section === 'sheets') return { subject, node: <SheetsIndex subject={subject} /> };
         if (section === 'labs') return { subject, node: <LabsIndex subject={subject} /> };
         if (section === 'lecture' && slug) {
+            const lesson = lessonFor(subject.id, slug);
+            if (lesson) {
+                const back = { href: `/${subject.id}/lectures`, label: 'كل المحاضرات' };
+                return {
+                    subject,
+                    node:
+                        extra === 'review' ? (
+                            <ReviewPage subject={subject} lesson={lesson} />
+                        ) : (
+                            <LessonPage
+                                subject={subject}
+                                lesson={lesson}
+                                back={back}
+                                reviewHref={`/${subject.id}/lecture/${lesson.slug}/review`}
+                            />
+                        ),
+                };
+            }
             const index = subject.lectures.findIndex((lecture) => lecture.slug === slug);
             const lecture = subject.lectures[index];
             if (!lecture) return { subject, node: <NotFound /> };
@@ -84,9 +102,13 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
         return {
             subject,
             node: extra === 'review' ? (
-                <ReviewPage subject={subject} lesson={lesson} itemId={itemId} />
+                <ReviewPage subject={subject} lesson={lesson} />
             ) : (
-                <LessonPage subject={subject} lesson={lesson} itemId={itemId} />
+                <LessonPage
+                    subject={subject}
+                    lesson={lesson}
+                    back={{ href: `/${subject.id}/doc/${itemId}`, label: `محاضرة ${lesson.num}` }}
+                />
             ),
         };
     }
@@ -96,7 +118,13 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
     if (section === 'doc' && value) {
         for (const group of subject.groups) {
             const item = group.items.find((entry) => entry.id === value);
-            if (item) return { subject, node: <OutlineDocPage subject={subject} item={item} lesson={lessonForDeck(subject.id, item.id)} /> };
+            if (item)
+                return {
+                    subject,
+                    node: (
+                        <OutlineDocPage subject={subject} item={item} lesson={lessonForDeck(subject.id, item.id)} />
+                    ),
+                };
         }
     }
     return { subject, node: <NotFound /> };
