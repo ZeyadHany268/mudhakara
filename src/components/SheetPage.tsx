@@ -42,16 +42,16 @@ export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: She
             {sheet.problems.map((p) => (
                 <section id={`p-${p.n}`} className="section" key={p.n}>
                     <h2>{`مسألة ${p.n}`}</h2>
-                    <p>{p.q}</p>
-                    <p className="idea">{`الفكرة: ${p.idea}`}</p>
+                    <p>{rich(p.q)}</p>
+                    <p className="idea">{rich(`الفكرة: ${p.idea}`)}</p>
                     <ol>
                         {p.steps.map((step, i) => (
-                            <li key={i}>{step}</li>
+                            <li key={i}>{rich(step)}</li>
                         ))}
                     </ol>
                     <div className="callout">
                         <b>الإجابة</b>
-                        {p.answer}
+                        {rich(p.answer)}
                     </div>
                 </section>
             ))}
