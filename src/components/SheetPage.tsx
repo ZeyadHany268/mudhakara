@@ -2,6 +2,8 @@ import React from 'react';
 import type { Lab, Sheet } from '../content/types';
 import type { FullSubject } from '../site-types';
 import { BlockList } from '../components/Blocks';
+import { LessonBlock } from './LessonPage';
+import { rich } from './Blocks';
 import { Link, scrollToId } from '../router';
 
 export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: Sheet }) {
@@ -106,7 +108,15 @@ export function LabPage({ subject, lab }: { subject: FullSubject; lab: Lab }) {
                 <section id={`t-${t.n}`} className="section" key={t.n}>
                     <p className="sec-label">{`تاسك ${t.n}`}</p>
                     <h2>{t.title}</h2>
-                    <BlockList blocks={t.blocks} />
+                    {t.blocks.map((block, bi) => (
+                        <LessonBlock key={bi} block={block} />
+                    ))}
+                    {t.fix ? (
+                        <p className="fix">
+                            <span>الجملة اللي تثبّت الفكرة</span>
+                            {rich(t.fix)}
+                        </p>
+                    ) : null}
                 </section>
             ))}
 

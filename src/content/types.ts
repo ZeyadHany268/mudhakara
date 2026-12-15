@@ -1,3 +1,5 @@
+import type { LBlock } from './lesson-types';
+
 export type DiagramId =
     | 'os-layers'
     | 'os-roles'
@@ -103,6 +105,6 @@ export type Lab = {
     source: string;
     goal: string;
     language: string;
-    tasks: { n: number; title: string; blocks: Block[] }[];
+    tasks: { n: number; title: string; blocks: LBlock[]; fix?: string }[];
     gotchas: string[];
 };

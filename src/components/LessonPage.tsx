@@ -90,7 +90,7 @@ function Steps({ block }: { block: StepsBlock }) {
     );
 }
 
-function LessonBlock({ block }: { block: LBlock }) {
+export function LessonBlock({ block }: { block: LBlock }) {
     if (block.k === 'flow') return <Flow block={block} />;
     if (block.k === 'calc') return <Calc block={block} />;
     if (block.k === 'stage') return <h3 className="stage-h">{rich(block.t)}</h3>;
