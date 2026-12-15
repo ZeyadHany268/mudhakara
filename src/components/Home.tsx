@@ -166,6 +166,12 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
             </div>
 
             <h2>اللابات</h2>
+            {subject.id === 'os' ? (
+                <div className="callout callout--warning">
+                    <b>Lab 5</b>
+                    ملف لاب 5 مش موجود في فولدر المادة على الدرايف، فمش مكتوب هنا. باقي اللابات كلها موجودة بالترتيب.
+                </div>
+            ) : null}
             <div className="list">
                 {subject.labs.map((lab) => (
                     <Link key={lab.slug} className="list-row" to={`/${subject.id}/lab/${lab.slug}`}>
@@ -253,6 +259,12 @@ export function LabsIndex({ subject }: { subject: FullSubject }) {
                 <h1>اللابات</h1>
                 <p className="sub">كل لاب: المطلوب بالظبط، وإزاي تعمله خطوة خطوة، والأخطاء اللي بتضيّع وقت.</p>
             </header>
+            {subject.id === 'os' ? (
+                <div className="callout callout--warning">
+                    <b>Lab 5</b>
+                    ملف لاب 5 مش موجود في فولدر المادة على الدرايف، فمش مكتوب هنا. باقي اللابات كلها موجودة بالترتيب.
+                </div>
+            ) : null}
             <div className="list">
                 {subject.labs.map((lab) => (
                     <Link key={lab.slug} className="list-row" to={`/${subject.id}/lab/${lab.slug}`}>
