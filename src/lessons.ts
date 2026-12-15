@@ -6,6 +6,7 @@ import { osL01Concepts } from './content/lessons/os-l01-v2';
 import { osL02 } from './content/lessons/os-l02';
 import { osL03 } from './content/lessons/os-l03';
 import { osL04 } from './content/lessons/os-l04';
+import { osL05 } from './content/lessons/os-l05';
 
 function pick(list: Concept[], id: string): Concept {
     const found = list.find((concept) => concept.id === id);
@@ -37,6 +38,7 @@ export const lessons: Record<string, Lesson> = {
     'os/l02': osL02,
     'os/l03': osL03,
     'os/l04': osL04,
+    'os/l05': osL05,
     'network/l01': networkL01,
 };
 
