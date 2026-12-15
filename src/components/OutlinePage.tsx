@@ -97,9 +97,7 @@ export function OutlineDocPage({ subject, item }: { subject: OutlineSubject; ite
                     <span>{group?.label ?? 'ملف'}</span>
                 </div>
                 <h1>{item.title}</h1>
-                <p className="sub" dir="ltr" style={{ textAlign: 'start' }}>
-                    {item.file}
-                </p>
+                <p className="sub file-name">{item.file}</p>
                 <div className="page-meta">
                     {item.outline?.length ? (
                         <span>

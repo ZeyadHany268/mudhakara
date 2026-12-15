@@ -27,6 +27,14 @@
     color: var(--ink-2);
 }
 
+.file-name {
+    direction: ltr;
+    text-align: start;
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    unicode-bidi: plaintext;
+}
+
 .page-meta {
     display: flex;
     flex-wrap: wrap;
