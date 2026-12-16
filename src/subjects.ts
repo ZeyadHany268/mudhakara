@@ -1,4 +1,5 @@
 import { buildSearchIndex, labs as osLabs, lectures as osLectures, sheets as osSheets } from './content';
+import { dspLab } from './content/dsp';
 import type { SearchItem } from './content';
 import { otherSubjects } from './data/other-subjects';
 import type { FullSubject, OutlineSubject, OutlineSubjectBase, SearchHit, Subject } from './site-types';
@@ -45,9 +46,34 @@ function outlineIndex(subject: OutlineSubjectBase): SearchItem[] {
     return items;
 }
 
+const dspBase = otherSubjects.find((subject) => subject.id === 'dsp');
+
+export const dspSubject: FullSubject = {
+    kind: 'full',
+    id: 'dsp',
+    name: dspBase?.name ?? 'معالجة الإشارات الرقمية',
+    nameEn: dspBase?.nameEn ?? 'Digital Signal Processing',
+    intro:
+        'العملي بتاع DSP: التاسكات من 3 لـ 7، كل تاسك بالفكرة والقاعدة ومثال محلول بأرقام حقيقية والكود كامل والغلطة اللي بتضيع الدرجة، وتحتها خريطة ملفات المادة على الدرايف.',
+    sourceNote: 'ملف DSP — التاسكات من 3 لـ 7، وخريطة فولدر المادة من درايفك',
+    driveFolder: dspBase?.driveFolder,
+    lectures: [],
+    sheets: [],
+    labs: [dspLab],
+    groups: dspBase?.groups,
+    status: dspBase?.status,
+    searchIndex: [
+        ...buildSearchIndex('/dsp', [], [], [dspLab]),
+        ...(dspBase ? outlineIndex(dspBase) : []),
+    ],
+};
+
 export const subjects: Subject[] = [
     osSubject,
-    ...otherSubjects.map((subject) => ({ ...subject, searchIndex: outlineIndex(subject) })),
+    dspSubject,
+    ...otherSubjects
+        .filter((subject) => subject.id !== 'dsp')
+        .map((subject) => ({ ...subject, searchIndex: outlineIndex(subject) })),
 ];
 
 export const defaultSubject: Subject = osSubject;
@@ -62,7 +88,13 @@ export const allSearchHits: SearchHit[] = subjects.flatMap((subject) =>
 
 export function subjectSize(subject: Subject): string {
     if (subject.kind === 'full') {
-        return `${subject.lectures.length} محاضرة · ${subject.sheets.length} شيت · ${subject.labs.length} لاب`;
+        return [
+            subject.lectures.length ? `${subject.lectures.length} محاضرة` : '',
+            subject.sheets.length ? `${subject.sheets.length} شيت` : '',
+            subject.labs.length ? `${subject.labs.length} لاب` : '',
+        ]
+            .filter(Boolean)
+            .join(' · ');
     }
     const parts = subject.groups.map((group) => `${group.items.length} ${group.label}`);
     return parts.join(' · ');

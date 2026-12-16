@@ -180,6 +180,7 @@ export function Sidebar({
             <nav>
                 {subject.kind === 'full' ? (
                     <>
+                        {subject.lectures.length ? (
                         <div className="side-group">
                             <p className="side-label">
                                 <span>المحاضرات</span>
@@ -202,6 +203,8 @@ export function Sidebar({
                                 );
                             })}
                         </div>
+                        ) : null}
+                        {subject.sheets.length ? (
                         <div className="side-group">
                             <p className="side-label">
                                 <span>الشيتات</span>
@@ -222,6 +225,8 @@ export function Sidebar({
                                 );
                             })}
                         </div>
+                        ) : null}
+                        {subject.labs.length ? (
                         <div className="side-group">
                             <p className="side-label">
                                 <span>اللابات</span>
@@ -242,6 +247,30 @@ export function Sidebar({
                                 );
                             })}
                         </div>
+                        ) : null}
+                        {subject.groups?.map((group) => (
+                            <div className="side-group" key={group.key}>
+                                <p className="side-label">
+                                    <span>{group.label}</span>
+                                    <i>{group.items.length}</i>
+                                </p>
+                                {group.items.map((item) => {
+                                    const to = `/${subject.id}/doc/${item.id}`;
+                                    const done = Boolean(marks[`deck:${subject.id}/${item.id}`]);
+                                    return (
+                                        <Link
+                                            key={item.id}
+                                            to={to}
+                                            className={`side-link${isActive(path, to, true) ? ' is-active' : ''}${done ? ' is-done' : ''}`}
+                                            onClick={onClose}
+                                        >
+                                            <span className="side-txt">{item.title}</span>
+                                            <span className="side-tick">✓</span>
+                                        </Link>
+                                    );
+                                })}
+                            </div>
+                        ))}
                     </>
                 ) : (
                     subject.groups.map((group) => (

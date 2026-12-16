@@ -31,9 +31,15 @@ export type FullSubject = {
     lectures: Lecture[];
     sheets: Sheet[];
     labs: Lab[];
+    /** Optional file map from the Drive folder, shown under the written content. */
+    groups?: SourceGroup[];
+    status?: string;
     searchIndex: SearchItem[];
     driveFolder?: string;
 };
+
+/** What a doc page needs from its subject, so both kinds can render one. */
+export type GroupedSubject = { id: string; name: string; sourceNote: string; groups: SourceGroup[] };
 
 export type OutlineSubject = {
     kind: 'outline';

@@ -100,6 +100,16 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
             const lab = subject.labs.find((item) => item.slug === slug);
             return { subject, node: lab ? <LabPage subject={subject} lab={lab} /> : <NotFound /> };
         }
+        if (subject.groups?.length) {
+            const grouped = { id: subject.id, name: subject.name, sourceNote: subject.sourceNote, groups: subject.groups };
+            if (section === 'g' && slug) return { subject, node: <GroupIndex subject={grouped} groupKey={slug} /> };
+            if (section === 'doc' && slug) {
+                for (const group of subject.groups) {
+                    const item = group.items.find((entry) => entry.id === slug);
+                    if (item) return { subject, node: <OutlineDocPage subject={grouped} item={item} /> };
+                }
+            }
+        }
         return { subject, node: <NotFound /> };
     }
 

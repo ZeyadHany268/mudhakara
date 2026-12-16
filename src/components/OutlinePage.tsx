@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Lesson } from '../content/lesson-types';
-import type { OutlineSubject, SourceItem } from '../site-types';
+import type { GroupedSubject, OutlineSubject, SourceItem } from '../site-types';
 import { deckKey, useProgress } from '../progress';
 import { Link } from '../router';
 import { driveUrl } from '../subjects';
@@ -93,7 +93,7 @@ export function OutlineDocPage({
     item,
     lesson,
 }: {
-    subject: OutlineSubject;
+    subject: GroupedSubject;
     item: SourceItem;
     lesson?: Lesson;
 }) {

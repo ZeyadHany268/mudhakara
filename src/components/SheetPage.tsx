@@ -96,6 +96,14 @@ export function LabPage({ subject, lab }: { subject: FullSubject; lab: Lab }) {
                 {`${lab.source} — ${lab.goal}`}
             </div>
 
+            {lab.introBlocks?.length ? (
+                <section className="section">
+                    {lab.introBlocks.map((block, bi) => (
+                        <LessonBlock key={bi} block={block} />
+                    ))}
+                </section>
+            ) : null}
+
             <nav className="chips" aria-label="تاسكات اللاب">
                 {lab.tasks.map((t) => (
                     <button key={t.n} type="button" className="chip" onClick={() => scrollToId(`t-${t.n}`)}>

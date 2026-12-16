@@ -1,5 +1,5 @@
 import React from 'react';
-import type { FullSubject, OutlineSubject, Subject } from '../site-types';
+import type { FullSubject, GroupedSubject, Subject } from '../site-types';
 import { useProgress } from '../progress';
 import { Link } from '../router';
 import { subjectById, subjects, subjectSize } from '../subjects';
@@ -60,7 +60,11 @@ export function Home() {
                             <span>{subject.nameEn}</span>
                             <span style={{ marginTop: 8 }}>{subjectSize(subject)}</span>
                             <span style={{ marginTop: 8, color: 'var(--accent)' }}>
-                                {progress.total ? `${pct}% من المحتوى متعلّم` : 'لسه محتاج شرح'}
+                                {progress.total
+                                    ? `${pct}% من المحتوى متعلّم`
+                                    : subject.kind === 'full'
+                                      ? 'العملي مكتوب بالكامل'
+                                      : 'لسه محتاج شرح'}
                             </span>
                         </Link>
                     );
@@ -126,17 +130,17 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                 <h1>{subject.name}</h1>
                 <p className="sub">{subject.nameEn}</p>
                 <div className="page-meta">
-                    <span>{`${subject.lectures.length} محاضرة`}</span>
-                    <span>{`${subject.sheets.length} شيت`}</span>
-                    <span>{`${subject.labs.length} لاب`}</span>
-                    <span>{`${progress.done} من ${progress.total} جزء متعلّم`}</span>
+                    {subject.lectures.length ? <span>{`${subject.lectures.length} محاضرة`}</span> : null}
+                    {subject.sheets.length ? <span>{`${subject.sheets.length} شيت`}</span> : null}
+                    {subject.labs.length ? <span>{`${subject.labs.length} لاب`}</span> : null}
+                    {progress.total ? <span>{`${progress.done} من ${progress.total} جزء متعلّم`}</span> : null}
                 </div>
             </header>
 
             <p className="lead">{subject.intro}</p>
             <Continue subject={subject} />
 
-            <h2>المحاضرات</h2>
+            {subject.lectures.length ? <h2>المحاضرات</h2> : null}
             <div className="list">
                 {subject.lectures.map((lecture) => {
                     const p = lectureProgress(subject.id, lecture, marks);
@@ -153,7 +157,7 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                 })}
             </div>
 
-            <h2>الشيتات</h2>
+            {subject.sheets.length ? <h2>الشيتات</h2> : null}
             <div className="list">
                 {subject.sheets.map((sheet) => (
                     <Link key={sheet.slug} className="list-row" to={`/${subject.id}/sheet/${sheet.slug}`}>
@@ -182,6 +186,29 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                     </Link>
                 ))}
             </div>
+
+            {subject.groups?.length ? (
+                <>
+                    <h2>ملفات المادة على الدرايف</h2>
+                    {subject.status ? <p className="muted">{subject.status}</p> : null}
+                    {subject.groups.map((group) => (
+                        <div key={group.key}>
+                            <h3>{group.label}</h3>
+                            <div className="list">
+                                {group.items.map((item) => (
+                                    <Link key={item.id} className="list-row" to={`/${subject.id}/doc/${item.id}`}>
+                                        <span className="list-name">{item.title}</span>
+                                        <span className="list-detail">
+                                            {item.outline?.length ? `${item.outline.length} سلايد` : 'ملف'}
+                                        </span>
+                                        <span className="list-value">فتح ←</span>
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </>
+            ) : null}
 
             <p className="footer-note">
                 {`المحتوى مبني على ${subject.sourceNote}. السلايدات المخفية مش مشروحة، والشيتات محلولة من نص الشيت.`}
@@ -279,7 +306,7 @@ export function LabsIndex({ subject }: { subject: FullSubject }) {
     );
 }
 
-export function GroupIndex({ subject, groupKey }: { subject: OutlineSubject; groupKey: string }) {
+export function GroupIndex({ subject, groupKey }: { subject: GroupedSubject; groupKey: string }) {
     const { marks } = useProgress();
     const group = subject.groups.find((g) => g.key === groupKey);
     if (!group) return <NotFound />;

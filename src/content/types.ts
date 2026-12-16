@@ -109,6 +109,8 @@ export type Lab = {
     source: string;
     goal: string;
     language: string;
+    /** Blocks shown once at the top, before the tasks: file format, framework, rules. */
+    introBlocks?: LBlock[];
     tasks: { n: number; title: string; blocks: LBlock[]; fix?: string }[];
     gotchas: string[];
 };
