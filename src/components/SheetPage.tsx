@@ -32,6 +32,21 @@ export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: She
                 {`${sheet.source} — ${sheet.covers}`}
             </div>
 
+            <nav className="chips tabs" aria-label="تاسكات اللاب">
+                <Link className={tab(!active)} to={`/${subject.id}/lab/${lab.slug}`}>
+                    المقدمة
+                </Link>
+                {lab.tasks.map((t) => (
+                    <Link
+                        key={t.n}
+                        className={tab(!!active && active.n === t.n)}
+                        to={`/${subject.id}/lab/${lab.slug}/${t.n}`}
+                    >
+                        {`تاسك ${t.n}`}
+                    </Link>
+                ))}
+            </nav>
+
             <nav className="chips" aria-label="مسائل الشيت">
                 {sheet.problems.map((p) => (
                     <button key={p.n} type="button" className="chip" onClick={() => scrollToId(`p-${p.n}`)}>
@@ -70,7 +85,10 @@ export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: She
     );
 }
 
-export function LabPage({ subject, lab }: { subject: FullSubject; lab: Lab }) {
+export function LabPage({ subject, lab, task }: { subject: FullSubject; lab: Lab; task?: string }) {
+    const active = lab.tasks.find((item) => String(item.n) === task) ?? null;
+    const shown = active ? [active] : lab.tasks;
+    const tab = (isActive: boolean) => `chip${isActive ? ' is-active' : ''}`;
     return (
         <article className="prose">
             <header className="page-head">
@@ -96,7 +114,7 @@ export function LabPage({ subject, lab }: { subject: FullSubject; lab: Lab }) {
                 {`${lab.source} — ${lab.goal}`}
             </div>
 
-            {lab.introBlocks?.length ? (
+            {!active && lab.introBlocks?.length ? (
                 <section className="section">
                     {lab.introBlocks.map((block, bi) => (
                         <LessonBlock key={bi} block={block} />
@@ -104,18 +122,8 @@ export function LabPage({ subject, lab }: { subject: FullSubject; lab: Lab }) {
                 </section>
             ) : null}
 
-            <nav className="chips" aria-label="تاسكات اللاب">
-                {lab.tasks.map((t) => (
-                    <button key={t.n} type="button" className="chip" onClick={() => scrollToId(`t-${t.n}`)}>
-                        {`تاسك ${t.n}`}
-                    </button>
-                ))}
-                <button type="button" className="chip" onClick={() => scrollToId('gotchas')}>
-                    قبل التسليم
-                </button>
-            </nav>
 
-            {lab.tasks.map((t) => (
+            {shown.map((t) => (
                 <section id={`t-${t.n}`} className="section" key={t.n}>
                     <p className="sec-label">{`تاسك ${t.n}`}</p>
                     <h2>{t.title}</h2>
@@ -131,6 +139,7 @@ export function LabPage({ subject, lab }: { subject: FullSubject; lab: Lab }) {
                 </section>
             ))}
 
+            {!active ? (
             <section id="gotchas" className="section">
                 <div className="section-rule" />
                 <p className="sec-label">قبل التسليم</p>
@@ -141,6 +150,7 @@ export function LabPage({ subject, lab }: { subject: FullSubject; lab: Lab }) {
                     ))}
                 </ul>
             </section>
+            ) : null}
 
             <nav className="pager">
                 <Link className="pager-link" to={`/${subject.id}/labs`}>

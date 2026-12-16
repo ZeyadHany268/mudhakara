@@ -551,3 +551,25 @@
     width: 8px;
     height: 8px;
 }
+
+/* ---------- lab task tabs ---------- */
+.tabs {
+    position: sticky;
+    top: calc(var(--nav-h) + 4px);
+    z-index: 20;
+    padding: 6px 0;
+    margin: 0 0 8px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+}
+
+.tabs .chip {
+    text-decoration: none;
+}
+
+.tabs .chip.is-active {
+    background: var(--accent-soft);
+    border-color: var(--accent-line);
+    color: var(--ink);
+    font-weight: 600;
+}

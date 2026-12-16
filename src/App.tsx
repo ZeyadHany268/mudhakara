@@ -98,7 +98,8 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
         }
         if (section === 'lab' && slug) {
             const lab = subject.labs.find((item) => item.slug === slug);
-            return { subject, node: lab ? <LabPage subject={subject} lab={lab} /> : <NotFound /> };
+            const task = segments[3];
+            return { subject, node: lab ? <LabPage subject={subject} lab={lab} task={task} /> : <NotFound /> };
         }
         if (subject.groups?.length) {
             const grouped = { id: subject.id, name: subject.name, sourceNote: subject.sourceNote, groups: subject.groups };
