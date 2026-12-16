@@ -1032,7 +1032,7 @@ export const dspLab: Lab = {
                 {
                     k: 'note',
                     title: 'القانون 8 بيمشي على القوانين 7 و 9',
-                    t: 'كل samples بتدخل الملف أرقام حقيقية.',
+                    t: 'كل sample في الملف رقم حقيقي.',
                 },
                 {
                     k: 'p',
@@ -1062,7 +1062,7 @@ export const dspLab: Lab = {
                 {
                     k: 'ul',
                     items: [
-                        'signal في الملف samples في الزمن: كل sample ليها رقم، وليها قيمة.',
+                        'signal في الملف هي samples في الزمن: كل sample ليها رقم، وليها قيمة.',
                         'Fourier transform بياخد samples دي ويطلع منها frequencies.',
                         'كل frequency ليه amplitude (قد إيه هو قوي) وphase (متأخر عن الصفر بقد إيه).',
                         'DFT هي الحساب اليدوي: لكل frequency `k` بتضرب samples في كوساين وجايب وتجمعهم.',
@@ -1382,7 +1382,7 @@ export const dspLab: Lab = {
         { k: 'stage', t: 'بند 3 · modify_component' },
         {
             k: 'p',
-            t: 'بتغيّر amplitude أو phase component واحد، وبتغيّر معاه componentه mirror عشان signal تفضل حقيقية.',
+            t: 'بتغيّر amplitude أو phase لـ component واحد، وبتغيّر معاه component المرايا المقابل عشان signal تفضل حقيقية.',
         },
         {
             k: 'code',
@@ -1611,7 +1611,7 @@ export const dspLab: Lab = {
             items: [
                 'الفحص `int(data[0]) != 1` بيرفض أي ملف زمن (أوله 0) بدل ما يقرا frequencies غلط ويطلع رسم ملهوش معنى.',
                 '`fs = count * (freqs[1] - freqs[0])` بيرجّع sampling frequency من المسافة بين أول ترددين.',
-                'السبب إن المسافة بين componentين متتاليين هي `fs / N` بالظبط، فعكسها بيطلع `fs`.',
+                'السبب إن المسافة بين كل component والتالي ليه هي `fs / N` بالظبط، فعكسها بيطلع `fs`.',
                 'لو الملف فيه component واحد، مفيش مسافة تحسب منها فبترجع صفر.',
                 'كل سطر لازم 3 قيم (`freq amp phase`)، والفحص `len(parts) < 3` بيرمي رسالة بتقول شكل السطر الصح.',
                 '`write_freq_file` بتكتب `1` في أول سطر (نوع frequency)، و`0` للتانية (مش دورية)، وبعدها العدد، وبعدها `freq amp phase` لكل component.',
@@ -1912,7 +1912,7 @@ export const dspLab: Lab = {
                     k: 'code',
                     t: 'x = [1, 3, 2, 5, 4, 6]  on indices 0..5\n\nmoving_average(x, 3)\n# (0,2.0) (1,3.3333) (2,3.6667) (3,5.0)\nfirst_derivative(x)\n# (1,2) (2,`-1`) (3,3) (4,`-1`) (5,2)\nsecond_derivative(x)\n# (1,`-3`) (2,4) (3,`-4`) (4,3)\nshift_signal(x, 2)\n# (2,1) (3,3) (4,2) (5,5) (6,4) (7,6)\nshift_signal(x, `-1`)\n# (`-1`,1) (0,3) (1,2) (2,5) (3,4) (4,6)\nfold_signal(x)\n# (`-5`,6) (`-4`,4) (`-3`,5) (`-2`,2) (`-1`,3) (0,1)\nremove_dc_time(x)\n# (0,`-2`.5) (1,`-0`.5) (2,`-1`.5)\n# (3,1.5) (4,0.5) (5,2.5)',
                 },
-                { k: 'stage', t: 'شرح الكود — operations.py (الزمن)' },
+                { k: 'stage', t: 'شرح الكود — operations.py في الزمن' },
 { k: 'stage', t: 'بند 1 · moving_average' },
         {
             k: 'p',
@@ -2738,7 +2738,7 @@ export const dspLab: Lab = {
                     wanted: 'قيمة `ρ(0)` وباقي القيم',
                     steps: [
                         {
-                            do: 'عند `j = 0` الضرب: كل sample في اللي قدامها: `2·3 + 1·2 + 0·1 + 0·1 + 3·5 = 6 + 2 + 0 + 0 + 15 = 23`',
+                            do: 'عند `j = 0` الضرب: كل sample في اللي قدامها، يعني `2·3 + 1·2 + 0·1 + 0·1 + 3·5 = 6 + 2 + 0 + 0 + 15 = 23`',
                             why: '`(i + 0) mod N = i`، فمفيش shift، وده التشابه من غير أي تأخير.',
                         },
                         {
@@ -2786,7 +2786,7 @@ export const dspLab: Lab = {
                     k: 'p',
                     t: 'لو lag طلع سالب، معناه إن `b` جاية قبل `a`.',
                 },
-                { k: 'stage', t: 'شرح الكود — operations.py (correlation)' },
+                { k: 'stage', t: 'شرح الكود — operations.py في correlation' },
                 { k: 'stage', t: 'cross_correlation — القانون، والأبسط، والأسئلة' },
                 {
                     k: 'p',
@@ -3074,12 +3074,12 @@ export const dspLab: Lab = {
                         'filter بيشيل frequencies ويسيب غيرها.',
                         'النوع بيتحدد من إيه اللي عايز تسيبه: low بيسيب الواطي، high بيسيب العالي، band pass بيسيب نطاق، band stop بيشيله.',
                         'filter FIR معناه الخرج بيعتمد على samples الدخل بس، مفيش feedback، فمفيش خطر إنه يفرقع (مستقر دايمًا).',
-                        'الطريقة: تصمم شكل filter المثالي `hd(n)`، وتقصه بـ window، والقص هو اللي بيحدد شكل الحافة.',
+                        'الطريقة: تصمم الشكل المثالي لـ filter `hd(n)`، وتقصه بـ window، والقص هو اللي بيحدد شكل الحافة.',
                         'اختيار window بيتم على حسب attenuation في الشيت، و transition band هو اللي بيحدد طول filter `N` بالظبط.',
                         'كل frequencies بتتحسب نسبة لsampling frequency `FS`، عشان كده بتقسم على `FS` في الآخر.',
                     ],
                 },
-                { k: 'stage', t: 'نفس الشغل بـ scipy (شريحة الفلترة)' },
+                { k: 'stage', t: 'نفس الشغل اللي في شريحة الفلترة، بس بـ scipy' },
                 {
                     k: 'p',
                     t: 'شريحة المحاضرة بتعمل filter بـ `scipy.signal` في تلات سطور، والمشروع بيعمل نفس الحاجة بالخطوات اللي الشيت طالبها.',
