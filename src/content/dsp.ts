@@ -1205,6 +1205,51 @@ export const dspLab: Lab = {
             n: 7,
             title: 'Task 7 · فلاتر FIR بطريقة الـ Window',
             blocks: [
+                { k: 'stage', t: 'بنود شيت Task 7 — Filtering' },
+                {
+                    k: 'note',
+                    title: 'مصدر البنود',
+                    t: 'البند والملاحظات الأربعة منقولين زي ما هم من الشيت. كل ملاحظة منهم بتقع على سطر معين في `fir_filter.py`، والجدول اللي تحت بيقول أي سطر، والشرح جنب كل دالة بيشرح السطر ده.',
+                    tone: 'note',
+                },
+                {
+                    k: 'ol',
+                    items: [
+                        'Implement FIR filters, ask the user for the input signal to be filtered, type of filter he wants (low, high, band pass and band stop) and his specifications, according to it choose the appropriate window w(n), the appropriate infinite impulse response h(n), compute N and then compute the needed coefficients, finally convolve the input signal with the computed coefficients, draw the resulted signal and save the coefficients to text file.',
+                    ],
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'i) the specification will 1) sampling frequency, 2) cut off frequency (in case of low and high filters) f1 and f2 in case of (band pass and band stop filters) 3) stop attenuation δ, 4) transition band',
+                        'ii) don\'t forget to adjust frequencies using half transition band to suit the window method.',
+                        'iii) frequencies should be normalized by dividing it by sampling frequency after being taken from user.',
+                        'iv) don\'t forget that coefficients are symmetric, and N should be odd (type one)',
+                    ],
+                },
+                {
+                    k: 'table',
+                    ltr: true,
+                    head: ['بند', 'السطر في fir_filter.py'],
+                    rows: [
+                        ['i', 'read_filter_spec: FS, FC, F1, F2, StopAttenuation, TransitionBand'],
+                        ['ii', 'half = spec["transition"] / 2'],
+                        ['iii', '(spec["fc"] + half) / fs'],
+                        ['iv', 'if size % 2 == 0: size += 1'],
+                        ['1', 'on_filter -> choose_window -> design_fir -> apply_fir'],
+                    ],
+                    caption: 'كل ملاحظة من الأربعة ليها سطر واحد مسؤول عنها، والتستات بتتحقق من الناتج بعد الأربعة مع بعض.',
+                },
+                {
+                    k: 'note',
+                    title: 'الشيت بيقول infinite impulse response',
+                    t: 'الشيت مكتوب فيه "the appropriate infinite impulse response h(n)"، والفلتر المطلوب FIR يعني finite impulse response. اللي بيحصل في الكود إن `h(n)` النظري (`ideal_value`) طوله لا نهائي فعلاً، والـ window بتقصه عند `N` عينة، فالمعاملات اللي بتتحسب وتتحفظ هي الـ `N` عينة بس. يعني الشيت بيوصف الـ `hd(n)` قبل القص، والكود بيحسب بعد القص.',
+                    tone: 'warning',
+                },
+                {
+                    k: 'p',
+                    t: 'الشيت بيحط الفلترة تحت قايمة Time Domain، والبرنامج بيعمل نفس الحاجة: `Filter` جوه منيو Time Domain، لأن الفلترة شغل على الإشارة في الزمن عن طريق الـ convolution، مش على الطيف.',
+                },
                 { k: 'stage', t: 'الفكرة' },
                 {
                     k: 'p',
@@ -1303,7 +1348,7 @@ export const dspLab: Lab = {
                     ],
                 },
                 { k: 'stage', t: 'شرح الكود — fir_filter.py' },
-{ k: 'stage', t: 'read_filter_spec' },
+{ k: 'stage', t: 'بند i · read_filter_spec' },
         {
             k: 'p',
             t: 'بتقرا ملف الـ specifications وتحوّله قاموس فيه نوع الفلتر وتردد العينات والـ attenuation والـ transition، والترددات اللي النوع بيحددها.',
@@ -1323,7 +1368,7 @@ export const dspLab: Lab = {
                 'الترددات: `Low pass` و `High pass` بياخدوا `FC`، و`Band pass` و `Band stop` بياخدوا `F1` و `F2`. الفرق ده هو اللي بيحدد الحقول اللي بتظهر في نافذة الفلتر بعدين.',
             ],
         },
-        { k: 'stage', t: 'choose_window' },
+        { k: 'stage', t: 'بند 1 · choose_window' },
         {
             k: 'p',
             t: 'بتختار أرخص window بتوفّر الـ stop band attenuation المطلوبة.',
@@ -1341,7 +1386,7 @@ export const dspLab: Lab = {
                 'الرقم 74 هو أقصى حاجة في الجدول، فالرسالة بتقول الحد الأقصى بدل ما ترجع None.',
             ],
         },
-        { k: 'stage', t: 'window_value' },
+        { k: 'stage', t: 'بند 1 · window_value' },
         {
             k: 'p',
             t: 'بتحسب قيمة الـ window عند رقم عينة واحد، والقانون حسب نوع الـ window.',
@@ -1360,7 +1405,7 @@ export const dspLab: Lab = {
                 'مثال عند `n = 1` و `N = 53`: `w = 0.54 + 0.46·cos(2π/53) = 0.9968`، يعني قريبة من الواحد عند النص.',
             ],
         },
-        { k: 'stage', t: 'ideal_value' },
+        { k: 'stage', t: 'بند iii · ideal_value — الترددات المطبَّعة' },
         {
             k: 'p',
             t: 'بتحسب `hd(n)` للفلتر المثالي عند رقم عينة، والقانون حسب نوع الفلتر.',
@@ -1379,14 +1424,14 @@ export const dspLab: Lab = {
                 'مثال الـ low pass عند `n = 1` و `f1 = 0.21875`: `part = 2(0.21875)·sin(2π·0.21875)/(2π·0.21875) = sin(2π·0.21875)/π = 0.31219`.',
             ],
         },
-        { k: 'stage', t: 'design_fir' },
+        { k: 'stage', t: 'بند ii و iv · design_fir' },
         {
             k: 'p',
             t: 'بتحوّل الـ specifications لمعاملات فلتر جاهزة، بالخطوات الأربعة بالترتيب.',
         },
         {
             k: 'code',
-            t: 'def design_fir(spec):\n    window, width = choose_window(\n        spec["attenuation"])\n    delta = spec["transition"] / spec["fs"]\n    size = int(math.ceil(width / delta - 1e-9))\n    if size % 2 == 0:\n        size += 1\n\n    half = spec["transition"] / 2\n    if kind == "Low pass":\n        f1, f2 = (spec["fc"] + half) / fs, 0\n    elif kind == "High pass":\n        f1, f2 = (spec["fc"] - half) / fs, 0\n    ...\n    last = (size - 1) // 2\n    for n in range(-last, last + 1):\n        indices.append(n)\n        samples.append(\n            ideal_value(kind, n, f1, f2)\n            * window_value(window, n, size))',
+            t: 'def design_fir(spec):\n    fs = spec["fs"]\n    if fs <= 0 or spec["transition"] <= 0:\n        raise ValueError(\n            "Sampling frequency and"\n            " transition band must be"\n            " positive")\n    kind = spec["type"]\n    window, width = choose_window(\n        spec["attenuation"])\n\n    delta = spec["transition"] / fs\n    size = int(math.ceil(width / delta - 1e-9))\n    if size % 2 == 0:\n        size += 1\n\n    half = spec["transition"] / 2\n    if kind == "Low pass":\n        f1, f2 = (spec["fc"] + half) / fs, 0\n    elif kind == "High pass":\n        f1, f2 = (spec["fc"] - half) / fs, 0\n    elif kind == "Band pass":\n        f1 = (spec["f1"] - half) / fs\n        f2 = (spec["f2"] + half) / fs\n    else:\n        f1 = (spec["f1"] + half) / fs\n        f2 = (spec["f2"] - half) / fs\n    if kind in ("Band pass", "Band stop") \\\n            and f1 >= f2:\n        raise ValueError(\n            "F1 must be smaller than F2"\n            " (after adjusting with the"\n            " transition band)")\n    if f1 <= 0 or max(f1, f2) >= 0.5:\n        raise ValueError(\n            "The cut off frequencies must"\n            " stay between 0 and FS/2")\n\n    last = (size - 1) // 2\n    indices = []\n    samples = []\n    for n in range(-last, last + 1):\n        indices.append(n)\n        samples.append(\n            ideal_value(kind, n, f1, f2)\n            * window_value(window, n, size))\n\n    sig = Signal(kind + " FIR (" + window\n                 + ", N=" + str(size) + ")",\n                 indices, samples, 0, 0)\n    sig.window = window\n    sig.size = size\n    return sig',
         },
         {
             k: 'ul',
@@ -1398,6 +1443,11 @@ export const dspLab: Lab = {
                 'القسمة على `fs` بعد التعديل بتحوّل الترددات لوحدات مطبّعة، وده اللي `ideal_value` بتتوقعه.',
                 'الفحص `f1 >= f2` في الـ band pass والـ band stop بيمسك حالة إن التعديل بنص الـ transition قلب ترتيب الترددين، والفحص `max(f1, f2) >= 0.5` بيمسك تردد طلع فوق `fs/2`.',
                 'اللوب من `-last` لـ `last` هو اللي بيدي الـ indices سالبة وموجبة حوالين الصفر، وده اللي بيخلي المعاملات متماثلة (`h(-n) = h(n)`) و`apply_fir` تطلع أول index سالب.',
+                '`kind = spec["type"]` هي اللي بتحدد الفرع، و`fs` بيتقرا من الـ spec نفسه، فالدالة مش بتاخد أي رقم من بره: كل اللي محتاجاه موجود في الملف اللي المستخدم كتبه.',
+                '`if kind in ("Band pass", "Band stop") and f1 >= f2: raise` بتمسك الحالة اللي الـ transition band قلب فيها الترتيب: لو `f1 + TB/2` بقى أكبر من `f2 - TB/2` في band stop، مفيش نطاق توقف أصلاً، وبدل ما الفلتر يطلع غلط في صمت البرنامج بيقول السبب.',
+                '`if f1 <= 0 or max(f1, f2) >= 0.5: raise` بتمنع ترددات بره المدى المسموح: 0.5 هي `fs/2` بعد التطبيع، وأي حاجة فوقها اسمها aliasing مش فلتر.',
+                '`Signal(kind + " FIR (" + window + ", N=" + str(size) + ")", indices, samples, 0, 0)` بترجّع `h(n)` كإشارة فيها الـ indices والـ samples، فالفلتر بيتحفظ ويتعرض ويتحسب بيه بنفس أدوات الإشارات، واسمه بيقول نوعه وويندو وطوله.',
+                '`sig.window` و`sig.size` بيتخزنوا على الإشارة نفسها عشان التقرير والرسم يقدروا يكتبوا `N` والـ window من غير ما يعيدوا الحساب.',
             ],
         },
         {
@@ -1406,7 +1456,7 @@ export const dspLab: Lab = {
             t: 'LPF: Hamming و `N = 53`، و `h(0) = 0.4375`. HPF: Blackman و `N = 89` (لأن `5.5/0.0625 = 88` زوجية). BPF: Blackman و `N = 111`، و `h(0) = 0.3`. BSF: Blackman و `N = 111`، و `h(0) = 0.9`. التست بيتأكد من الأربعة، ومن التماثل، ومن مجموع المعاملات.',
             tone: 'note',
         },
-        { k: 'stage', t: 'apply_fir' },
+        { k: 'stage', t: 'بند 1 · apply_fir' },
         {
             k: 'p',
             t: 'بتطبّق الفلتر على الإشارة، وده convolution بين الإشارة والمعاملات.',
