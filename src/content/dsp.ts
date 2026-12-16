@@ -604,7 +604,6 @@ export const dspLab: Lab = {
                         ['4', 'remove_dc_freq -> remove_dc_freq', 'frequency_domain.py'],
                         ['5', 'idft -> reconstruct_signal -> idft', 'frequency_domain.py'],
                     ],
-                    caption: 'كل بند وله زرار في قايمة الدوال، والزرار بينده دالة واحدة. الـ spectrum بيظهر في نافذة العرض. والـ amplitude بيترسم مطبّع بين 0 و 1.',
                 },
                 { k: 'stage', t: 'القوانين — كل اللي الكود مبني عليه' },
                 {
