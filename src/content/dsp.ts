@@ -277,6 +277,37 @@ export const dspLab: Lab = {
             n: 3,
             title: 'Task 3 · Frequency Domain و Time Domain',
             blocks: [
+                { k: 'stage', t: 'بنود شيت Task 3 — Frequency Domain' },
+                {
+                    k: 'note',
+                    title: 'مصدر البنود',
+                    t: 'البنود الخمسة دي منقولة زي ما هي من شيت التاسك، والكود اللي معمول لها كله في `Task7_Final`. الصفحة ماشية على البنود بنفس ترتيب الشيت، وكل بند تحته الدالة اللي بتنفذه والكود بتاعها.',
+                    tone: 'note',
+                },
+                {
+                    k: 'ol',
+                    items: [
+                        'Apply Fourier transform to any input signal, display frequency vs amplitude (normalised between 0 and 1) and frequency vs phase, after asking the user for the sampling frequency in Hz.',
+                        'Display the dominant frequencies (amplitude > 0.5).',
+                        'Allow modifying the amplitude and phase of the signal components.',
+                        'Remove the DC component (remove F(0)).',
+                        'Allow signal reconstruction using IDFT.',
+                    ],
+                },
+                { k: 'stage', t: 'كل بند والدالة اللي بتنفذه' },
+                {
+                    k: 'table',
+                    ltr: true,
+                    head: ['بند', 'الدالة', 'المكان'],
+                    rows: [
+                        ['1', 'on_dft -> compute_dft -> dft, normalized_amps', 'app.py, frequency_domain.py'],
+                        ['2', 'on_dominant -> dominant_frequencies', 'app.py, frequency_domain.py'],
+                        ['3', 'on_modify -> modify_component', 'app.py, frequency_domain.py'],
+                        ['4', 'on_remove_dc_freq -> remove_dc_freq', 'app.py, frequency_domain.py'],
+                        ['5', 'on_idft -> reconstruct_signal -> idft', 'app.py, frequency_domain.py'],
+                    ],
+                    caption: 'كل بند وله زرار في قايمة Frequency Domain، والزرار بينده دالة واحدة. الطيف بيظهر في نافذة FreqWindow، والأمبليتيود بيتطبع بعد التطبيع بين 0 و 1.',
+                },
                 { k: 'stage', t: 'Frequency Domain — الفكرة' },
                 {
                     k: 'p',
@@ -290,6 +321,213 @@ export const dspLab: Lab = {
                     k: 'p',
                     t: 'الـ DFT في المشروع مكتوب بالقانون بحلقتين متداخلتين، من غير أي دالة FFT جاهزة، لأن الدكتور مشدد على كده. التمن إن الحساب `N × N` عملية، فالإشارة الطويلة بتاخد كام ثانية.',
                 },
+                { k: 'stage', t: 'شرح الكود — frequency_domain.py' },
+                { k: 'stage', t: 'بند 1 · الحوار اللي بيسأل عن fs' },
+                {
+                    k: 'p',
+                    t: 'الشيت بيقول "after asking the user for the sampling frequency in Hz"، والحوار ده جوه `on_dft` في `app.py`. من غير `fs` مفيش طريقة تحوّل رقم `k` لتردد بالهرتز، فالسؤال بييجي قبل أي حساب.',
+                },
+                {
+                    k: 'code',
+                    t: 'sig = self.get_one("Fourier Transform")\nif sig is None:\n    return\nfs = simpledialog.askfloat(\n    "Fourier Transform",\n    "Sampling frequency in Hz:",\n    minvalue=0.001)\nif fs is None:\n    return\nself.freq = compute_dft(sig, fs)\nself.show_freq()',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        '`get_one` بترجّع الإشارة المختارة، ولو مفيش ولا واحدة مختارة بترجّع `None` فالدالة بتخرج. نفس الحكاية مع `fs`: لو المستخدم قفل الحوار بيرجع `None`، و`if fs is None: return` بيمنع `compute_dft` إنها تشتغل على `None`.',
+                        '`minvalue=0.001` بيمنع صفر أو رقم سالب، لأن `fs` بيقسم عليه في `read_freq_file` وفي `time_delay`، و`fs = 0` بيطلع قسمة على صفر.',
+                        '`self.freq` هو اللي كل بنود الطيف بتقرا منه، فلو الحساب ما اتعملش باقي الأزرار بتقول للمستخدم "Apply the Fourier transform to a signal first".',
+                    ],
+                },
+{ k: 'stage', t: 'بند 1 · make_tables — جداول الجيب والجيب التمام' },
+        {
+            k: 'p',
+            t: 'بتحسب الكوساين والجايب لكل الزوايا الممكنة مرة واحدة، عشان الحلقات بعدها تستخدمهم من غير حساب.',
+        },
+        {
+            k: 'code',
+            t: 'def make_tables(n):\n    cos_table = []\n    sin_table = []\n    for m in range(n):\n        angle = 2 * math.pi * m / n\n        cos_table.append(math.cos(angle))\n        sin_table.append(math.sin(angle))\n    return cos_table, sin_table',
+        },
+        {
+            k: 'ul',
+            items: [
+                'الجدول فيه `n` زاوية بس (من 0 لـ `2π`)، مع إن الشغل كله `n × n` زاوية. السبب إن الزوايا في الـ DFT كلها من الشكل `2π·m/n`، فأي `k·i` بيتحول لزاوية واحدة من دول بـ `% n`، فالجدول بيكفي.',
+                'الجدول بيتحسب مرة واحدة لكل إشارة، ولو كان اتحسب جوه الحلقة كان الحساب بقى `N²` استدعاء لـ `cos` و `sin`، وده اللي بيخلي الإشارة الطويلة تاخد دقايق بدل ثواني.',
+                'الدالة بترجع الاتنين في نفس الوقت (`return cos_table, sin_table`)، واللي بينادي بيفكهم في سطر واحد.',
+            ],
+        },
+        { k: 'stage', t: 'بند 1 · dft' },
+        {
+            k: 'p',
+            t: 'بتحسب `X(k)` لكل `k` بالقانون، وبترجع الجزء الحقيقي والتخيلي مش الأمبليتيود.',
+        },
+        {
+            k: 'code',
+            t: 'def dft(samples):\n    n = len(samples)\n    cos_table, sin_table = make_tables(n)\n    real = []\n    imag = []\n    for k in range(n):\n        re = 0\n        im = 0\n        for i in range(n):\n            m = (k * i) % n\n            re += samples[i] * cos_table[m]\n            im -= samples[i] * sin_table[m]\n        real.append(re)\n        imag.append(im)\n    return real, imag',
+        },
+        {
+            k: 'ul',
+            items: [
+                '`m = (k * i) % n` هي قلب الدالة: الزاوية المطلوبة `2π·k·i/n`، ولو `k·i` عدّى `n` بيترجع من الأول بـ `%`. ده صحيح رياضيًا لأن `cos` و `sin` دوريين كل `2π`، وبيخلي الجدول يكفي.',
+                '`im -=` بالإشارة السالبة مش الموجبة، لأن القانون فيه `-j` (من `e^(-j2πkn/N)`). لو خدت الإشارة بالموجب، الفايز هيطلع معكوس والـ IDFT مش هترجّع الإشارة الأصلية.',
+                '`re` و `im` بيتصفّروا في أول كل `k`، لأن كل `k` مكوّن مستقل بيتبني من الصفر.',
+                'الحلقتين المتداخلتين هما سبب `N²` عملية: لكل `k` بنلف على كل العينات. مفيش FFT هنا عن قصد، لأن الدكتور مشدد على التنفيذ بالقانون.',
+                'الدالة بترجع `real` و `imag` منفصلين، مش أرقام مركبة، لأن باقي المشروع بيمسك أمبليتيود وفايز مش عدد مركب، فالفصل بيوفر تحويلات.',
+            ],
+        },
+        {
+            k: 'note',
+            title: 'لو نسيت `% n`',
+            t: 'الزاوية هتطلع أكبر من `2π` وهتخرج عن حدود الجدول، فيطلع `IndexError`. ولو حسبت الزاوية بـ `math.cos` مباشرة بدل الجدول، النتيجة صح بس الوقت بيطول جدًا على الإشارات الطويلة.',
+            tone: 'warning',
+        },
+        { k: 'stage', t: 'بند 1 · compute_dft' },
+        {
+            k: 'p',
+            t: 'بتحوّل مخرج `dft` لإشارة ترددية كاملة: ترددات، وأمبليتيود، وفايز، وتردد العينات.',
+        },
+        {
+            k: 'code',
+            t: 'def compute_dft(sig, fs):\n    n = sig.length()\n    real, imag = dft(sig.samples)\n    freqs = []\n    amps = []\n    phases = []\n    for k in range(n):\n        freqs.append(k * fs / n)\n        amps.append(math.sqrt(\n            real[k] ** 2 + imag[k] ** 2))\n        phases.append(\n            math.atan2(imag[k], real[k]))\n    return FreqData(sig.name, freqs, amps,\n                    phases, fs)',
+        },
+        {
+            k: 'ul',
+            items: [
+                '`freqs.append(k * fs / n)` بتحوّل رقم المكوّن `k` لتردد بالهرتز. من غير `fs` مفيش طريقة تعرف التردد الحقيقي، وده سبب إن البرنامج بيسألك على الـ sampling frequency قبل التحويل.',
+                '`amps` = `sqrt(re² + im²)`، وده طول العدد المركب، يعني مقدار التردد ده في الإشارة.',
+                '`math.atan2(imag, real)` مش `atan(imag/real)`، لأن `atan2` بتعرف الربع من إشارة الاتنين: مكوّن في الربع التاني والتالت بيطلعوا زاوية صح، و`atan` لوحدها بتلخبطهم.',
+                '`FreqData` بتشيل `fs` معاها، لأن `reconstruct_signal` والرسم محتاجينه بعدين من غير ما تسأل تاني.',
+                'مثال: `[1,2,3,4]` بـ `fs = 4` بتطلع `amps = [10, 2.8284, 2, 2.8284]` و `phases = [0, 2.3562, -3.1416, -2.3562]`.',
+            ],
+        },
+        { k: 'stage', t: 'بند 1 · normalized_amps — التطبيع بين 0 و 1' },
+        {
+            k: 'p',
+            t: 'بتحوّل الأمبليتيود لقيم من 0 لـ 1 عشان الرسم يبقى مقروء.',
+        },
+        {
+            k: 'code',
+            t: 'def normalized_amps(freq):\n    biggest = max(freq.amps)\n    if biggest == 0:\n        return [0 for a in freq.amps]\n    return [a / biggest for a in freq.amps]',
+        },
+        {
+            k: 'ul',
+            items: [
+                'القسمة على `max` مش على المجموع، عشان أعلى مكوّن يبقى 1 بالظبط، والرسم يبقى نسبي لأقوى تردد.',
+                'الفحص `biggest == 0` بيحمي من إشارة كلها أصفار (القسمة على صفر)، وبيرجّع أصفار بدل ما يقع.',
+                'الـ `dominant_frequencies` بتستخدم الدالة دي، فمعيار الـ 0.5 معناها نص أعلى مكوّن.',
+            ],
+        },
+        { k: 'stage', t: 'بند 2 · dominant_frequencies' },
+        {
+            k: 'p',
+            t: 'بترجّع المكوّنات اللي أمبليتيودها المطبّعة أكبر من حد معيّن (0.5 افتراضيًا).',
+        },
+        {
+            k: 'code',
+            t: 'def dominant_frequencies(freq, limit=0.5):\n    norm = normalized_amps(freq)\n    result = []\n    for k in range(freq.length()):\n        if norm[k] > limit:\n            result.append(\n                (k, freq.freqs[k], norm[k]))\n    return result',
+        },
+        {
+            k: 'ul',
+            items: [
+                'المقارنة `> limit` مش `>=`، فمكوّن أمبليتيوده المطبّع 0.5 بالظبط مش بيتحسب، وده اللي التست بيعتمد عليه.',
+                'الرجوع تلاتة مع بعض `(k, freq, amp)` مش رقم واحد، لأن اللي بيترسم أو يتكتب في الرسالة محتاج التلاتة.',
+                'بترجّع قايمة ممكن تبقى فاضية، والبرنامج بيتعامل مع الحالة دي برسالة "No component has amplitude > 0.5" بدل ما يقع.',
+            ],
+        },
+        { k: 'stage', t: 'بند 3 · modify_component' },
+        {
+            k: 'p',
+            t: 'بتغيّر أمبليتيود أو فايز مكوّن واحد، وبتغيّر معاه مكوّنه المرايا عشان الإشارة تفضل حقيقية.',
+        },
+        {
+            k: 'code',
+            t: 'def modify_component(freq, k, new_amp=None,\n                      new_phase=None):\n    n = freq.length()\n    if k < 0 or k >= n:\n        raise ValueError(\n            "Component index must be 0 to "\n            + str(n - 1))\n\n    mirror = n - k\n    has_mirror = (k != 0 and mirror != k)\n\n    if new_amp is not None:\n        freq.amps[k] = new_amp\n        if has_mirror:\n            freq.amps[mirror] = new_amp\n    if new_phase is not None:\n        freq.phases[k] = new_phase\n        if has_mirror:\n            freq.phases[mirror] = -new_phase',
+        },
+        {
+            k: 'ul',
+            items: [
+                '`mirror = n - k` لأن المكوّن المرايا للتردد `k` هو `N - k`: نفس التردد من الناحية التانية في اللف الدوري.',
+                'الأمبليتيود بتتنقل للمرايا **بنفس القيمة**، والفايز **بالسالب**. السبب إن الإشارة الحقيقية شرطها `X(N-k) = X*(k)`، يعني نفس الطول وزاوية معكوسة. لو نسيت السالب، الإشارة اللي راجعة من الـ IDFT بتبقى مركبة وفيها جزء تخيلي، والرسم بيطلع مقلوب.',
+                '`has_mirror = (k != 0 and mirror != k)` بيمنع حالتين: `k = 0` (الـ DC ملوش مرايا، ولو عدّلته بـ `N - 0 = N` هتطلع برة القايمة)، و`k = N/2` لما `N` تبقى زوجية (المرايا هي نفسها، فتعديلها مرتين بيلغي التعديل في الفايز).',
+                'الفحص `k < 0 or k >= n` بيرمي رسالة مفهومة بدل `IndexError` غامض.',
+                'التست بيتأكد: بعد `modify_component(f, 1, new_amp=5, new_phase=0.5)` لازم `amps[3] = 5` و `phases[3] = -0.5`.',
+            ],
+        },
+        { k: 'stage', t: 'بند 4 · remove_dc_freq' },
+        {
+            k: 'p',
+            t: 'بتصفّر المكوّن صفر، يعني تشيل المتوسط من الإشارة.',
+        },
+        {
+            k: 'code',
+            t: 'def remove_dc_freq(freq):\n    freq.amps[0] = 0\n    freq.phases[0] = 0',
+        },
+        {
+            k: 'ul',
+            items: [
+                'بتصفّر الأمبليتيود والفايز مع بعض: الأمبليتيود لوحدها كفاية رياضيًا، بس الفايز بيفضل قدام في الجدول والرسم ويلخبط.',
+                'بعد الـ IDFT، الإشارة بتطلع `x - mean` بالظبط. مثال: `[1,2,3,4]` متوسطها 2.5، فالنتيجة `[-1.5, -0.5, 0.5, 1.5]`، وهي نفس نتيجة `remove_dc_time`.',
+            ],
+        },
+        { k: 'stage', t: 'بند 5 · idft' },
+        {
+            k: 'p',
+            t: 'بترجّع الإشارة الزمنية من الأمبليتيود والفايز.',
+        },
+        {
+            k: 'code',
+            t: 'def idft(amps, phases):\n    n = len(amps)\n    cos_table, sin_table = make_tables(n)\n    real = []\n    imag = []\n    for k in range(n):\n        real.append(amps[k]\n                    * math.cos(phases[k]))\n        imag.append(amps[k]\n                    * math.sin(phases[k]))\n\n    for i in range(n):\n        total = 0\n        for k in range(n):\n            m = (k * i) % n\n            total += (real[k] * cos_table[m]\n                      - imag[k] * sin_table[m])\n        samples.append(total / n)',
+        },
+        {
+            k: 'ul',
+            items: [
+                'أول لوب بترجّع العدد المركب من شكله القطبي: `amp·cos(phase)` هو الجزء الحقيقي و `amp·sin(phase)` هو التخيلي. ده عكس اللي `compute_dft` عملته بـ `sqrt` و `atan2`.',
+                'الطرح `real·cos - imag·sin` هو فك `X(k)·e^(+j2πkn/N)`، وعلامة الموجب في الأس هي الفرق بين الـ IDFT والـ DFT.',
+                'القسمة على `n` في الآخر هي `1/N` في قانون الـ IDFT. من غيرها الإشارة اللي راجعة بتطلع مكبّرة `N` مرة، والتست `IDFT gives the original signal` بيفشل.',
+                'بترجع `samples` لوحدها مش `Signal`، لأن `reconstruct_signal` هي اللي بتبني الإشارة وتدّيها أرقام.',
+            ],
+        },
+        {
+            k: 'note',
+            title: 'الفرق بين الاتنين في سطر',
+            t: 'الـ DFT فيه `-j` ومفيش قسمة. الـ IDFT فيه `+j` وقسمة على `N`. أي غلط في واحدة من الاتنين بيخلي `IDFT` ما ترجّعش الأصل، والتست بيمسكها.',
+            tone: 'warning',
+        },
+        { k: 'stage', t: 'بند 5 · reconstruct_signal' },
+        {
+            k: 'p',
+            t: 'بتبني إشارة زمنية من بيانات التردد الحالية.',
+        },
+        {
+            k: 'code',
+            t: 'def reconstruct_signal(freq):\n    samples = idft(freq.amps, freq.phases)\n    indices = list(range(freq.length()))\n    return Signal(freq.name + " IDFT",\n                  indices, samples)',
+        },
+        {
+            k: 'ul',
+            items: [
+                'بتاخد الأمبليتيود والفايز الحاليين، فأي تعديل عملته بـ `modify_component` أو `remove_dc_freq` بيظهر في الإشارة اللي بترجع. ده اللي بيخليك تشوف أثر التعديل.',
+                'الأرقام `0 .. N-1`، لأن بيانات التردد مش شايلة أرقام العينات الأصلية، والـ IDFT بيرجّع إشارة من أول الصفر.',
+                'الاسم بياخد `IDFT` عشان تفرقها في القايمة عن الأصل.',
+            ],
+        },
+        { k: 'stage', t: 'حفظ وقراءة الطيف — مش بند، بس التستات بتستخدمه' },
+        {
+            k: 'p',
+            t: 'قراءة وكتابة ملفات التردد: نفس فكرة ملفات الزمن بس كل سطر فيه تردد وأمبليتيود وفايز.',
+        },
+        {
+            k: 'code',
+            t: 'def read_freq_file(path):\n    data = read_text_lines(path)\n    if int(data[0]) != 1:\n        raise ValueError(\n            "This is not a frequency domain"\n            " file (first line must be 1)")\n\n    for line in data[3:3 + count]:\n        parts = line.split()\n        freqs.append(float(parts[0]))\n        amps.append(float(parts[1]))\n        phases.append(float(parts[2]))\n\n    fs = 0\n    if count > 1:\n        fs = count * (freqs[1] - freqs[0])\n    return FreqData(name, freqs, amps,\n                    phases, fs)',
+        },
+        {
+            k: 'ul',
+            items: [
+                'الفحص `int(data[0]) != 1` بيرفض أي ملف زمن (أوله 0) بدل ما يقرا ترددات غلط ويطلع رسم ملهوش معنى.',
+                '`fs = count * (freqs[1] - freqs[0])` بيرجّع تردد العينات من المسافة بين أول ترددين. السبب إن المسافة بين مكوّنين متتاليين هي `fs / N` بالظبط، فعكسها بيطلع `fs`. لو الملف فيه مكوّن واحد، مفيش مسافة تحسب منها فبترجع صفر.',
+                'كل سطر لازم 3 قيم (`freq amp phase`)، والفحص `len(parts) < 3` بيرمي رسالة بتقول شكل السطر الصح.',
+                '`write_freq_file` بتكتب `1` في أول سطر (نوع تردد)، و`0` للتانية (مش دورية)، وبعدها العدد، وبعدها `freq amp phase` لكل مكوّن. نفس الترتيب اللي `read_freq_file` بتقراه.',
+            ],
+        },
                 { k: 'stage', t: 'مثال بالإيد' },
                 {
                     k: 'calc',
@@ -341,196 +579,6 @@ export const dspLab: Lab = {
                     k: 'code',
                     t: 'x = Signal("x", [0,1,2,3], [1,2,3,4])\nf = compute_dft(x, 4)\nf.freqs    # [0.0, 1.0, 2.0, 3.0]\nf.amps     # [10.0, 2.8284, 2.0, 2.8284]\nf.phases   # [0.0, 2.3562, -3.1416, -2.3562]\nnormalized_amps(f)\n# [1.0, 0.2828, 0.2, 0.2828]\ndominant_frequencies(f)\n# [(0, 0.0, 1.0)]\n\nmodify_component(f, 1, new_amp=5, new_phase=0.5)\nf.amps[3], f.phases[3]    # (5, -0.5)\n\nremove_dc_freq(f)\nreconstruct_signal(f).samples\n# [-1.5, -0.5, 0.5, 1.5]',
                 },
-                { k: 'stage', t: 'شرح الكود — frequency_domain.py' },
-{ k: 'stage', t: 'make_tables' },
-        {
-            k: 'p',
-            t: 'بتحسب الكوساين والجايب لكل الزوايا الممكنة مرة واحدة، عشان الحلقات بعدها تستخدمهم من غير حساب.',
-        },
-        {
-            k: 'code',
-            t: 'def make_tables(n):\n    cos_table = []\n    sin_table = []\n    for m in range(n):\n        angle = 2 * math.pi * m / n\n        cos_table.append(math.cos(angle))\n        sin_table.append(math.sin(angle))\n    return cos_table, sin_table',
-        },
-        {
-            k: 'ul',
-            items: [
-                'الجدول فيه `n` زاوية بس (من 0 لـ `2π`)، مع إن الشغل كله `n × n` زاوية. السبب إن الزوايا في الـ DFT كلها من الشكل `2π·m/n`، فأي `k·i` بيتحول لزاوية واحدة من دول بـ `% n`، فالجدول بيكفي.',
-                'الجدول بيتحسب مرة واحدة لكل إشارة، ولو كان اتحسب جوه الحلقة كان الحساب بقى `N²` استدعاء لـ `cos` و `sin`، وده اللي بيخلي الإشارة الطويلة تاخد دقايق بدل ثواني.',
-                'الدالة بترجع الاتنين في نفس الوقت (`return cos_table, sin_table`)، واللي بينادي بيفكهم في سطر واحد.',
-            ],
-        },
-        { k: 'stage', t: 'dft' },
-        {
-            k: 'p',
-            t: 'بتحسب `X(k)` لكل `k` بالقانون، وبترجع الجزء الحقيقي والتخيلي مش الأمبليتيود.',
-        },
-        {
-            k: 'code',
-            t: 'def dft(samples):\n    n = len(samples)\n    cos_table, sin_table = make_tables(n)\n    real = []\n    imag = []\n    for k in range(n):\n        re = 0\n        im = 0\n        for i in range(n):\n            m = (k * i) % n\n            re += samples[i] * cos_table[m]\n            im -= samples[i] * sin_table[m]\n        real.append(re)\n        imag.append(im)\n    return real, imag',
-        },
-        {
-            k: 'ul',
-            items: [
-                '`m = (k * i) % n` هي قلب الدالة: الزاوية المطلوبة `2π·k·i/n`، ولو `k·i` عدّى `n` بيترجع من الأول بـ `%`. ده صحيح رياضيًا لأن `cos` و `sin` دوريين كل `2π`، وبيخلي الجدول يكفي.',
-                '`im -=` بالإشارة السالبة مش الموجبة، لأن القانون فيه `-j` (من `e^(-j2πkn/N)`). لو خدت الإشارة بالموجب، الفايز هيطلع معكوس والـ IDFT مش هترجّع الإشارة الأصلية.',
-                '`re` و `im` بيتصفّروا في أول كل `k`، لأن كل `k` مكوّن مستقل بيتبني من الصفر.',
-                'الحلقتين المتداخلتين هما سبب `N²` عملية: لكل `k` بنلف على كل العينات. مفيش FFT هنا عن قصد، لأن الدكتور مشدد على التنفيذ بالقانون.',
-                'الدالة بترجع `real` و `imag` منفصلين، مش أرقام مركبة، لأن باقي المشروع بيمسك أمبليتيود وفايز مش عدد مركب، فالفصل بيوفر تحويلات.',
-            ],
-        },
-        {
-            k: 'note',
-            title: 'لو نسيت `% n`',
-            t: 'الزاوية هتطلع أكبر من `2π` وهتخرج عن حدود الجدول، فيطلع `IndexError`. ولو حسبت الزاوية بـ `math.cos` مباشرة بدل الجدول، النتيجة صح بس الوقت بيطول جدًا على الإشارات الطويلة.',
-            tone: 'warning',
-        },
-        { k: 'stage', t: 'compute_dft' },
-        {
-            k: 'p',
-            t: 'بتحوّل مخرج `dft` لإشارة ترددية كاملة: ترددات، وأمبليتيود، وفايز، وتردد العينات.',
-        },
-        {
-            k: 'code',
-            t: 'def compute_dft(sig, fs):\n    n = sig.length()\n    real, imag = dft(sig.samples)\n    freqs = []\n    amps = []\n    phases = []\n    for k in range(n):\n        freqs.append(k * fs / n)\n        amps.append(math.sqrt(\n            real[k] ** 2 + imag[k] ** 2))\n        phases.append(\n            math.atan2(imag[k], real[k]))\n    return FreqData(sig.name, freqs, amps,\n                    phases, fs)',
-        },
-        {
-            k: 'ul',
-            items: [
-                '`freqs.append(k * fs / n)` بتحوّل رقم المكوّن `k` لتردد بالهرتز. من غير `fs` مفيش طريقة تعرف التردد الحقيقي، وده سبب إن البرنامج بيسألك على الـ sampling frequency قبل التحويل.',
-                '`amps` = `sqrt(re² + im²)`، وده طول العدد المركب، يعني مقدار التردد ده في الإشارة.',
-                '`math.atan2(imag, real)` مش `atan(imag/real)`، لأن `atan2` بتعرف الربع من إشارة الاتنين: مكوّن في الربع التاني والتالت بيطلعوا زاوية صح، و`atan` لوحدها بتلخبطهم.',
-                '`FreqData` بتشيل `fs` معاها، لأن `reconstruct_signal` والرسم محتاجينه بعدين من غير ما تسأل تاني.',
-                'مثال: `[1,2,3,4]` بـ `fs = 4` بتطلع `amps = [10, 2.8284, 2, 2.8284]` و `phases = [0, 2.3562, -3.1416, -2.3562]`.',
-            ],
-        },
-        { k: 'stage', t: 'normalized_amps' },
-        {
-            k: 'p',
-            t: 'بتحوّل الأمبليتيود لقيم من 0 لـ 1 عشان الرسم يبقى مقروء.',
-        },
-        {
-            k: 'code',
-            t: 'def normalized_amps(freq):\n    biggest = max(freq.amps)\n    if biggest == 0:\n        return [0 for a in freq.amps]\n    return [a / biggest for a in freq.amps]',
-        },
-        {
-            k: 'ul',
-            items: [
-                'القسمة على `max` مش على المجموع، عشان أعلى مكوّن يبقى 1 بالظبط، والرسم يبقى نسبي لأقوى تردد.',
-                'الفحص `biggest == 0` بيحمي من إشارة كلها أصفار (القسمة على صفر)، وبيرجّع أصفار بدل ما يقع.',
-                'الـ `dominant_frequencies` بتستخدم الدالة دي، فمعيار الـ 0.5 معناها نص أعلى مكوّن.',
-            ],
-        },
-        { k: 'stage', t: 'dominant_frequencies' },
-        {
-            k: 'p',
-            t: 'بترجّع المكوّنات اللي أمبليتيودها المطبّعة أكبر من حد معيّن (0.5 افتراضيًا).',
-        },
-        {
-            k: 'code',
-            t: 'def dominant_frequencies(freq, limit=0.5):\n    norm = normalized_amps(freq)\n    result = []\n    for k in range(freq.length()):\n        if norm[k] > limit:\n            result.append(\n                (k, freq.freqs[k], norm[k]))\n    return result',
-        },
-        {
-            k: 'ul',
-            items: [
-                'المقارنة `> limit` مش `>=`، فمكوّن أمبليتيوده المطبّع 0.5 بالظبط مش بيتحسب، وده اللي التست بيعتمد عليه.',
-                'الرجوع تلاتة مع بعض `(k, freq, amp)` مش رقم واحد، لأن اللي بيترسم أو يتكتب في الرسالة محتاج التلاتة.',
-                'بترجّع قايمة ممكن تبقى فاضية، والبرنامج بيتعامل مع الحالة دي برسالة "No component has amplitude > 0.5" بدل ما يقع.',
-            ],
-        },
-        { k: 'stage', t: 'modify_component' },
-        {
-            k: 'p',
-            t: 'بتغيّر أمبليتيود أو فايز مكوّن واحد، وبتغيّر معاه مكوّنه المرايا عشان الإشارة تفضل حقيقية.',
-        },
-        {
-            k: 'code',
-            t: 'def modify_component(freq, k, new_amp=None,\n                      new_phase=None):\n    n = freq.length()\n    if k < 0 or k >= n:\n        raise ValueError(\n            "Component index must be 0 to "\n            + str(n - 1))\n\n    mirror = n - k\n    has_mirror = (k != 0 and mirror != k)\n\n    if new_amp is not None:\n        freq.amps[k] = new_amp\n        if has_mirror:\n            freq.amps[mirror] = new_amp\n    if new_phase is not None:\n        freq.phases[k] = new_phase\n        if has_mirror:\n            freq.phases[mirror] = -new_phase',
-        },
-        {
-            k: 'ul',
-            items: [
-                '`mirror = n - k` لأن المكوّن المرايا للتردد `k` هو `N - k`: نفس التردد من الناحية التانية في اللف الدوري.',
-                'الأمبليتيود بتتنقل للمرايا **بنفس القيمة**، والفايز **بالسالب**. السبب إن الإشارة الحقيقية شرطها `X(N-k) = X*(k)`، يعني نفس الطول وزاوية معكوسة. لو نسيت السالب، الإشارة اللي راجعة من الـ IDFT بتبقى مركبة وفيها جزء تخيلي، والرسم بيطلع مقلوب.',
-                '`has_mirror = (k != 0 and mirror != k)` بيمنع حالتين: `k = 0` (الـ DC ملوش مرايا، ولو عدّلته بـ `N - 0 = N` هتطلع برة القايمة)، و`k = N/2` لما `N` تبقى زوجية (المرايا هي نفسها، فتعديلها مرتين بيلغي التعديل في الفايز).',
-                'الفحص `k < 0 or k >= n` بيرمي رسالة مفهومة بدل `IndexError` غامض.',
-                'التست بيتأكد: بعد `modify_component(f, 1, new_amp=5, new_phase=0.5)` لازم `amps[3] = 5` و `phases[3] = -0.5`.',
-            ],
-        },
-        { k: 'stage', t: 'remove_dc_freq' },
-        {
-            k: 'p',
-            t: 'بتصفّر المكوّن صفر، يعني تشيل المتوسط من الإشارة.',
-        },
-        {
-            k: 'code',
-            t: 'def remove_dc_freq(freq):\n    freq.amps[0] = 0\n    freq.phases[0] = 0',
-        },
-        {
-            k: 'ul',
-            items: [
-                'بتصفّر الأمبليتيود والفايز مع بعض: الأمبليتيود لوحدها كفاية رياضيًا، بس الفايز بيفضل قدام في الجدول والرسم ويلخبط.',
-                'بعد الـ IDFT، الإشارة بتطلع `x - mean` بالظبط. مثال: `[1,2,3,4]` متوسطها 2.5، فالنتيجة `[-1.5, -0.5, 0.5, 1.5]`، وهي نفس نتيجة `remove_dc_time`.',
-            ],
-        },
-        { k: 'stage', t: 'idft' },
-        {
-            k: 'p',
-            t: 'بترجّع الإشارة الزمنية من الأمبليتيود والفايز.',
-        },
-        {
-            k: 'code',
-            t: 'def idft(amps, phases):\n    n = len(amps)\n    cos_table, sin_table = make_tables(n)\n    real = []\n    imag = []\n    for k in range(n):\n        real.append(amps[k]\n                    * math.cos(phases[k]))\n        imag.append(amps[k]\n                    * math.sin(phases[k]))\n\n    for i in range(n):\n        total = 0\n        for k in range(n):\n            m = (k * i) % n\n            total += (real[k] * cos_table[m]\n                      - imag[k] * sin_table[m])\n        samples.append(total / n)',
-        },
-        {
-            k: 'ul',
-            items: [
-                'أول لوب بترجّع العدد المركب من شكله القطبي: `amp·cos(phase)` هو الجزء الحقيقي و `amp·sin(phase)` هو التخيلي. ده عكس اللي `compute_dft` عملته بـ `sqrt` و `atan2`.',
-                'الطرح `real·cos - imag·sin` هو فك `X(k)·e^(+j2πkn/N)`، وعلامة الموجب في الأس هي الفرق بين الـ IDFT والـ DFT.',
-                'القسمة على `n` في الآخر هي `1/N` في قانون الـ IDFT. من غيرها الإشارة اللي راجعة بتطلع مكبّرة `N` مرة، والتست `IDFT gives the original signal` بيفشل.',
-                'بترجع `samples` لوحدها مش `Signal`، لأن `reconstruct_signal` هي اللي بتبني الإشارة وتدّيها أرقام.',
-            ],
-        },
-        {
-            k: 'note',
-            title: 'الفرق بين الاتنين في سطر',
-            t: 'الـ DFT فيه `-j` ومفيش قسمة. الـ IDFT فيه `+j` وقسمة على `N`. أي غلط في واحدة من الاتنين بيخلي `IDFT` ما ترجّعش الأصل، والتست بيمسكها.',
-            tone: 'warning',
-        },
-        { k: 'stage', t: 'reconstruct_signal' },
-        {
-            k: 'p',
-            t: 'بتبني إشارة زمنية من بيانات التردد الحالية.',
-        },
-        {
-            k: 'code',
-            t: 'def reconstruct_signal(freq):\n    samples = idft(freq.amps, freq.phases)\n    indices = list(range(freq.length()))\n    return Signal(freq.name + " IDFT",\n                  indices, samples)',
-        },
-        {
-            k: 'ul',
-            items: [
-                'بتاخد الأمبليتيود والفايز الحاليين، فأي تعديل عملته بـ `modify_component` أو `remove_dc_freq` بيظهر في الإشارة اللي بترجع. ده اللي بيخليك تشوف أثر التعديل.',
-                'الأرقام `0 .. N-1`، لأن بيانات التردد مش شايلة أرقام العينات الأصلية، والـ IDFT بيرجّع إشارة من أول الصفر.',
-                'الاسم بياخد `IDFT` عشان تفرقها في القايمة عن الأصل.',
-            ],
-        },
-        { k: 'stage', t: 'read_freq_file و write_freq_file' },
-        {
-            k: 'p',
-            t: 'قراءة وكتابة ملفات التردد: نفس فكرة ملفات الزمن بس كل سطر فيه تردد وأمبليتيود وفايز.',
-        },
-        {
-            k: 'code',
-            t: 'def read_freq_file(path):\n    data = read_text_lines(path)\n    if int(data[0]) != 1:\n        raise ValueError(\n            "This is not a frequency domain"\n            " file (first line must be 1)")\n\n    for line in data[3:3 + count]:\n        parts = line.split()\n        freqs.append(float(parts[0]))\n        amps.append(float(parts[1]))\n        phases.append(float(parts[2]))\n\n    fs = 0\n    if count > 1:\n        fs = count * (freqs[1] - freqs[0])\n    return FreqData(name, freqs, amps,\n                    phases, fs)',
-        },
-        {
-            k: 'ul',
-            items: [
-                'الفحص `int(data[0]) != 1` بيرفض أي ملف زمن (أوله 0) بدل ما يقرا ترددات غلط ويطلع رسم ملهوش معنى.',
-                '`fs = count * (freqs[1] - freqs[0])` بيرجّع تردد العينات من المسافة بين أول ترددين. السبب إن المسافة بين مكوّنين متتاليين هي `fs / N` بالظبط، فعكسها بيطلع `fs`. لو الملف فيه مكوّن واحد، مفيش مسافة تحسب منها فبترجع صفر.',
-                'كل سطر لازم 3 قيم (`freq amp phase`)، والفحص `len(parts) < 3` بيرمي رسالة بتقول شكل السطر الصح.',
-                '`write_freq_file` بتكتب `1` في أول سطر (نوع تردد)، و`0` للتانية (مش دورية)، وبعدها العدد، وبعدها `freq amp phase` لكل مكوّن. نفس الترتيب اللي `read_freq_file` بتقراه.',
-            ],
-        },
                 { k: 'stage', t: 'خصائص مهمة (ممكن المعيد يسألك عليها)' },
                 {
                     k: 'ul',
@@ -555,6 +603,38 @@ export const dspLab: Lab = {
                         '**Frequency Domain > Reconstruct Signal (IDFT)**: بيرجّع إشارة زمنية من البيانات الحالية وبيضيفها للقايمة، فتقدر ترسمها وتقارنها بالأصل.',
                         '**File > Save Selected Signal...** لو عايز تحفظ الناتج في `results/`، و**Frequency Domain > Save Frequency Domain Data...** لو عايز تحفظ الترددات نفسها.',
                     ],
+                },
+                { k: 'stage', t: 'بنود شيت Task 4 — Time Domain' },
+                {
+                    k: 'note',
+                    title: 'مصدر البنود وترقيمها',
+                    t: 'الستة بنود دي منقولة زي ما هي من شيت Time Domain. الشيت بيسميه Task 4، والمشروع وتستاته بيحطوا الجزء الزمني جوه Task 3 والـ convolution هو Task 4، فالصفحة سايبة ترقيم المشروع ومكتوب هنا اسم الشيت. لو الترقيم مطلوب زي الشيت بالحرف، الصفحة بتتقسم لصفحتين.',
+                    tone: 'warning',
+                },
+                {
+                    k: 'ol',
+                    items: [
+                        'Smoothing: Compute moving average y(n) for signal x(n), let the user enter the number of points included in averaging.',
+                        'Sharpening: Compute and display y(n) which represents First Derivative of input signal, Y(n) = x(n) - x(n-1); Second derivative of input signal, Y(n) = x(n+1) - 2x(n) + x(n-1).',
+                        'Delaying or advancing a signal by k steps.',
+                        'Folding a signal.',
+                        'Delaying or advancing a folded signal.',
+                        'Remove the DC component in time domain.',
+                    ],
+                },
+                {
+                    k: 'table',
+                    ltr: true,
+                    head: ['بند', 'الدالة', 'المكان'],
+                    rows: [
+                        ['1', 'on_moving_average -> moving_average', 'app.py, operations.py'],
+                        ['2', 'on_first_derivative, on_second_derivative', 'app.py, operations.py'],
+                        ['3', 'on_shift -> shift_signal', 'app.py, operations.py'],
+                        ['4', 'on_fold -> fold_signal', 'app.py, operations.py'],
+                        ['5', 'shift_signal(fold_signal(sig), k)', 'app.py, operations.py'],
+                        ['6', 'on_remove_dc_time -> remove_dc_time', 'app.py, operations.py'],
+                    ],
+                    caption: 'بند 5 مش دالة تانية: هو fold بعدها shift، وده سبب إن طول الإشارة ونقط بدايتها بيتحسبوا من الدالتين. وبند 2 هو سبب إن المخرج أقصر من الدخل بعينة أو عينتين، لأن القانون نفسه بيقارن العينة باللي قبلها أو باللي قبلها واللي بعدها.',
                 },
                 { k: 'stage', t: 'Time Domain — الفكرة' },
                 {
@@ -601,7 +681,7 @@ export const dspLab: Lab = {
                     t: 'x = [1, 3, 2, 5, 4, 6]  on indices 0..5\n\nmoving_average(x, 3)\n# (0,2.0) (1,3.3333) (2,3.6667) (3,5.0)\nfirst_derivative(x)\n# (1,2) (2,-1) (3,3) (4,-1) (5,2)\nsecond_derivative(x)\n# (1,-3) (2,4) (3,-4) (4,3)\nshift_signal(x, 2)\n# (2,1) (3,3) (4,2) (5,5) (6,4) (7,6)\nshift_signal(x, -1)\n# (-1,1) (0,3) (1,2) (2,5) (3,4) (4,6)\nfold_signal(x)\n# (-5,6) (-4,4) (-3,5) (-2,2) (-1,3) (0,1)\nremove_dc_time(x)\n# (0,-2.5) (1,-0.5) (2,-1.5)\n# (3,1.5) (4,0.5) (5,2.5)',
                 },
                 { k: 'stage', t: 'شرح الكود — operations.py (الزمن)' },
-{ k: 'stage', t: 'moving_average' },
+{ k: 'stage', t: 'بند 1 · moving_average' },
         {
             k: 'p',
             t: 'بتاخد متوسط كل `w` عينة متتالية، فبتنعّم الإشارة وتشيل التغيّر السريع.',
@@ -626,7 +706,7 @@ export const dspLab: Lab = {
             t: 'لو افترضت إن اللي قبل أول عينة أصفار، أول قيم هتطلع أصغر من الصح، والـ indices هتفضل `0 .. N-1` وتبقى غلط. التست بيقارن القيم والأرقام مع ملف `OutMovAvgTest1.txt`.',
             tone: 'warning',
         },
-        { k: 'stage', t: 'first_derivative' },
+        { k: 'stage', t: 'بند 2 · first_derivative' },
         {
             k: 'p',
             t: 'بتحسب الفرق بين كل عينة والعينة اللي قبلها، فبتبرز التغيّر المفاجئ.',
@@ -644,7 +724,7 @@ export const dspLab: Lab = {
                 'الناتج `Signal` جديد من غير `signal_type` و `is_periodic`، فبيرجعوا للقيمة الافتراضية (0 و 0)، لأن المشتقة مش إشارة دورية أصلًا.',
             ],
         },
-        { k: 'stage', t: 'second_derivative' },
+        { k: 'stage', t: 'بند 2 · second_derivative' },
         {
             k: 'p',
             t: 'بتحسب الفرق بين العينة اللي بعدها والعينة اللي قبلها ناقص ضعف العينة نفسها، يعني مشتقة المشتقة.',
@@ -662,7 +742,7 @@ export const dspLab: Lab = {
                 'مثال على `[1, 3, 2, 5, 4, 6]`: الناتج `(1,-3) (2,4) (3,-4) (4,3)`، يعني 4 عينات من 6.',
             ],
         },
-        { k: 'stage', t: 'shift_signal' },
+        { k: 'stage', t: 'بند 3 · shift_signal' },
         {
             k: 'p',
             t: 'بتأخر الإشارة أو تقدّمها: بتحرّك أرقام العينات وتسيب القيم زي ما هي.',
@@ -680,7 +760,7 @@ export const dspLab: Lab = {
                 'الاسم بيفرّق بين delay و advance، و`str(-k)` بتخلي الرقم موجب في الاسم حتى لو `k` سالب.',
             ],
         },
-        { k: 'stage', t: 'fold_signal' },
+        { k: 'stage', t: 'بند 4 · fold_signal' },
         {
             k: 'p',
             t: 'بتقلب الإشارة حوالين الصفر: `x(n)` تبقى `x(-n)`.',
@@ -698,7 +778,7 @@ export const dspLab: Lab = {
                 'مثال على إشارة من 0 لـ 5: الناتج من -5 لـ 0، وأول عينة فيه هي آخر عينة من الأصل. لو رجّعت الأرقام `0 .. N-1` الرسم هيطلع مقلوب في المكان الغلط.',
             ],
         },
-        { k: 'stage', t: 'remove_dc_time' },
+        { k: 'stage', t: 'بند 6 · remove_dc_time' },
         {
             k: 'p',
             t: 'بتشيل المتوسط من كل عينة، فالإشارة بتبقى حوالين الصفر.',
