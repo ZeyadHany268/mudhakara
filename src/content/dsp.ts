@@ -2,9 +2,9 @@ import type { Lab } from './types';
 import type { LBlock } from './lesson-types';
 
 /**
- * DSP practical, tasks 3 to 7. Every signature, line and number here is taken from
- * signal_framework (app.py, signal_file.py, operations.py, frequency_domain.py,
- * quantization.py, run_tests.py), and every printed line was produced by running it.
+ * DSP practical, tasks 3 to 7, built to the shape of Zeyad's reference document
+ * (Explanation_Task7.pdf / Explanation.md) from Task7_Final.zip, which is the source of
+ * truth for every line, number and test line on this page.
  */
 export const dspLab: Lab = {
     slug: 'dsp-practical',
@@ -12,248 +12,693 @@ export const dspLab: Lab = {
     titleAr: 'العملي: التاسكات من 3 لـ 7 على الـ framework',
     titleEn: 'DSP Practical · Tasks 3 to 7',
     source:
-        'الـ framework اللي التاسكات بتشتغل عليه (signal_framework: app.py و signal_file.py و operations.py و frequency_domain.py و quantization.py وملفات التست)، وكل رقم على الصفحة مخرج من تشغيل الكود نفسه',
-    goal: 'كل تاسك: المطلوب بالحرف، والكود سطر بسطر، ومثال محلول بالحساب، والتست اللي بيثبت إنه صح، والغلطة اللي بتضيع الدرجة',
+        'المشروع النهائي Task7_Final.zip (signal_framework: app.py و operations.py و frequency_domain.py و quantization.py و fir_filter.py وملفات الاختبار و input/ و output/) وملف الشرح Explanation.md اللي جوه نفس الأرشيف',
+    goal: 'لكل تاسك: الفكرة، والقانون، ومثال بالإيد بالحساب، والكود، وخصائص ممكن المعيد يسألك عليها، وخطوات التشغيل من البرنامج، واللي اتعدل في المشروع',
     language: 'Python',
     introBlocks: [
         {
             k: 'p',
-            t: 'الصفحة دي مبنية على الكود اللي هتسلّمه، مش على وصف ليه. كل دالة مذكورة هنا موجودة في `signal_framework` بالاسم ده، وكل رقم مكتوب هو مخرج تشغيلها، وكل سطر تست مكتوب هو اللي بيتطبع فعلًا لما تشغّل `run_tests.py`.',
-        },
-        { k: 'stage', t: 'الملفات وإيه اللي في كل واحد' },
-        {
-            k: 'code',
-            t: 'signal_framework/\n  app.py              # the GUI and the menu calls\n  signal_file.py      # Signal, read, write\n  operations.py       # time domain, convolution, correlation\n  frequency_domain.py # DFT, IDFT, modify, remove DC\n  quantization.py     # quantize_signal\n  run_tests.py        # runs every test case\n  Task1Test.py  QuanTest1.py  QuanTest2.py\n  Shift_Fold_Signal.py  DerivativeSignal.py  ConvTest.py\n  input/   output/',
-        },
-        {
-            k: 'p',
-            t: 'القاعدة اللي بتمشي على كل حاجة: الإشارة هي `Signal`، ومعاها الـ `indices` والـ `samples` مع بعض. مفيش دالة بترجع الأرقام لوحدها، وكل تست بيقارن الاتنين، فالـ indices جزء من الإجابة مش تفصيلة.',
-        },
-        {
-            k: 'code',
-            t: 'class Signal:\n    name          # "Signal1"\n    indices       # [0, 1, 2, ...]\n    samples       # [1.0, 2.0, ...]\n    signal_type   # 0 time, 1 frequency\n    is_periodic   # 0 or 1\n    length()      # len(samples)',
-        },
-        {
-            k: 'p',
-            t: 'وملفات الإشارات نصية: تلات سطور هيدر، وبعدهم سطر لكل عينة فيه الـ index والقيمة. الدالة `read_signal_file` هي اللي بتقرا الشكل ده، و`write_signal_file` هي اللي بتكتبه، وأي ملف تكتبه بإيدك لازم يتبع نفس الشكل وإلا القراءة هترفضه.',
-        },
-        {
-            k: 'code',
-            t: '0            # signal_type: 0 time, 1 frequency\n0            # is_periodic\n4            # N samples that follow\n0 1\n1 2\n2 3\n3 4',
-        },
-        {
-            k: 'p',
-            t: 'والتست بيقارن عينة بعينة، وأي فرق أكبر من `0.01` بيفشل السؤال. يعني أرقام صح و indices غلط = درجة ضايعة، والعكس صحيح.',
-        },
-        { k: 'stage', t: 'إزاي تشغّل وتتأكد' },
-        {
-            k: 'code',
-            t: 'cd signal_framework\npython run_tests.py',
-        },
-        {
-            k: 'p',
-            t: 'كل سطر بيطلع `... Test case passed successfully` معناه إن العملية اللي فوقه سليمة. فيه سطرين بيطبعوا مسار ملف الـ output قبل النتيجة (`Current Output Test file is:`) وسطرين فاضيين بعديه، وده طباعة التست نفسه مش خطأ.',
-        },
-        { k: 'stage', t: 'الترتيب اللي تمشي بيه' },
-        {
-            k: 'table',
-            ltr: true,
-            head: ['task', 'framework menu', 'what it covers'],
-            rows: [
-                ['3', 'Frequency Domain', 'DFT, IDFT, dominant, modify, remove DC'],
-                ['4', 'Time Domain', 'smoothing, sharpening, shift, fold, remove DC'],
-                ['5', 'Convolution', 'y = x * h'],
-                ['6', 'Correlation', 'cross, auto, time delay'],
-                ['7', 'not in the framework', 'FIR filter design by the window method'],
-            ],
-            caption: 'التاسكات الخمسة والـ menu اللي كل واحد بيقابله في الكود',
-        },
-        {
-            k: 'p',
-            t: 'ابدأ بـ 3 لأنه أساس 7 (الفلتر بيتصمم في التردد)، وبعده 4 لأنه أقصر جزء وأكتره حسابات مباشرة، وبعده 5 و 6، وسيب 7 الآخر لأنه أطول واحد ومحتاج القواعد اللي فاتت.',
+            t: 'الصفحة دي شرح للمشروع كله، مش ملخص لتاسك. فيها التشغيل، وملفات المشروع، وجدول واحد بكل الاختبارات، وبعدهم كل تاسك بالشكل اللي بيمشي في مرجعك: الفكرة، القانون، مثال بالإيد، الكود، خصائص مهمة، إزاي تستخدمها من البرنامج، واللي اتعدل في المشروع.',
         },
         {
             k: 'note',
-            title: 'قبل أي حاجة',
-            t: 'شغّل `python run_tests.py` الأول واتأكد إن كل سطر `passed`، وبعدها ابدأ تقرا. لو سطر طلع `failed`، المشكلة في الأرقام أو الـ indices، ومفيش فايدة من المراجعة قبل ما يتصلح.',
+            title: 'مصدر كل حاجة على الصفحة',
+            t: 'كل سطر كود هنا مقتبس من ملفات `Task7_Final.zip` اللي عندك، وكل رقم مخرج من تشغيلها، وكل سطر اختبار مكتوب هو اللي بيتطبع فعلًا لما تشغّل `run_tests.py`. الملف ده هو اللي بيتصحح، فأي حاجة على الصفحة ترجع له لو حصل خلاف.',
+        },
+        { k: 'stage', t: 'التشغيل' },
+        {
+            k: 'code',
+            t: 'pip install matplotlib numpy\npython app.py        # opens the program\npython run_tests.py  # runs the tests',
+        },
+        {
+            k: 'p',
+            t: 'الأوامر دي وانت جوه فولدر `signal_framework`. ولو `python` مش شغال، جرّب `python3` أو `py`.',
+        },
+        { k: 'stage', t: 'ملفات المشروع' },
+        {
+            k: 'ul',
+            items: [
+            'Addition · Signal1 + Signal2 ← `Signal1+signal2.txt`',
+            'Addition · Signal1 + signal3 ← `signal1+signal3.txt`',
+            'Multiply · Signal1 × 5 ← `MultiplySignalByConstant-Signal1 - by 5.txt`',
+            'Multiply · Signal2 × 10 ← `MultiplySignalByConstant-signal2 - by 10.txt`',
+            'Subtraction · Signal2 − Signal1 ← `signal1-signal2.txt`',
+            'Subtraction · signal3 − Signal1 ← `signal1-signal3.txt`',
+            'Squaring · Signal1 ← `Output squaring signal 1.txt`',
+            'Accumulation · Signal1 ← `output accumulation for signal1.txt`',
+            'Normalization · Signal1 من -1 لـ 1 ← `normalize of signal 1 (from -1 to 1)-- output.txt`',
+            'Normalization · Signal2 من 0 لـ 1 ← `normlize signal 2 (from 0 to 1 )-- output.txt`',
+            'Quantization 1 · Quan1_input.txt بـ 3 bits ← `Quan1_Out.txt (encoded + quantized)`',
+            'Quantization 2 · Quan2_input.txt بـ 4 levels ← `Quan2_Out.txt (interval + encoded + quantized + error)`',
+            'Moving average · Signal1 بنافذة 3 ← `OutMovAvgTest1.txt`',
+            'Moving average · Signal2 بنافذة 5 ← `OutMovAvgTest2.txt`',
+            'Derivative · إشارة 1 .. 100 ← `القيم مكتوبة في DerivativeSignal.py`',
+            'Fold · input_fold.txt ← `Output_fold.txt`',
+            'Fold + Delay 500 · input_fold.txt ← `Output_ShifFoldedby500.txt`',
+            'Fold + Advance 500 · input_fold.txt ← `Output_ShiftFoldedby-500.txt`',
+            'Convolution · Input_conv_Sig1.txt * Input_conv_Sig2.txt ← `القيم في ConvTest.py`',
+            'Correlation 1 · Corr_Test1_input_signal1/2.txt ← `Corr_Test1_Output.txt`',
+            'Correlation 2 · Corr_Test2_input_signal1/2.txt (4 و 3) ← `Corr_Test2_Output.txt (6 عينات)`',
+            'FIR Low pass · LPF_Filter_Specifications.txt ← `LPFCoefficients.txt (53 معامل)`',
+            'FIR Low pass على ECG · ecg400.txt ← `ecg_low_pass_filtered.txt (452 عينة)`',
+            'FIR High pass · HPF_Filter_Specifications.txt ← `HPFCoefficients.txt (89 معامل)`',
+            'FIR High pass على ECG · ecg400.txt ← `ecg_high_pass_filtered.txt (488 عينة)`',
+            'FIR Band pass · BPF_Filter_Specifications.txt ← `BPFCoefficients.txt (111 معامل)`',
+            'FIR Band pass على ECG · ecg400.txt ← `ecg_band_pass_filtered.txt (510 عينة)`',
+            'FIR Band stop · BSF_Filter_Specifications.txt ← `BSFCoefficients.txt (111 معامل)`',
+            'FIR Band stop على ECG · ecg400.txt ← `ecg_band_stop_filtered.txt (510 عينة)`',
+            'DFT / IDFT / Dominant / Modify / Remove DC · إشارة [1, 2, 3, 4] ← `قيم محسوبة بالإيد في run_tests.py`',
+            'Cross-correlation · [2,1,0,0,3] و [3,2,1,1,5] ← `قيم محسوبة بالإيد: 0.9719 و 0.5916 و 0.3803 و 0.4226 و 0.6761`',
+            'Auto-correlation · [2,1,0,0,3] ← `أول قيمة 1 وهي الأكبر`',
+            'Different lengths · إشارة 3 عينات وإشارة 5 عينات ← `طول الناتج 7 = 3 + 5 − 1`',
+            'Time delay · إشارة ومتأخرة 3 عينات، Ts = 0.1 ← `lag = 3 و 0.3 ثانية، والعكس -3 و -0.3`',
+            ],
+        },
+        {
+            k: 'note',
+            title: 'فخ الطرح: الملف اسمه signal1-signal2 والقيمة +1000',
+            t: 'Signal1 قيمها 0 و 1 و 2 و 3، و Signal2 قيمها 1000 و 1001 و 1002. فملف `signal1-signal2.txt` قيمته +1000، يعني هو `Signal2 − Signal1` مش `Signal1 − Signal2` (اللي هيدي -1000). جرّبتها بالكود: `subtract_signals(Signal2, Signal1)` بيطلع 1000 و 1000 و 1000 مطابق للملف، والعكس بيطلع -1000. فلما تعمل الطرح في البرنامج اختار `A = Signal2` و `B = Signal1`. ولو سألك المعيد، قوله إن الملف المتوقع بيطلع بالترتيب ده.',
             tone: 'warning',
+        },
+        {
+            k: 'note',
+            title: 'ملفات المعيد اتصلحت، ومنطق المقارنة زي ما هو',
+            t: 'Task1Test.py الأصلي كان فيه أخطاء (`else if` و `User_Const.str` ومسارات فاضية) فاتصلّح، ومنطق المقارنة زي ما هو. QuanTest1.py و QuanTest2.py و ConvTest.py مستخدمين زي ما هم من غير تعديل، و CompareSignal.py آخر نسخة من المعيد.',
+        },
+        { k: 'stage', t: 'output و results' },
+        {
+            k: 'p',
+            t: '`output/` دي النتايج الصح اللي المعيد حاططها. وظيفتها إنك تقارن بيها نتيجتك، ومتحطهاش كمدخلات في البرنامج ومتعدلش فيها. و`results/` دي بتاعتك: البرنامج بيحفظ فيها الإشارات اللي بتحفظها بـ `File > Save Selected Signal`، فتقدر تفتحها وتقارنها باللي في `output/` بإيدك.',
+        },
+        {
+            k: 'p',
+            t: 'اللي المفروض تعمله قدام المعيد: شغّل `run_tests.py` واتأكد إن كله `passed`، بعدين نفّذ العملية من الواجهة وورّيه النتيجة، بعدين حمّل `Quan1_input.txt` واعمل Quantize بـ 3 bits وقارن الجدول بـ `Quan1_Out.txt`، ونفس الحاجة بـ `Quan2_input.txt` و 4 levels مع `Quan2_Out.txt`.',
+        },
+        {
+            k: 'note',
+            title: 'الترقيم: 3 و 4 و 6 و 7',
+            t: 'المشروع والتستات بيترقموا كده: Task 3 للفريكونسي والزمن، Task 4 للـ convolution، Task 6 للـ correlation، Task 7 للفلاتر. التاسك 5 مش في المشروع ولا في ملف الشرح، والصفحة دي بتغطي اللي في المشروع بنفس ترقيمه.',
+                tone: 'warning',
+        },
+{ k: 'stage', t: 'شرح الكود — signal_file.py' },
+        {
+            k: 'p',
+            t: 'الملف ده هو تعريف الإشارة نفسها، وكل باقي المشروع بيتبني عليه. أربع حاجات بس، وكل واحدة ليها سبب في شكلها.',
+        },
+        { k: 'stage', t: 'class Signal' },
+        {
+            k: 'p',
+            t: 'الكلاس ده هو الإشارة: الاسم، وأرقام العينات، والقيم، ونوعها.',
+        },
+        {
+            k: 'code',
+            t: 'class Signal:\n    def __init__(self, name, indices, samples,\n                 signal_type=0,\n                 is_periodic=0):\n        self.name = name\n        self.indices = indices\n        self.samples = samples\n        self.signal_type = signal_type\n        self.is_periodic = is_periodic\n\n    def length(self):\n        return len(self.samples)',
+        },
+        {
+            k: 'ul',
+            items: [
+                '`indices` و `samples` قايمتين منفصلتين مش قايمة أزواج، لأن كل عملية رياضية بتشتغل على القيم لوحدها والـ indices بتتحرك لوحدها. لو كانوا أزواج، كل عملية كانت هتفكهم وترجع تجمعهم.',
+                '`signal_type` بيبدأ بـ 0 (زمن) وبيبقى 1 في ملفات التردد، و`read_freq_file` بتستخدمه كفحص إن الملف اللي بتقراه فعلاً ملف ترددات.',
+                '`is_periodic` بيتنقل من الإشارة الأصلية للناتج في كل الدوال، لأنه خاصية للإشارة نفسها مش للعملية.',
+                '`length()` بترجع طول `samples` مش `indices`، والاتنين دايمًا نفس الطول في المشروع، فأي دالة بتقص القيم لازم تقص الأرقام معاها.',
+            ],
+        },
+        {
+            k: 'note',
+            title: 'لو نسيت تقص الاتنين مع بعض',
+            t: 'أي دالة بترجع `Signal` بـ `samples` أقصر من `indices` هتفشل في `write_signal_file` وفي الرسم، لأن الكود بيلف على `range(sig.length())` وبيسأل عن `sig.indices[i]`. عشان كده كل دالة بتقص، بتقص القيم والأرقام في نفس الوقت.',
+            tone: 'warning',
+        },
+        { k: 'stage', t: 'read_signal_file و read_text_lines' },
+        {
+            k: 'p',
+            t: 'بتقرا ملف نصي شكله: تلات سطور هيدر، وبعدهم سطر لكل عينة فيه الرقم والقيمة.',
+        },
+        {
+            k: 'code',
+            t: 'def read_signal_file(path):\n    data = read_text_lines(path)\n    signal_type = int(data[0])\n    is_periodic = int(data[1])\n    count = int(data[2])\n\n    for line in data[3:3 + count]:\n        parts = line.split()\n        indices.append(int(float(parts[0])))\n        samples.append(float(parts[1]))\n\n    if len(samples) != count:\n        raise ValueError(\n            "Number of rows does not match"\n            " the header")\n\n    name = path.replace("\\\\", "/")\n    name = name.split("/")[-1].replace(".txt", "")\n    return Signal(name, indices, samples,\n                  signal_type, is_periodic)',
+        },
+        {
+            k: 'ul',
+            items: [
+                '`read_text_lines` بتشيل السطور الفاضية قبل العد، لأن ملفات المعيد فيها سطر فاضي في الآخر، ولو اتحسب كانت `count` هتختلف عن عدد السطور الحقيقي.',
+                '`int(float(parts[0]))` بتحوّل `"0.0"` لـ 0، لأن بعض الملفات بتكتب الـ index عشري، و`int("0.0")` بترمي خطأ.',
+                'الفحص `len(samples) != count` مش زيادة: لو الملف مقطوع، الرسالة بتقول لك إن الهيدر مش مطابق بدل ما تكمل بإشارة ناقصة وتفشل في التست بعدين.',
+                'اسم الإشارة بيتاخد من اسم الملف بعد ما يشيل المسار و`.txt`، فالإشارة اللي جاية من `Signal1.txt` اسمها `Signal1`، وده اللي بيظهر في القايمة.',
+                '`read_text_lines` بترفض ملفات Word برسالة واضحة (`PK` في أول بايت، أو فشل في فك الترميز)، لأن الملفات دي هي أشهر سبب لخطأ قراءة في المشروع.',
+            ],
+        },
+        { k: 'stage', t: 'write_signal_file و fmt' },
+        {
+            k: 'p',
+            t: 'بتكتب الإشارة بنفس الشكل اللي بتتقرا بيه، فتقدر تفتح أي ملف كتبه البرنامج تاني.',
+        },
+        {
+            k: 'code',
+            t: 'def write_signal_file(sig, path):\n    f.write(str(sig.signal_type) + "\\n")\n    f.write(str(sig.is_periodic) + "\\n")\n    f.write(str(sig.length()) + "\\n")\n    for i in range(sig.length()):\n        f.write(fmt(sig.indices[i]) + " "\n                + fmt(sig.samples[i]) + "\\n")',
+        },
+        {
+            k: 'ul',
+            items: [
+                '`fmt` بتكتب `5.0` كـ `5`، وده اللي بيخلي الملفات اللي البرنامج بيكتبها شكلها زي ملفات المعيد بالظبط، ومقارنة الملفات بالإيد تبقى ممكنة.',
+                '`round(x, 10)` بتشيل زغللة الفلوت زي `0.30000000000000004`، لأن الكتابة بـ 17 رقم بتخلي الملف مختلف عن ملف المعيد حتى لو القيمة صح.',
+                'الكتابة بتبدأ بـ `signal_type` و `is_periodic` و `length` بنفس ترتيب القراءة، ولو الترتيب اتغير الملف مش هيتقرا.',
+            ],
+        },
+        { k: 'stage', t: 'شرح الكود — operations.py: العمليات الأساسية' },
+        { k: 'stage', t: 'add_signals' },
+        {
+            k: 'p',
+            t: 'بتجمع أي عدد من الإشارات في إشارة واحدة، ولو إشارتين منهم عندهم نفس رقم العينة بتجمع قيمتهم.',
+        },
+        {
+            k: 'code',
+            t: 'def add_signals(signals):\n    if len(signals) < 2:\n        raise ValueError("Select at least two signals")\n\n    totals = {}\n    for sig in signals:\n        for i in range(sig.length()):\n            idx = sig.indices[i]\n            if idx in totals:\n                totals[idx] += sig.samples[i]\n            else:\n                totals[idx] = sig.samples[i]\n\n    indices = sorted(totals.keys())\n    samples = [totals[idx] for idx in indices]\n    name = "+".join([s.name for s in signals])\n    return Signal(name, indices, samples)',
+        },
+        {
+            k: 'ul',
+            items: [
+                '`totals` قاموس مفتاحه رقم العينة، مش قايمة. السبب إن الإشارتين ممكن يبدأوا من أرقام مختلفة (وحتى سالبة)، فالجمع بالترتيب (`samples[i] + samples[i]`) كان هيجمع عينة عند 0 مع عينة عند 1000 ويطلع نتيجة ملهاش معنى.',
+                '`sorted(totals.keys())` بعد الجمع، لأن القاموس مش بيحفظ الترتيب، والإشارة لازم تطلع مرتبة تصاعدي في أرقامها عشان التست والرسم.',
+                'الناتج بيشيل الأرقام الحقيقية مش `0 .. N-1`، فأول عينة فيه بتبقى نفس أول رقم في المدخلات. ده اللي بيخلي `Signal1 + Signal2` يطابق ملف المعيد.',
+                'الفحص `len(signals) < 2` بيمنع جمع إشارة واحدة مع نفسها بالغلط من غير ما تحس.',
+                'الاسم بيتكتب بـ `+` بين الأسماء، وده سبب إن `subtract_signals` لازم تغيّره بعدها.',
+            ],
+        },
+        {
+            k: 'code',
+            t: 'Signal1  (0,0) (1,1) (2,2)\nSignal2  (0,1000) (1,1001) (2,1002)\nadd -> (0,1000) (1,1002) (2,1004)',
+        },
+        { k: 'stage', t: 'multiply_signal و subtract_signals' },
+        {
+            k: 'p',
+            t: 'الضرب في ثابت بيضرب كل عينة في رقم، والطرح هو جمع مع ضرب في -1.',
+        },
+        {
+            k: 'code',
+            t: 'def multiply_signal(sig, c):\n    samples = [x * c for x in sig.samples]\n    return Signal(sig.name + " x " + fmt(c),\n                  list(sig.indices), samples,\n                  sig.signal_type,\n                  sig.is_periodic)',
+        },
+        {
+            k: 'ul',
+            items: [
+                '`list(sig.indices)` بتعمل نسخة، مش بتمرّر نفس القايمة. لو اتمررت نفسها، أي تعديل بعدين على إشارة كان هيعدّل التانية، لأن القوايم في بايثون بتتمرر بالمرجع.',
+                '`signal_type` و `is_periodic` بيتنقلوا زي ما هم، لأن الضرب في ثابت مش بيغير نوع الإشارة ولا دوريتها.',
+                '`subtract_signals` مش فيها طرح مكتوب من الأول: هي `add_signals([a, -1 * b])`. ده بيضمن إن الطرح بياخد نفس منطق الأرقام والترتيب بتاع الجمع.',
+                '`result.name` بيتكتب تاني بعد الجمع، لأن `add_signals` كانت هتسميها `A + B x -1`، والاسم لازم يعبّر عن الطرح.',
+            ],
+        },
+        {
+            k: 'note',
+            title: 'فخ الطرح في التست',
+            t: '`subtract_signals(Signal2, Signal1)` هو اللي بيطابق ملف `signal1-signal2.txt` (قيمته +1000). لو عملتها بالعكس هتطلع -1000 والتست يفشل، والسبب إن اسم الملف مش بيقول الترتيب.',
+            tone: 'warning',
+        },
+        { k: 'stage', t: 'square_signal و accumulate_signal' },
+        {
+            k: 'p',
+            t: 'التربيع بيضرب كل عينة في نفسها، والـ accumulate بيجمع تراكمي: كل عينة بتبقى مجموع اللي قبلها معاها.',
+        },
+        {
+            k: 'code',
+            t: 'def square_signal(sig):\n    samples = [x * x for x in sig.samples]\n    return Signal(sig.name + "^2",\n                  list(sig.indices), samples,\n                  sig.signal_type,\n                  sig.is_periodic)',
+        },
+        {
+            k: 'ul',
+            items: [
+                'التربيع `x * x` مش `x ** 2`، والفرق إن الاتنين بيدّوا نفس النتيجة للأرقام العادية، بس الأول أسرع ومش بيعمل مشاكل مع الأنواع.',
+                '`total` متغير واحد برة اللوب وبيزيد جوّه: ده تعريف المجموع التراكمي، ولو كان اتحسب في لوب جديد كل مرة كان هيبقى `O(N²)`.',
+                'الطول والأرقام مش بيتغيروا في الدالتين، فالـ indices بتتنقل زي ما هي.',
+                '`[1, 2, 3, 4]` بتطلع `[1, 3, 6, 10]`، وده اللي التست بيقارنه بملف `output accumulation for signal1.txt`.',
+            ],
+        },
+        { k: 'stage', t: 'normalize_signal' },
+        {
+            k: 'p',
+            t: 'بتنقل الإشارة من مداها الحالي لمدى تحدده انت: من 0 لـ 1، أو من -1 لـ 1.',
+        },
+        {
+            k: 'code',
+            t: 'def normalize_signal(sig, low, high):\n    mn = min(sig.samples)\n    mx = max(sig.samples)\n    samples = []\n    for x in sig.samples:\n        if mx == mn:\n            samples.append(low)\n        else:\n            step = (x - mn) * (high - low)\n            samples.append(low + step / (mx - mn))\n    name = sig.name + " norm["\n    name += fmt(low) + "," + fmt(high) + "]"\n    return Signal(name, list(sig.indices), samples,\n                  sig.signal_type,\n                  sig.is_periodic)',
+        },
+        {
+            k: 'ul',
+            items: [
+                'المعادلة دي بالظبط التحويل الخطي اللي بيبعت `mn` لـ `low` و `mx` لـ `high`: لو حطيت `x = mn` الطرف التاني بيبقى صفر فتبقى `low`، ولو حطيت `x = mx` الكسر بيبقى واحد فتبقى `high`.',
+                'الفحص `mx == mn` مش شكليات: إشارة ثابتة (كل عيناتها نفس القيمة) بتخلي المقام صفر، والقسمة على صفر في بايثون بترمي `ZeroDivisionError`، فالفحص بيرجّع `low` لكل العينات بدل ما يقع.',
+                '`(high - low) / (mx - mn)` هي نسبة التحجيم، و`(x - mn)` هي الإزاحة. الفصل بينهم هو اللي بيخلي نفس الدالة تنفع للمدى (0,1) و (-1,1) من غير كود تاني.',
+                'الاسم بيشيل المدى (`norm[-1,1]`) عشان تعرف من القايمة أي نسخة معاك.',
+            ],
+        },
+        {
+            k: 'code',
+            t: 'x = [2, 4, 6]   min 2, max 6\nnormalize to (0,1):   (2-2)*1/4 = 0\n                      (4-2)*1/4 = 0.5\n                      (6-2)*1/4 = 1',
         },
     ],
     tasks: [
-
-        {
+{
             n: 3,
-            title: 'Task 3 · Frequency Domain — الـ DFT والـ IDFT',
+            title: 'Task 3 · Frequency Domain و Time Domain',
             blocks: [
-                { k: 'stage', t: 'إيه المطلوب بالظبط' },
-                {
-                    k: 'ol',
-                    items: [
-                        'تحويل فورييه لأي إشارة داخلة، ورسم التردد مع الأمبليتيود مطبّعة بين 0 و 1، ومع الفايز، بعد ما تسأل المستخدم على الـ sampling frequency بالهيرتز.',
-                        'عرض الـ dominant frequencies، يعني الترددات اللي الأمبليتيود المطبّعة بتاعتها أكبر من `0.5`.',
-                        'تعديل أمبليتيود أو فايز أي مكوّن، والمكوّن المرايا معاه.',
-                        'إزالة الـ DC، يعني `F(0) = 0`.',
-                        'إعادة بناء الإشارة بالـ IDFT، والتأكد إنها رجعت زي الأصل.',
-                    ],
-                },
+                { k: 'stage', t: 'Frequency Domain — الفكرة' },
                 {
                     k: 'p',
-                    t: 'الفكرة إن الـ DFT بيقلب الصورة: في الزمن عندك قيمة عند كل لحظة، وفي التردد عندك عند كل تردد كام volts، وبأي زاوية. الرقم اللي بيطلع لكل `k` عدد مركب، وطوله هو الأمبليتيود وزاويته هي الفايز.',
+                    t: 'في الزمن عندك قيمة عند كل لحظة. الـ DFT بيعمل العكس: بيقولك كل تردد موجود في الإشارة بمقدار قد إيه وبأي زاوية. الرقم اللي بيطلع لكل `k` عدد مركب، وطوله هو الأمبليتيود وزاويته هي الفايز.',
                 },
                 {
                     k: 'code',
-                    t: 'X(k) = sum x(n) (cos(2πkn/N) - j sin(2πkn/N))\n     n = 0 .. N-1,   k = 0 .. N-1\n\nf_k = k * fs / N\nΔf  = fs / N            # resolution\nf_max = fs / 2          # at k = N/2',
-                },
-                { k: 'stage', t: 'الكود سطر بسطر' },
-                {
-                    k: 'p',
-                    t: 'الدالة اللي بتحسب التحويل اسمها `dft(samples)`، وهي بترجع `(real, imag)` مش أمبليتيود. الـ `make_tables` بتحسب `cos` و `sin` لكل الزوايا مرة واحدة قبل اللوب، وده اللي بيخلي الحساب أسرع، والـ `% n` جوه اللوب هو اللي بيعمل الزيادة الدورية للزاوية.',
-                },
-                {
-                    k: 'code',
-                    t: 'def dft(samples):\n    n = len(samples)\n    cos_table, sin_table = make_tables(n)\n    for k in range(n):\n        re = 0\n        im = 0\n        for i in range(n):\n            m = (k * i) % n\n            re += samples[i] * cos_table[m]\n            im -= samples[i] * sin_table[m]\n        # re and im are X(k)',
+                    t: 'X(k) = sum x(n) (cos(2πkn/N) - j sin(2πkn/N))\n     n = 0 .. N-1,  k = 0 .. N-1\n\nf_k   = k * fs / N\nΔf    = fs / N        # resolution\nf_max = fs / 2        # at k = N/2',
                 },
                 {
                     k: 'p',
-                    t: 'والدالة اللي بتستخدمها في التاسك هي `compute_dft(sig, fs)`: بتاخد الإشارة وتردد العينات، وبتطلع `FreqData` فيه أربع قوايم. لاحظ إن التردد بيتحسب من `fs` مش من `N`، وده اللي بيخلي الـ `fs` سؤال لازم يتسأل للمستخدم.',
+                    t: 'الـ DFT في المشروع مكتوب بالقانون بحلقتين متداخلتين، من غير أي دالة FFT جاهزة، لأن الدكتور مشدد على كده. التمن إن الحساب `N × N` عملية، فالإشارة الطويلة بتاخد كام ثانية.',
                 },
-                {
-                    k: 'code',
-                    t: 'f = compute_dft(sig, fs)\nf.freqs     # [k * fs / n for k in range(n)]\nf.amps      # sqrt(re^2 + im^2)\nf.phases    # atan2(im, re)   in radians\nf.fs\nf.length()  # n',
-                },
-                {
-                    k: 'p',
-                    t: 'والباقي دوال صغيرة كل واحدة بتعمل حاجة واحدة. `normalized_amps` بتقسم على أكبر أمبليتيود مش على المجموع، وده اللي بيخلي أعلى مكوّن `1` بالظبط. و`dominant_frequencies` بتستدعيها وبتاخد اللي أكبر من `0.5` بس. و`modify_component` بتعدّل المكوّن المرايا `n - k` معاه بنفس الأمبليتيود وفايز معكوس، وده شرط إن الإشارة تفضل حقيقية. و`remove_dc_freq` بتصفّر `amps[0]` و `phases[0]`. و`reconstruct_signal` بتحوّل الأمبليتيود والفايز لعدد مركب وبعدين تعمل `idft` وتقسم على `n`.',
-                },
-                { k: 'stage', t: 'مثال محلول بالحساب' },
+                { k: 'stage', t: 'مثال بالإيد' },
                 {
                     k: 'calc',
-                    title: 'DFT لإشارة {0, 1, 2, 3} بتردد عينات 4 kHz',
-                    given: ['`x = [0, 1, 2, 3]` يعني `N = 4`', '`fs = 4000` Hz'],
-                    wanted: 'الترددات والأمبليتيود والفايز لكل `k`، والـ dominant، والإشارة بعد إزالة الـ DC',
+                    title: 'الـ DFT لإشارة [1, 2, 3, 4] بتردد عينات 4',
+                    given: ['الإشارة `x = [1, 2, 3, 4]` يعني `N = 4`', 'الـ sampling frequency `fs = 4`'],
+                    wanted: 'الترددات، والأمبليتيود، والفايز، والترددات المسيطرة، والإشارة بعد إزالة الـ DC',
                     steps: [
                         {
-                            do: '`Δf = fs / N = 4000 / 4 = 1000` Hz، فالترددات هي 0 و 1000 و 2000 و 3000 Hz.',
-                            why: '`freqs[k] = k * fs / n` في `compute_dft`. خطوة التردد دي هي الـ resolution، وأقل فرق تردد تقدر تفرقه.',
+                            do: '`Δf = fs / N = 4 / 4 = 1`، فالترددات 0 و 1 و 2 و 3.',
+                            why: 'تردد المكوّن `k` هو `k · fs / N`، وده اللي بيتكتب في جدول المكوّنات.',
                         },
                         {
-                            do: '`X(0) = 0 + 1 + 2 + 3 = 6`، والفايز صفر.',
-                            why: 'عند `k = 0` الزاوية صفر، فالكوساين واحد والجايب صفر، فالـ DFT بيرجع مجموع العينات. وده الـ DC، ويساوي متوسط الإشارة مضروب في `N`.',
+                            do: '`X(0) = 1 + 2 + 3 + 4 = 10`، والفايز صفر.',
+                            why: 'عند `k = 0` الكوساين واحد والجايب صفر، فالـ DFT بيرجع مجموع العينات، وده الـ DC.',
                         },
                         {
-                            do: '`X(1)`: الجزء الحقيقي `0·1 + 1·0 + 2·(-1) + 3·0 = -2`، والجزء التخيلي `-(0·0 + 1·1 + 2·0 + 3·(-1)) = 2`.',
-                            why: 'الزوايا `2πkn/N` عند `k = 1` هي 0 و `π/2` و `π` و `3π/2`، والكوساين والجايب عندها معروفين من دايرة الوحدة.',
+                            do: '`X(1)`: الحقيقي `1·1 + 2·0 + 3·(-1) + 4·0 = -2`، والتخيلي `-(1·0 + 2·1 + 3·0 + 4·(-1)) = 2`.',
+                            why: 'الزوايا `2πkn/N` عند `k = 1` هي 0 و `π/2` و `π` و `3π/2`، وقيم الكوساين والجايب عندها من دايرة الوحدة.',
                         },
                         {
-                            do: '`amp = sqrt((-2)² + 2²) = 2.8284`، و `phase = atan2(2, -2) = 2.3562` rad يعني `135` درجة.',
-                            why: 'الطول من فيثاغورس، والزاوية من `atan2` لأنه بيفرّق بين الربع التاني والتالت، و`atan` لوحدها لأ.',
+                            do: '`amp = sqrt(4 + 4) = 2.8284`، و `phase = atan2(2, -2) = 2.3562` rad يعني 135 درجة.',
+                            why: 'الطول من فيثاغورس، والزاوية من `atan2` لأنها بتفرّق بين الأرباع.',
                         },
                         {
-                            do: '`X(2)`: الحقيقي `0 - 1 + 2 - 3 = -2`، والتخيلي صفر تقريبًا، فـ `amp = 2` والفايز بتطلع `-3.1416` rad يعني `-180` درجة.',
-                            why: 'الجايب عند مضاعفات `π` مش صفر بالظبط في حساب الفلوت، فـ `atan2` بترجع `-π` بدل `+π`. القيمتين نفس الزاوية.',
+                            do: '`X(2)`: الحقيقي `1 - 2 + 3 - 4 = -2`، والتخيلي صفر، فـ `amp = 2` والفايز `-3.1416` rad يعني -180 درجة.',
+                            why: 'الجايب عند مضاعفات `π` مش صفر بالظبط في حساب الفلوت، فـ `atan2` بترجع `-π` بدل `+π`. نفس الزاوية.',
                         },
                         {
                             do: '`X(3)` هي مرايا `X(1)`: `amp = 2.8284` و `phase = -2.3562`.',
-                            why: 'الإشارة حقيقية، فأمبليتيود المكوّنات متماثلة حول `N/2` والفايز معكوسة الإشارة. ده سبب إن اللي بيترسم فعليًا من `k = 0` لـ `k = N/2`.',
+                            why: 'الإشارة حقيقية، فأمبليتيود المكوّنات متماثلة حول `N/2` والفايز معكوسة الإشارة.',
                         },
                         {
-                            do: 'الأمبليتيود المطبّعة = الأمبليتيود ÷ 6، فتبقى 1 و 0.4714 و 0.3333 و 0.4714، والـ dominant مكوّن واحد بس هو `k = 0`.',
+                            do: 'الأمبليتيود المطبّعة = الأمبليتيود ÷ 10، فتبقى 1 و 0.2828 و 0.2 و 0.2828، والترددات المسيطرة مكوّن واحد هو `k = 0`.',
                             why: '`normalized_amps` بتقسم على أكبر قيمة، و`dominant_frequencies` بتاخد اللي أكبر من `0.5`.',
                         },
                         {
                             do: 'إزالة الـ DC: `X(0) = 0`، وبعد الـ IDFT الإشارة بتبقى `-1.5, -0.5, 0.5, 1.5`.',
-                            why: 'المتوسط `(0+1+2+3)/4 = 1.5`، وطرح المتوسط من كل عينة بيدي نفس الناتج بالظبط.',
+                            why: 'المتوسط `(1+2+3+4)/4 = 2.5`، وطرح المتوسط من كل عينة بيدي نفس الناتج.',
                         },
                     ],
-                    answer: 'الأمبليتيود `[6, 2.8284, 2, 2.8284]`، والفايز بالراديان `[0, 2.3562, -3.1416, -2.3562]`، والترددات `[0, 1000, 2000, 3000]` Hz، والـ dominant `k = 0` بس، وإزالة الـ DC بترجّع `[-1.5, -0.5, 0.5, 1.5]`.',
+                    answer: 'الترددات `[0, 1, 2, 3]`، والأمبليتيود `[10, 2.8284, 2, 2.8284]`، والفايز `[0, 2.3562, -3.1416, -2.3562]`، والمسيطر `k = 0`، وإزالة الـ DC بترجّع `[-1.5, -0.5, 0.5, 1.5]`.',
                     mistakes: [
                         'تطبّع على المجموع بدل أكبر قيمة، فأعلى مكوّن ما يبقاش 1.',
-                        'تعتبر `X(0)` مكوّن ترددي عادي. `X(0)` هو الـ DC، ومش تردد بيعمل دورة.',
-                        'تنسى إن ملف فريكونسي (`signal_type = 1`) مش محتاج DFT، لأن `read_freq_file` بتقراه ترددات جاهزة.',
+                        'تعدّل مكوّن وتسيب مرايته `N - k`، فالإشارة اللي راجعة مش حقيقية.',
+                        'تعتبر `X(0)` مكوّن ترددي عادي، وهو الـ DC يعني متوسط الإشارة مضروب في `N`.',
                     ],
                 },
                 {
                     k: 'code',
-                    t: 'f = compute_dft(Signal("x", [0,1,2,3], [0,1,2,3]), 4000)\nf.freqs    # [0.0, 1000.0, 2000.0, 3000.0]\nf.amps     # [6.0, 2.8284, 2.0, 2.8284]\nf.phases   # [0.0, 2.3562, -3.1416, -2.3562]\nnormalized_amps(f)\n           # [1.0, 0.4714, 0.3333, 0.4714]\ndominant_frequencies(f)\n           # [(0, 0.0, 1.0)]',
+                    t: 'x = Signal("x", [0,1,2,3], [1,2,3,4])\nf = compute_dft(x, 4)\nf.freqs    # [0.0, 1.0, 2.0, 3.0]\nf.amps     # [10.0, 2.8284, 2.0, 2.8284]\nf.phases   # [0.0, 2.3562, -3.1416, -2.3562]\nnormalized_amps(f)\n# [1.0, 0.2828, 0.2, 0.2828]\ndominant_frequencies(f)\n# [(0, 0.0, 1.0)]\n\nmodify_component(f, 1, new_amp=5, new_phase=0.5)\nf.amps[3], f.phases[3]    # (5, -0.5)\n\nremove_dc_freq(f)\nreconstruct_signal(f).samples\n# [-1.5, -0.5, 0.5, 1.5]',
                 },
-                {
-                    k: 'p',
-                    t: 'وتعديل مكوّن واحد بيتحقق منه التست كده: بعد `modify_component(f, 1, new_amp=5, new_phase=0.5)` لازم تلاقي `amps[3] = 5` و `phases[3] = -0.5`. المرايا مش تفصيلة، هي اللي بتخلي الإشارة اللي راجعة من الـ IDFT حقيقية.',
-                },
-                { k: 'stage', t: 'إيه اللي بيتصحح' },
-                {
-                    k: 'table',
-                    ltr: true,
-                    head: ['run_tests.py prints'],
-                    rows: [
-                        ['DFT of [1,2,3,4] Test case passed successfully'],
-                        ['IDFT gives the original signal Test case passed successfully'],
-                        ['Dominant frequencies Test case passed successfully'],
-                        ['Normalized amplitudes in 0..1 Test case passed successfully'],
-                        ['Modify keeps symmetry Test case passed successfully'],
-                        ['Remove DC (frequency domain) Test case passed successfully'],
-                        ['Remove DC (time domain) Test case passed successfully'],
-                    ],
-                    caption: 'سبع سطور لازم يطلعوا passed',
-                },
-                {
-                    k: 'note',
-                    title: 'الغلطة اللي بتضيع الدرجة',
-                    t: 'تعدّل `k` وتسيب `N - k`. بعدها الـ IDFT مش بترجّع إشارة حقيقية والرسم بيطلع مقلوب، والتست بيفشل عند `Modify keeps symmetry`. عدّل بـ `modify_component` نفسها، مش بإيدك على `f.amps`.',
-                    tone: 'warning',
-                },
-                {
-                    k: 'note',
-                    title: 'الفايز بالراديان في الكود',
-                    t: 'الـ framework بيرجع الفايز بالراديان (`atan2`)، والـ GUI بيطلب الجديدة بالراديان كمان. لو التقرير مكتوب فيه درجات، التحويل `× 180 / π`، وبس.',
-                },
+                { k: 'stage', t: 'شرح الكود — frequency_domain.py' },
+{ k: 'stage', t: 'make_tables' },
+        {
+            k: 'p',
+            t: 'بتحسب الكوساين والجايب لكل الزوايا الممكنة مرة واحدة، عشان الحلقات بعدها تستخدمهم من غير حساب.',
+        },
+        {
+            k: 'code',
+            t: 'def make_tables(n):\n    cos_table = []\n    sin_table = []\n    for m in range(n):\n        angle = 2 * math.pi * m / n\n        cos_table.append(math.cos(angle))\n        sin_table.append(math.sin(angle))\n    return cos_table, sin_table',
+        },
+        {
+            k: 'ul',
+            items: [
+                'الجدول فيه `n` زاوية بس (من 0 لـ `2π`)، مع إن الشغل كله `n × n` زاوية. السبب إن الزوايا في الـ DFT كلها من الشكل `2π·m/n`، فأي `k·i` بيتحول لزاوية واحدة من دول بـ `% n`، فالجدول بيكفي.',
+                'الجدول بيتحسب مرة واحدة لكل إشارة، ولو كان اتحسب جوه الحلقة كان الحساب بقى `N²` استدعاء لـ `cos` و `sin`، وده اللي بيخلي الإشارة الطويلة تاخد دقايق بدل ثواني.',
+                'الدالة بترجع الاتنين في نفس الوقت (`return cos_table, sin_table`)، واللي بينادي بيفكهم في سطر واحد.',
+            ],
+        },
+        { k: 'stage', t: 'dft' },
+        {
+            k: 'p',
+            t: 'بتحسب `X(k)` لكل `k` بالقانون، وبترجع الجزء الحقيقي والتخيلي مش الأمبليتيود.',
+        },
+        {
+            k: 'code',
+            t: 'def dft(samples):\n    n = len(samples)\n    cos_table, sin_table = make_tables(n)\n    real = []\n    imag = []\n    for k in range(n):\n        re = 0\n        im = 0\n        for i in range(n):\n            m = (k * i) % n\n            re += samples[i] * cos_table[m]\n            im -= samples[i] * sin_table[m]\n        real.append(re)\n        imag.append(im)\n    return real, imag',
+        },
+        {
+            k: 'ul',
+            items: [
+                '`m = (k * i) % n` هي قلب الدالة: الزاوية المطلوبة `2π·k·i/n`، ولو `k·i` عدّى `n` بيترجع من الأول بـ `%`. ده صحيح رياضيًا لأن `cos` و `sin` دوريين كل `2π`، وبيخلي الجدول يكفي.',
+                '`im -=` بالإشارة السالبة مش الموجبة، لأن القانون فيه `-j` (من `e^(-j2πkn/N)`). لو خدت الإشارة بالموجب، الفايز هيطلع معكوس والـ IDFT مش هترجّع الإشارة الأصلية.',
+                '`re` و `im` بيتصفّروا في أول كل `k`، لأن كل `k` مكوّن مستقل بيتبني من الصفر.',
+                'الحلقتين المتداخلتين هما سبب `N²` عملية: لكل `k` بنلف على كل العينات. مفيش FFT هنا عن قصد، لأن الدكتور مشدد على التنفيذ بالقانون.',
+                'الدالة بترجع `real` و `imag` منفصلين، مش أرقام مركبة، لأن باقي المشروع بيمسك أمبليتيود وفايز مش عدد مركب، فالفصل بيوفر تحويلات.',
+            ],
+        },
+        {
+            k: 'note',
+            title: 'لو نسيت `% n`',
+            t: 'الزاوية هتطلع أكبر من `2π` وهتخرج عن حدود الجدول، فيطلع `IndexError`. ولو حسبت الزاوية بـ `math.cos` مباشرة بدل الجدول، النتيجة صح بس الوقت بيطول جدًا على الإشارات الطويلة.',
+            tone: 'warning',
+        },
+        { k: 'stage', t: 'compute_dft' },
+        {
+            k: 'p',
+            t: 'بتحوّل مخرج `dft` لإشارة ترددية كاملة: ترددات، وأمبليتيود، وفايز، وتردد العينات.',
+        },
+        {
+            k: 'code',
+            t: 'def compute_dft(sig, fs):\n    n = sig.length()\n    real, imag = dft(sig.samples)\n    freqs = []\n    amps = []\n    phases = []\n    for k in range(n):\n        freqs.append(k * fs / n)\n        amps.append(math.sqrt(\n            real[k] ** 2 + imag[k] ** 2))\n        phases.append(\n            math.atan2(imag[k], real[k]))\n    return FreqData(sig.name, freqs, amps,\n                    phases, fs)',
+        },
+        {
+            k: 'ul',
+            items: [
+                '`freqs.append(k * fs / n)` بتحوّل رقم المكوّن `k` لتردد بالهرتز. من غير `fs` مفيش طريقة تعرف التردد الحقيقي، وده سبب إن البرنامج بيسألك على الـ sampling frequency قبل التحويل.',
+                '`amps` = `sqrt(re² + im²)`، وده طول العدد المركب، يعني مقدار التردد ده في الإشارة.',
+                '`math.atan2(imag, real)` مش `atan(imag/real)`، لأن `atan2` بتعرف الربع من إشارة الاتنين: مكوّن في الربع التاني والتالت بيطلعوا زاوية صح، و`atan` لوحدها بتلخبطهم.',
+                '`FreqData` بتشيل `fs` معاها، لأن `reconstruct_signal` والرسم محتاجينه بعدين من غير ما تسأل تاني.',
+                'مثال: `[1,2,3,4]` بـ `fs = 4` بتطلع `amps = [10, 2.8284, 2, 2.8284]` و `phases = [0, 2.3562, -3.1416, -2.3562]`.',
+            ],
+        },
+        { k: 'stage', t: 'normalized_amps' },
+        {
+            k: 'p',
+            t: 'بتحوّل الأمبليتيود لقيم من 0 لـ 1 عشان الرسم يبقى مقروء.',
+        },
+        {
+            k: 'code',
+            t: 'def normalized_amps(freq):\n    biggest = max(freq.amps)\n    if biggest == 0:\n        return [0 for a in freq.amps]\n    return [a / biggest for a in freq.amps]',
+        },
+        {
+            k: 'ul',
+            items: [
+                'القسمة على `max` مش على المجموع، عشان أعلى مكوّن يبقى 1 بالظبط، والرسم يبقى نسبي لأقوى تردد.',
+                'الفحص `biggest == 0` بيحمي من إشارة كلها أصفار (القسمة على صفر)، وبيرجّع أصفار بدل ما يقع.',
+                'الـ `dominant_frequencies` بتستخدم الدالة دي، فمعيار الـ 0.5 معناها نص أعلى مكوّن.',
+            ],
+        },
+        { k: 'stage', t: 'dominant_frequencies' },
+        {
+            k: 'p',
+            t: 'بترجّع المكوّنات اللي أمبليتيودها المطبّعة أكبر من حد معيّن (0.5 افتراضيًا).',
+        },
+        {
+            k: 'code',
+            t: 'def dominant_frequencies(freq, limit=0.5):\n    norm = normalized_amps(freq)\n    result = []\n    for k in range(freq.length()):\n        if norm[k] > limit:\n            result.append(\n                (k, freq.freqs[k], norm[k]))\n    return result',
+        },
+        {
+            k: 'ul',
+            items: [
+                'المقارنة `> limit` مش `>=`، فمكوّن أمبليتيوده المطبّع 0.5 بالظبط مش بيتحسب، وده اللي التست بيعتمد عليه.',
+                'الرجوع تلاتة مع بعض `(k, freq, amp)` مش رقم واحد، لأن اللي بيترسم أو يتكتب في الرسالة محتاج التلاتة.',
+                'بترجّع قايمة ممكن تبقى فاضية، والبرنامج بيتعامل مع الحالة دي برسالة "No component has amplitude > 0.5" بدل ما يقع.',
+            ],
+        },
+        { k: 'stage', t: 'modify_component' },
+        {
+            k: 'p',
+            t: 'بتغيّر أمبليتيود أو فايز مكوّن واحد، وبتغيّر معاه مكوّنه المرايا عشان الإشارة تفضل حقيقية.',
+        },
+        {
+            k: 'code',
+            t: 'def modify_component(freq, k, new_amp=None,\n                      new_phase=None):\n    n = freq.length()\n    if k < 0 or k >= n:\n        raise ValueError(\n            "Component index must be 0 to "\n            + str(n - 1))\n\n    mirror = n - k\n    has_mirror = (k != 0 and mirror != k)\n\n    if new_amp is not None:\n        freq.amps[k] = new_amp\n        if has_mirror:\n            freq.amps[mirror] = new_amp\n    if new_phase is not None:\n        freq.phases[k] = new_phase\n        if has_mirror:\n            freq.phases[mirror] = -new_phase',
+        },
+        {
+            k: 'ul',
+            items: [
+                '`mirror = n - k` لأن المكوّن المرايا للتردد `k` هو `N - k`: نفس التردد من الناحية التانية في اللف الدوري.',
+                'الأمبليتيود بتتنقل للمرايا **بنفس القيمة**، والفايز **بالسالب**. السبب إن الإشارة الحقيقية شرطها `X(N-k) = X*(k)`، يعني نفس الطول وزاوية معكوسة. لو نسيت السالب، الإشارة اللي راجعة من الـ IDFT بتبقى مركبة وفيها جزء تخيلي، والرسم بيطلع مقلوب.',
+                '`has_mirror = (k != 0 and mirror != k)` بيمنع حالتين: `k = 0` (الـ DC ملوش مرايا، ولو عدّلته بـ `N - 0 = N` هتطلع برة القايمة)، و`k = N/2` لما `N` تبقى زوجية (المرايا هي نفسها، فتعديلها مرتين بيلغي التعديل في الفايز).',
+                'الفحص `k < 0 or k >= n` بيرمي رسالة مفهومة بدل `IndexError` غامض.',
+                'التست بيتأكد: بعد `modify_component(f, 1, new_amp=5, new_phase=0.5)` لازم `amps[3] = 5` و `phases[3] = -0.5`.',
+            ],
+        },
+        { k: 'stage', t: 'remove_dc_freq' },
+        {
+            k: 'p',
+            t: 'بتصفّر المكوّن صفر، يعني تشيل المتوسط من الإشارة.',
+        },
+        {
+            k: 'code',
+            t: 'def remove_dc_freq(freq):\n    freq.amps[0] = 0\n    freq.phases[0] = 0',
+        },
+        {
+            k: 'ul',
+            items: [
+                'بتصفّر الأمبليتيود والفايز مع بعض: الأمبليتيود لوحدها كفاية رياضيًا، بس الفايز بيفضل قدام في الجدول والرسم ويلخبط.',
+                'بعد الـ IDFT، الإشارة بتطلع `x - mean` بالظبط. مثال: `[1,2,3,4]` متوسطها 2.5، فالنتيجة `[-1.5, -0.5, 0.5, 1.5]`، وهي نفس نتيجة `remove_dc_time`.',
+            ],
+        },
+        { k: 'stage', t: 'idft' },
+        {
+            k: 'p',
+            t: 'بترجّع الإشارة الزمنية من الأمبليتيود والفايز.',
+        },
+        {
+            k: 'code',
+            t: 'def idft(amps, phases):\n    n = len(amps)\n    cos_table, sin_table = make_tables(n)\n    real = []\n    imag = []\n    for k in range(n):\n        real.append(amps[k]\n                    * math.cos(phases[k]))\n        imag.append(amps[k]\n                    * math.sin(phases[k]))\n\n    for i in range(n):\n        total = 0\n        for k in range(n):\n            m = (k * i) % n\n            total += (real[k] * cos_table[m]\n                      - imag[k] * sin_table[m])\n        samples.append(total / n)',
+        },
+        {
+            k: 'ul',
+            items: [
+                'أول لوب بترجّع العدد المركب من شكله القطبي: `amp·cos(phase)` هو الجزء الحقيقي و `amp·sin(phase)` هو التخيلي. ده عكس اللي `compute_dft` عملته بـ `sqrt` و `atan2`.',
+                'الطرح `real·cos - imag·sin` هو فك `X(k)·e^(+j2πkn/N)`، وعلامة الموجب في الأس هي الفرق بين الـ IDFT والـ DFT.',
+                'القسمة على `n` في الآخر هي `1/N` في قانون الـ IDFT. من غيرها الإشارة اللي راجعة بتطلع مكبّرة `N` مرة، والتست `IDFT gives the original signal` بيفشل.',
+                'بترجع `samples` لوحدها مش `Signal`، لأن `reconstruct_signal` هي اللي بتبني الإشارة وتدّيها أرقام.',
+            ],
+        },
+        {
+            k: 'note',
+            title: 'الفرق بين الاتنين في سطر',
+            t: 'الـ DFT فيه `-j` ومفيش قسمة. الـ IDFT فيه `+j` وقسمة على `N`. أي غلط في واحدة من الاتنين بيخلي `IDFT` ما ترجّعش الأصل، والتست بيمسكها.',
+            tone: 'warning',
+        },
+        { k: 'stage', t: 'reconstruct_signal' },
+        {
+            k: 'p',
+            t: 'بتبني إشارة زمنية من بيانات التردد الحالية.',
+        },
+        {
+            k: 'code',
+            t: 'def reconstruct_signal(freq):\n    samples = idft(freq.amps, freq.phases)\n    indices = list(range(freq.length()))\n    return Signal(freq.name + " IDFT",\n                  indices, samples)',
+        },
+        {
+            k: 'ul',
+            items: [
+                'بتاخد الأمبليتيود والفايز الحاليين، فأي تعديل عملته بـ `modify_component` أو `remove_dc_freq` بيظهر في الإشارة اللي بترجع. ده اللي بيخليك تشوف أثر التعديل.',
+                'الأرقام `0 .. N-1`، لأن بيانات التردد مش شايلة أرقام العينات الأصلية، والـ IDFT بيرجّع إشارة من أول الصفر.',
+                'الاسم بياخد `IDFT` عشان تفرقها في القايمة عن الأصل.',
+            ],
+        },
+        { k: 'stage', t: 'read_freq_file و write_freq_file' },
+        {
+            k: 'p',
+            t: 'قراءة وكتابة ملفات التردد: نفس فكرة ملفات الزمن بس كل سطر فيه تردد وأمبليتيود وفايز.',
+        },
+        {
+            k: 'code',
+            t: 'def read_freq_file(path):\n    data = read_text_lines(path)\n    if int(data[0]) != 1:\n        raise ValueError(\n            "This is not a frequency domain"\n            " file (first line must be 1)")\n\n    for line in data[3:3 + count]:\n        parts = line.split()\n        freqs.append(float(parts[0]))\n        amps.append(float(parts[1]))\n        phases.append(float(parts[2]))\n\n    fs = 0\n    if count > 1:\n        fs = count * (freqs[1] - freqs[0])\n    return FreqData(name, freqs, amps,\n                    phases, fs)',
+        },
+        {
+            k: 'ul',
+            items: [
+                'الفحص `int(data[0]) != 1` بيرفض أي ملف زمن (أوله 0) بدل ما يقرا ترددات غلط ويطلع رسم ملهوش معنى.',
+                '`fs = count * (freqs[1] - freqs[0])` بيرجّع تردد العينات من المسافة بين أول ترددين. السبب إن المسافة بين مكوّنين متتاليين هي `fs / N` بالظبط، فعكسها بيطلع `fs`. لو الملف فيه مكوّن واحد، مفيش مسافة تحسب منها فبترجع صفر.',
+                'كل سطر لازم 3 قيم (`freq amp phase`)، والفحص `len(parts) < 3` بيرمي رسالة بتقول شكل السطر الصح.',
+                '`write_freq_file` بتكتب `1` في أول سطر (نوع تردد)، و`0` للتانية (مش دورية)، وبعدها العدد، وبعدها `freq amp phase` لكل مكوّن. نفس الترتيب اللي `read_freq_file` بتقراه.',
+            ],
+        },
+                { k: 'stage', t: 'خصائص مهمة (ممكن المعيد يسألك عليها)' },
                 {
                     k: 'ul',
                     items: [
-                        'س: إشارة `N = 8` اتسامبلت بـ 16 kHz. أقل فرق تردد وأقصى تردد حقيقي؟ ج: `Δf = 16000/8 = 2000` Hz، وأقصى تردد `8000` Hz عند `k = 4`. الـ bins من 0 لـ 8 kHz بخطوة 2 kHz.',
-                        'س: ليه الـ DFT مش بيطلع نفس الـ Fourier transform؟ ج: لأن الـ DFT بياخد `N` عينة بس، يعني بيقطع الإشارة، والقطع بيدخل ترددات مش موجودة أصلًا، وكمان الناتج بيعيد نفسه كل `fs`.',
+                        'التماثل: تغيير `amp` عند `k` بيغيّر `N - k` بنفس القيمة، وتغيير `phase` بيغيّره بالسالب. الشرط ده هو اللي بيخلي الإشارة اللي راجعة من الـ IDFT حقيقية.',
+                        '`X(0)` هو الـ DC، وقيمته مجموع العينات = المتوسط × `N`. إزالة الـ DC في التردد = طرح المتوسط في الزمن، والاتنين بيدّوا نفس النتيجة.',
+                        'الأمبليتيود اللي بيترسم مطبّعة بين 0 و 1 (على أكبر قيمة)، لكن اللي بيتعدّل في `Modify` هي الأمبليتيود الحقيقية، والفايز بالراديان.',
+                        'الـ DFT مش FFT: الحساب `N × N` عملية، والترددات اللي بتترسم من `k = 0` لـ `N/2` هي المفيدة، والباقي مرايا.',
+                        'ملف الفريكونسي (`signal_type = 1`) مش محتاج DFT، لأن `read_freq_file` بتقراه ترددات جاهزة.',
+                        'مفيش ملفات اختبار DFT من المعيد، فالاختبارات بتقارن بإشارة صغيرة `[1, 2, 3, 4]` وقيم محسوبة بالإيد جوه `run_tests.py`.',
                     ],
                 },
-            ],
-            fix: 'الـ DFT بيرجع تردد وأمبليتيود وفايز. عدّل بالمكوّن المرايا، وإزالة الـ DC في التردد = طرح المتوسط في الزمن.',
-        },
-        {
-            n: 4,
-            title: 'Task 4 · Time Domain — Smoothing و Sharpening و Shift و Fold',
-            blocks: [
-                { k: 'stage', t: 'إيه المطلوب بالظبط' },
+                { k: 'stage', t: 'إزاي تستخدمها من البرنامج' },
                 {
                     k: 'ol',
                     items: [
-                        'Smoothing: moving average لعدد نقاط يدخله المستخدم.',
-                        'Sharpening: المشتقة الأولى، والمشتقة التانية.',
-                        'Delay أو advance للإشارة بمقدار `k` خطوة.',
-                        'Folding للإشارة، يعني قلبها حول الصفر.',
-                        'Delay أو advance للإشارة المطوية، وده اللي في التست بمساراته التلاتة.',
-                        'إزالة الـ DC في الزمن.',
+                        '**Open...** واختار `Signal1.txt` من فولدر `input`، الإشارة بتتعرض continuous و discrete.',
+                        '**Frequency Domain > Apply Fourier Transform...**، واكتب الـ sampling frequency بالهرتز. بتظهر نافذة فيها رسم frequency vs amplitude (معياري من 0 لـ 1) ورسم frequency vs phase وجدول بكل المكوّنات.',
+                        '**Frequency Domain > Dominant Frequencies**: بيطلع رسالة بالترددات اللي الأمبليتيود المطبّعة بتاعتها أكبر من 0.5، ومعاها رقم المكوّن `k`.',
+                        '**Frequency Domain > Modify Component...**: اكتب رقم المكوّن، واختار Amplitude أو Phase أو Both، واكتب القيمة الجديدة. الفايز بالراديان، والمرايا بتتعدّل معاه.',
+                        '**Frequency Domain > Remove DC Component (F(0))**: بيصفّر المكوّن صفر.',
+                        '**Frequency Domain > Reconstruct Signal (IDFT)**: بيرجّع إشارة زمنية من البيانات الحالية وبيضيفها للقايمة، فتقدر ترسمها وتقارنها بالأصل.',
+                        '**File > Save Selected Signal...** لو عايز تحفظ الناتج في `results/`، و**Frequency Domain > Save Frequency Domain Data...** لو عايز تحفظ الترددات نفسها.',
+                    ],
+                },
+                { k: 'stage', t: 'Time Domain — الفكرة' },
+                {
+                    k: 'p',
+                    t: 'العمليتين هنا متعاكستين ومقصودين كده: الـ smoothing بيحافظ على الترددات المنخفضة فبيشيل التغيّر الحاد، والـ sharpening بيحافظ على الترددات العالية فبيبيّن الحواف. ونفس العمليتين في التردد هما low pass و high pass.',
+                },
+                {
+                    k: 'code',
+                    t: 'moving average  y(n) = mean of w samples\nfirst deriv.    y(n) = x(n) - x(n-1)\nsecond deriv.   y(n) = x(n+1) - 2x(n) + x(n-1)\nshift           y(n) = x(n - k), k>0 delay\nfold            y(n) = x(-n)\nremove DC       y(n) = x(n) - mean(x)',
+                },
+                { k: 'stage', t: 'مثال بالإيد' },
+                {
+                    k: 'calc',
+                    title: 'المتوسط المتحرك بـ w = 3 على إشارة من 6 عينات',
+                    given: ['الإشارة `x = [1, 3, 2, 5, 4, 6]` والـ indices من 0 لـ 5', 'حجم النافذة `w = 3`'],
+                    wanted: 'الناتج وطوله والـ indices بتاعته',
+                    steps: [
+                        {
+                            do: 'عدد النوافذ `N - w + 1 = 6 - 3 + 1 = 4`، فالناتج 4 عينات.',
+                            why: 'آخر نافذة بتبدأ عند `N - w` يعني 3، لأن كل نافذة بتاخد 3 عينات.',
+                        },
+                        {
+                            do: 'النافذة الأولى `(1 + 3 + 2) / 3 = 2`.',
+                            why: 'القسمة على `w` مش على `w - 1`، لأن `w - 1` بتاعة الانحراف المعياري مش المتوسط.',
+                        },
+                        {
+                            do: 'التانية `(3 + 2 + 5) / 3 = 3.3333`، والتالتة `(2 + 5 + 4) / 3 = 3.6667`، والرابعة `(5 + 4 + 6) / 3 = 5`.',
+                            why: 'النافذة بتتزحزح عينة واحدة كل مرة، مش `w` عينات.',
+                        },
+                        {
+                            do: 'الـ indices هي `0, 1, 2, 3`.',
+                            why: 'الكود بياخد `sig.indices[:len(samples)]`، يعني الناتج متحاذي مع بداية أول نافذة.',
+                        },
+                    ],
+                    answer: '`[(0, 2.0), (1, 3.3333), (2, 3.6667), (3, 5.0)]`',
+                    mistakes: [
+                        'تقسّم على `w - 1`.',
+                        'تبدأ من `n = 0` وتفترض إن اللي قبل الصفر أصفار، فالقيم الأولى تطلع غلط.',
+                        'تحسب 4 عينات صح وترجّعهم بـ indices `2 .. 5`.',
                     ],
                 },
                 {
-                    k: 'p',
-                    t: 'الاتنين اللي في الأول متعاكسين ومقصودين كده: الـ smoothing بيحافظ على الترددات المنخفضة فبيشيل التغيّر الحاد، والـ sharpening بيحافظ على الترددات العالية فبيبيّن الحواف. ونفس العمليتين في التردد هما low pass و high pass.',
-                },
-                {
                     k: 'code',
-                    t: 'moving average   y(n) = (x(n) + ... + x(n+w-1)) / w\nfirst derivative y(n) = x(n) - x(n-1)\nsecond derivative y(n) = x(n+1) - 2x(n) + x(n-1)\nshift            y(n) = x(n - k)     k > 0 delay\nfold             y(n) = x(-n)\nremove DC        y(n) = x(n) - mean(x)',
+                    t: 'x = [1, 3, 2, 5, 4, 6]  on indices 0..5\n\nmoving_average(x, 3)\n# (0,2.0) (1,3.3333) (2,3.6667) (3,5.0)\nfirst_derivative(x)\n# (1,2) (2,-1) (3,3) (4,-1) (5,2)\nsecond_derivative(x)\n# (1,-3) (2,4) (3,-4) (4,3)\nshift_signal(x, 2)\n# (2,1) (3,3) (4,2) (5,5) (6,4) (7,6)\nshift_signal(x, -1)\n# (-1,1) (0,3) (1,2) (2,5) (3,4) (4,6)\nfold_signal(x)\n# (-5,6) (-4,4) (-3,5) (-2,2) (-1,3) (0,1)\nremove_dc_time(x)\n# (0,-2.5) (1,-0.5) (2,-1.5)\n# (3,1.5) (4,0.5) (5,2.5)',
                 },
-                { k: 'stage', t: 'الكود سطر بسطر، والـ indices بتتغير إزاي' },
-                {
-                    k: 'p',
-                    t: 'المتوسط بيلف على `sig.length() - w + 1` نافذة، وكل نافذة بيجمع `w` عينة ويقسم عليهم. والـ indices اللي بترجع هي `sig.indices[:len(samples)]`، يعني الناتج بياخد **أول** index من النافذة الأولى، مش آخرها. والقسمة على `w` لأن ده المتوسط الحسابي، ومفيش حشو بأصفار في الأول، فالإشارة بتقصر.',
-                },
-                {
-                    k: 'code',
-                    t: 'def moving_average(sig, w):\n    for i in range(sig.length() - w + 1):\n        total = 0\n        for j in range(w):\n            total += sig.samples[i + j]\n        samples.append(total / w)\n    indices = sig.indices[:len(samples)]\n    return Signal(name, indices, samples, ...)',
-                },
-                {
-                    k: 'p',
-                    t: 'المشتقة الأولى بتبدأ من `i = 1`، فطولها `N - 1` وأول index فيها هو `indices[1]`. والمشتقة التانية بتبدأ من 1 وتقف عند `N - 2`، فطولها `N - 2`. الـ shift بيزود `k` على كل index والـ samples زي ما هي. والـ fold بيمشي على الإشارة من الآخر للأول، وبيحط `-index` مع كل عينة، فالـ indices بتطلع سالبة ومرتبة تصاعدي. وإزالة الـ DC بتحافظ على نفس الـ indices لأنها عملية على القيم بس.',
-                },
+                { k: 'stage', t: 'شرح الكود — operations.py (الزمن)' },
+{ k: 'stage', t: 'moving_average' },
+        {
+            k: 'p',
+            t: 'بتاخد متوسط كل `w` عينة متتالية، فبتنعّم الإشارة وتشيل التغيّر السريع.',
+        },
+        {
+            k: 'code',
+            t: 'def moving_average(sig, w):\n    if w < 1 or w > sig.length():\n        raise ValueError(\n            "Window size must be 1 to length")\n\n    samples = []\n    for i in range(sig.length() - w + 1):\n        total = 0\n        for j in range(w):\n            total += sig.samples[i + j]\n        samples.append(total / w)\n\n    indices = sig.indices[:len(samples)]\n    return Signal(sig.name + " avg" + str(w),\n                  indices, samples,\n                  sig.signal_type,\n                  sig.is_periodic)',
+        },
+        {
+            k: 'ul',
+            items: [
+                'الحد `sig.length() - w + 1` هو سبب إن الناتج أقصر بـ `w - 1`: آخر نافذة كاملة بتبدأ عند `N - w`، فعدد النوافذ `N - w + 1`. لو لفيت لـ `N` كانت آخر `w - 1` نافذة هتخرج برة الإشارة.',
+                '`sig.indices[:len(samples)]` هي اللي بتخلي الناتج بنفس رقم البداية بدل ما يبدأ من صفر. الناتج متحاذي مع **بداية** كل نافذة، مش مع آخرها.',
+                'القسمة على `w` هي المتوسط الحسابي. `w - 1` بتاعة الانحراف المعياري، ولو استخدمتها النتيجة أصغر من الصح وبتفشل التست.',
+                'مفيش حشو بأصفار في الأول: النافذة الأولى لازم تكون كاملة، فالإشارة بتقصر من الأول بدل ما تتلوث بأصفار مش موجودة أصلًا.',
+                '`j` من 0 لـ `w-1` بيقرا `samples[i + j]`، فالـ `i` بيمثل بداية النافذة، وده اللي بيخلي `indices[:len]` متحاذي معاه.',
+            ],
+        },
+        {
+            k: 'note',
+            title: 'لو بدأت من n = 0 وحسبت بأصفار',
+            t: 'لو افترضت إن اللي قبل أول عينة أصفار، أول قيم هتطلع أصغر من الصح، والـ indices هتفضل `0 .. N-1` وتبقى غلط. التست بيقارن القيم والأرقام مع ملف `OutMovAvgTest1.txt`.',
+            tone: 'warning',
+        },
+        { k: 'stage', t: 'first_derivative' },
+        {
+            k: 'p',
+            t: 'بتحسب الفرق بين كل عينة والعينة اللي قبلها، فبتبرز التغيّر المفاجئ.',
+        },
+        {
+            k: 'code',
+            t: 'def first_derivative(sig):\n    indices = []\n    samples = []\n    for i in range(1, sig.length()):\n        indices.append(sig.indices[i])\n        samples.append(\n            sig.samples[i] - sig.samples[i - 1])\n    return Signal(sig.name + " d1",\n                  indices, samples)',
+        },
+        {
+            k: 'ul',
+            items: [
+                'اللوب بيبدأ من `i = 1` لأن أول عينة ملهاش عينة قبلها، فمفيش فرق تتحسبه. ده سبب إن الناتج أقصر بعينة واحدة بالظبط.',
+                '`sig.indices[i]` مش `i`: الناتج بياخد رقم العينة الحقيقي، فأول رقم في الناتج هو `indices[1]`، وده اللي التست بيقارنه.',
+                '`samples[i] - samples[i - 1]` هو `x(n) - x(n-1)` من القانون، والطرح بالترتيب ده هو اللي بيدي إشارة الميل.',
+                'الناتج `Signal` جديد من غير `signal_type` و `is_periodic`، فبيرجعوا للقيمة الافتراضية (0 و 0)، لأن المشتقة مش إشارة دورية أصلًا.',
+            ],
+        },
+        { k: 'stage', t: 'second_derivative' },
+        {
+            k: 'p',
+            t: 'بتحسب الفرق بين العينة اللي بعدها والعينة اللي قبلها ناقص ضعف العينة نفسها، يعني مشتقة المشتقة.',
+        },
+        {
+            k: 'code',
+            t: 'def second_derivative(sig):\n    for i in range(1, sig.length() - 1):\n        indices.append(sig.indices[i])\n        samples.append(sig.samples[i + 1]\n                       - 2 * sig.samples[i]\n                       + sig.samples[i - 1])',
+        },
+        {
+            k: 'ul',
+            items: [
+                'اللوب من 1 لـ `length - 1` (مش شاملها)، لأن كل عينة محتاجة جارتها اليمين وجارتها الشمال. أول وآخر عينة ملهمش الاتنين، فالناتج أقصر بعينتين.',
+                '`- 2 * samples[i]` هو معامل العينة نفسها في القانون `x(n+1) - 2x(n) + x(n-1)`. لو استخدمت `- samples[i]` بس، دي مشتقة أولى مش تانية.',
+                'المشتقة التانية بتضخّم التغيّر السريع أكتر من الأولى، وده اللي بيخليها حسّاسة للضوضاء: كل فرق بيضخّم الفرق اللي قبله.',
+                'مثال على `[1, 3, 2, 5, 4, 6]`: الناتج `(1,-3) (2,4) (3,-4) (4,3)`، يعني 4 عينات من 6.',
+            ],
+        },
+        { k: 'stage', t: 'shift_signal' },
+        {
+            k: 'p',
+            t: 'بتأخر الإشارة أو تقدّمها: بتحرّك أرقام العينات وتسيب القيم زي ما هي.',
+        },
+        {
+            k: 'code',
+            t: 'def shift_signal(sig, k):\n    indices = [i + k for i in sig.indices]\n    if k >= 0:\n        name = sig.name + " delay" + str(k)\n    else:\n        name = sig.name + " advance" + str(-k)\n    return Signal(name, indices,\n                  list(sig.samples),\n                  sig.signal_type,\n                  sig.is_periodic)',
+        },
+        {
+            k: 'ul',
+            items: [
+                'التأخير في الزمن معناه إن نفس القيمة بتحصل بعدين، فالقيم بتفضل في مكانها وأرقام العينات هي اللي بتزيد. لو حرّكت القيم بدل الأرقام كنت هتغيّر الإشارة نفسها مش موقعها.',
+                '`k` موجب تأخير و`s` سالب تقديم، وده اللي البرنامج بيطبّقه لما تختار Delay أو Advance: بيسألك على `k` موجب وبعدين بيحوّله لسالب في حالة التقديم.',
+                'الطول مش بيتغير، لأن مفيش عينات بتتشال ولا بتتضاف.',
+                'الاسم بيفرّق بين delay و advance، و`str(-k)` بتخلي الرقم موجب في الاسم حتى لو `k` سالب.',
+            ],
+        },
+        { k: 'stage', t: 'fold_signal' },
+        {
+            k: 'p',
+            t: 'بتقلب الإشارة حوالين الصفر: `x(n)` تبقى `x(-n)`.',
+        },
+        {
+            k: 'code',
+            t: 'def fold_signal(sig):\n    indices = []\n    samples = []\n    for i in range(sig.length() - 1, -1, -1):\n        indices.append(-sig.indices[i])\n        samples.append(sig.samples[i])',
+        },
+        {
+            k: 'ul',
+            items: [
+                'اللوب بيمشي بالعكس (`length - 1` لـ 0) لأن القلب بيقلب الترتيب: آخر عينة هي أول واحدة بعد القلب.',
+                '`-sig.indices[i]` هو القلب نفسه: العينة اللي عند 5 بتبقى عند -5. من غير السالب الإشارة هتفضل في مكانها.',
+                'النتيجة أرقامها بتطلع مرتبة تصاعدي تلقائيًا، لأن اللف بالعكس مع السالب بيرتّبهم.',
+                'مثال على إشارة من 0 لـ 5: الناتج من -5 لـ 0، وأول عينة فيه هي آخر عينة من الأصل. لو رجّعت الأرقام `0 .. N-1` الرسم هيطلع مقلوب في المكان الغلط.',
+            ],
+        },
+        { k: 'stage', t: 'remove_dc_time' },
+        {
+            k: 'p',
+            t: 'بتشيل المتوسط من كل عينة، فالإشارة بتبقى حوالين الصفر.',
+        },
+        {
+            k: 'code',
+            t: 'def remove_dc_time(sig):\n    mean = sum(sig.samples) / sig.length()\n    samples = [x - mean for x in sig.samples]\n    return Signal(sig.name + " noDC",\n                  list(sig.indices), samples,\n                  sig.signal_type,\n                  sig.is_periodic)',
+        },
+        {
+            k: 'ul',
+            items: [
+                'المتوسط بيتحسب مرة واحدة قبل اللوب، مش جوه، لأنه رقم ثابت للإشارة كلها.',
+                '`x - mean` لكل عينة بيخلّي مجموع الناتج صفر تقريبًا، وده معنى إزالة الـ DC. التست بيتأكد إن `sum(samples)` قريب من صفر.',
+                'النتيجة نفس نتيجة `remove_dc_freq` بالظبط، والاتنين بيتستوا في `run_tests.py` على نفس الإشارة.',
+                'الطول والأرقام مش بيتغيروا، لأن العملية على القيم بس.',
+            ],
+        },
+                { k: 'stage', t: 'خصائص مهمة (ممكن المعيد يسألك عليها)' },
                 {
                     k: 'table',
                     ltr: true,
@@ -266,425 +711,623 @@ export const dspLab: Lab = {
                         ['fold_signal(sig)', '-indices[N-1]', 'N'],
                         ['remove_dc_time(sig)', 'indices[0]', 'N'],
                     ],
-                    caption: 'الجدول ده هو اللي التست بيقارن بيه، مش القيم بس',
-                },
-                { k: 'stage', t: 'مثال محلول بالحساب' },
-                {
-                    k: 'calc',
-                    title: 'متوسط متحرك بـ w = 3 على إشارة من 6 عينات',
-                    given: ['الإشارة `x = [1, 3, 2, 5, 4, 6]` والـ indices بتاعتها من 0 لـ 5', 'حجم النافذة `w = 3`'],
-                    wanted: 'الناتج وطولُه والـ indices بتاعته',
-                    steps: [
-                        {
-                            do: 'عدد النوافذ `N - w + 1 = 6 - 3 + 1 = 4`، فالناتج 4 عينات.',
-                            why: 'كل نافذة بتبدأ عند عينة وتاخد 3، فآخر نافذة بتبدأ عند `N - w` = 3.',
-                        },
-                        {
-                            do: 'النافذة الأولى `(1 + 3 + 2) / 3 = 2`.',
-                            why: 'القسمة على `w` مش على `w - 1`؛ `w - 1` بتاعة الانحراف المعياري مش المتوسط.',
-                        },
-                        {
-                            do: 'التانية `(3 + 2 + 5) / 3 = 3.3333`، والتالتة `(2 + 5 + 4) / 3 = 3.6667`، والرابعة `(5 + 4 + 6) / 3 = 5`.',
-                            why: 'النافذة بتتزحزح عينة واحدة كل مرة، مش `w` عينات.',
-                        },
-                        {
-                            do: 'الـ indices هي `0, 1, 2, 3`.',
-                            why: 'الكود بياخد أول `len(samples)` index من الإشارة الأصلية، فالناتج متحاذي مع بداية كل نافذة.',
-                        },
-                    ],
-                    answer: '`[(0, 2.0), (1, 3.3333), (2, 3.6667), (3, 5.0)]`',
-                    mistakes: [
-                        'تقسّم على `w - 1`.',
-                        'تبدأ من `n = 0` وتفترض إن العينات اللي قبل الصفر أصفار، فالقيم الأولى تطلع غلط.',
-                        'تحسب 4 عينات وترجّعهم بـ indices `2 .. 5`. الطول صح، والـ indices لأ.',
-                    ],
-                },
-                {
-                    k: 'code',
-                    t: 'x = [1, 3, 2, 5, 4, 6]  on indices 0..5\n\nmoving_average(x, 3)\n# (0,2.0) (1,3.3333) (2,3.6667) (3,5.0)\nfirst_derivative(x)\n# (1,2) (2,-1) (3,3) (4,-1) (5,2)\nsecond_derivative(x)\n# (1,-3) (2,4) (3,-4) (4,3)\nshift_signal(x, 2)\n# (2,1) (3,3) (4,2) (5,5) (6,4) (7,6)\nshift_signal(x, -1)\n# (-1,1) (0,3) (1,2) (2,5) (3,4) (4,6)\nfold_signal(x)\n# (-5,6) (-4,4) (-3,5) (-2,2) (-1,3) (0,1)\nremove_dc_time(x)\n# (0,-2.5) (1,-0.5) (2,-1.5) (3,1.5) (4,0.5) (5,2.5)',
-                },
-                {
-                    k: 'p',
-                    t: 'لاحظ في الـ fold إن أول index طلع `-5` مش `-6`: الإشارة أصلًا بتخلص عند 5، فالقلب حول الصفر بيدي من `-5` لـ 0. ولو كانت الإشارة بتبدأ من index مش صفر، الناتج بيتحرك معاها بنفس المقدار.',
-                },
-                { k: 'stage', t: 'إيه اللي بيتصحح' },
-                {
-                    k: 'table',
-                    ltr: true,
-                    head: ['run_tests.py prints'],
-                    rows: [
-                        ['Moving average (Signal1, w=3) Test case passed successfully'],
-                        ['Moving average (Signal2, w=5) Test case passed successfully'],
-                        ['Derivative Test case passed successfully'],
-                        ['Shift_Fold_Signal Test case passed successfully  (Output_fold.txt)'],
-                        ['Shift_Fold_Signal Test case passed successfully  (Output_ShifFoldedby500.txt)'],
-                        ['Shift_Fold_Signal Test case passed successfully  (Output_ShiftFoldedby-500.txt)'],
-                    ],
-                    caption: 'التست بيطبع مسار الملف قبل كل سطر من سطور الـ fold',
-                },
-                {
-                    k: 'note',
-                    title: 'الغلطة اللي بتضيع الدرجة',
-                    t: 'ترجّع القيم الصح بـ indices من 0 لكل الدوال. المتوسط والمشتقة والـ fold كل واحدة بتغيّر الـ indices، والـ framework بيحسبها جوه الدالة، فخد الناتج زي ما هو ومتصلّحش بإيدك.',
-                    tone: 'warning',
-                },
-                {
-                    k: 'note',
-                    title: 'سؤال بيتكرر: أول index في المتوسط',
-                    t: 'لإشارة 10 عينات و `w = 4`، الطول `10 - 4 + 1 = 7`، والكود بيرجّع الـ indices `0 .. 6` لأنه بيحاذي الناتج مع **بداية** النافذة. لو حد قال إن أول index هو 3، فهو بيحاذي مع **آخر** النافذة، وده مش اللي التست بيقارن بيه.',
+                    caption: 'الطول والـ indices بيتغيروا مع كل دالة، والتست بيقارن الاتنين مش القيم بس',
                 },
                 {
                     k: 'ul',
                     items: [
-                        'س: إشارة فيها DC وتردد، إيه الفرق بين إزالة الـ DC في الزمن والتردد؟ ج: مفيش فرق في النتيجة. في الزمن بتطرح المتوسط، وفي التردد بتخلي `X(0) = 0` وبعدين IDFT، والاتنين بيدّوا نفس الإشارة لأن `X(0)` هو المتوسط مضروب في `N`.',
-                        'س: ليه المشتقة التانية بتقوّي الضوضاء أكتر من الأولى؟ ج: كل مشتقة عملية high pass بتكبّر التغيّر السريع، والتانية فرق بين مشتقتين فالضخم بيتضاعف، فالضوضاء الحادة تطلع أكبر من الإشارة نفسها.',
+                        'الـ smoothing بيحافظ على الترددات المنخفضة فبيشيل الضوضاء الحادة، والـ sharpening بيحافظ على الترددات العالية فبيبيّن الحواف.',
+                        'إزالة الـ DC في الزمن (طرح المتوسط) وفي التردد (`F(0) = 0`) بيدّوا نفس النتيجة بالظبط.',
+                        'المشتقة التانية بتقوّي الضوضاء أكتر من الأولى، لأن كل مشتقة عملية high pass بتضخّم التغيّر السريع.',
+                        'ملف تعليمات الـ moving average طلب `CompareSignals` بس الدالة ما اتبعتتش، فالمشروع استخدم `SignalSamplesAreEqual` بدالها.',
                     ],
                 },
-            ],
-            fix: 'خمس دوال، كل واحدة بتغيّر الطول أو الـ indices. القسمة على w، والـ indices بتطلع من الدالة نفسها.',
-        },
-{
-            n: 5,
-            title: 'Task 5 · Convolution',
-            blocks: [
-                { k: 'stage', t: 'إيه المطلوب بالظبط' },
+                { k: 'stage', t: 'إزاي تستخدمها من البرنامج' },
                 {
                     k: 'ol',
                     items: [
-                        'تطوي `h(k)` حول الصفر، فتبقى `h(-k)`.',
-                        'تزحزحها بمقدار `n`، فتبقى `h(n - k)`.',
-                        'تضرب كل عينة في `x(k)` في اللي قصادها، وتجمع الضرب ده كله.',
-                        'تكرر لكل `n`، فيطلعلك `y(n)` بطول `N1 + N2 - 1`.',
+                        '**Open...** واختار الإشارة من فولدر `input`.',
+                        '**Time Domain > Smoothing (Moving Average)...** واكتب عدد النقط `w`، الناتج بيتضاف للقايمة وبيتعرض.',
+                        '**Time Domain > Sharpening: First Derivative** و **Sharpening: Second Derivative**، اختار إشارة ودوس على العنصر من القايمة.',
+                        '**Time Domain > Delay / Advance...**: اختار Delay أو Advance واكتب عدد الخطوات `k`. و**Delay / Advance Folded Signal...** بيعمل fold الأول وبعدين shift.',
+                        '**Time Domain > Fold** لقلب الإشارة، و**Remove DC Component** لطرح المتوسط.',
+                        'للتأكد: **Tests > Run Test Cases** واتأكد إن سطور `Moving average` و `Derivative` و `Shift_Fold_Signal` كلها `passed successfully`.',
                     ],
                 },
+                { k: 'stage', t: 'اللي اتعدل في المشروع' },
+                {
+                    k: 'table',
+                    head: ['الملف', 'التعديل'],
+                    rows: [
+                        ['operations.py', 'moving_average و first_derivative و second_derivative و shift_signal و fold_signal و remove_dc_time'],
+                        ['frequency_domain.py', 'dft و idft و compute_dft و normalized_amps و dominant_frequencies و modify_component و remove_dc_freq و reconstruct_signal وقراءة وكتابة الملفات الترددية'],
+                        ['app.py', 'قايمة Frequency Domain (5 عناصر) وقايمة Time Domain (7 عناصر) وكل دوال `on_...` بتاعتهم، و`show_freq` للرسم والجدول'],
+                        ['run_tests.py', 'اختبارات المتوسط والمشتقتين والـ fold والـ shift + اختبارات الـ DFT والـ IDFT والـ dominant والـ modify وإزالة الـ DC'],
+                        ['Shift_Fold_Signal.py · DerivativeSignal.py', 'اختبارات المعيد لـ Task 3 (التاني اتعدل عشان يشتغل)'],
+                    ],
+                },
+            ],
+            fix: 'الـ DFT بيرجع تردد وأمبليتيود وفايز، وتعديل مكوّن بيعدّل مرايته. وفي الزمن كل دالة بتغيّر الطول أو الـ indices، فخد الناتج من الدالة زي ما هو.',
+        },
+
+{
+            n: 4,
+            title: 'Task 4 · الـ Convolution',
+            blocks: [
+                { k: 'stage', t: 'الفكرة' },
                 {
                     k: 'p',
-                    t: 'الـ convolution هو اللي بيحسب خرج أي نظام خطي من دخله ومن استجابته للنبضة، وده اللي بيخليه أساس الفلترة كلها: الفلتر نفسه هو `h`، وخرجه هو `x * h`.',
+                    t: 'الـ convolution طريقة بنطلّع بيها إشارة خروج `y` من إشارتين: إشارة الدخل `x`، وإشارة تانية `h` اسمها الـ impulse response وهي اللي بتوصف السيستم، يعني بتقول السيستم هيرد إزاي على نبضة واحدة. كل عينة من `x` بتعمل نسخة من `h` متحركة لمكانها ومضروبة في قيمة العينة، وبعدين بنجمع كل النسخ على بعض.',
                 },
+                { k: 'stage', t: 'القانون' },
                 {
                     k: 'code',
-                    t: 'y(n) = sum x(k) h(n - k)\n       k\n\nlength(y) = N1 + N2 - 1\nfirst index of y = first index of x + first index of h',
+                    t: 'y(n) = sum x(k) h(n - k)\n       k over all samples of x',
                 },
-                { k: 'stage', t: 'الكود سطر بسطر' },
-                {
-                    k: 'p',
-                    t: 'الدالة بتبدأ بفحص شرط: الـ indices في كل إشارة لازم تزيد بواحد، وإلا بترمي `ValueError` وبتقول لك اسم الإشارة. الشرط ده مش تشدد في الكود، هو شرط الفورمولا نفسها، لأن `h(n - k)` معناها إن كل خطوة في `n` بتحرك `h` خطوة واحدة بالظبط.',
-                },
-                {
-                    k: 'code',
-                    t: 'for sig in (a, b):\n    for i in range(1, sig.length()):\n        if sig.indices[i] - sig.indices[i - 1] != 1:\n            raise ValueError("Indices of " + sig.name +\n                             " must increase by 1")\n\nlength = n1 + n2 - 1\nstart  = a.indices[0] + b.indices[0]\n\nfor i in range(n1):\n    for j in range(n2):\n        samples[i + j] += a.samples[i] * b.samples[j]',
-                },
-                {
-                    k: 'p',
-                    t: 'واللوب المزدوج هو الفكرة كلها: كل عينة في `a` بتتقابل مع كل عينة في `b`، وحاصل الضرب بيتحط في المكان `i + j`، لأن أول index في `a` هو `a.indices[0]` وأول index في `b` هو `b.indices[0]`، فالمجموع هو مكان الناتج. الـ `+=` مهمة: المكان الواحد بيستقبل ضربات كتير من أزواج مختلفة، وده اللي بيعمل الجمع.',
-                },
-                { k: 'stage', t: 'مثال محلول بالحساب' },
+        {
+            k: 'ul',
+            items: [
+                'عدد العينات: `N1 + N2 − 1`، ومثال المعيد `4 + 6 − 1 = 9`.',
+                'أول index: أول index في x + أول index في h، ومثال المعيد `-2 + 0 = -2`.',
+                'آخر index: آخر index في x + آخر index في h، ومثال المعيد `1 + 5 = 6`.',
+            ],
+        },
+                { k: 'stage', t: 'مثال بالإيد' },
                 {
                     k: 'calc',
                     title: 'الـ convolution اللي في ConvTest.py',
-                    given: [
-                        '`a`: indices `-2, -1, 0, 1`، samples `1, 2, 1, 1`',
-                        '`b`: indices `0 .. 5`، samples `1, -1, 0, 0, 1, 1`',
-                    ],
-                    wanted: '`y = a * b` بالـ indices والـ samples',
+                    given: ['`x = [1, 2, 1, 1]` من index -2', '`h = [1, -1, 0, 0, 1, 1]` من index 0'],
+                    wanted: '`y = x * h` بالـ indices والـ samples',
                     steps: [
                         {
-                            do: 'الطول `4 + 6 - 1 = 9`، وأول index `-2 + 0 = -2`، فالناتج من `-2` لـ `6`.',
+                            do: 'الطول `4 + 6 - 1 = 9`، وأول index `-2 + 0 = -2`، فالناتج من -2 لـ 6.',
                             why: 'الطول مجموع الطولين ناقص واحد، والبداية مجموع أول index في الاتنين.',
                         },
                         {
-                            do: '`y(-2) = a(-2) b(0) = 1 × 1 = 1`.',
-                            why: 'عند `n = -2` مفيش غير زوج واحد بيتقابل، فالناتج ضربة واحدة.',
+                            do: '`y[0] = x0·h0 = 1 × 1 = 1`.',
+                            why: 'عند أول إزاحة مفيش غير زوج واحد بيتقابل، فالناتج ضربة واحدة.',
                         },
                         {
-                            do: '`y(-1) = a(-2) b(1) + a(-1) b(0) = 1 × (-1) + 2 × 1 = 1`.',
-                            why: 'كل ما `n` تزيد واحد، زوج جديد يدخل من الشمال وزوج يخرج من اليمين.',
+                            do: '`y[1] = x0·h1 + x1·h0 = 1×(-1) + 2×1 = 1`.',
+                            why: 'كل ما نتقدم خطوة، زوج جديد يدخل من الشمال وزوج يخرج من اليمين.',
                         },
                         {
-                            do: '`y(0) = a(-2) b(2) + a(-1) b(1) + a(0) b(0) = 0 + (-2) + 1 = -1`.',
-                            why: 'الزوج اللي فيه `b(2)` قيمته صفر، فمش بيضيف حاجة، لكنه لسه بيتحسب في الطول.',
+                            do: '`y[2] = x0·h2 + x1·h1 + x2·h0 = 0 + 2×(-1) + 1×1 = -1`.',
+                            why: 'الزوج اللي فيه `h2` قيمته صفر فمش بيضيف حاجة، لكنه لسه بيتحسب في الطول.',
                         },
                         {
-                            do: '`y(3) = a(-2) b(5) + a(-1) b(4) + a(0) b(3) + a(1) b(2) = 1 + 2 + 0 + 0 = 3`.',
-                            why: 'ده الـ n اللي بيقابل فيه أكبر قدر من العينات، فالقيمة بتكبر.',
-                        },
-                        {
-                            do: 'وباقي القيم بنفس الطريقة: `y(1) = 0`، و `y(2) = 0`، و `y(4) = 3`، و `y(5) = 2`، و `y(6) = 1`.',
-                            why: 'بعد ما `a` تخلص، الأزواج بتقل واحد كل خطوة لحد ما الناتج يخلص.',
+                            do: '`y[3] = x0·h3 + x1·h2 + x2·h1 + x3·h0 = 0 + 0 + 1×(-1) + 1×1 = 0`.',
+                            why: 'أكبر عدد أزواج بيتقابل في النص، وبعده بيقل واحد كل خطوة.',
                         },
                     ],
-                    answer: 'indices `-2 .. 6`، samples `1, 1, -1, 0, 0, 3, 3, 2, 1`.',
+                    answer: '`[1, 1, -1, 0, 0, 3, 3, 2, 1]` من index -2 لـ 6، وده نفس اللي في ConvTest.py.',
                     mistakes: [
-                        'ترجّع الناتج بنفس طول المدخلات. الطول `N1 + N2 - 1`.',
+                        'ترجّع الناتج بنفس طول المدخلات.',
                         'تبدأ الـ indices من صفر لما المدخلات أصلًا عندها indices سالبة.',
                         'تخلط بينه وبين الـ correlation: الـ convolution بيقلب الإشارة، والـ correlation لأ.',
                     ],
                 },
+                { k: 'stage', t: 'شرح الكود — convolve_signals' },
+{ k: 'stage', t: 'convolve_signals' },
+        {
+            k: 'p',
+            t: 'بتحسب خرج النظام من دخله ومن استجابته للنبضة، بالقانون `y(n) = Σ x(k)·h(n-k)`.',
+        },
+        {
+            k: 'code',
+            t: 'def convolve_signals(a, b):\n    for sig in (a, b):\n        for i in range(1, sig.length()):\n            gap = (sig.indices[i]\n                   - sig.indices[i - 1])\n            if gap != 1:\n                raise ValueError(\n                    "Indices of " + sig.name\n                    + " must increase by 1")\n\n    n1 = a.length()\n    n2 = b.length()\n    length = n1 + n2 - 1\n    start = a.indices[0] + b.indices[0]\n\n    for i in range(length):\n        indices.append(start + i)\n        samples.append(0)\n\n    for i in range(n1):\n        for j in range(n2):\n            samples[i + j] += (a.samples[i]\n                               * b.samples[j])',
+        },
+        {
+            k: 'ul',
+            items: [
+                'الفحص الأول بيرفض أي إشارة أرقامها مش بتزيد بواحد. السبب إن القانون بيفترض إن العينة اللي بعد `k` هي `k + 1`، فلو فيه فجوة (زي `0, 1, 3`) يبقى `h(n-k)` مش هيلاقي العينة الصح، والنتيجة تطلع غلط من غير ما تحس. الرسالة بتقول اسم الإشارة الغلطانة.',
+                '`length = n1 + n2 - 1`: كل عينة من `a` بتتقابل مع كل عينة من `b`، وأول تقابل عند أول رقم وآخر تقابل عند آخر رقم، فالمدى كله طوله مجموع الطولين ناقص واحد.',
+                '`start = a.indices[0] + b.indices[0]` لأن أول ضربة بتحصل عند أول عينة في الاتنين مع بعض، وده أول رقم في الناتج. مثال المعيد: `-2 + 0 = -2`.',
+                '`samples.append(0)` قبل الحساب: الناتج لازم يبقى موجود بأصفار عشان `+=` تلاقي خانة تزوّد عليها. من غير التصفير كانت هتطلع `IndexError`.',
+                '`samples[i + j] += ...` لأن حاصل ضرب العينة `i` من `a` والعينة `j` من `b` لازم يقعد في المكان اللي بيمثل مجموع موقعهما. `+=` مش `=` لأن خانة واحدة بتستقبل ضربات كتير من أزواج مختلفة، والجمع هو اللي بيعمل القانون.',
+                'الحلقتين المتداخلتين بيعملوا اللي المحاضرة بتعمله بالقلب والزحلقة: كل عينة من `b` بتتقابل مع كل عينة من `a` مرة واحدة، فالنتيجة نفسها من غير خطوة القلب.',
+                'التعقيد `N1 × N2`، زي الـ DFT، لأن كل زوج بيتزرع مرة.',
+            ],
+        },
+        {
+            k: 'note',
+            title: 'الغلطة اللي الكود بيمنعها',
+            t: 'لو شلت الفحص بتاع الأرقام، إشارة فيها فجوة هتطلع نتيجة بأرقام مرتبة صح وقيم غلط، والتست هيفشل برسالة `different values` من غير ما تعرف السبب. الفحص بيرجّع المشكلة لأصلها.',
+            tone: 'warning',
+        },
+        {
+            k: 'code',
+            t: 'a: (0,1) (1,2)   b: (0,1) (1,-1)\nstart = 0 + 0 = 0, length = 2 + 2 - 1 = 3\n\npairs: a0b0 -> slot 0   1*1  = 1\na0b1 -> slot 1   1*-1 = -1\na1b0 -> slot 1   2*1  = +2\na1b1 -> slot 2   2*-1 = -2\nresult: (0,1) (1,1) (2,-2)',
+        },
+        { k: 'stage', t: 'cross_correlation' },
+        {
+            k: 'p',
+            t: 'بتقيس التشابه بين إشارتين عند كل إزاحة، والقيمة المطبّعة بين -1 و 1.',
+        },
+        {
+            k: 'code',
+            t: 'def cross_correlation(a, b, normalized=True):\n    if a.length() == b.length():\n        n = a.length()\n    else:\n        n = a.length() + b.length() - 1\n    x = list(a.samples) + [0] * (n - a.length())\n    y = list(b.samples) + [0] * (n - b.length())\n\n    for j in range(n):\n        total = 0\n        for i in range(n):\n            total += x[i] * y[(i + j) % n]\n        samples.append(total / n)\n\n    if normalized:\n        energy_x = sum(v * v for v in x)\n        energy_y = sum(v * v for v in y)\n        scale = (energy_x * energy_y) ** 0.5 / n\n        samples = [v / scale for v in samples]',
+        },
+        {
+            k: 'ul',
+            items: [
+                '`n = a.length()` لما الطولين متساويين، و `n1 + n2 - 1` لما يختلفوا. السبب إن الـ correlation الدوري محتاج طول مشترك؛ لما الطولين مختلفين، أطول ناتج ممكن هو مجموع الطولين ناقص واحد، وده اللي ملفات `Corr_Test2` (4 و 3) أكدته: الناتج 6.',
+                '`x = list(a.samples) + [0] * (n - a.length())` بيحشو الأقصر بأصفار. من غير الحشو، `y[(i + j) % n]` كانت هتخرج برة القايمة لما `n` تبقى أكبر من طول الإشارة.',
+                '`(i + j) % n` هو اللف الدوري: عند إزاحة `j`، العينة `i` من `x` بتتقابل مع العينة `i + j` من `y`، ولما تعدّي آخر عينة بترجع لأول واحدة. ده اللي بيخلي الإشارة تتعامل كأنها متكررة، وهو المطلوب في بند الـ periodic signals.',
+                'القسمة على `n` في `total / n` هي متوسط الضرب على عدد العينات، وده اللي بيخلي القيمة مستقلة عن طول الإشارة.',
+                '`energy_x` و `energy_y` مجموع مربعات العينات، و `scale = sqrt(Ex·Ey)/n` هو أكبر قيمة ممكنة للضرب المتبادل. القسمة عليه بتحط الناتج بين -1 و 1، وأعلى قيمة 1 معناها تطابق تام. لو شلت التطبيع، المقارنة بين إشارتين بطاقتين مختلفتين تبقى بلا معنى.',
+                'الفحص `if scale == 0` بيمنع القسمة على صفر لما إشارة كلها أصفار، ويرمي رسالة مفهومة بدل `ZeroDivisionError`.',
+                'الأرقام الناتجة `list(range(n))` يعني `0 .. n-1`، لأن الناتج دالة في الإزاحة `j` مش في الزمن.',
+            ],
+        },
+        {
+            k: 'code',
+            t: 'a = [2,1,0,0,3]   b = [3,2,1,1,5]\nr(0) = 2*3+1*2+0*1+0*1+3*5 = 23\nr(0)/n = 23/5 = 4.6\nEx = 14, Ey = 40\nscale = sqrt(560)/5 = 4.7329\nrho(0) = 4.6/4.7329 = 0.9719',
+        },
+                { k: 'stage', t: 'خصائص مهمة (ممكن المعيد يسألك عليها)' },
                 {
-                    k: 'code',
-                    t: 'a = Signal("a", [-2,-1,0,1], [1,2,1,1])\nb = Signal("b", [0,1,2,3,4,5], [1,-1,0,0,1,1])\ny = convolve_signals(a, b)\ny.indices   # [-2,-1,0,1,2,3,4,5,6]\ny.samples   # [1, 1, -1, 0, 0, 3, 3, 2, 1]',
+                    k: 'ul',
+                    items: [
+                        '**Commutative:** `a * b = b * a`، والترتيب مش فارق، وده متأكد منه في `run_tests.py` في سطر لوحده.',
+                        '**الطول:** مهما اختلف طول الإشارتين، الناتج دايمًا `N1 + N2 − 1`.',
+                        '**التعقيد:** حلقتين متداخلتين يعني `N1 × N2` عملية، زي الـ DFT.',
+                        'لو `h` نبضة واحدة `[1]`، الناتج هو `x` نفسها، لأن النبضة هي العنصر المحايد في الـ convolution.',
+                        'الـ convolution في الزمن = ضرب في التردد (`Y(k) = X(k)·H(k)`)، وده اللي بيخلي الفلترة في التردد أسهل.',
+                    ],
                 },
+                { k: 'stage', t: 'إزاي تستخدمها من البرنامج' },
                 {
-                    k: 'p',
-                    t: 'والترتيب مش بيفرق: `convolve_signals(b, a)` بتديك نفس الـ indices ونفس الـ samples بالظبط، والتست بيتأكد من ده في سطر لوحده.',
+                    k: 'ol',
+                    items: [
+                        '**Open...** وافتح `Input_conv_Sig1.txt` و `Input_conv_Sig2.txt` من فولدر `input`.',
+                        'اختار الإشارتين مع بعض بـ `Ctrl + click`.',
+                        'دوس زرار **Convolve** أو من قايمة **Convolution > Convolve Two Signals**.',
+                        'الناتج بيتضاف للقايمة وبيتعرض، ولو عايز تتأكد دوس **Tests > Run Test Cases** وشوف `Conv Test case passed successfully`.',
+                    ],
                 },
-                { k: 'stage', t: 'إيه اللي بيتصحح' },
+                { k: 'stage', t: 'اللي اتعدل في المشروع' },
                 {
                     k: 'table',
-                    ltr: true,
-                    head: ['run_tests.py prints'],
+                    head: ['الملف', 'التعديل'],
                     rows: [
-                        ['Conv Test case passed successfully'],
-                        ['Conv commutative (a*b = b*a) Test case passed successfully'],
+                        ['operations.py', 'دالة `convolve_signals` في الآخر'],
+                        ['app.py', 'import للدالة + قايمة Convolution + زرار Convolve + دالة `on_convolve`'],
+                        ['run_tests.py', 'import لـ `ConvTest` + اختبار الـ convolution + اختبار الـ commutative'],
+                        ['ConvTest.py', 'ملف المعيد زي ما هو'],
+                        ['input/', '`Input_conv_Sig1.txt` و `Input_conv_Sig2.txt`'],
                     ],
-                    caption: 'التست بيقارن التسع قيم بالحرف، ومفيش ملفات input للتست ده',
                 },
+            ],
+            fix: 'الطول N1 + N2 − 1، والبداية مجموع أول index، وكل حاصل ضرب بيروح مكان i + j. الـ indices لازم تزيد بواحد.',
+        },
+        {
+            n: 6,
+            title: 'Task 6 · الـ Correlation وتحليل التأخير',
+            blocks: [
+                { k: 'stage', t: 'الفكرة' },
                 {
-                    k: 'note',
-                    title: 'الغلطة اللي بتضيع الدرجة',
-                    t: 'إشارة فيها فجوة في الـ indices (زي `0, 1, 3, 4`) بتوقف الدالة بـ `ValueError`. لو الملف اللي جالك فيه فجوة، المشكلة في الملف مش في الدالة، والحل إن الـ indices تتصلّح قبل الاستدعاء.',
-                    tone: 'warning',
+                    k: 'p',
+                    t: 'الـ correlation بيقيس مدى التشابه بين إشارتين لما نزحلق واحدة قدام التانية عينة عينة. في كل إزاحة `j` بنضرب العينات المتقابلة ونجمعها: لو الإشارتين شبه بعض عند الإزاحة دي الناتج بيطلع كبير، ولو مختلفين بيطلع صغير. ولما بنقارن إشارة بنفسها اسمها auto-correlation.',
+                },
+                { k: 'stage', t: 'القانون' },
+                {
+                    k: 'code',
+                    t: 'r(j)  = (1/N) sum x1(n) x2((n + j) mod N)\n        j = 0 .. N-1\n\nrho(j) = r(j) / scale\nscale = sqrt(sum x1^2 * sum x2^2) / N\n\nN = length       same length signals\nN = N1 + N2 - 1  different lengths (zero padded)',
                 },
                 {
                     k: 'ul',
                     items: [
-                        'س: إشارة طولها 100 ونظام طوله 20، طول الخرج؟ ج: `100 + 20 - 1 = 119` عينة.',
-                        'س: لو `h = {1}`، الناتج إيه؟ ج: `y = x` بالظبط، لأن النبضة الواحدة هي العنصر المحايد في الـ convolution.',
-                        'س: إيه علاقة الـ convolution بالتردد؟ ج: الـ convolution في الزمن = ضرب في التردد، يعني `Y(k) = X(k) H(k)`. ده سبب إن الفلترة بتتعمل في التردد أسرع.',
+                        'الـ `mod N` معناه إن الإشارة دورية: لما نطلع برا آخر عينة بنرجع لأول عينة، وده المطلوب في بند الـ periodic signals.',
+                        'القسمة على `sqrt(Σx1² · Σx2²) / N` هي الـ normalization، وبتخلي القيمة دايمًا بين -1 و 1 (1 يعني تطابق تام).',
+                        'لو الطولين مختلفين، الاتنين بيتكملوا بأصفار لحد `N = N1 + N2 − 1`، وده اللي المعيد عامله في الاختبار التاني: 4 و 3 ← 6 عينات.',
+                        'الـ auto-correlation هي نفس الدالة بس `x2 = x1`، وأول قيمة فيها `ρ(0) = 1` دايمًا وهي الأكبر.',
                     ],
                 },
-            ],
-            fix: 'الطول N1 + N2 - 1، والبداية مجموع أول index، وكل حاصل ضرب بيروح مكان i + j. الـ indices لازم تزيد بواحد.',
-        },
-        {
-            n: 6,
-            title: 'Task 6 · Correlation — Cross و Auto و Time delay',
-            blocks: [
-                { k: 'stage', t: 'إيه المطلوب بالظبط' },
-                {
-                    k: 'ol',
-                    items: [
-                        'حساب normalized cross-correlation لإشارتين، أو normalized auto-correlation لإشارة واحدة.',
-                        'حساب normalized cross-correlation لإشارتين دوريتين، ومش شرط نفس الطول.',
-                        'Time delay analysis: عندك إشارتين والـ sampling period، طلّع التأخير بينهم بالعينات وبالثواني.',
-                    ],
-                },
-                {
-                    k: 'p',
-                    t: 'الـ correlation بيقيس التشابه، بس بسؤال مختلف عن الـ convolution: قد إيه الإشارة التانية بتشبه الأولى لو اتزحزحت `j` خطوة؟ علشان كده الناتج دالة في الإزاحة، وأعلى قيمة فيه بتقولك الإزاحة اللي بيبقى فيها التشابه أكبر.',
-                },
-                {
-                    k: 'code',
-                    t: 'r(j) = (1/N) sum a(n) b((n + j) mod N)\n         n = 0 .. N-1,  j = 0 .. N-1\n\nnormalized: r(j) / ( sqrt(energy_a * energy_b) / N )\nenergy = sum of squares',
-                },
-                { k: 'stage', t: 'الكود سطر بسطر' },
-                {
-                    k: 'p',
-                    t: 'الدالة بتعتبر الإشارتين دوريتين، فبتحسب `N = max(len(a), len(b))` وبتكمّل الأقصر بأصفار. الـ `% n` في `b[(i + j) % n]` هو اللي بيعمل اللف الدوري، فآخر عينة بتقابل أول عينة بدل ما تخرج برة. وكل قيمة بتتقسم على `N` قبل التطبيع.',
-                },
-                {
-                    k: 'code',
-                    t: 'n = max(a.length(), b.length())\nx = a.samples + [0] * (n - a.length())\ny = b.samples + [0] * (n - b.length())\n\nfor j in range(n):\n    total = 0\n    for i in range(n):\n        total += x[i] * y[(i + j) % n]\n    samples.append(total / n)\n\nscale = (energy_x * energy_y) ** 0.5 / n\nsamples = [v / scale for v in samples]',
-                },
-                {
-                    k: 'p',
-                    t: 'و`time_delay(a, b, sampling_period)` بتلف على إشارة الكوريلاشن وتاخد مكان أكبر قيمة، وبعدين تصحّحه: أي `lag` أكبر من `N/2` معناه إن `b` جاية قبل `a`، فبتتحول لـ `best - n` وتبقى سالبة. وبترجع تلات حاجات: الـ lag بالعينات، والتأخير بالثواني، وإشارة الكوريلاشن نفسها.',
-                },
-                { k: 'stage', t: 'مثال محلول بالحساب' },
+                { k: 'stage', t: 'مثال بالإيد' },
                 {
                     k: 'calc',
-                    title: 'قيمة r(0) للتست بتاع الـ cross-correlation',
-                    given: ['الإشارة الأولى `a = [2, 1, 0, 0, 3]`', 'الإشارة التانية `b = [3, 2, 1, 1, 5]`', 'الطول `N = 5`'],
-                    wanted: 'أول قيمة في الكوريلاشن المطبّع',
+                    title: 'أول قيمة في الـ correlation المطبّعة (Corr_Test1)',
+                    given: ['الإشارة الأولى `x1 = [2, 1, 0, 0, 3]`', 'الإشارة التانية `x2 = [3, 2, 1, 1, 5]`', 'الطول `N = 5`'],
+                    wanted: 'قيمة `ρ(0)` وباقي القيم',
                     steps: [
                         {
                             do: 'عند `j = 0` الضرب عينة بعينة: `2·3 + 1·2 + 0·1 + 0·1 + 3·5 = 6 + 2 + 0 + 0 + 15 = 23`.',
-                            why: '`(i + 0) mod N = i`، فمفيش إزاحة، وده التشابه مع نفسه بدون أي تأخير.',
+                            why: '`(i + 0) mod N = i`، فمفيش إزاحة، وده التشابه من غير أي تأخير.',
                         },
                         {
                             do: 'القسمة على `N`: `23 / 5 = 4.6`.',
-                            why: 'كل قيمة في الكوريلاشن مقسومة على `N`، وده اللي بيخلي المقارنة بين إشارتين مختلفتي الطول ممكنة.',
+                            why: 'كل قيمة في الـ correlation مقسومة على `N`.',
                         },
                         {
-                            do: 'الطاقة: `energy_a = 4 + 1 + 0 + 0 + 9 = 14`، و `energy_b = 9 + 4 + 1 + 1 + 25 = 40`.',
+                            do: 'الطاقة: `Σx1² = 4 + 1 + 0 + 0 + 9 = 14`، و `Σx2² = 9 + 4 + 1 + 1 + 25 = 40`.',
                             why: 'الطاقة مجموع مربعات العينات، وهي اللي بتحدد حجم الإشارة.',
                         },
                         {
                             do: '`scale = sqrt(14 × 40) / 5 = sqrt(560) / 5 = 23.6643 / 5 = 4.7329`.',
-                            why: 'ده معامل التطبيع، وهو أكبر قيمة ممكنة للضرب المتبادل، فالقسمة عليه بتحط الناتج بين `-1` و `1`.',
+                            why: 'ده معامل التطبيع، وهو أكبر قيمة ممكنة للضرب المتبادل، فالقسمة عليه بتحط الناتج بين -1 و 1.',
                         },
                         {
-                            do: '`r(0) = 4.6 / 4.7329 = 0.9719`.',
-                            why: 'أقل من واحد لأن الإشارتين مش متطابقتين، وقريبة من واحد لأنهم متشابهين في الشكل.',
+                            do: '`ρ(0) = 4.6 / 4.7329 = 0.9719`.',
+                            why: 'أقل من واحد لأن الإشارتين مش متطابقتين، وقريبة من واحد لأنهم متشابهين.',
                         },
                     ],
-                    answer: '`r(0) = 0.9719`، وباقي القيم `0.5916` و `0.3803` و `0.4226` و `0.6761`.',
+                    answer: '`ρ(0) = 0.9719`، وباقي القيم `0.5916` و `0.3803` و `0.4226` و `0.6761`، وهي نفس القيم اللي في `Corr_Test1_Output.txt`.',
                     mistakes: [
                         'تنسى التطبيع، فالمقارنة بين إشارتين بطاقتين مختلفتين تبقى بلا معنى.',
                         'تنسى القسمة على `N` قبل التطبيع.',
-                        'تخلط الـ correlation بالـ convolution: هنا مفيش قلب للإشارة.',
+                        'تستخدم `max` للطول بدل `N1 + N2 − 1` لما الطولين يختلفوا.',
                     ],
                 },
                 {
                     k: 'code',
-                    t: 'a = Signal("a", [0,1,2,3,4], [2,1,0,0,3])\nb = Signal("b", [0,1,2,3,4], [3,2,1,1,5])\ncross_correlation(a, b).samples\n# [0.9719, 0.5916, 0.3803, 0.4226, 0.6761]\n\nauto_correlation(a).samples\n# [1.0, 0.5714, 0.2143, 0.2143, 0.5714]',
+                    t: 'x1 = [2, 1, 0, 0, 3]\nx2 = [3, 2, 1, 1, 5]\ncross_correlation(x1, x2).samples\n# [0.9719, 0.5916, 0.3803, 0.4226, 0.6761]\n\n# Corr_Test2: lengths 4 and 3\n# N = 4 + 3 - 1 = 6\n# [0.5975, 0.3502, 0.2472, 0.6181,\n#  0.3502, 0.7211]\n\nauto_correlation([2, 1, 0, 0, 3]).samples\n# [1.0, 0.5714, 0.2143, 0.2143, 0.5714]',
                 },
+                { k: 'stage', t: 'تحليل التأخير (Time Delay)' },
                 {
                     k: 'p',
-                    t: 'وفي الـ auto-correlation أول قيمة `1` بالظبط وأكبر قيمة، لأن الإشارة بتتشابه مع نفسها أكتر عند إزاحة صفر. وده تعريفها، والتست بيتأكد من الاتنين.',
-                },
-                {
-                    k: 'p',
-                    t: 'مثال التأخير: إشارة أساسية، ونسخة متأخرة عنها 3 عينات، والـ sampling period `0.1` ثانية. الكوريلاشن بتطلع أعلى قيمة عند `j = 3`، فالـ lag `3` والتأخير `0.3` ثانية. ولو عكست الترتيب، القمة بتطلع عند `j = 5`، و `5` أكبر من `N/2 = 4`، فبتتصحح لـ `5 - 8 = -3`، والتأخير بيطلع `-0.3`. الإشارة السالبة معناها إن `b` جاية قبل `a` مش بعدها.',
+                    t: 'لو `b` هي `a` متأخرة بـ `d` عينة، الـ correlation بيوصل لأعلى قيمة عند `j = d`، لأن عندها الإشارتين بيتطابقوا. فبنلاقي الإزاحة اللي عندها أكبر قيمة، والتأخير بالثواني هو الـ lag مضروب في `Ts`.',
                 },
                 {
                     k: 'code',
-                    t: 'base = [0,1,4,9,4,1,0,-1]\nb    = base delayed by 3 samples\ntime_delay(a, b, 0.1)   # lag 3,  delay 0.3\ntime_delay(b, a, 0.1)   # lag -3, delay -0.3',
-                },
-                { k: 'stage', t: 'إيه اللي بيتصحح' },
-                {
-                    k: 'table',
-                    ltr: true,
-                    head: ['run_tests.py prints'],
-                    rows: [
-                        ['Normalized cross-correlation Test case passed successfully'],
-                        ['Normalized auto-correlation (r(0) = 1, max at 0) Test case passed successfully'],
-                        ['Cross-correlation of different lengths Test case passed successfully'],
-                        ['Time delay (3 samples -> 0.3 s) Test case passed successfully'],
-                        ['Time delay (negative lag) Test case passed successfully'],
-                    ],
-                    caption: 'خمس سطور، وفيها حالة الطولين المختلفين وحالة الـ lag السالب',
+                    t: 'delay (seconds) = lag * Ts\n\nlag > N/2  ->  negative lag  ->  lag - N\n\n# b is a delayed by 3 samples, Ts = 0.1\n# lag = 3    delay = 0.3 s\n# reversed: lag = -3   delay = -0.3 s',
                 },
                 {
-                    k: 'note',
-                    title: 'الغلطة اللي بتضيع الدرجة',
-                    t: 'تاخد مكان أكبر قيمة زي ما هو. أي `lag` أكبر من `N/2` هو في الحقيقة سالب، والتصحيح `best - N`. وكمان لو بتطبع التأخير بالثواني، اطبعه بـ `round(delay, 10)` زي ما `app.py` بتعمل، وإلا هيطلعلك `0.30000000000000004`.',
-                    tone: 'warning',
+                    k: 'p',
+                    t: 'الإشارة السالبة معناها إن `b` جاية قبل `a`. والبرنامج بيعرض الاتنين في الرسالة: رقم الإزاحة عند الـ peak، والمعادل الدوري لو الـ lag سالب، وهما وصف لنفس الحاجة.',
                 },
-                {
-                    k: 'ul',
-                    items: [
-                        'س: autocorrelation لإشارة دوريتها 8، فين القمم؟ ج: عند 0 و 8 و 16، يعني كل مضاعف للدورة، والمسافة بين قمتين هي الدورة نفسها.',
-                        'س: إشارتين متطابقتين بس واحدة معكوسة الإشارة، الكوريلاشن المطبّع؟ ج: `-1` عند إزاحة صفر، ولو عايز تتأكد إن الشكل واحد خد القيمة المطلقة.',
-                        'س: `fs = 8` kHz وأعلى correlation عند `lag = 12`، التأخير كام؟ ج: `12 / 8000 = 1.5` ms.',
-                    ],
-                },
-            ],
-            fix: 'الكوريلاشن مقسومة على N ومطبّعة بجزر حاصل ضرب الطاقتين. التأخير هو مكان أكبر قيمة، والسالب بيتصلّح بـ best - N.',
+                { k: 'stage', t: 'شرح الكود — operations.py (الكوريلاشن)' },
+{ k: 'stage', t: 'auto_correlation' },
+        {
+            k: 'p',
+            t: 'نفس الـ correlation بس الإشارة مع نفسها، فبتقيس تشابهها مع نسخة متزحزحة منها.',
         },
         {
-            n: 7,
-            title: 'Task 7 · Filtering — تصميم FIR بالـ Window Method',
-            blocks: [
-                {
-                    k: 'note',
-                    title: 'الـ framework مفيهوش فلترة',
-                    t: 'فيه arithmetic و quantization و time domain و frequency domain و convolution و correlation. مفيش دالة فلتر ومفيش `Filtering` في الـ menu، فالتاسك ده بتكتبه بنفسك. اللي هتستخدمه منه حاجتين بس: `convolve_signals` للتطبيق، و`write_signal_file` لحفظ الـ coefficients.',
-                    tone: 'warning',
-                },
-                { k: 'stage', t: 'إيه المطلوب بالظبط' },
+            k: 'code',
+            t: 'def auto_correlation(sig, normalized=True):\n    result = cross_correlation(sig, sig,\n                              normalized)\n    result.name = sig.name + " autocorr"\n    return result',
+        },
+        {
+            k: 'ul',
+            items: [
+                'بتبني على `cross_correlation` بدل ما تكرر الكود، فمفيش نسختين من نفس القانون تختلفوا بعدين.',
+                '`result.name` بيتغير بعد النداء، لأن `cross_correlation` كانت هتسميها `X corr X`، والاسم لازم يقول auto.',
+                'أول قيمة دايمًا 1 (تطابق تام مع النفس عند إزاحة صفر)، وهي أكبر قيمة في الناتج، والتست بيتأكد من الاتنين.',
+                'مثال `[2,1,0,0,3]`: الناتج `[1.0, 0.5714, 0.2143, 0.2143, 0.5714]`، ومتماثل حوالين الصفر زي أي auto-correlation.',
+            ],
+        },
+        { k: 'stage', t: 'time_delay' },
+        {
+            k: 'p',
+            t: 'بتطلّع التأخير بين إشارتين: الـ lag بالعينات، والتأخير بالثواني، وإشارة الكوريلاشن.',
+        },
+        {
+            k: 'code',
+            t: 'def time_delay(a, b, sampling_period):\n    corr = cross_correlation(a, b)\n    n = corr.length()\n    best = 0\n    for j in range(1, n):\n        if corr.samples[j] > corr.samples[best]:\n            best = j\n    if best <= n // 2:\n        lag = best\n    else:\n        lag = best - n\n    return lag, lag * sampling_period, corr',
+        },
+        {
+            k: 'ul',
+            items: [
+                'البحث بيبدأ من `j = 1` لأن `best` متعرّف من الأول على 0، فمقارنة `j = 0` بنفسه ملهاش معنى.',
+                '`>` مش `>=`، فأول إزاحة بتوصل لأعلى قيمة هي اللي بتتكسب. لو استخدمت `>=` كانت آخر واحدة تكسب، وفي إشارة دورية فيه أكتر من قمة بنفس القيمة، فالنتيجة كانت تتغير.',
+                '`lag = best if best <= n // 2 else best - n`: لأن الإشارة دورية، فالإزاحة 5 في إشارة طولها 8 هي نفسها -3. الشرط `n // 2` هو نص الطول، وأي إزاحة أكبر منه معناها إن `b` جاية قبل `a` مش بعدها.',
+                '`lag * sampling_period` بيحوّل من عينات لثواني. من غير `Ts` مفيش طريقة تعرف التأخير الحقيقي، وده سبب إن البرنامج بيسألك عليه.',
+                'بترجع إشارة الكوريلاشن كمان، فالبرنامج بيرسمها فتشوف القمة بنفسك.',
+                'مثال: `lag = 3` و `Ts = 0.1` بيدّي `0.3` ثانية. والعكس `lag = -3` و `-0.3` ثانية، والاتنين وصف لنفس الحالة.',
+            ],
+        },
+                { k: 'stage', t: 'خصائص مهمة (ممكن المعيد يسألك عليها)' },
                 {
                     k: 'ul',
                     items: [
-                        'المدخلات: الإشارة من ملف، ونوع الفلتر (`low` أو `high` أو `band pass` أو `band stop`)، والمواصفات: `fs`، والـ cutoff (أو `f1` و `f2` للباند)، وattenuation الـ stopband، وعرض الـ transition band.',
+                        'القيمة المطبّعة بين -1 و 1، وده اللي بيفرق الـ normalized عن العادي.',
+                        'في الـ auto-correlation: `ρ(0) = 1` دايمًا وهي أكبر قيمة، والإشارة متماثلة حوالي الصفر.',
+                        'مختلفة عن الـ convolution: في الـ convolution الإشارة التانية بتتقلب `h(n−k)`، وفي الـ correlation لأ `x2(n+j)`.',
+                        'الـ correlation مش commutative بالمعنى الحرفي: `corr(a, b)` مش لازم تساوي `corr(b, a)`، لكن إزاحتها بتتعكس.',
+                        'التعقيد `N × N` عملية، زي الـ convolution والـ DFT، لأنها حلقتين متداخلتين.',
+                        'الطولين المختلفين بيتكملوا بأصفار لحد `N1 + N2 − 1`، وده اللي أكدته ملفات `Corr_Test2` (4 و 3 ← 6).',
                     ],
                 },
+                { k: 'stage', t: 'إزاي تستخدمها من البرنامج' },
                 {
                     k: 'ol',
                     items: [
-                        'اختار الـ window من الـ attenuation المطلوبة: أكبر من 53 dB يبقى Blackman، وأكبر من 44 يبقى Hamming، وأكبر من 21 يبقى Hann، وأقل من كده rectangular.',
-                        'احسب `Δf` المطبّعة = عرض الـ transition band بالهيرتز ÷ `fs`.',
-                        'احسب `N` = (رقم الـ window من الجدول) ÷ `Δf`، وقرّبه لفوق، ولو طلع زوجي زوّده 1 عشان يبقى فردي.',
-                        'حرّك الـ cutoff: للـ lowpass `fc + Δf/2`، وللـ highpass `fc - Δf/2`.',
-                        'احسب `hd(n)` و `w(n)` واضربهم: `h(n) = hd(n) w(n)` لـ `n` من `-(N-1)/2` لـ `(N-1)/2`.',
-                        'اعمل convolution للإشارة مع `h`، وارسم، واحفظ الـ coefficients في ملف.',
+                        '**Open...** وافتح الإشارات اللي عايزها من فولدر `input` (`Corr_Test1_input_signal1.txt` و `Corr_Test1_input_signal2.txt`).',
+                        '**Cross-Correlation**: اختار إشارتين بـ `Ctrl + click` ودوس زرار **Cross-Correlation** أو من قايمة **Correlation > Normalized Cross-Correlation**.',
+                        '**Auto-Correlation**: اختار إشارة واحدة ودوس زرار **Auto-Correlation**، وأول عينة في الناتج لازم تبقى 1.',
+                        '**Time Delay**: اختار إشارتين ودوس **Time Delay...** واكتب الـ sampling period `Ts` بالثواني، بتظهر رسالة فيها الـ lag بالعينات والتأخير بالثواني، وبيتضاف رسم الـ correlation للقايمة.',
+                        'للتأكد: **Tests > Run Test Cases** وشوف سطور الـ correlation والـ time delay كلها `passed successfully`.',
                     ],
                 },
+                { k: 'stage', t: 'اللي اتعدل في المشروع' },
                 {
                     k: 'table',
-                    ltr: true,
-                    head: ['window', 'N = c / Δf', 'min stopband dB'],
+                    head: ['الملف', 'التعديل'],
                     rows: [
-                        ['rectangular', '1.8', '21'],
-                        ['Hann', '3.1', '44'],
-                        ['Hamming', '3.3', '53'],
-                        ['Blackman', '5.5', '74'],
-                    ],
-                    caption: 'جدول الـ window: الرقم اللي بتقسم عليه الـ transition، وأقل attenuation بيدّيها الـ window ده',
-                },
-                { k: 'stage', t: 'مثال محلول بالحساب' },
-                {
-                    k: 'calc',
-                    title: 'FIR lowpass: passband 1.5 kHz، transition 0.5 kHz، stopband أكبر من 50 dB، fs = 8 kHz',
-                    given: ['`fs = 8000` Hz', '`fp = 1500` Hz', 'عرض الـ transition `= 500` Hz', 'الـ attenuation المطلوبة `= 50` dB'],
-                    wanted: 'نوع الـ window، و `N`، والـ cutoff المعدّلة، والـ coefficients',
-                    steps: [
-                        {
-                            do: '50 dB أكبر من 44 وأقل من 53، فالتختار Hamming، ورقمها في الجدول `3.3`.',
-                            why: 'الـ window بتتاختار بأقل attenuation بتوفّرها. Blackman كانت هتوفي بس على حساب `N` أكبر.',
-                        },
-                        {
-                            do: '`Δf = 500 / 8000 = 0.0625`.',
-                            why: 'كل الترددات في التصميم بتتطبع على `fs`، لأن `hd(n)` بتتحسب في التردد المطبّع.',
-                        },
-                        {
-                            do: '`N = ceil(3.3 / 0.0625) = ceil(52.8) = 53`، وفردية أصلًا فمفيش زيادة.',
-                            why: 'الـ type 1 محتاج `N` فردية عشان التماثل يبقى حول نقطة واحدة، وده اللي بيدي linear phase.',
-                        },
-                        {
-                            do: '`M = (N - 1) / 2 = 26`، والـ cutoff المعدّلة `fc = 1500 + 250 = 1750` Hz.',
-                            why: 'الـ window بتلوي الحافة وتوسّع الانتقال من الجهتين، فبنحط الـ cutoff في نص الـ transition band.',
-                        },
-                        {
-                            do: '`h(26) = 2 fc / fs = 2 × 1750 / 8000 = 0.4375`.',
-                            why: 'ده الحد المركزي في `hd(n)`، وفيه بناخد النهاية لما `n = M` بدل القسمة على صفر.',
-                        },
-                        {
-                            do: 'مجموع الـ coefficients `= 0.9996`، والـ `h` متماثلة حول `h(26)`.',
-                            why: 'مجموع قريب من الواحد معناه إن الفلتر بيعدّي الـ DC من غير ما يكبّر أو يصغّر، والتماثل هو الـ linear phase.',
-                        },
-                    ],
-                    answer: 'Hamming، `N = 53`، `M = 26`، `fc = 1750` Hz، `h(26) = 0.4375`، والمجموع `0.9996`.',
-                    mistakes: [
-                        'تنسى القسمة على `fs`، فتدخّل 1500 على طول وتطلع أرقام ملهاش معنى.',
-                        'تنسى نص الـ transition band، فالفلتر يبقى مزحزح والحافة تغلط.',
-                        'تطلع `N` زوجية، فيختلف التماثل والـ phase response.',
-                        'تضرب في الـ window وتنسى تحفظ الـ coefficients، والتاسك طالبها صريحة.',
-                    ],
-                },
-                {
-                    k: 'code',
-                    t: 'import math\nfs, fp, dF = 8000.0, 1500.0, 500.0\nfc  = fp + dF / 2          # 1750.0\ndfn = dF / fs              # 0.0625\nN   = math.ceil(3.3 / dfn) # 53\nif N % 2 == 0:\n    N += 1\nM = (N - 1) // 2           # 26\n\nh = []\nfor n in range(N):\n    m = n - M\n    if m == 0:\n        hd = 2 * fc / fs\n    else:\n        hd = math.sin(2 * math.pi * fc * m / fs)\n        hd = hd / (math.pi * m)\n    w = 0.54 - 0.46 * math.cos(2 * math.pi * n / (N - 1))\n    h.append(hd * w)\n\nsum(h)          # 0.999565\nh[M]            # 0.4375',
-                },
-                {
-                    k: 'p',
-                    t: 'بعد ما الـ coefficients تطلع، التطبيق على الإشارة هو سطر واحد بالدالة الموجودة: `convolve_signals(sig, Signal("h", list(range(N)), h))`. وحفظها في ملف بـ `write_signal_file`، وبكده تكون عملت اللي التاسك طالبه: تصميم، وتطبيق، ورسم، وحفظ.',
-                },
-                {
-                    k: 'note',
-                    title: 'الغلطة اللي بتضيع الدرجة',
-                    t: 'تعمل الـ convolution مع `hd` من غير الـ window. ده مش فلتر، ده استجابة مثالية مقطوعة، وبيعمل ripples كبيرة في الـ passband ومش بيوصل للـ attenuation المطلوبة. الـ window هي اللي بتدفع التمن ده.',
-                    tone: 'warning',
-                },
-                {
-                    k: 'ul',
-                    items: [
-                        'س: عايز 60 dB و transition 1 kHz على `fs = 10` kHz، الـ window و `N`؟ ج: 60 أكبر من 53، فـ Blackman. `Δf = 0.1`، و `N = ceil(5.5 / 0.1) = 55`، فردية.',
-                        'س: ليه بنعدّل الـ cutoff بـ `Δf/2`؟ ج: لأن الـ window بتلوي الحافة، فبنحط الـ cutoff في نص الـ transition band عشان الفلتر يعدي لحد الـ passband ويقف عند الـ stopband.',
-                        'س: إيه ميزة FIR على IIR؟ ج: الـ linear phase لما الـ coefficients تبقى متماثلة، والاستقرار الدايم لأن مفيش feedback. التمن إنه محتاج `N` أكبر لنفس المواصفات.',
+                        ['operations.py', 'cross_correlation و auto_correlation و time_delay في الآخر'],
+                        ['app.py', 'import للدوال + قايمة Correlation بـ 3 عناصر + 3 أزرار + `on_cross_corr` و `on_auto_corr` و `on_time_delay`'],
+                        ['run_tests.py', 'اختبارين ملفات المعيد بـ `CompareSignal.py` + اختبارات cross و auto والأطوال المختلفة والتأخير الموجب والسالب'],
+                        ['CompareSignal.py', 'ملف المعيد زي ما هو'],
+                        ['input/ و output/', '`Corr_Test1/2_input_signal1/2.txt` و `Corr_Test1_Output.txt` و `Corr_Test2_Output.txt`'],
                     ],
                 },
             ],
-            fix: 'الفلتر مش في الـ framework: اختار الـ window، احسب N فردية، حرّك الـ cutoff بنص الـ transition، واضرب في الـ window، وبعدها convolve واحفظ.',
+            fix: 'الكوريلاشن مقسومة على N ومطبّعة بجزر حاصل ضرب الطاقتين. التأخير هو مكان أكبر قيمة × Ts، والسالب بيتصلّح بـ best − N.',
+        },
+
+{
+            n: 7,
+            title: 'Task 7 · فلاتر FIR بطريقة الـ Window',
+            blocks: [
+                { k: 'stage', t: 'الفكرة' },
+                {
+                    k: 'p',
+                    t: 'بنصمّم فلتر FIR (Low أو High أو Band pass أو Band stop) من الـ specifications: نختار الـ window من الـ stop band attenuation، ونحسب `N` من عرض الـ transition band، ونحسب المعاملات `h(n) = hd(n) · w(n)`، وبعدين نطبّق الفلتر بالـ convolution ونحفظ المعاملات. السبب إننا بنقص الـ ideal impulse response بـ window إن الـ `hd(n)` المثالي طوله لا نهائي، و`N` محدود، والقص المفاجئ بيعمل ripples، فالـ window بتلطّف القص.',
+                },
+                { k: 'stage', t: 'الخطوات' },
+                {
+                    k: 'ol',
+                    items: [
+                        'حدد الـ ideal filter `hd(n)` حسب النوع (الجدول تحت).',
+                        'اختار الـ window `w(n)` حسب الـ stop band attenuation المطلوبة (الجدول تحت).',
+                        'احسب `N = (رقم الـ window) / Δf`، و `Δf = TransitionBand / FS`، وقرّب لفوق، ولو طلع زوجي زوّد 1.',
+                        'حرّك الترددات بنص الـ transition band، وبعدين اقسم على `FS`.',
+                        'اضرب: `h(n) = hd(n) · w(n)` لـ `n` من `-(N-1)/2` لـ `(N-1)/2`.',
+                        'طبّق الفلتر بالـ convolution، وارسم، واحفظ المعاملات في ملف.',
+                    ],
+                },
+        {
+            k: 'code',
+            t: 'window        w(n)                       dB   width*N\nRectangular   1                          21   0.9\nHanning       0.5 + 0.5 cos(2πn/N)       44   3.1\nHamming       0.54 + 0.46 cos(2πn/N)     53   3.3\nBlackman      0.42 + 0.5 cos(2πn/(N-1))   74   5.5\n              + 0.08 cos(4πn/(N-1))',
+            caption: 'نفس الجدول اللي في fir_filter.py، وبنختار أول window attenuation بتاعها أكبر من أو تساوي المطلوب',
+        },
+        {
+            k: 'code',
+            t: 'filter      hd(0)            hd(n), n != 0\nLow pass    2 f1             part(f1)\nHigh pass   1 - 2 f1        -part(f1)\nBand pass   2 (f2 - f1)      part(f2) - part(f1)\nBand stop   1 - 2 (f2-f1)    part(f1) - part(f2)\n\npart(f) = 2f sin(nω)/(nω),  ω = 2πf',
+            caption: 'الترددات f1 و f2 بعد التعديل والقسمة على FS',
+        },
+                {
+                    k: 'table',
+                    head: ['الفلتر', 'تعديل الترددات (قبل القسمة على FS)'],
+                    rows: [
+                        ['Low pass', 'fc + TB/2'],
+                        ['High pass', 'fc − TB/2'],
+                        ['Band pass', 'f1 − TB/2 و f2 + TB/2'],
+                        ['Band stop', 'f1 + TB/2 و f2 − TB/2'],
+                    ],
+                    caption: 'الـ window بتلوي الحافة، فبنحط الـ cutoff في نص الـ transition band',
+                },
+                { k: 'stage', t: 'مثال بالإيد (Low pass)' },
+                {
+                    k: 'calc',
+                    title: 'الفلتر الأول: fs = 8000، fc = 1500، TB = 500، attenuation = 50 dB',
+                    given: ['ملف `LPF_Filter_Specifications.txt`: FS = 8000، FC = 1500، StopBandAttenuation = 50، TransitionBand = 500'],
+                    wanted: 'الـ window، و N، والـ cutoff المعدّلة، وأول معاملين',
+                    steps: [
+                        {
+                            do: '50 dB أكبر من 44 وأقل من 53، فالتختار Hamming، ورقمها في الجدول 3.3.',
+                            why: 'بنختار أول window بتوفّر attenuation أكبر من أو تساوي المطلوب. Blackman كانت هتوفي بس بـ `N` أكبر.',
+                        },
+                        {
+                            do: '`Δf = 500 / 8000 = 0.0625`.',
+                            why: 'عرض الـ transition لازم يبقى مطبّع على `FS` زي باقي الترددات.',
+                        },
+                        {
+                            do: '`N = 3.3 / 0.0625 = 52.8`، بنقرّب لفوق تبقى 53، وفردية أصلًا فمفيش زيادة. الـ indices من -26 لـ 26.',
+                            why: 'الـ type 1 محتاج `N` فردية عشان التماثل يبقى حول نقطة واحدة، وده اللي بيدي linear phase.',
+                        },
+                        {
+                            do: '`fc` المعدّلة = `1500 + 250 = 1750`، وبعد القسمة على `FS`: `0.21875`.',
+                            why: 'بنزوّد نص الـ transition للـ low pass عشان الفلتر يعدي لحد الـ passband ويقف عند الـ stopband.',
+                        },
+                        {
+                            do: 'عند `n = 0`: `hd(0) = 2 × 0.21875 = 0.4375`، و `w(0) = 1`، فـ `h(0) = 0.4375`.',
+                            why: 'الحد المركزي هو أعلى قيمة، وفيه بناخد `2f` بدل القسمة على صفر.',
+                        },
+                        {
+                            do: 'عند `n = 1`: `hd(1) = sin(2π × 0.21875) / π = 0.31219`، و `w(1) = 0.54 + 0.46 cos(2π/53) = 0.9968`، فـ `h(1) = 0.31119`.',
+                            why: '`part(f)` عند `n = 1` بتبقى `sin(2πf)/π`، والـ window بتقرّب من الواحد عند النص وتقل عند الأطراف.',
+                        },
+                        {
+                            do: 'مجموع المعاملات `0.9996`، والمعاملات متماثلة حول `h(26)`.',
+                            why: 'مجموع قريب من الواحد معناه إن الفلتر بيعدّي الـ DC من غير ما يكبّر أو يصغّر، والتماثل هو الـ linear phase.',
+                        },
+                    ],
+                    answer: 'Hamming، `N = 53`، الـ indices من -26 لـ 26، `h(0) = 0.4375`، `h(1) = 0.31119`، والمجموع 0.9996. وده مطابق لـ `LPFCoefficients.txt`.',
+                    mistakes: [
+                        'تنسى القسمة على `FS`، فتدخّل 1500 على طول وتطلع أرقام ملهاش معنى.',
+                        'تنسى نص الـ transition band، فالفلتر يبقى مزحزح والحافة تغلط.',
+                        'تطلع `N` زوجية.',
+                        'تعمل الـ convolution مع `hd` من غير الـ window، فده مش فلتر، ده استجابة مثالية مقطوعة بريبلز كبيرة.',
+                    ],
+                },
+                { k: 'stage', t: 'الأربع فلاتر اللي في المشروع' },
+        {
+            k: 'code',
+            t: 'LPF  Hamming  N=53   h(0)=0.4375  sum=0.9996\n     fs 8000, fc 1500, TB 500, 50 dB\n     ECG out 452 samples\nHPF  Blackman N=89   h(0)=0.6875  sum=0\n     fs 8000, fc 1500, TB 500, 70 dB\n     ECG out 488 samples\nBPF  Blackman N=111  h(0)=0.3     sum=0\n     fs 1000, f1 150, f2 250, TB 50, 60 dB\n     ECG out 510 samples\nBSF  Blackman N=111  h(0)=0.9     sum=1\n     fs 1000, f1 150, f2 250, TB 50, 60 dB\n     ECG out 510 samples',
+            caption: 'مخرجة من تشغيل design_fir و apply_fir على ملفات input/، ومطابقة لملفات output/',
+        },
+                {
+                    k: 'ul',
+                    items: [
+                        'الـ HPF: attenuation 70 أكبر من 53، فـ Blackman، و `N = 5.5 / 0.0625 = 88` زوجية فبقت 89.',
+                        'الـ BPF والـ BSF: `Δf = 50 / 1000 = 0.05`، و `N = 5.5 / 0.05 = 110` زوجية فبقت 111.',
+                        'مجموع المعاملات قريب من 1 في الـ low pass والـ band stop (بيعدّيوا الـ DC)، وقريب من صفر في الـ high pass والـ band pass (بيمنعوا الـ DC).',
+                        'طول الإشارة المفلترة = 400 + N − 1، وأول index فيها = 0 + (−(N−1)/2)، لأن التطبيق convolution.',
+                    ],
+                },
+                { k: 'stage', t: 'شرح الكود — fir_filter.py' },
+{ k: 'stage', t: 'read_filter_spec' },
+        {
+            k: 'p',
+            t: 'بتقرا ملف الـ specifications وتحوّله قاموس فيه نوع الفلتر وتردد العينات والـ attenuation والـ transition، والترددات اللي النوع بيحددها.',
+        },
+        {
+            k: 'code',
+            t: 'def read_filter_spec(path):\n    for line in f:\n        if "=" not in line:\n            continue\n        key, value = line.split("=", 1)\n        key = key.strip().lower()\n        key = key.replace(" ", "").replace("_", "")\n        spec[key] = value.strip()\n\n    kind = spec.get("filtertype", "")\n    kind = kind.strip().lower().replace("-", " ")\n    for t in FILTER_TYPES:\n        if t.lower() == kind:\n            chosen = t\n    if chosen is None:\n        raise ValueError("FilterType must be one of: ...")',
+        },
+        {
+            k: 'ul',
+            items: [
+                '`key.lower().replace(" ", "").replace("_", "")` هو اللي بيخلي `StopBandAttenuation` و `stop band attenuation` و `stop_band_attenuation` كلهم نفس المفتاح. من غير التطبيع ده، أي ملف مكتوب بشكل مختلف كان هيفشل.',
+                '`split("=", 1)` بتقسم على أول `=` بس، فاللي بعده بيفضل في القيمة. لو قسّمت على كل `=` كانت أي قيمة فيها `=` هتتقسم غلط.',
+                '`if "=" not in line: continue` بتتجاهل السطور الفاضية وسطور التعليق، فالملف يقدر يكون فيه فراغات من غير ما يقع.',
+                'النوع بيتطابق مع قايمة `FILTER_TYPES` بالحروف الصغيرة، فـ `Low pass` و `low pass` و `Low-Pass` كلهم مقبولين، وأي نوع تاني بيرمي رسالة بتعدّد الأنواع الصح.',
+                '`number()` بتدوّر على أكتر من اسم لنفس القيمة (`stopbandattenuation` أو `attenuation`)، لأن ملفات المعيد مش كلها بنفس التسمية. لو ملقتهاش بترمي `Missing value` باسم أول احتمال.',
+                'الترددات: `Low pass` و `High pass` بياخدوا `FC`، و`Band pass` و `Band stop` بياخدوا `F1` و `F2`. الفرق ده هو اللي بيحدد الحقول اللي بتظهر في نافذة الفلتر بعدين.',
+            ],
+        },
+        { k: 'stage', t: 'choose_window' },
+        {
+            k: 'p',
+            t: 'بتختار أرخص window بتوفّر الـ stop band attenuation المطلوبة.',
+        },
+        {
+            k: 'code',
+            t: 'WINDOWS = [("Rectangular", 21, 0.9),\n           ("Hanning", 44, 3.1),\n           ("Hamming", 53, 3.3),\n           ("Blackman", 74, 5.5)]',
+        },
+        {
+            k: 'ul',
+            items: [
+                'القايمة مرتبة تصاعدي في الـ attenuation، وده اللي بيخلي `return` الأول هو أرخص window تكفي. لو الترتيب اتغير، الفلتر هيختار window أقوى من اللازم و`N` تكبر بلا داعي.',
+                'بترجع الاتنين مع بعض: اسم الـ window، ورقمها في الجدول (`width`) اللي هيتقسم عليه عرض الـ transition. الرقم ده هو اللي بيحدد `N`.',
+                'الشرط `attenuation <= max_att` شامل الطرفين: طلب 53 dB بالظبط بياخد Hamming، مش Blackman. وطلب 70 بياخد Blackman، وطلب 80 بيرمي خطأ لأن مفيش window بتوصل لـ 80.',
+                'الرقم 74 هو أقصى حاجة في الجدول، فالرسالة بتقول الحد الأقصى بدل ما ترجع None.',
+            ],
+        },
+        { k: 'stage', t: 'window_value' },
+        {
+            k: 'p',
+            t: 'بتحسب قيمة الـ window عند رقم عينة واحد، والقانون حسب نوع الـ window.',
+        },
+        {
+            k: 'code',
+            t: 'def window_value(name, n, size):\n    if name == "Rectangular":\n        return 1\n    if name == "Hanning":\n        return 0.5 + 0.5 * math.cos(\n            2 * math.pi * n / size)\n    if name == "Hamming":\n        return 0.54 + 0.46 * math.cos(\n            2 * math.pi * n / size)\n    return (0.42 + 0.5 * math.cos(\n                2 * math.pi * n / (size - 1))\n            + 0.08 * math.cos(\n                4 * math.pi * n / (size - 1)))',
+        },
+        {
+            k: 'ul',
+            items: [
+                '`n` هنا بيتحرك من `-(N-1)/2` لـ `(N-1)/2`، يعني حوالين الصفر، وده اللي بيخلي الـ window أعلى قيمة عند النص وتقل عند الطرفين.',
+                'Hamming و Hanning بيقسموا على `size` (يعني `N`)، وBlackman بيقسم على `size - 1`. الفرق جاي من إن الاتنين الأولانيين بيتعاملوا كـ periodic window والـ Blackman كـ symmetric، والقانون في السلايد مكتوب كده.',
+                'الـ Blackman فيها تيرم تاني `cos(4πn/(N-1))` بمعامل 0.08. الزيادة دي هي اللي بتوصل الـ attenuation لـ 74 dB بدل 53.',
+                '`Rectangular` بترجع 1، يعني مفيش window خالص: الإشارة بتتقص فجأة، وده سبب إن attenuation بتاعتها 21 dB بس.',
+                'مثال عند `n = 1` و `N = 53`: `w = 0.54 + 0.46·cos(2π/53) = 0.9968`، يعني قريبة من الواحد عند النص.',
+            ],
+        },
+        { k: 'stage', t: 'ideal_value' },
+        {
+            k: 'p',
+            t: 'بتحسب `hd(n)` للفلتر المثالي عند رقم عينة، والقانون حسب نوع الفلتر.',
+        },
+        {
+            k: 'code',
+            t: 'def ideal_value(kind, n, f1, f2):\n    if n == 0:\n        if kind == "Low pass":\n            return 2 * f1\n        if kind == "High pass":\n            return 1 - 2 * f1\n        if kind == "Band pass":\n            return 2 * (f2 - f1)\n        return 1 - 2 * (f2 - f1)\n\n    def part(f):\n        w = 2 * math.pi * f\n        return 2 * f * math.sin(n * w) / (n * w)\n\n    if kind == "Low pass":\n        return part(f1)\n    if kind == "High pass":\n        return -part(f1)\n    if kind == "Band pass":\n        return part(f2) - part(f1)\n    return part(f1) - part(f2)',
+        },
+        {
+            k: 'ul',
+            items: [
+                '`n == 0` ليها فرع لوحده لأن قانون `part` فيه قسمة على `n`، وعند الصفر بتبقى قسمة على صفر. القيمة عندها هي النهاية، وهي مكتوبة في الجدول: `2f` للـ low pass و `1 - 2f` للـ high pass.',
+                '`part(f) = 2f·sin(nω)/(nω)` و `ω = 2πf`. الدالة الداخلية دي مكتوبة مرة واحدة وبتتستخدم في الأربع أنواع، بدل ما القانون يتكرر أربع مرات.',
+                'الـ high pass هو سالب الـ low pass (`-part(f1)`)، لأن اللي بيعدّي في الـ low بيمنع في الـ high.',
+                'الـ band pass هو فرق فلترين: `part(f2) - part(f1)`، وده منطقي لأن الباند بين ترددين هو اللي بيعدّي بينهم.',
+                'مثال الـ low pass عند `n = 1` و `f1 = 0.21875`: `part = 2(0.21875)·sin(2π·0.21875)/(2π·0.21875) = sin(2π·0.21875)/π = 0.31219`.',
+            ],
+        },
+        { k: 'stage', t: 'design_fir' },
+        {
+            k: 'p',
+            t: 'بتحوّل الـ specifications لمعاملات فلتر جاهزة، بالخطوات الأربعة بالترتيب.',
+        },
+        {
+            k: 'code',
+            t: 'def design_fir(spec):\n    window, width = choose_window(\n        spec["attenuation"])\n    delta = spec["transition"] / spec["fs"]\n    size = int(math.ceil(width / delta - 1e-9))\n    if size % 2 == 0:\n        size += 1\n\n    half = spec["transition"] / 2\n    if kind == "Low pass":\n        f1, f2 = (spec["fc"] + half) / fs, 0\n    elif kind == "High pass":\n        f1, f2 = (spec["fc"] - half) / fs, 0\n    ...\n    last = (size - 1) // 2\n    for n in range(-last, last + 1):\n        indices.append(n)\n        samples.append(ideal_value(kind, n, f1, f2)\n                       * window_value(window, n, size))',
+        },
+        {
+            k: 'ul',
+            items: [
+                '`delta = transition / fs` هي عرض الـ transition مطبّع على `fs`. كل الترددات في التصميم لازم تبقى مطبّعة، ولو دخلت 500 على طول بدل 0.0625، الـ `N` هتطلع رقم صغير جدًا والفلتر مش هيشتغل.',
+                '`- 1e-9` جوه الـ `ceil` بتمنع غلطة الفلوت: `5.5 / 0.0625` ممكن تطلع `88.00000000000001`، و`ceil` بتاعت الرقم ده تبقى 89 بدل 88. الطرح الصغير ده بيرجّعها 88 ويخلي الزيادة للفردي هي اللي تحصل.',
+                '`if size % 2 == 0: size += 1` لأن التماثل حول نقطة واحدة محتاج `N` فردية (type 1). لو `N` زوجية، مركز الفلتر يبقى بين عينتين والـ linear phase يتغير.',
+                '`half = transition / 2` وبعدها `fc + half` للـ low pass و `fc - half` للـ high pass: الـ window بتلوي الحافة وتوسّع الانتقال من الجهتين، فبنحط الـ cutoff في نص الـ transition.',
+                'القسمة على `fs` بعد التعديل بتحوّل الترددات لوحدات مطبّعة، وده اللي `ideal_value` بتتوقعه.',
+                'الفحص `f1 >= f2` في الـ band pass والـ band stop بيمسك حالة إن التعديل بنص الـ transition قلب ترتيب الترددين، والفحص `max(f1, f2) >= 0.5` بيمسك تردد طلع فوق `fs/2`.',
+                'اللوب من `-last` لـ `last` هو اللي بيدي الـ indices سالبة وموجبة حوالين الصفر، وده اللي بيخلي المعاملات متماثلة (`h(-n) = h(n)`) و`apply_fir` تطلع أول index سالب.',
+            ],
+        },
+        {
+            k: 'note',
+            title: 'الأرقام الأربعة اللي في المشروع',
+            t: 'LPF: Hamming و `N = 53`، و `h(0) = 0.4375`. HPF: Blackman و `N = 89` (لأن `5.5/0.0625 = 88` زوجية). BPF: Blackman و `N = 111`، و `h(0) = 0.3`. BSF: Blackman و `N = 111`، و `h(0) = 0.9`. التست بيتأكد من الأربعة، ومن التماثل، ومن مجموع المعاملات.',
+            tone: 'note',
+        },
+        { k: 'stage', t: 'apply_fir' },
+        {
+            k: 'p',
+            t: 'بتطبّق الفلتر على الإشارة، وده convolution بين الإشارة والمعاملات.',
+        },
+        {
+            k: 'code',
+            t: 'def apply_fir(sig, coefficients):\n    result = convolve_signals(sig,\n                             coefficients)\n    result.name = sig.name + " filtered"\n    return result',
+        },
+        {
+            k: 'ul',
+            items: [
+                'بتستخدم `convolve_signals` بتاعة Task 4 نفسها بدل ما تكتب convolution تاني، فالقانون موجود في مكان واحد.',
+                'النتيجة طولها `400 + N - 1`: للـ LPF `400 + 53 - 1 = 452` عينة، وأول index فيها `0 + (-26) = -26`، وده مطابق لملف `ecg_low_pass_filtered.txt`.',
+                'الاسم بيتغير لـ `filtered` بعد النداء، لأن `convolve_signals` بتسمي الناتج `X conv h`.',
+                'مفيش أي معالجة زيادة بعد الـ convolution: الفلتر هو المعاملات، والتطبيق هو الـ convolution، وأي حاجة تانية (رسم أو حفظ) بتتعمل في الواجهة.',
+            ],
+        },
+                { k: 'stage', t: 'خصائص مهمة (ممكن المعيد يسألك عليها)' },
+                {
+                    k: 'ul',
+                    items: [
+                        '`N` لازم فردية (type 1) عشان المعاملات تبقى متماثلة حول `(N-1)/2`، وده اللي بيدي linear phase: كل الترددات بتتأخر بنفس المقدار.',
+                        'الـ window بتتاختار بالـ attenuation، و`N` بيتحسب من عرض الـ transition، والاتنين مستقلين: لو عايز transition أضيق، `N` بتكبر.',
+                        'تعديل الـ cutoff بنص الـ transition مش اختياري: الـ window بتلوي الحافة وتوسّع الانتقال من الجهتين.',
+                        '`hd(n)` المثالي طوله لا نهائي، والـ `N` بتاعة الفلتر محدودة، فالقص بيعمل ripples والـ window هي اللي بتقللها.',
+                        'الـ FIR مستقر دايمًا لأن مفيش feedback، والتمن إنه محتاج `N` أكبر من الـ IIR لنفس المواصفات.',
+                        'تطبيق الفلتر هو نفسه الـ convolution بتاع Task 4، فطول الخرج `400 + N − 1` وأول index `−(N−1)/2`.',
+                    ],
+                },
+                { k: 'stage', t: 'إزاي تستخدمها من البرنامج' },
+                {
+                    k: 'ol',
+                    items: [
+                        '**Open...** وافتح `ecg400.txt` من فولدر `input`، واختاره في القايمة.',
+                        '**Time Domain > FIR Filter...** بتفتح نافذة فيها Filter type و FS و FC و F1 و F2 و Stop band attenuation و Transition band.',
+                        'دوس **Load specification file...** واختار `LPF_Filter_Specifications.txt` (أو HPF أو BPF أو BSF)، فالحقول بتتملى لوحدها. أو اكتب المواصفات بإيدك واختار النوع من القايمة.',
+                        'دوس **OK**: بتظهر رسالة فيها الـ window و `N`، والمعاملات والإشارة المفلترة بيتضافوا للقايمة وبيترسموا.',
+                        '**File > Save Selected Signal...** عشان تحفظ المعاملات في ملف txt (بيتحفظ في `results/`)، وقارنه باللي في `output/`.',
+                    ],
+                },
+                { k: 'stage', t: 'اللي اتعدل في المشروع' },
+                {
+                    k: 'table',
+                    head: ['الملف', 'التعديل'],
+                    rows: [
+                        ['fir_filter.py', 'ملف جديد فيه كل الحساب: `read_filter_spec` و `choose_window` و `window_value` و `ideal_value` و `design_fir` و `apply_fir`'],
+                        ['app.py', 'عنصر **FIR Filter...** في قايمة Time Domain + كلاس `FIRDialog` + دالة `on_fir`'],
+                        ['run_tests.py', 'اختبارات الأربع فلاتر: المعاملات مع ملفات الـ coefficients، والإشارة المفلترة مع ملفات الـ ECG، واختبارات الـ window و `N` و `h(0)`'],
+                        ['CompareSignal.py', 'ملف المعيد، آخر نسخة'],
+                        ['input/ و output/', '`LPF/HPF/BPF/BSF_Filter_Specifications.txt` و `ecg400.txt`، ومعاملات الأربع فلاتر والإشارات المفلترة'],
+                    ],
+                },
+            ],
+            fix: 'الفلتر بيتبني بأربع خطوات: window من الـ attenuation، N من الـ transition، cutoff مزحزح بنص الـ transition، وضرب في الـ window. والتطبيق convolution.',
         },
     ],
     gotchas: [
-        'كل دالة بترجع Signal: الـ indices والـ samples مع بعض، والتست بيقارن الاتنين، فأرقام صح بـ indices غلط = درجة ضايعة.',
-        'الفرق المسموح في التست هو 0.01، وأي فرق أكبر منه بيفشل السؤال.',
-        'ملف الإشارة لازم يبدأ بتلات سطور (signal_type، is_periodic، N)، وإلا read_signal_file هترفضه، ولو الملف Word هتطلع لك رسالة تقول حوّله لـ txt.',
-        'الـ convolution بتطلب indices بتزيد بواحد، ولو فيها فجوة بترمي ValueError باسم الإشارة.',
-        'الفايز في الكود بالراديان (atan2)، ولو التقرير مطلوب بالدرجات فالتحويل × 180 / π.',
-        'الفلترة مش في الـ framework: هتكتبها بنفسك، وتستخدم convolve_signals وwrite_signal_file بس.',
-        'قبل أي مراجعة: python run_tests.py وكل سطر لازم يطلع passed successfully.',
+        'No module named matplotlib ← ناقص باكيج: pip install matplotlib numpy.',
+        'No module named tkinter ← على لينكس: sudo apt install python3-tk.',
+        'NameError ← غالبًا نسيت تضيف اسم الدالة في الـ import.',
+        'رسالة "Select exactly one signal" ← الإشارة مش مختارة، لازم تبقى ملوّنة في القايمة.',
+        'IndentationError ← المسافات: كل سطر جوه الدالة مزاح بنفس القدر.',
+        'Test case failed, different length ← الطول غلط: المتوسط N - w + 1، والـ convolution N1 + N2 - 1، والإشارة المفلترة 400 + N - 1.',
+        'Test case failed, different indices ← الأرقام صح والـ indices غلط: خد الـ indices من الدالة نفسها ومتصلّحهاش بإيدك.',
+        'Test case failed, different values ← فرق أكبر من 0.01، أو تعديل على مكوّن من غير مرايته N - k.',
+        'ValueError: Indices of ... must increase by 1 ← الإشارة الداخلة للـ convolution فيها فجوة في الـ indices.',
+        'ValueError: This looks like a Word file ← الملف مش txt، انسخ المحتوى في ملف نصي جديد.',
+        'ValueError: Stop band attenuation is too high (maximum is 74 dB) ← المطلوب أكبر من الـ Blackman، فمفيش window تكفي.',
+        'ValueError: F1 must be smaller than F2 ← بعد تعديل الـ band pass بنص الـ transition الترتيب اتقلب.',
+        'ValueError: The cut off frequencies must stay between 0 and FS/2 ← التعديل طلّع التردد برا المدى، راجع FS والـ transition.',
     ],
 };
