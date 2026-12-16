@@ -326,7 +326,14 @@ export const dspLab: Lab = {
                         ['3 · multiplication', 'multiply_signal', 'operations.py'],
                         ['4', 'Signal.indices و Signal.samples', 'signal_file.py'],
                     ],
-                    caption: 'بند 1 هو framework نفسه اللي بيتبني عليه كل حاجة في الصفحة. بند 2 و 4 مالهمش دالة حسابية زيادة: القراءة في `read_signal_file`، والعرض بياخد `indices` و`samples` من `Signal`',
+                },
+                {
+                    k: 'p',
+                    t: 'بند 1 هو framework نفسه اللي بيتبني عليه كل حاجة في الصفحة.',
+                },
+                {
+                    k: 'p',
+                    t: 'بند 2 و 4 مالهمش دالة حسابية زيادة: القراءة في `read_signal_file`، والعرض بياخد `indices` و`samples` من `Signal`',
                 },
                 {
                     k: 'note',
@@ -592,7 +599,14 @@ export const dspLab: Lab = {
                         ['4', 'accumulate_signal', 'operations.py'],
                         ['5', 'quantize_signal -> QuantResult', 'quantization.py'],
                     ],
-                    caption: 'بند 1 مش دالة مستقلة: subtraction هو addition مع signal مضروب في -1. وبند 5 بيرجّع levels والكود والقيمة والخطأ مع بعض، فالبنود التلاتة بتوع quantization بتتغطى بنداء واحد.',
+                },
+                {
+                    k: 'p',
+                    t: 'بند 1 مش دالة مستقلة: subtraction هو addition مع signal مضروب في -1.',
+                },
+                {
+                    k: 'p',
+                    t: 'وبند 5 بيرجّع levels والكود والقيمة والخطأ مع بعض، فالبنود التلاتة بتوع quantization بتتغطى بنداء واحد.',
                 },
                 { k: 'stage', t: 'القوانين — كل اللي الكود مبني عليه' },
                 {
@@ -1750,7 +1764,14 @@ export const dspLab: Lab = {
                         ['5', 'shift_signal(fold_signal(sig), k)', 'operations.py'],
                         ['6', 'remove_dc_time -> remove_dc_time', 'operations.py'],
                     ],
-                    caption: 'بند 5 مش دالة تانية: هو fold بعدها shift، وده سبب إن طول signal ونقط بدايتها بيتحسبوا من الدالتين. وبند 2 هو سبب إن المخرج أقصر من الدخل بsample أو عينتين، لأن القانون نفسه بيقارن sample باللي قبلها أو باللي قبلها واللي بعدها.',
+                },
+                {
+                    k: 'p',
+                    t: 'بند 5 مش دالة تانية: هو fold بعدها shift، وده سبب إن طول signal ونقط بدايتها بيتحسبوا من الدالتين.',
+                },
+                {
+                    k: 'p',
+                    t: 'وبند 2 هو سبب إن المخرج أقصر من الدخل بsample أو عينتين، لأن القانون نفسه بيقارن sample باللي قبلها أو باللي قبلها واللي بعدها.',
                 },
                 { k: 'stage', t: 'القوانين — كل اللي الكود مبني عليه' },
                 {
@@ -2577,7 +2598,18 @@ export const dspLab: Lab = {
                         ['2', 'نفس cross_correlation: فرع الطولين المختلفين', 'operations.py'],
                         ['3', 'time_delay -> time_delay', 'operations.py'],
                     ],
-                    caption: 'بند 1 وبند 2 نفس الدالة. بند 1 بيتحقق بالطول المتساوي، وبند 2 بفرع الطولين المختلفين. الفرع ده هو اللي بيخلي Corr_Test2 (4 و 3 samples) تطلع 6 samples.',
+                },
+                {
+                    k: 'p',
+                    t: 'بند 1 وبند 2 نفس الدالة.',
+                },
+                {
+                    k: 'p',
+                    t: 'بند 1 بيتحقق بالطول المتساوي، وبند 2 بفرع الطولين المختلفين.',
+                },
+                {
+                    k: 'p',
+                    t: 'الفرع ده هو اللي بيخلي Corr_Test2 (4 و 3 samples) تطلع 6 samples.',
                 },
                 { k: 'stage', t: 'القوانين — كل اللي الكود مبني عليه' },
                 {
@@ -3050,7 +3082,10 @@ export const dspLab: Lab = {
                         ['fs = 1000', 'spec["fs"] = 1000'],
                         ['lfilter(a, 1.0, x)', 'apply_fir -> convolve_signals'],
                     ],
-                    caption: 'كل وسيط في firwin ليه مقابل في spec، إلا الطول: firwin بتاخد n جاهز، و design_fir بتحسبه من عرض window مقسوم على delta = transition / fs.',
+                },
+                {
+                    k: 'p',
+                    t: 'كل وسيط في firwin ليه مقابل في spec، إلا الطول: firwin بتاخد n جاهز، و design_fir بتحسبه من عرض window مقسوم على delta = transition / fs.',
                 },
                 {
                     k: 'note',
