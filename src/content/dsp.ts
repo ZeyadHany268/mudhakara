@@ -1192,6 +1192,33 @@ export const dspLab: Lab = {
             t: 'الـ amplitude في كل بند زي ما هو في النسختين. الـ phase كمان زي ما هو في كل بند amplitude بتاعه مش صفر. عند بند amplitude بتاعه صفر الزاوية مالها معنى، والنسختين ممكن يطبعوا رقمين مختلفين، وده مش بيأثر على الإرجاع.',
             tone: 'note',
         },
+        { k: 'stage', t: 'النسخة numpy — ملفك بعد التعديل' },
+        {
+            k: 'p',
+            t: 'ده ملفك زي ما هو، والتغيير في تلات فنكشنز بس: `dft` و `idft` و `compute_dft`. نفس الأسماء ونفس الترتيب ونفس التعليقات، و `make_tables` اتشالت لأن مفيش حاجة بتستخدمها.',
+        },
+        {
+            k: 'code',
+            t: "import numpy as np\n\ndef dft(samples):\n    # X[k] = sum over n of x[n] * (cos(2*pi*k*n/N) - j*sin(2*pi*k*n/N))\n    X = np.fft.fft(samples)\n    real = X.real.tolist()\n    imag = X.imag.tolist()\n    return real, imag\n\n\ndef idft(amps, phases):\n    # x[n] = (1/N) * sum over k of X[k] * (cos(2*pi*k*n/N) + j*sin(2*pi*k*n/N))\n    n = len(amps)\n\n    X = np.zeros(n, dtype=complex)\n    for k in range(n):\n        X[k] = amps[k] * math.cos(phases[k]) + 1j * amps[k] * math.sin(phases[k])\n\n    samples = np.fft.ifft(X).real\n    return samples.tolist()\n\n\ndef compute_dft(sig, fs):\n    n = sig.length()\n    X = np.fft.fft(sig.samples)\n    freqs = []\n    amps = []\n    phases = []\n    for k in range(n):\n        freqs.append(k * fs / n)\n        amps.append(np.abs(X[k]))\n        phases.append(np.angle(X[k]))\n    return FreqData(sig.name, freqs, amps, phases, fs)",
+        },
+        { k: 'stage', t: 'طريقة الدكتور في السلايد — fft وبعدها رسمة' },
+        {
+            k: 'p',
+            t: 'السلايد بيستخدم `fft` بنفس الطريقة، وبيضيف رسمة فيها subplotين: الـ amplitude على الشمال، والإشارة راجعة على اليمين. دي طريقة الدكتور، مش جزء من ملفك.',
+        },
+        {
+            k: 'code',
+            t: "import matplotlib.pyplot as plt\nimport numpy as np\nfrom numpy.fft import fft, ifft\n\ndef dft(samples):\n    return fft(samples)\n\ndef idft(amps, phases):\n    X = np.array(amps) * np.exp(1j * np.array(phases))\n    return ifft(X).real\n\ndef compute_dft(sig, fs):\n    X = fft(sig.samples)\n    N = len(X)\n    n = np.arange(N)\n    T = N / fs\n    return FreqData(sig.name, (n / T).tolist(),\n                    np.abs(X).tolist(), np.angle(X).tolist(), fs)\n\nX = fft(x)\nN = len(X)\nn = np.arange(N)\nT = N / sr\nfreq = n / T\n\nplt.figure(figsize=(12, 6))\n\nplt.subplot(121)\nplt.stem(freq, np.abs(X), \"b\", markerfmt=\" \", basefmt=\"-b\")\nplt.xlabel(\"Freq (Hz)\")\nplt.ylabel(\"FFT Amplitude |X(freq)|\")\nplt.xlim(0, 10)\n\nplt.subplot(122)\nplt.plot(t, ifft(X).real, \"r\")\nplt.xlabel(\"Time (s)\")\nplt.ylabel(\"Amplitude\")\n\nplt.tight_layout()\nplt.show()",
+        },
+        {
+            k: 'img',
+            src: './t3-spectrum.png',
+            caption: 'ده اللي الكود ده بيرسمه: الـ spectrum على الشمال، والإشارة راجعة على اليمين.',
+        },
+        {
+            k: 'p',
+            t: 'الفكرة كلها: `fft` بتحسب، و `np.abs` بتطلع الـ amplitude، والرسمة بتوريك الاتنين جنب بعض.',
+        },
         {
             k: 'fold',
             t: 'النسخة الطويلة — dft و compute_dft بالجداول والحلقات',
@@ -1526,15 +1553,6 @@ export const dspLab: Lab = {
                         'ج: signal الراجع تطلع مكبّرة `N` مرة، والشكل صح والقيم غلط.',
                     ],
                 },
-        { k: 'stage', t: 'بند 5 · idft — النسخة numpy' },
-        {
-            k: 'p',
-            t: 'الإرجاع من التردد للزمن بقى سطر واحد:',
-        },
-        {
-            k: 'code',
-            t: "X = np.array(freq.amps) * np.exp(1j * np.array(freq.phases))\nx = np.fft.ifft(X).real.tolist()",
-        },
         {
             k: 'fold',
             t: 'النسخة الطويلة — idft بالحلقات',
