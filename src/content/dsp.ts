@@ -1155,7 +1155,16 @@ export const dspLab: Lab = {
         },
         {
             k: 'code',
-            t: "import numpy as np\n\ndef dft(samples):\n    return np.fft.fft(samples)\n\ndef compute_dft(sig, fs):\n    X = np.fft.fft(sig.samples)\n    n = sig.length()\n    return FreqData(sig.name, [k * fs / n for k in range(n)],\n                    np.abs(X).tolist(), np.angle(X).tolist(), fs)\n\ndef idft(amps, phases):\n    X = np.array(amps) * np.exp(1j * np.array(phases))\n    return np.fft.ifft(X).real.tolist()",
+            t: "import matplotlib.pyplot as plt\nimport numpy as np\nfrom numpy.fft import fft, ifft\n\ndef dft(samples):\n    return fft(samples)\n\ndef idft(amps, phases):\n    X = np.array(amps) * np.exp(1j * np.array(phases))\n    return ifft(X).real\n\ndef compute_dft(sig, fs):\n    X = fft(sig.samples)\n    N = len(X)\n    n = np.arange(N)\n    T = N / fs\n    return FreqData(sig.name, (n / T).tolist(),\n                    np.abs(X).tolist(), np.angle(X).tolist(), fs)\n\nX = fft(x)\nN = len(X)\nn = np.arange(N)\nT = N / sr\nfreq = n / T\n\nplt.figure(figsize=(12, 6))\n\nplt.subplot(121)\nplt.stem(freq, np.abs(X), \"b\", markerfmt=\" \", basefmt=\"-b\")\nplt.xlabel(\"Freq (Hz)\")\nplt.ylabel(\"FFT Amplitude |X(freq)|\")\nplt.xlim(0, 10)\n\nplt.subplot(122)\nplt.plot(t, ifft(X).real, \"r\")\nplt.xlabel(\"Time (s)\")\nplt.ylabel(\"Amplitude\")\n\nplt.tight_layout()\nplt.show()",
+        },
+        {
+            k: 'img',
+            src: './t3-spectrum.png',
+            caption: 'ده اللي الكود ده بيرسمه: الـ spectrum على الشمال، والإشارة راجعة على اليمين.',
+        },
+        {
+            k: 'p',
+            t: 'الفكرة كلها: `fft` بتحسب، و `np.abs` بتطلع الـ amplitude، والرسمة بتوريك الاتنين جنب بعض.',
         },
         {
             k: 'ul',

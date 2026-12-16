@@ -16,7 +16,9 @@ export type ExampleBlock = { k: 'ex'; t: string; label?: string };
 export type StepsBlock = { k: 'steps'; items: { label: string; detail?: string }[] };
 /** A collapsible run of blocks: the long way, kept on the page but folded away. */
 export type FoldBlock = { k: 'fold'; t: string; blocks: LBlock[] };
-export type LBlock = Block | FlowBlock | CalcBlock | StageBlock | StepsBlock | ExampleBlock | FoldBlock;
+/** A picture on the page, with an optional caption under it. */
+export type ImgBlock = { k: 'img'; src: string; caption?: string };
+export type LBlock = Block | FlowBlock | CalcBlock | StageBlock | StepsBlock | ExampleBlock | FoldBlock | ImgBlock;
 
 export type Concept = {
     id: string;

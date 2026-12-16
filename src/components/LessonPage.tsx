@@ -96,6 +96,13 @@ export function LessonBlock({ block }: { block: LBlock }) {
     if (block.k === 'stage') return <h3 className="stage-h">{rich(block.t)}</h3>;
     if (block.k === 'steps') return <Steps block={block} />;
     if (block.k === 'ex') return <Example block={block} />;
+    if (block.k === 'img')
+        return (
+            <figure style={{ margin: '1rem 0' }}>
+                <img src={block.src} alt={block.caption ?? ''} style={{ width: '100%', height: 'auto' }} />
+                {block.caption ? <figcaption style={{ fontSize: '0.9em', opacity: 0.8 }}>{rich(block.caption)}</figcaption> : null}
+            </figure>
+        );
     if (block.k === 'fold')
         return (
             <details className="fold">
