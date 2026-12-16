@@ -1222,7 +1222,7 @@ export const dspLab: Lab = {
                 { k: 'stage', t: 'dft — القانون، والأبسط، والأسئلة' },
                 {
                     k: 'p',
-                    t: 'القانون مكتوب في الكود سطر بسطر: `re += samples[i] * cos_table[m]` و`im -= samples[i] * sin_table[m]`، وفوقهم `m = (k * i) % n`.',
+                    t: 'الكود ده تنفيذ للقانون 1 فوق، مكتوب سطر بسطر. سطر الضرب في `cos_table`، وسطر الضرب في `sin_table`، وسطر الزاوية `m = (k * i) % n`.',
                 },
                 {
                     k: 'p',
@@ -1279,7 +1279,7 @@ export const dspLab: Lab = {
                 { k: 'stage', t: 'compute_dft و normalized_amps — القانون، والأبسط، والأسئلة' },
                 {
                     k: 'p',
-                    t: 'القانون: `freqs.append(k * fs / n)` هي `f = k·fs/N`، و`amps` هي الطول `sqrt(real² + imag²)`، و`phases` هي `atan2(imag, real)`.',
+                    t: 'الكود ده تنفيذ للقانون 2 و 3 و 4 فوق: `freqs` هي القانون 2، و`amps` هي القانون 3، و`phases` هي القانون 4.',
                 },
                 {
                     k: 'p',
@@ -1348,7 +1348,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'p',
-                    t: 'لأن spectrum بيتعامل مع signal الحقيقي، component `k` له mirror عند `N - k`، فتعديل amplitude لازم يتكرر على mirror بنفس القيمة، وتعديل phase ب signal المعاكس: `freq.phases[mirror] = -new_phase`',
+                    t: 'الكود ده تنفيذ للقانون 8 فوق: component `k` له mirror عند `N - k`، وتعديل amplitude بيتكرر على mirror بنفس القيمة، وتعديل phase بالعكس.',
                 },
                 {
                     k: 'p',
@@ -1388,7 +1388,9 @@ export const dspLab: Lab = {
                 'amplitude بتتنقل للـ mirror **بنفس القيمة**، و phase **بالسالب**.',
                 'السبب إن signal الحقيقي شرطها `X(N-k) = X*(k)`، يعني نفس الطول وزاوية معكوسة.',
                 'لو نسيت السالب، signal اللي راجعة من IDFT بتبقى مركبة وفيها جزء تخيلي، والرسم بيطلع مقلوب.',
-                '`has_mirror = (k != 0 and mirror != k)` بيمنع حالتين: `k = 0` (DC ملوش mirror، ولو عدّلته بـ `N - 0 = N` هتطلع برة القايمة)، و`k = N/2` لما `N` تبقى زوجية (mirror هي نفسها، فتعديلها مرتين بيلغي التعديل في phase).',
+                '`has_mirror` بيمنع حالتين.',
+                'الأولى: `k = 0`، وده DC، وملوش mirror. لو عدّلته بـ `N - 0 = N` هتطلع برة القايمة.',
+                'التانية: `k = N/2` لما `N` تبقى زوجية، وmirror هي نفسها. تعديلها مرتين بيلغي تعديل phase.',
                 'الفحص `k < 0 or k >= n` بيرمي رسالة مفهومة بدل `IndexError` غامض.',
                 'بعد `modify_component(f, 1, new_amp=5, new_phase=0.5)` لازم `amps[3] = 5` و `phases[3] = -0.5`',
             ],
@@ -1396,7 +1398,7 @@ export const dspLab: Lab = {
                 { k: 'stage', t: 'dominant_frequencies و remove_dc_freq — القانون، والأبسط، والأسئلة' },
                 {
                     k: 'p',
-                    t: 'القانون: dominant frequencies هي اللي amplitude بتاعها normalized أكبر من 0.5 (`norm[k] > limit`)، وإزالة DC هي تصفير component الأول: `freq.amps[0] = 0` و`freq.phases[0] = 0`',
+                    t: 'الكود ده تنفيذ للقانون 6 فوق: dominant frequencies هي اللي amplitude بتاعها normalized أكبر من `limit`.',
                 },
                 {
                     k: 'p',
