@@ -1808,6 +1808,21 @@ export const dspLab: Lab = {
                     k: 'code',
                     t: '1)  moving average:\n    y(n) = (1/w) * sum x(n + j)\n    j = 0 .. w - 1\n2)  first derivative:\n    y(n) = x(n) - x(n - 1)\n3)  second derivative:\n    y(n) = x(n + 1) - 2 x(n) + x(n - 1)\n4)  delay by k:    y(n) = x(n - k)\n5)  advance by k:  y(n) = x(n + k)\n6)  folding:       y(n) = x(-n)\n7)  mean:          mean = (1/N) * sum x(n)\n8)  remove DC:     y(n) = x(n) - mean',
                 },
+                {
+                    k: 'p',
+                    t: 'ومعنى الاسم في كل قانون، قبل ما تشوفه في الكود:',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'moving average: متوسط آخر `w` sample، وبيتنعّم بيه signal.',
+                        'derivative: الفرق بين sample واللي قبلها.',
+                        'delay: القيم بتحصل بعدين، ورقم كل sample بيزيد.',
+                        'advance: القيم بتحصل بدري، ورقم كل sample بيقل.',
+                        'folding: قلب signal حوالين الصفر.',
+                        'mean: مجموع samples مقسوم على عددهم.',
+                    ],
+                },
                 { k: 'stage', t: 'رموز القوانين' },
                 {
                     k: 'table',
