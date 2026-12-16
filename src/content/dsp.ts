@@ -605,6 +605,28 @@ export const dspLab: Lab = {
                 'بعد الـ IDFT، الإشارة بتطلع `x - mean` بالظبط. مثال: `[1,2,3,4]` متوسطها 2.5، فالنتيجة `[-1.5, -0.5, 0.5, 1.5]`، وهي نفس نتيجة `remove_dc_time`.',
             ],
         },
+                { k: 'stage', t: 'idft — القانون، والأبسط، والأسئلة' },
+                {
+                    k: 'p',
+                    t: 'القانون: `x(n) = (1/N) sum X(k) e^(+j 2π k n / N)`. الكود بيبني `real` و`imag` من `amps` و`phases` الأول (`amps[k] * cos(phases[k])`)، وبعدين بيجمع بـ `+` بدل `-`، وبينتهي بـ `total / n` وهي الـ `1/N`.',
+                },
+                {
+                    k: 'p',
+                    t: 'السلايد: ديك العملي بيعرض `ifft` في سلايدات 2 و 3 جنب `fft`، والاتنين بيعملوا نفس اللي `idft` بتعمله بس بالـ FFT السريع.',
+                },
+                {
+                    k: 'code',
+                    t: 'def idft(amps, phases):\n    n = len(amps)\n    cos_t, sin_t = make_tables(n)\n    re = [amps[k] * math.cos(phases[k]) for k in range(n)]\n    im = [amps[k] * math.sin(phases[k]) for k in range(n)]\n    return [sum(re[k] * cos_t[(k * i) % n]\n               + im[k] * sin_t[(k * i) % n]\n               for k in range(n)) / n\n            for i in range(n)]\n\nnp.real(np.fft.ifft(X))   # same law, faster',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'أبسط: نفس فكرة `dft` بـ comprehension، وسطر `np.fft.ifft` لو مطلوب الأرقام بس.',
+                        'اللي بيتخسر: الـ `+` والـ `/ n` بيبقوا جوه تعبير طويل، وهمّا بالظبط الحاجتين اللي بيتسألوا. في الشكل الأصلي `total / n` سطر لوحده، وده أنفع للمراجعة.',
+                        'س: ليه الإشارة `+` هنا و`-` في الـ DFT؟ ج: لأن `idft` بترجع من التردد للزمن، وده تحويل عكسي فبياخد المرافق.',
+                        'س: لو نسيت الـ `1/N`؟ ج: الإشارة الراجعة تطلع مكبّرة `N` مرة، والشكل صح والقيم غلط.',
+                    ],
+                },
         { k: 'stage', t: 'بند 5 · idft' },
         {
             k: 'p',
@@ -880,6 +902,29 @@ export const dspLab: Lab = {
                         'س: المتوسط المتحرك ده فلتر إيه؟ ج: فلتر FIR بمعاملات متساوية `1/w`، وده low pass بسيط.',
                     ],
                 },
+                { k: 'stage', t: 'first_derivative و second_derivative — القانون، والأبسط، والأسئلة' },
+                {
+                    k: 'p',
+                    t: 'القانونين من الشيت حرفيًا: `Y(n) = x(n) - x(n-1)` و`Y(n) = x(n+1) - 2x(n) + x(n-1)`. الكود بيبدأ من `i = 1` في الأول و`i = 1` لحد `length - 1` في التاني، وده بالظبط سبب إن المخرج أقصر بعينة وبعينتين: القانون محتاج عينة قبل وعينة بعد.',
+                },
+                {
+                    k: 'p',
+                    t: 'السلايد: مش في ديك العملي؛ مصدره بند Sharpening في شيت Time Domain. و`lfilter` في سلايد 6 هي نفس الفكرة بمعاملات `[1, -1]` أو `[1, -2, 1]`.',
+                },
+                {
+                    k: 'code',
+                    t: 'def first_derivative(sig):\n    return Signal(sig.name + " d1", sig.indices[1:],\n                  [sig.samples[i] - sig.samples[i - 1]\n                   for i in range(1, sig.length())])\n\ndef second_derivative(sig):\n    return Signal(sig.name + " d2", sig.indices[1:-1],\n                  [sig.samples[i + 1] - 2 * sig.samples[i]\n                   + sig.samples[i - 1]\n                   for i in range(1, sig.length() - 1)])',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'أبسط: `sig.indices[1:]` و`sig.indices[1:-1]` بدل بناء `indices` في حلقة، و list comprehension بدل الحلقة. من 8 سطور لـ 3.',
+                        'اللي بيتخسر: الأرقام بقت متكررة في سطر طويل، وأصعب إنك تشوف إن المخرج أقصر. النسخة الأصلية بتوضّح الحدود واحدة واحدة، وده أنفع لو الدكتور سأل عن الطول.',
+                        'س: ليه الأول مش بيقدر يحسب أول عينة؟ ج: لأن `x(-1)` مش موجودة في الإشارة، فالمشتقة الأولى بتبدأ من العينة التانية.',
+                        'س: ليه التاني بيخسر عينة كمان؟ ج: لأنه محتاج `x(n+1)` كمان، فآخر عينة كمان مش قادرة تتحسب.',
+                        'س: الاتنين مش نفس الحاجة مرتين؟ ج: لأ، التاني مشتقة الأولى مرتين، وده اللي بيخلي معامله `-2` في النص: `(x(n+1) - x(n)) - (x(n) - x(n-1))`.',
+                    ],
+                },
         { k: 'stage', t: 'بند 2 · first_derivative' },
         {
             k: 'p',
@@ -916,6 +961,29 @@ export const dspLab: Lab = {
                 'مثال على `[1, 3, 2, 5, 4, 6]`: الناتج `(1,-3) (2,4) (3,-4) (4,3)`، يعني 4 عينات من 6.',
             ],
         },
+                { k: 'stage', t: 'shift_signal و fold_signal — القانون، والأبسط، والأسئلة' },
+                {
+                    k: 'p',
+                    t: 'القانون: الإزاحة `y(n) = x(n - k)` بتغيّر أرقام العينات بس: `indices = [i + k for i in sig.indices]`، والقيم زي ما هي. والقلب `y(n) = x(-n)` بيعكس الترتيب والأرقام مع بعض: `indices.append(-sig.indices[i])` والقيم بتتاخد من الآخر للأول.',
+                },
+                {
+                    k: 'p',
+                    t: 'السلايد: مش في ديك العملي؛ مصدره بندي Delaying أو advancing و Folding في شيت Time Domain، وبند 5 بيجمعهم: قلب بعدها إزاحة.',
+                },
+                {
+                    k: 'code',
+                    t: 'def shift_signal(sig, k):\n    kind = "delay" if k >= 0 else "advance"\n    return Signal(sig.name + " " + kind + str(abs(k)),\n                  [i + k for i in sig.indices],\n                  list(sig.samples), sig.signal_type,\n                  sig.is_periodic)\n\ndef fold_signal(sig):\n    return Signal(sig.name + " folded",\n                  [-i for i in reversed(sig.indices)],\n                  list(reversed(sig.samples)),\n                  sig.signal_type, sig.is_periodic)',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'أبسط: `reversed` بدل حلقة بالعكس، وسطر واحد لاسم الإزاحة بدل فرعين.',
+                        'اللي بيتخسر: `str(-k)` القديمة كانت بتطبع الرقم الموجب في حالة التقديم، والجديدة بتستخدم `abs(k)`، والفرق في الاسم بس. و`list(sig.samples)` في الإزاحة لازم تفضل: من غيرها الإشارتين هيشاركوا نفس القايمة، وأي تعديل على واحدة هيعدّل التانية.',
+                        'س: ليه الإزاحة مش بتغيّر القيم؟ ج: لأن الإشارة نفسها اتأخرت في الزمن، مش اتغير شكلها.',
+                        'س: ليه القلب بيعكس الأرقام كمان؟ ج: لأن `x(-n)`: العينة اللي كانت عند 3 بقت عند -3، فالأرقام بتتعكس والقيم معاها.',
+                        'س: إزاحة إشارة مقلوبة = بند 5 إزاي؟ ج: `shift_signal(fold_signal(sig), k)`، والترتيب مهم لأن القلب بيقلب الإشارة والإزاحة بتزوّد `k` على الأرقام اللي بعد القلب.',
+                    ],
+                },
         { k: 'stage', t: 'بند 3 · shift_signal' },
         {
             k: 'p',
@@ -1546,6 +1614,29 @@ export const dspLab: Lab = {
                 'الترددات: `Low pass` و `High pass` بياخدوا `FC`، و`Band pass` و `Band stop` بياخدوا `F1` و `F2`. الفرق ده هو اللي بيحدد الحقول اللي بتظهر في نافذة الفلتر بعدين.',
             ],
         },
+                { k: 'stage', t: 'choose_window و window_value — القانون، والأبسط، والأسئلة' },
+                {
+                    k: 'p',
+                    t: 'القانون: كل window ليها أقصى attenuation بتديه وعرض انتقال ثابت. `choose_window` بتمشي على الجدول بالترتيب وترجّع أول window تكفي، و`window_value` بتحسب `w(n)` من معادلة الـ window نفسها: Hamming `0.54 + 0.46 cos(2πn/N)`، Hanning `0.5 + 0.5 cos(...)`، Blackman تلات حدود.',
+                },
+                {
+                    k: 'p',
+                    t: 'السلايد: الفلترة في سلايد 6 بتستخدم `window="ham"`، وده نفس الـ Hamming اللي هنا. الـ `black` في نفس السلايد هو Blackman.',
+                },
+                {
+                    k: 'code',
+                    t: 'WINDOWS = [("Rectangular", 21, 1.8),\n           ("Hanning", 44, 3.1),\n           ("Hamming", 53, 3.3),\n           ("Blackman", 74, 5.5)]\n\ndef choose_window(attenuation):\n    hit = next((w for w in WINDOWS\n                if attenuation <= w[1]), None)\n    if hit is None:\n        raise ValueError("attenuation too high")\n    return hit[0], hit[2]',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'أبسط: `next(...)` بدل الحلقة والـ `return` جوه الـ `for`.',
+                        'اللي بيتخسر: الحلقة الصريحة أوضح في إنها بترجّع أول واحد يكفي، و`next` بتخفي إن الترتيب تصاعدي وهو أساس الاختيار. لو الجدول اتغير ترتيبه، الاتنين هيغلطوا، بس الحلقة بتوضّح السبب.',
+                        'س: ليه بنختار أرخص window تكفي؟ ج: لأن عرض الانتقال بيكبر مع قوة الـ window، فـ `N` بتكبر معاه. اختيار window أقوى من اللازم بيكبّر الفلتر بلا داعي.',
+                        'س: ليه Hamming 53 dB و Blackman 74؟ ج: دي أقصى attenuation كل window بتديها قبل ما الـ ripple يبان، والأرقام دي محسوبة من شكل الـ window نفسها.',
+                        'س: لو الـ attenuation 60؟ ج: Hamming مش كفاية (53)، فالاختيار يقع على Blackman (74)، وده اللي بيخلي HPF في المشروع Blackman بـ N = 89.',
+                    ],
+                },
         { k: 'stage', t: 'بند 1 · choose_window' },
         {
             k: 'p',
