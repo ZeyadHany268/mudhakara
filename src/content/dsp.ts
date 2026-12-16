@@ -1256,7 +1256,7 @@ export const dspLab: Lab = {
         },
         {
             k: 'code',
-            t: 'def design_fir(spec):\n    window, width = choose_window(\n        spec["attenuation"])\n    delta = spec["transition"] / spec["fs"]\n    size = int(math.ceil(width / delta - 1e-9))\n    if size % 2 == 0:\n        size += 1\n\n    half = spec["transition"] / 2\n    if kind == "Low pass":\n        f1, f2 = (spec["fc"] + half) / fs, 0\n    elif kind == "High pass":\n        f1, f2 = (spec["fc"] - half) / fs, 0\n    ...\n    last = (size - 1) // 2\n    for n in range(-last, last + 1):\n        indices.append(n)\n        samples.append(ideal_value(kind, n, f1, f2)\n                       * window_value(window, n, size))',
+            t: 'def design_fir(spec):\n    window, width = choose_window(\n        spec["attenuation"])\n    delta = spec["transition"] / spec["fs"]\n    size = int(math.ceil(width / delta - 1e-9))\n    if size % 2 == 0:\n        size += 1\n\n    half = spec["transition"] / 2\n    if kind == "Low pass":\n        f1, f2 = (spec["fc"] + half) / fs, 0\n    elif kind == "High pass":\n        f1, f2 = (spec["fc"] - half) / fs, 0\n    ...\n    last = (size - 1) // 2\n    for n in range(-last, last + 1):\n        indices.append(n)\n        samples.append(\n            ideal_value(kind, n, f1, f2)\n            * window_value(window, n, size))',
         },
         {
             k: 'ul',
