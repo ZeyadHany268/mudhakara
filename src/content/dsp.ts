@@ -729,7 +729,7 @@ export const dspLab: Lab = {
                 {
                     k: 'note',
                     title: 'ليه frequency بتتقسم على N',
-                    t: 'الزمن بين عينتين `T`، فطول signal كلها `N T`. أول frequency بتكمل دورة واحدة في الطول ده. وأي مكوّن رقمه `k` قيمته `k` مرة منها.',
+                    t: 'الزمن بين عينتين `T`، فطول signal كلها `N T`. أول frequency بتكمل دورة واحدة في الطول ده. وأي component رقمه `k` قيمته `k` مرة منها.',
                 },
                 {
                     k: 'code',
@@ -950,7 +950,7 @@ export const dspLab: Lab = {
             items: [
                 '`m = (k * i) % n` هي folding الدالة: الزاوية المطلوبة `2π·k·i/n`، ولو `k·i` عدّى `n` بيترجع من الأول بـ `%`. ده صحيح رياضيًا لأن `cos` و `sin` دوريين كل `2π`، وبيخلي الجدول يكفي.',
                 '`im -=` ب signal السالب مش الموجبة، لأن القانون فيه `-j` (من `e^(-j2πkn/N)`). لو خدت signal بالموجب، phase هيطلع معكوس و IDFT مش هترجّع original signal.',
-                '`re` و `im` بيتصفّروا في أول كل `k`، لأن كل `k` مكوّن مستقل بيتبني من الصفر.',
+                '`re` و `im` بيتصفّروا في أول كل `k`، لأن كل `k` component مستقل بيتبني من الصفر.',
                 'الحلقتين المتداخلتين هما سبب `N²` عملية: لكل `k` بنلف على كل samples. مفيش FFT هنا عن قصد، لأن الدكتور مشدد على التنفيذ بالقانون.',
                 'الدالة بترجع `real` و `imag` منفصلين، مش أرقام مركبة، لأن باقي المشروع بيمسك amplitude وphase مش عدد مركب، فالفصل بيوفر تحويلات.',
             ],
@@ -996,9 +996,9 @@ export const dspLab: Lab = {
         {
             k: 'ul',
             items: [
-                '`freqs.append(k * fs / n)` بتحوّل رقم المكوّن `k` لfrequency بالهرتز. من غير `fs` مفيش طريقة تعرف frequency الحقيقي، وده سبب إن البرنامج بيسألك على sampling frequency قبل التحويل.',
+                '`freqs.append(k * fs / n)` بتحوّل رقم component `k` لfrequency بالهرتز. من غير `fs` مفيش طريقة تعرف frequency الحقيقي، وده سبب إن البرنامج بيسألك على sampling frequency قبل التحويل.',
                 '`amps` = `sqrt(re² + im²)`، وده طول العدد المركب، يعني مقدار frequency ده في signal.',
-                '`math.atan2(imag, real)` مش `atan(imag/real)`، لأن `atan2` بتعرف الربع من signal الاتنين: مكوّن في الربع التاني والتالت بيطلعوا زاوية صح، و`atan` لوحدها بتلخبطهم.',
+                '`math.atan2(imag, real)` مش `atan(imag/real)`، لأن `atan2` بتعرف الربع من signal الاتنين: component في الربع التاني والتالت بيطلعوا زاوية صح، و`atan` لوحدها بتلخبطهم.',
                 '`FreqData` بتشيل `fs` معاها، لأن `reconstruct_signal` والرسم محتاجينه بعدين من غير ما تسأل تاني.',
                 'مثال: `[1,2,3,4]` بـ `fs = 4` بتطلع `amps = [10, 2.8284, 2, 2.8284]` و `phases = [0, 2.3562, -3.1416, -2.3562]`',
             ],
@@ -1038,15 +1038,15 @@ export const dspLab: Lab = {
         {
             k: 'ul',
             items: [
-                'القسمة على `max` مش على المجموع، عشان أعلى مكوّن يبقى 1 بالظبط، والرسم يبقى نسبي لأقوى frequency.',
+                'القسمة على `max` مش على المجموع، عشان أعلى component يبقى 1 بالظبط، والرسم يبقى نسبي لأقوى frequency.',
                 'الفحص `biggest == 0` بيحمي من signal كلها أصفار (القسمة على صفر)، وبيرجّع أصفار بدل ما يقع.',
-                '`dominant_frequencies` بتستخدم الدالة دي، فمعيار الـ 0.5 معناها نص أعلى مكوّن.',
+                '`dominant_frequencies` بتستخدم الدالة دي، فمعيار الـ 0.5 معناها نص أعلى component.',
             ],
         },
         { k: 'stage', t: 'بند 2 · dominant_frequencies' },
         {
             k: 'p',
-            t: 'بترجّع المكوّنات اللي أمبليتيودها المطبّعة أكبر من حد معيّن (0.5 افتراضيًا).',
+            t: 'بترجّع components اللي amplitude بتاعها normalized أكبر من حد معيّن (0.5 افتراضيًا).',
         },
         {
             k: 'code',
@@ -1055,7 +1055,7 @@ export const dspLab: Lab = {
         {
             k: 'ul',
             items: [
-                'المقارنة `> limit` مش `>=`، فمكوّن أمبليتيوده المطبّع 0.5 بالظبط مش بيتحسب، وده اللي الفرق بيبان فيه.',
+                'المقارنة `> limit` مش `>=`، فcomponent amplitude بتاعه normalized 0.5 بالظبط مش بيتحسب، وده اللي الفرق بيبان فيه.',
                 'الرجوع تلاتة مع بعض `(k, freq, amp)` مش رقم واحد، لأن اللي بيترسم أو يتكتب في الرسالة محتاج التلاتة.',
                 'بترجّع قايمة ممكن تبقى فاضية، والبرنامج بيتعامل مع الحالة دي برسالة "No component has amplitude > 0.5" بدل ما يقع.',
             ],
@@ -1063,7 +1063,7 @@ export const dspLab: Lab = {
                 { k: 'stage', t: 'modify_component — القانون، والأبسط، والأسئلة' },
                 {
                     k: 'p',
-                    t: 'القانون: تعديل مكوّن واحد في spectrum. لأن spectrum بيتعامل مع signal الحقيقي، المكوّن `k` له mirror عند `N - k`، فتعديل amplitude لازم يتكرر على mirror بنفس القيمة، وتعديل phase ب signal المعاكس: `freq.phases[mirror] = -new_phase`',
+                    t: 'القانون: تعديل component واحد في spectrum. لأن spectrum بيتعامل مع signal الحقيقي، component `k` له mirror عند `N - k`، فتعديل amplitude لازم يتكرر على mirror بنفس القيمة، وتعديل phase ب signal المعاكس: `freq.phases[mirror] = -new_phase`',
                 },
                 {
                     k: 'p',
@@ -1078,7 +1078,7 @@ export const dspLab: Lab = {
                     items: [
                         'أبسط: `if k and mirror != k` بدل `has_mirror = (k != 0 and mirror != k)`، وحط التعديل مرة واحدة بعد ما تعدّل الأصل.',
                         'اللي بيتخسر: ترتيب التعديل بقى مهم (تعدّل الأصل الأول وبعدين تنسخ)، ولو اتقلب الترتيب mirror هتاخد القيمة القديمة. النسخة الأصلية بتعدّل الاتنين من نفس القيمة الجديدة، وده أأمن.',
-                        'س: ليه `k = 0` مالوش mirror؟ ج: لأن `N - 0 = N` وهي برة القايمة، و DC مكوّن واحد مش زوج.',
+                        'س: ليه `k = 0` مالوش mirror؟ ج: لأن `N - 0 = N` وهي برة القايمة، و DC component واحد مش زوج.',
                         'س: ليه `mirror == k` ممكن يحصل؟ ج: عند `k = N/2` لما `N` تبقى زوجية، و mirror هي نفسها، فتعديلها مرتين بيلغي تعديل phase.',
                         'س: ليه phase بالسالب؟ ج: لأن signal الحقيقي بتحتاج spectrum يبقى مرافق متماثل، و phase المتمم بياخد signal المعاكس.',
                     ],
@@ -1086,7 +1086,7 @@ export const dspLab: Lab = {
         { k: 'stage', t: 'بند 3 · modify_component' },
         {
             k: 'p',
-            t: 'بتغيّر amplitude أو phase مكوّن واحد، وبتغيّر معاه مكوّنه mirror عشان signal تفضل حقيقية.',
+            t: 'بتغيّر amplitude أو phase component واحد، وبتغيّر معاه componentه mirror عشان signal تفضل حقيقية.',
         },
         {
             k: 'code',
@@ -1095,7 +1095,7 @@ export const dspLab: Lab = {
         {
             k: 'ul',
             items: [
-                '`mirror = n - k` لأن المكوّن mirror للـ frequency `k` هو `N - k`: نفس frequency من الناحية التانية في اللف الدوري.',
+                '`mirror = n - k` لأن component mirror للـ frequency `k` هو `N - k`: نفس frequency من الناحية التانية في اللف الدوري.',
                 'amplitude بتتنقل للـ mirror **بنفس القيمة**، و phase **بالسالب**. السبب إن signal الحقيقي شرطها `X(N-k) = X*(k)`، يعني نفس الطول وزاوية معكوسة. لو نسيت السالب، signal اللي راجعة من IDFT بتبقى مركبة وفيها جزء تخيلي، والرسم بيطلع مقلوب.',
                 '`has_mirror = (k != 0 and mirror != k)` بيمنع حالتين: `k = 0` (DC ملوش mirror، ولو عدّلته بـ `N - 0 = N` هتطلع برة القايمة)، و`k = N/2` لما `N` تبقى زوجية (mirror هي نفسها، فتعديلها مرتين بيلغي التعديل في phase).',
                 'الفحص `k < 0 or k >= n` بيرمي رسالة مفهومة بدل `IndexError` غامض.',
@@ -1105,11 +1105,11 @@ export const dspLab: Lab = {
                 { k: 'stage', t: 'dominant_frequencies و remove_dc_freq — القانون، والأبسط، والأسئلة' },
                 {
                     k: 'p',
-                    t: 'القانون: dominant frequencies هي اللي أمبليتيودها المطبّع أكبر من 0.5 (`norm[k] > limit`)، وإزالة DC هي تصفير المكوّن الأول: `freq.amps[0] = 0` و`freq.phases[0] = 0`',
+                    t: 'القانون: dominant frequencies هي اللي amplitude بتاعها normalized أكبر من 0.5 (`norm[k] > limit`)، وإزالة DC هي تصفير component الأول: `freq.amps[0] = 0` و`freq.phases[0] = 0`',
                 },
                 {
                     k: 'p',
-                    t: 'السلايد: `np.abs(X)` في سلايد 3 هو amplitude اللي بيتطبع، والمكوّن `k = 0` هو DC اللي بيتشال في بند 4.',
+                    t: 'السلايد: `np.abs(X)` في سلايد 3 هو amplitude اللي بيتطبع، وcomponent `k = 0` هو DC اللي بيتشال في بند 4.',
                 },
                 {
                     k: 'code',
@@ -1120,15 +1120,15 @@ export const dspLab: Lab = {
                     items: [
                         'أبسط: comprehension بدل الحلقة و `append`. `remove_dc_freq` أصلاً سطر واحد ومفيش أبسط منه.',
                         'اللي بيتخسر: مفيش حاجة مهمة، الاتنين بيقروا نفس الأرقام. الفرق إن comprehension بتبني قايمة جديدة كل مرة، والحلقة كانت بتضيف على قايمة موجودة.',
-                        'س: ليه المقارنة `>` مش `>=`؟ ج: لأن البند بيقول أكبر من 0.5، فالمكوّن اللي أمبليتيوده 0.5 بالظبط مش مسيطر.',
+                        'س: ليه المقارنة `>` مش `>=`؟ ج: لأن البند بيقول أكبر من 0.5، فcomponent اللي amplitude بتاعه 0.5 بالظبط مش مسيطر.',
                         'س: ليه بنطبّع قبل المقارنة؟ ج: لأن 0.5 في البند نسبة من أكبر amplitude، مش قيمة مطلقة.',
-                        'س: ليه بنصفّر phase كمان؟ ج: لأن مكوّن أمبليتيوده صفر مالوش phase معنى، وسيبانها بيأثر على `idft` لو اتحسبت.',
+                        'س: ليه بنصفّر phase كمان؟ ج: لأن component amplitude بتاعه صفر مالوش phase معنى، وسيبانها بيأثر على `idft` لو اتحسبت.',
                     ],
                 },
         { k: 'stage', t: 'بند 4 · remove_dc_freq' },
         {
             k: 'p',
-            t: 'بتصفّر المكوّن صفر، يعني تشيل المتوسط من signal.',
+            t: 'بتصفّر component صفر، يعني تشيل المتوسط من signal.',
         },
         {
             k: 'code',
@@ -1262,9 +1262,9 @@ export const dspLab: Lab = {
             k: 'ul',
             items: [
                 'الفحص `int(data[0]) != 1` بيرفض أي ملف زمن (أوله 0) بدل ما يقرا frequencies غلط ويطلع رسم ملهوش معنى.',
-                '`fs = count * (freqs[1] - freqs[0])` بيرجّع sampling frequency من المسافة بين أول ترددين. السبب إن المسافة بين مكوّنين متتاليين هي `fs / N` بالظبط، فعكسها بيطلع `fs`. لو الملف فيه مكوّن واحد، مفيش مسافة تحسب منها فبترجع صفر.',
+                '`fs = count * (freqs[1] - freqs[0])` بيرجّع sampling frequency من المسافة بين أول ترددين. السبب إن المسافة بين componentين متتاليين هي `fs / N` بالظبط، فعكسها بيطلع `fs`. لو الملف فيه component واحد، مفيش مسافة تحسب منها فبترجع صفر.',
                 'كل سطر لازم 3 قيم (`freq amp phase`)، والفحص `len(parts) < 3` بيرمي رسالة بتقول شكل السطر الصح.',
-                '`write_freq_file` بتكتب `1` في أول سطر (نوع frequency)، و`0` للتانية (مش دورية)، وبعدها العدد، وبعدها `freq amp phase` لكل مكوّن. نفس الترتيب اللي `read_freq_file` بتقراه.',
+                '`write_freq_file` بتكتب `1` في أول سطر (نوع frequency)، و`0` للتانية (مش دورية)، وبعدها العدد، وبعدها `freq amp phase` لكل component. نفس الترتيب اللي `read_freq_file` بتقراه.',
             ],
         },
                 { k: 'stage', t: 'مثال بالإيد' },
@@ -1276,7 +1276,7 @@ export const dspLab: Lab = {
                     steps: [
                         {
                             do: '`Δf = fs / N = 4 / 4 = 1`، ف frequencies 0 و 1 و 2 و 3.',
-                            why: 'frequency المكوّن `k` هو `k · fs / N`، وده اللي بيتكتب في جدول المكوّنات.',
+                            why: 'frequency component `k` هو `k · fs / N`، وده اللي بيتكتب في جدول components.',
                         },
                         {
                             do: '`X(0) = 1 + 2 + 3 + 4 = 10`، و phase صفر.',
@@ -1296,10 +1296,10 @@ export const dspLab: Lab = {
                         },
                         {
                             do: '`X(3)` هي mirror `X(1)`: `amp = 2.8284` و `phase = -2.3562`',
-                            why: 'signal حقيقي، فamplitude المكوّنات متماثلة حول `N/2` و phase معاكس signal.',
+                            why: 'signal حقيقي، فamplitude components متماثلة حول `N/2` و phase معاكس signal.',
                         },
                         {
-                            do: 'amplitude المطبّعة = amplitude ÷ 10، فتبقى 1 و 0.2828 و 0.2 و 0.2828، وdominant frequencies مكوّن واحد هو `k = 0`',
+                            do: 'amplitude normalized = amplitude ÷ 10، فتبقى 1 و 0.2828 و 0.2 و 0.2828، وdominant frequencies component واحد هو `k = 0`',
                             why: '`normalized_amps` بتقسم على أكبر قيمة، و`dominant_frequencies` بتاخد اللي أكبر من `0.5`',
                         },
                         {
@@ -1309,9 +1309,9 @@ export const dspLab: Lab = {
                     ],
                     answer: 'frequencies `[0, 1, 2, 3]`، و amplitude `[10, 2.8284, 2, 2.8284]`، و phase `[0, 2.3562, -3.1416, -2.3562]`، والمسيطر `k = 0`، وإزالة DC بترجّع `[-1.5, -0.5, 0.5, 1.5]`',
                     mistakes: [
-                        'تطبّع على المجموع بدل أكبر قيمة، فأعلى مكوّن ما يبقاش 1.',
-                        'تعدّل مكوّن وتسيب مرايته `N - k`، ف signal اللي راجعة مش حقيقية.',
-                        'تعتبر `X(0)` مكوّن ترددي عادي، وهو DC يعني متوسط signal مضروب في `N`',
+                        'تطبّع على المجموع بدل أكبر قيمة، فأعلى component ما يبقاش 1.',
+                        'تعدّل component وتسيب مرايته `N - k`، ف signal اللي راجعة مش حقيقية.',
+                        'تعتبر `X(0)` component ترددي عادي، وهو DC يعني متوسط signal مضروب في `N`',
                     ],
                 },
                 {
@@ -1324,7 +1324,7 @@ export const dspLab: Lab = {
                     items: [
                         'symmetry: تغيير `amp` عند `k` بيغيّر `N - k` بنفس القيمة، وتغيير `phase` بيغيّره بالسالب. الشرط ده هو اللي بيخلي signal اللي راجعة من IDFT حقيقية.',
                         '`X(0)` هو DC، وقيمته مجموع samples = المتوسط × `N`. إزالة DC في frequency = subtraction المتوسط في الزمن، والاتنين بيدّوا نفس النتيجة.',
-                        'amplitude اللي بيترسم مطبّعة بين 0 و 1 (على أكبر قيمة)، لكن اللي بيتعدّل في `Modify` هي amplitude الحقيقي، و phase بالراديان.',
+                        'amplitude اللي بيترسم normalized بين 0 و 1 (على أكبر قيمة)، لكن اللي بيتعدّل في `Modify` هي amplitude الحقيقي، و phase بالراديان.',
                         'DFT مش FFT: الحساب `N × N` عملية، و frequencies اللي بتترسم من `k = 0` لـ `N/2` هي المفيدة، والباقي mirror.',
                         'ملف الفريكونسي (`signal_type = 1`) مش محتاج DFT، لأن `read_freq_file` بتقراه frequencies جاهزة.',
                         'signal صغير `[1, 2, 3, 4]` عشان الحساب يبان سطر بسطر، والقيم اللي تحت مخرجة من الكود نفسه.',
@@ -1346,14 +1346,23 @@ export const dspLab: Lab = {
                     k: 'ul',
                     items: [
                         'كل عينة في signal ليها رقم اسمه n، وليها قيمة.',
-                        'system بياخد signal ويرجّع signal، والعلاقة بتتكتب y(n) من x(n).',
+                        'system بياخد signal ويرجّع signal.',
+                        'العلاقة بين الدخل والخرج بتتكتب بسطر واحد، وهو السطر اللي تحت.',
                         'المحاضرة بترسم system كـ block diagram: مستطيل للعملية، وسهم للدخل، وسهم للخرج.',
                         'وفيها تصنيف للأنظمة: memory، causal، stable، linear، time invariant.',
                     ],
                 },
                 {
+                    k: 'code',
+                    t: 'y(n) = T{ x(n) }',
+                },
+                {
                     k: 'p',
-                    t: 'الدوال اللي في التاسك دي كلها عمليات على x(n) نفسه. مفيش نظام بيتصنّف، فالتصنيف اللي فوق للفهم بس.',
+                    t: '`T` هي العملية اللي بيعملها system. أي دالة في التاسك دي هي شكل مختلف لـ `T`، والفرق بينهم في العملية نفسها.',
+                },
+                {
+                    k: 'p',
+                    t: 'الدوال اللي في التاسك دي كلها عمليات على `x(n)` نفسه. مفيش نظام بيتصنّف، فالتصنيف اللي فوق للفهم بس.',
                 },
                 {
                     k: 'code',
@@ -1361,7 +1370,15 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'p',
-                    t: 'وفيه حاجة واحدة في التاسك دي مش من محاضرة 4: إزالة DC. DC هو المكوّن اللي frequency بتاعته صفر، وقيمته هي متوسط العينات كلها.',
+                    t: 'وفيه حاجة واحدة في التاسك دي مش من محاضرة 4: إزالة DC.',
+                },
+                {
+                    k: 'p',
+                    t: '`DC` هو component اللي frequency بتاعته صفر.',
+                },
+                {
+                    k: 'p',
+                    t: 'وقيمته هي متوسط العينات كلها.',
                 },
                 { k: 'stage', t: 'بنود شيت Task 4 — Time Domain' },
                 {
@@ -1698,7 +1715,7 @@ export const dspLab: Lab = {
             items: [
                 'المتوسط بيتحسب مرة واحدة قبل اللوب، مش جوه، لأنه رقم ثابت للـ signal كلها.',
                 '`x - mean` لكل sample بيخلّي مجموع الناتج صفر تقريبًا، وده معنى إزالة DC. بعد الإزالة مجموع الناتج قريب من صفر.',
-                'النتيجة نفس نتيجة `remove_dc_freq` بالظبط، لأن الاتنين بيشيلوا نفس المكوّن.',
+                'النتيجة نفس نتيجة `remove_dc_freq` بالظبط، لأن الاتنين بيشيلوا نفس component.',
                 'الطول والأرقام مش بيتغيروا، لأن العملية على القيم بس.',
             ],
         },
@@ -1727,7 +1744,7 @@ export const dspLab: Lab = {
                     ],
                 },
             ],
-            fix: 'DFT بيرجع frequency وamplitude وphase، وتعديل مكوّن بيعدّل مرايته. وفي الزمن كل دالة بتغيّر الطول أو indices، فخد الناتج من الدالة زي ما هو.',
+            fix: 'DFT بيرجع frequency وamplitude وphase، وتعديل component بيعدّل مرايته. وفي الزمن كل دالة بتغيّر الطول أو indices، فخد الناتج من الدالة زي ما هو.',
         },
 
 {
@@ -1949,7 +1966,7 @@ export const dspLab: Lab = {
         { k: 'stage', t: 'بند 1 و 2 · cross_correlation' },
         {
             k: 'p',
-            t: 'بتقيس التشابه بين إشارتين عند كل shift، والقيمة المطبّعة بين -1 و 1.',
+            t: 'بتقيس التشابه بين إشارتين عند كل shift، والقيمة normalized بين -1 و 1.',
         },
         {
             k: 'code',
@@ -2121,7 +2138,7 @@ export const dspLab: Lab = {
                 { k: 'stage', t: 'مثال بالإيد' },
                 {
                     k: 'calc',
-                    title: 'أول قيمة في correlation المطبّعة (Corr_Test1)',
+                    title: 'أول قيمة في correlation normalized (Corr_Test1)',
                     given: ['signal الأول `x1 = [2, 1, 0, 0, 3]`', 'signal التاني `x2 = [3, 2, 1, 1, 5]`', 'الطول `N = 5`'],
                     wanted: 'قيمة `ρ(0)` وباقي القيم',
                     steps: [
@@ -2258,7 +2275,7 @@ export const dspLab: Lab = {
                 {
                     k: 'ul',
                     items: [
-                        'القيمة المطبّعة بين -1 و 1، وده اللي بيفرق normalized عن العادي.',
+                        'القيمة normalized بين -1 و 1، وده اللي بيفرق normalized عن العادي.',
                         'في auto-correlation: `ρ(0) = 1` دايمًا وهي أكبر قيمة، و signal متماثل حوالي الصفر.',
                         'مختلفة عن convolution: في convolution signal التاني بتتقلب `h(n−k)`، وفي correlation لأ `x2(n+j)`',
                         'correlation مش commutative بالمعنى الحرفي: `corr(a, b)` مش لازم تساوي `corr(b, a)`، لكن إزاحتها بتتعكس.',
@@ -2267,7 +2284,7 @@ export const dspLab: Lab = {
                     ],
                 },
             ],
-            fix: 'correlation مقسوم على N ومطبّعة بجزر حاصل ضرب الطاقتين. التأخير هو مكان أكبر قيمة × Ts، والسالب بيتصلّح بـ best − N.',
+            fix: 'correlation مقسوم على N وnormalized بجزر حاصل ضرب الطاقتين. التأخير هو مكان أكبر قيمة × Ts، والسالب بيتصلّح بـ best − N.',
         },
 
 {
@@ -2361,16 +2378,16 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'table',
-                    head: ['القانون', 'البند'],
+                    head: ['القانون', 'البند', 'الملاحظة'],
                     rows: [
-                        ['normalized frequency', 'iii'],
-                        ['window choice', '1'],
-                        ['N from the transition band', '1'],
-                        ['window values', '1'],
-                        ['ideal impulse response', '1'],
-                        ['cutoff shift', 'ii'],
-                        ['coefficients', 'iv'],
-                        ['applying the filter', '1'],
+                        ['normalized frequency', '1', 'iii'],
+                        ['window choice', '1', '—'],
+                        ['N from the transition band', '1', '—'],
+                        ['window values', '1', '—'],
+                        ['ideal impulse response', '1', '—'],
+                        ['cutoff shift', '1', 'ii'],
+                        ['coefficients', '1', 'iv'],
+                        ['applying the filter', '1', '—'],
                     ],
                 },
                 {
@@ -2515,7 +2532,7 @@ export const dspLab: Lab = {
                         },
                         {
                             do: '`Δf = 500 / 8000 = 0.0625`',
-                            why: 'عرض transition لازم يبقى مطبّع على `FS` زي باقي frequencies.',
+                            why: 'عرض transition لازم يبقى normalized على `FS` زي باقي frequencies.',
                         },
                         {
                             do: '`N = 3.3 / 0.0625 = 52.8`، بنقرّب لفوق تبقى 53، وفردية أصلًا فمفيش زيادة. indices من -26 لـ 26.',
@@ -2719,11 +2736,11 @@ export const dspLab: Lab = {
         {
             k: 'ul',
             items: [
-                '`delta = transition / fs` هي عرض transition مطبّع على `fs`. كل frequencies في التصميم لازم تبقى مطبّعة، ولو دخلت 500 على طول بدل 0.0625، `N` هتطلع رقم صغير جدًا و filter مش هيشتغل.',
+                '`delta = transition / fs` هي عرض transition normalized على `fs`. كل frequencies في التصميم لازم تبقى normalized، ولو دخلت 500 على طول بدل 0.0625، `N` هتطلع رقم صغير جدًا و filter مش هيشتغل.',
                 '`- 1e-9` جوه `ceil` بتمنع غلطة الفلوت: `5.5 / 0.0625` ممكن تطلع `88.00000000000001`، و`ceil` بتاعت الرقم ده تبقى 89 بدل 88. subtraction الصغير ده بيرجّعها 88 ويخلي الزيادة للفردي هي اللي تحصل.',
                 '`if size % 2 == 0: size += 1` لأن symmetry حول نقطة واحدة محتاج `N` فردية (type 1). لو `N` زوجية، مركز filter يبقى بين عينتين و linear phase يتغير.',
                 '`half = transition / 2` وبعدها `fc + half` للـ low pass و `fc - half` للـ high pass: window بتلوي الحافة وتوسّع الانتقال من الجهتين، فبنحط cutoff في نص transition.',
-                'القسمة على `fs` بعد التعديل بتحوّل frequencies لوحدات مطبّعة، وده اللي `ideal_value` بتتوقعه.',
+                'القسمة على `fs` بعد التعديل بتحوّل frequencies لوحدات normalized، وده اللي `ideal_value` بتتوقعه.',
                 'الفحص `f1 >= f2` في band pass و band stop بيمسك حالة إن التعديل بنص transition folding ترتيب الترددين، والفحص `max(f1, f2) >= 0.5` بيمسك frequency طلع فوق `fs/2`',
                 'اللوب من `-last` لـ `last` هو اللي بيدي indices سالبة وموجبة حوالين الصفر، وده اللي بيخلي coefficients متماثلة (`h(-n) = h(n)`) و`apply_fir` تطلع أول index سالب.',
                 '`kind = spec["type"]` هي اللي بتحدد الفرع، و`fs` بيتقرا من spec نفسه، فالدالة مش بتاخد أي رقم من بره: كل اللي محتاجاه موجود في الملف اللي المستخدم كتبه.',
@@ -2821,7 +2838,7 @@ export const dspLab: Lab = {
         'IndentationError ← المسافات: كل سطر جوه الدالة مزاح بنفس القدر.',
         'Test case failed, different length ← الطول غلط: المتوسط N - w + 1، و convolution N1 + N2 - 1، و signal المفلتر 400 + N - 1.',
         'Test case failed, different indices ← الأرقام صح و indices غلط: خد indices من الدالة نفسها ومتصلّحهاش بإيدك.',
-        'Test case failed, different values ← فرق أكبر من 0.01، أو تعديل على مكوّن من غير مرايته N - k.',
+        'Test case failed, different values ← فرق أكبر من 0.01، أو تعديل على component من غير مرايته N - k.',
         'ValueError: Indices of ... must increase by 1 ← signal الداخل للـ convolution فيها فجوة في indices.',
         'ValueError: This looks like a Word file ← الملف مش txt، انسخ المحتوى في ملف نصي جديد.',
         'ValueError: Stop band attenuation is too high (maximum is 74 dB) ← المطلوب أكبر من Blackman، فمفيش window تكفي.',
