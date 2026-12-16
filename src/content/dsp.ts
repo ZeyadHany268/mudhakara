@@ -602,9 +602,9 @@ export const dspLab: Lab = {
                     rows: [
                         ['1', 'DFT', 'X(k) = sum x(i) * exp(-j 2 pi k i / N)', '1'],
                         ['2', 'component frequency', 'f(k) = k * Fs / N', '1'],
-                        ['3', 'الـ amplitude', 'amp(k) = sqrt(real^2 + imag^2)', '1'],
-                        ['4', 'الـ phase', 'phase(k) = atan2(imag, real)', '1'],
-                        ['5', 'الـ normalization', 'norm(k) = amp(k) / max(amp)', '1'],
+                        ['3', 'amplitude', 'amp(k) = sqrt(real^2 + imag^2)', '1'],
+                        ['4', 'phase', 'phase(k) = atan2(imag, real)', '1'],
+                        ['5', 'normalization', 'norm(k) = amp(k) / max(amp)', '1'],
                         ['6', 'dominant frequencies', 'norm(k) > 0.5', '2'],
                         ['7', 'modify a component', 'amp(k) = A , phase(k) = phi', '3'],
                         ['8', 'spectrum symmetry', 'X(N - k) = conj(X(k))', '3'],
