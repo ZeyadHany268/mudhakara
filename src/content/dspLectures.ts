@@ -19,6 +19,131 @@ export const dspL01: Lecture = {
     minutes: 55,
     sections: [
         {
+            id: 'where',
+            label: 'المحاضرة',
+            title: 'المحاضرة — إيه هي، وإيه اللي تدرسه قبلها',
+            blocks: [
+                {
+                    k: 'p',
+                    t: 'دي محاضرة 1 في DSP، الجزء 1، من د. منال محسن طنطاوي. عدد السلايدات 39.',
+                },
+                {
+                    k: 'p',
+                    t: 'عنوانها Signals, Systems and Frequency، وهي أول محاضرة في المادة.',
+                },
+                {
+                    k: 'p',
+                    t: 'المحاضرة دي بتعرّف اللغة اللي كل المحاضرات اللي بعدها بتتكلم بيها: signal، و system، و frequency.',
+                },
+                {
+                    k: 'p',
+                    t: 'الحاجات دي محتاجة تكون معاك قبلها، وهي أدوات مش موضوعات:',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'sin و cos: العلاقة بين الزاوية والقيمة، والزاوية بالراديان مش بالدرجات.',
+                        'الأعداد المركبة: الرمز `i`، وإن `i * i = -1`.',
+                        'الأسس: معنى `e^x`، وإن `e^0 = 1`.',
+                        'إن الدالة ممكن تتكتب كجدول قيم، مش لازم معادلة.',
+                    ],
+                },
+                {
+                    k: 'p',
+                    t: 'المحاضرة بتبدأ من الصفر في الأدوات دي، بس اللي عارفها بيوفر وقت كبير.',
+                },
+                {
+                    k: 'note',
+                    title: 'ليه المحاضرة دي مهمة',
+                    t: 'كل تاسك في العملي بيرجع للكلام ده: العينة، والتردد، والدورية. لو الجزء ده مش ثابت، اللي بعده بيبقى حفظ.',
+                },
+            ],
+        },
+        {
+            id: 'bunud',
+            label: 'البنود',
+            title: 'بنود المحاضرة',
+            blocks: [
+                {
+                    k: 'p',
+                    t: 'البنود دي مواضيع المحاضرة بالترتيب اللي جاي على السلايدات، من غير أي إضافة.',
+                },
+                {
+                    k: 'table',
+                    head: ['البند', 'الموضوع'],
+                    rows: [
+                        ['1', 'Signal و System و Algorithm: التعريف، والأمثلة، و Signal Source.'],
+                        ['2', 'ASP و DSP: الفرق بين المسارين، وليه محتاجين الرقمي.'],
+                        ['3', 'تصنيف الإشارات: متصل ومتقطع، دوري وغير دوري، زوجي وفردي، حتمي وعشوائي.'],
+                        ['4', 'الأدوات: الزوايا والراديان والدرجات، وقواعد المثلثات، وصيغة أويلر.'],
+                        ['5', 'التردد في الزمن المتصل: `x_a(t) = A cos(Omega t + theta)`، و `Omega = 2 pi F`، و `Tp = 1 / F`.'],
+                        ['6', 'التردد في الزمن المتقطع: `x(n) = A cos(w n + theta)`، و `w = 2 pi f`، ودورية `N` عينة.'],
+                        ['7', 'الترددات اللي بتدي نفس العينات: `w_k = w0 + 2 k pi`، والتردد المرايا `2 pi - w0`.'],
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'laws',
+            label: 'القوانين',
+            title: 'القوانين — كل اللي الكود مبني عليه',
+            blocks: [
+                {
+                    k: 'p',
+                    t: 'كل قانون في المحاضرة مجموعة هنا، قبل أي كود.',
+                },
+                {
+                    k: 'p',
+                    t: 'الكود اللي بعد كده مش أكتر من تنفيذ للسطور دي.',
+                },
+                {
+                    k: 'table',
+                    head: ['القانون', 'البند'],
+                    rows: [
+                        ['signal as a function', '1'],
+                        ['analog sinusoid', '5'],
+                        ['angular frequency', '5'],
+                        ['period in time', '5'],
+                        ['discrete sinusoid', '6'],
+                        ['period in samples', '6'],
+                        ['same samples', '7'],
+                        ['mirror frequency', '7'],
+                        ['trig identities', '4'],
+                        ['Euler formulas', '4'],
+                        ['degrees to radians', '4'],
+                    ],
+                },
+                {
+                    k: 'code',
+                    t: '1)  signal as a function:  A(t) = 5 t\n2)  analog sinusoid:       x_a(t) = A cos(Omega t + theta)\n                           Omega  = 2 * pi * F\n                           Tp     = 1 / F\n3)  discrete sinusoid:     x(n) = A cos(w n + theta)\n                           w      = 2 * pi * f\n4)  period in samples:     x(n + N) = x(n)   ->  N samples\n5)  same samples:          w_k = w0 + 2 * k * pi ,  k = 0, 1, 2, ...\n6)  mirror frequency:      w2 = 2 * pi - w0   ->  same samples\n7)  trig:                  sin(-t) = -sin t ,   cos(-t) = +cos t\n                           sin(t + 2pi) = +sin t ,  cos(t + 2pi) = +cos t\n8)  Euler:                 e^(i x) = cos x + i sin x\n                           cos x = (e^(i x) + e^(-i x)) / 2\n                           sin x = (e^(i x) - e^(-i x)) / (2 i)\n9)  degrees to radians:    rad = deg * pi / 180',
+                },
+            ],
+        },
+        {
+            id: 'symbols',
+            label: 'الرموز',
+            title: 'رموز القوانين',
+            blocks: [
+                {
+                    k: 'table',
+                    ltr: true,
+                    head: ['symbol', 'meaning'],
+                    rows: [
+                        ['A', 'amplitude, the highest value the signal reaches'],
+                        ['F', 'analog frequency, Hz'],
+                        ['Omega', 'analog angular frequency, rad/s'],
+                        ['theta', 'phase, where the signal starts'],
+                        ['Tp', 'period, seconds per one cycle'],
+                        ['f', 'relative frequency, cycles per sample'],
+                        ['w', 'discrete angular frequency, rad/sample'],
+                        ['n', 'sample number, the index'],
+                        ['N', 'period length in samples'],
+                        ['i', 'imaginary unit, i * i = -1'],
+                    ],
+                },
+            ],
+        },
+        {
             id: 'signal-system',
             label: 'الجزء 1',
             title: 'الإشارة والنظام والـ Algorithm',
@@ -421,6 +546,95 @@ export const dspL01: Lecture = {
                 {
                     k: 'key',
                     t: 'الزمن المتصل بيوصف الإشارة، والزمن المتقطع بيوصف اللي شافته العينات. والفرق بينهم هو أصل كل حاجة في المادة دي.',
+                },
+            ],
+        },
+        {
+            id: 'helpers',
+            label: 'فنكشنز الدكتور',
+            title: 'فنكشنز الدكتور اللي في الديك',
+            blocks: [
+                {
+                    k: 'p',
+                    t: 'الديك في العملي مديك الحاجات دي جاهزة، وكلها بتتعامل مع العينات مش مع المعادلة.',
+                },
+                {
+                    k: 'table',
+                    head: ['الفنكشن', 'بتاخد إيه', 'بترجّع إيه'],
+                    rows: [
+                        ['`Signal(name, indices, samples)`', 'اسم، وأرقام العينات، والقيم', 'كائن `Signal` فيه `length()` و `indices` و `samples`'],
+                        ['`read_signal_file(path)`', 'مسار ملف الإشارة', 'كائن `Signal` مقروء من الملف'],
+                        ['`write_signal_file(sig, path)`', 'كائن `Signal` ومسار', 'ملف مكتوب بنفس الصيغة'],
+                        ['`compute_dft(sig, fs)`', 'كائن `Signal` وتردد العينات', '`FreqData` فيه `amps` و `phases` و `freqs`'],
+                    ],
+                },
+                {
+                    k: 'p',
+                    t: 'الـ `indices` هي أرقام العينات، و `samples` هي القيم. الاتنين بيتحركوا مع بعض، ومينفعش واحد يطول عن التاني.',
+                },
+                {
+                    k: 'code',
+                    t: 'from signal_framework.signal_file import Signal\nfrom signal_framework.frequency_domain import compute_dft\n\nx = [0.7071, 0, -0.7071, -1, -0.7071, 0, 0.7071, 1]\nsig = Signal("x", list(range(8)), x)\n\nf = compute_dft(sig, 8)\nf.amps     # [0, 4, 0, 0, 0, 0, 0, 4]\nf.phases   # phase of each component',
+                },
+                {
+                    k: 'p',
+                    t: 'الـ `amps` بتطلع متماثلة حوالين النص، لأن الإشارة الحقيقية ليها مرايا في التردد.',
+                },
+            ],
+        },
+        {
+            id: 'under',
+            label: 'الطبقة اللي تحت',
+            title: 'الطبقة اللي تحت: الكود اللي بيمسك العينات',
+            blocks: [
+                {
+                    k: 'p',
+                    t: 'الفنكشنز اللي فوق مش سحر. السطور دي هي الفكرة كلها.',
+                },
+                {
+                    k: 'code',
+                    t: 'class Signal:\n    def __init__(self, name, indices, samples, signal_type=0, is_periodic=0):\n        self.name = name\n        self.indices = indices\n        self.samples = samples\n        self.signal_type = signal_type\n        self.is_periodic = is_periodic\n\n    def length(self):\n        return len(self.samples)',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        '`name` هو اللي بيظهر في القايمة، ومش بيتحسب في أي قانون.',
+                        '`indices` هو رقم كل عينة، وهو اللي بيحدد موقعها في الزمن.',
+                        '`samples` هي القيم نفسها، وطولها لازم يساوي طول `indices`.',
+                        '`signal_type` بيفرق بين إشارة زمن وإشارة تردد، و `0` معناها زمن.',
+                        '`is_periodic` بتقول إذا كانت الإشارة بتتكرر ولا لأ.',
+                        '`length()` بترجع عدد العينات، وده اللي بيستخدمه الكود في كل حسبة.',
+                    ],
+                },
+                {
+                    k: 'note',
+                    title: 'حاجة تفرق في الامتحان',
+                    t: 'العينة من غير رقمها مش عينة، دي رقم غامض. الـ `indices` هي اللي بتخلي الإشارة لها موقع في الزمن.',
+                },
+            ],
+        },
+        {
+            id: 'exam',
+            label: 'أسئلة المعيد',
+            title: 'أسئلة المعيد',
+            blocks: [
+                {
+                    k: 'p',
+                    t: 'الأسئلة دي هي اللي بتتكرر على المحاضرة دي في الامتحان.',
+                },
+                {
+                    k: 'table',
+                    head: ['السؤال', 'الإجابة'],
+                    rows: [
+                        ['إيه الفرق بين signal و system؟', 'الsignal كمية بتتغير مع المتغير المستقل، والsystem هو اللي بيعمل عليها عملية ويرجّع signal تانية.'],
+                        ['إيه الفرق بين ASP و DSP؟', 'ASP بيشتغل على الإشارة التماثلية على طول، و DSP بيحوّلها لأرقام الأول بـ A/D وبعدها بيرجعها بـ D/A.'],
+                        ['إشارة متقطعة معناها إيه؟', 'إنها معرّفة عند أرقام صحيحة بس، مش عند كل لحظة.'],
+                        ['إمتى الإشارة المتقطعة تكون دورية؟', 'لما `f` تكون نسبة بين عددين صحيحين، والدورة بتطلع بعدد صحيح من العينات `N`.'],
+                        ['ليه ترددات مختلفة بتدي نفس العينات؟', 'لأن `w_k = w0 + 2 k pi` بيدّي نفس قيمة الـ cos عند كل `n`.'],
+                        ['إيه معنى التردد المرايا؟', '`w2 = 2 pi - w0` بيدي نفس العينات، لأن `cos(-t) = cos(t)`.'],
+                        ['ليه `i * i = -1`؟', 'لأنها الوحدة التخيلية اللي صيغة أويلر مبنية عليها، و`e^(i pi) = -1`.'],
+                        ['الراديان يعني إيه؟', 'وحدة زاوية، والدورة الكاملة `2 pi` راديان يعني 360 درجة.'],
+                    ],
                 },
             ],
         },
