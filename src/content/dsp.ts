@@ -74,6 +74,28 @@ export const dspLab: Lab = {
             t: 'أي دالة بترجع `Signal` بـ `samples` أقصر من `indices` هتفشل في `write_signal_file` وفي الرسم، لأن الكود بيلف على `range(sig.length())` وبيسأل عن `sig.indices[i]`. عشان كده كل دالة بتقص، بتقص القيم والأرقام في نفس الوقت.',
             tone: 'warning',
         },
+                { k: 'stage', t: 'class Signal — القانون، والأبسط، والأسئلة' },
+                {
+                    k: 'p',
+                    t: 'مفيش قانون رياضي: ده تعريف الإشارة المتقطعة `x(n)`. الحاجة المهمة إن `indices` و`samples` قايمتين منفصلتين بنفس الطول: الأولى أرقام العينات (وممكن تبدأ من قيمة سالبة)، والتانية القيم. و`length()` بترجّع `len(samples)`.',
+                },
+                {
+                    k: 'p',
+                    t: 'السلايد: الإشارة في الزمن هي مدخل كل حاجة في ديك العملي: `x` اللي بتتحوّل بـ `fft` في سلايد 3، و`noisy` في سلايد 6.',
+                },
+                {
+                    k: 'code',
+                    t: '@dataclass\nclass Signal:\n    name: str\n    indices: list[int]\n    samples: list[float]\n    signal_type: int = 0\n    is_periodic: int = 0\n\n    def length(self):\n        return len(self.samples)',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'أبسط: `@dataclass` بدل `__init__` بست سطور، وده بيولّد نفس الحقول ونفس الترتيب.',
+                        'اللي بيتخسر: `__init__` المكتوب بايدك بيوضّح إن القيم بتتخزن زي ما هي من غير تحقق، والـ dataclass بتخفي ده. كمان لو عايز فحص (زي إن الطولين متساويين) لازم تكتب `__post_init__`.',
+                        'س: ليه قايمتين مش قايمة أزواج؟ ج: لأن العمليات الرياضية بتشتغل على القيم لوحدها، والـ indices بتتحرك لوحدها في الإزاحة والقلب.',
+                        'س: `signal_type` و`is_periodic` بيعملوا إيه؟ ج: بيتحفظوا مع الإشارة عشان الملفات تتكتب بنفس الهيدر اللي بتتقرا بيه.',
+                    ],
+                },
         { k: 'stage', t: 'read_signal_file و read_text_lines' },
         {
             k: 'p',
@@ -133,6 +155,28 @@ export const dspLab: Lab = {
                 'الكتابة بتبدأ بـ `signal_type` و `is_periodic` و `length` بنفس ترتيب القراءة، ولو الترتيب اتغير الملف مش هيتقرا.',
             ],
         },
+                { k: 'stage', t: 'write_signal_file — القانون، والأبسط، والأسئلة' },
+                {
+                    k: 'p',
+                    t: 'مفيش قانون: الدالة بتكتب نفس الصيغة اللي `read_signal_file` بتقراها، تلات سطور هيدر وبعدهم سطر لكل عينة `index value`. ده اللي بيخلي الملف اللي بيكتبه الكود يتقرا تاني بنفس الكود.',
+                },
+                {
+                    k: 'p',
+                    t: 'السلايد: مش في ديك العملي. الصيغة دي بتاعة ملفات الإدخال في الشيت.',
+                },
+                {
+                    k: 'code',
+                    t: 'lines = [str(sig.signal_type), str(sig.is_periodic),\n         str(sig.length())]\nlines += [fmt(i) + " " + fmt(v)\n          for i, v in zip(sig.indices, sig.samples)]\nopen(path, "w").write("\\n".join(lines) + "\\n")',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'أبسط: بناء القايمة كلها وبعدين كتابة واحدة بدل `write` في كل سطر.',
+                        'اللي بيتخسر: الملف كله بيبقى في الذاكرة قبل ما يتكتب، وده مش مشكلة للإشارات هنا بس هيبقى مشكلة لو الإشارة مليون عينة. النسخة الأصلية بتكتب سطر بسطر.',
+                        'س: ليه `fmt` في الكتابة؟ ج: عشان `5.0` تتكتب `5` زي ملفات الإدخال، فالمقارنة النصية تبقى ممكنة.',
+                        'س: ليه الهيدر تلات سطور؟ ج: نفس ترتيب القراءة: النوع، الدوري، العدد.',
+                    ],
+                },
         { k: 'stage', t: 'شرح الكود — operations.py: العمليات الأساسية' },
         { k: 'stage', t: 'add_signals' },
         {
@@ -509,6 +553,28 @@ export const dspLab: Lab = {
                 'الدالة بترجع الاتنين في نفس الوقت (`return cos_table, sin_table`)، واللي بينادي بيفكهم في سطر واحد.',
             ],
         },
+                { k: 'stage', t: 'make_tables — القانون، والأبسط، والأسئلة' },
+                {
+                    k: 'p',
+                    t: 'القانون: جداول `cos(2πm/N)` و`sin(2πm/N)` لـ `m = 0 .. N-1`، مرة واحدة، وبعدين `dft` و`idft` بيقروا منها بـ `(k*i) % N`.',
+                },
+                {
+                    k: 'p',
+                    t: 'السلايد: نفس فكرة `np.abs(X)` و`np.angle(X)` في سلايد 3، بس الجداول دي بتتحسب بالإيد بدل ما تتنادى من مكتبة.',
+                },
+                {
+                    k: 'code',
+                    t: 'angles = [2 * math.pi * m / n for m in range(n)]\ncos_t = [math.cos(a) for a in angles]\nsin_t = [math.sin(a) for a in angles]',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'أبسط: حساب الزوايا مرة واحدة، وبعدين `cos` و`sin` في comprehensions.',
+                        'اللي بيتخسر: مفيش حاجة، نفس عدد العمليات ونفس النتيجة، والفرق إن الشكل المختصر بيحسب الزاوية مرة واحدة بدل مرتين.',
+                        'س: ليه الجداول أصلاً؟ ج: لأن الـ DFT بيحتاج نفس الزوايا `N` مرة، فحسابها مرة واحدة بيحوّل التكلفة من `N²` حساب مثلثات لـ `N`.',
+                        'س: ليه `% n` لما تقرا؟ ج: لأن `k*i` ممكن يوصل لـ `N²`، والجدول فيه `N` عنصر بس.',
+                    ],
+                },
         { k: 'stage', t: 'بند 1 · dft' },
         {
             k: 'p',
@@ -1129,6 +1195,28 @@ export const dspLab: Lab = {
                 'مثال على إشارة من 0 لـ 5: الناتج من -5 لـ 0، وأول عينة فيه هي آخر عينة من الأصل. لو رجّعت الأرقام `0 .. N-1` الرسم هيطلع مقلوب في المكان الغلط.',
             ],
         },
+                { k: 'stage', t: 'إزالة الـ DC في الزمن والتردد — reconstruct_signal و remove_dc_time' },
+                {
+                    k: 'p',
+                    t: 'القانون: `reconstruct_signal` هي `idft` على أمبليتيود وفايز الطيف الحالي، وبتغلّف الناتج في `Signal` بأرقام من 0 لـ `N-1`. و`remove_dc_time` هي طرح المتوسط: `x(n) - mean(x)`، وده إزالة الـ DC في الزمن.',
+                },
+                {
+                    k: 'p',
+                    t: 'السلايد: `ifft` في سلايد 3 هي نفس `reconstruct_signal`، والطرح ده اللي بيشيل المكوّن الصفري اللي بيتصفّر في بند 4.',
+                },
+                {
+                    k: 'code',
+                    t: 'def reconstruct_signal(freq):\n    return Signal(freq.name + " IDFT",\n                  list(range(freq.length())),\n                  idft(freq.amps, freq.phases))\n\ndef remove_dc_time(sig):\n    mean = sum(sig.samples) / sig.length()\n    return Signal(sig.name + " noDC", list(sig.indices),\n                  [x - mean for x in sig.samples])',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'أبسط: `statistics.fmean(sig.samples)` بدل `sum/len`، وcomprehension بدل الحلقة. `reconstruct_signal` أصلاً 4 سطور ومفيش أبسط منها.',
+                        'اللي بيتخسر: `fmean` بترجّع float دايماً وبتقرا القايمة مرتين، والفرق مش مهم هنا. الحاجة المهمة إن إزالة الـ DC في الزمن وفي التردد لازم يدّوا نفس النتيجة، والاتنين بيعملوا نفس الطرح.',
+                        'س: ليه إزالة الـ DC في الزمن بتدي نفس نتيجة تصفير `F(0)`؟ ج: لأن المكوّن الصفري في الـ DFT هو مجموع العينات على `N`، أي المتوسط. تصفيره = طرح المتوسط.',
+                        'س: ليه `reconstruct_signal` بيبدأ الأرقام من 0؟ ج: لأن الـ IDFT بترجّع `N` عينة بالترتيب، ومفيش أرقام أصلية محفوظة في الطيف.',
+                    ],
+                },
         { k: 'stage', t: 'بند 6 · remove_dc_time' },
         {
             k: 'p',
@@ -1745,6 +1833,29 @@ export const dspLab: Lab = {
                 'الترددات: `Low pass` و `High pass` بياخدوا `FC`، و`Band pass` و `Band stop` بياخدوا `F1` و `F2`. الفرق ده هو اللي بيحدد الحقول اللي بتظهر في نافذة الفلتر بعدين.',
             ],
         },
+                { k: 'stage', t: 'read_filter_spec — القانون، والأبسط، والأسئلة' },
+                {
+                    k: 'p',
+                    t: 'مفيش قانون رياضي: الدالة بتقرا ملف `Key = value` وتحوّله لقاموس موحّد. الحاجة الذكية فيها `number(*names)` اللي بتقبل أكتر من اسم لنفس القيمة، و`key.strip().lower().replace(" ", "").replace("_", "")` اللي بيخلي `StopBand_Attenuation` و`stop band attenuation` نفس المفتاح.',
+                },
+                {
+                    k: 'p',
+                    t: 'السلايد: الفلترة في سلايد 6 بتاخد نفس المدخلات كوسايط (`cutoff` و`fs` و`window`)، وهنا بتتقرا من ملف بدل ما تتكتب في الكود.',
+                },
+                {
+                    k: 'code',
+                    t: 'spec = {}\nfor line in open(path, encoding="utf-8-sig"):\n    if "=" not in line:\n        continue\n    key, value = line.split("=", 1)\n    spec[key.strip().lower().replace(" ", "")] = value.strip()\n\ndef number(*names):\n    for name in names:\n        if name in spec:\n            return float(spec[name])\n    raise ValueError("Missing: " + names[0])',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'أبسط: `split("=", 1)` و`strip` في سطرين، و`next((float(spec[n]) for n in names if n in spec), None)` بدل حلقة `number`.',
+                        'اللي بيتخسر: `next` بترجّع `None` بدل ما ترمي خطأ باسم المفتاح الناقص، ورسالة الخطأ دي هي اللي بتقول للمستخدم أي حقل ناقص في ملفه.',
+                        'س: ليه `split("=", 1)` مش `split("=")`؟ ج: عشان القيمة ممكن تحتوي على `=`، والتقسيم على أول واحد بس بيحفظها كاملة.',
+                        'س: ليه بنشيل المسافات والشرطة السفلية من المفتاح؟ ج: عشان الملفات اللي جاية من مصادر مختلفة تتقرا بنفس الكود.',
+                        'س: ليه النوع بيتطابق مع قايمة ثابتة؟ ج: لأن أي نوع غلط هيكسر الحساب بعدين، فبنرفضه من الأول برسالة بتعدّد الأنواع الصح.',
+                    ],
+                },
                 { k: 'stage', t: 'choose_window و window_value — القانون، والأبسط، والأسئلة' },
                 {
                     k: 'p',
