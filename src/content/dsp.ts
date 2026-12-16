@@ -94,6 +94,24 @@ export const dspLab: Lab = {
             k: 'p',
             t: 'اللي المفروض تعمله قدام المعيد: شغّل `run_tests.py` واتأكد إن كله `passed`، بعدين نفّذ العملية من الواجهة وورّيه النتيجة، بعدين حمّل `Quan1_input.txt` واعمل Quantize بـ 3 bits وقارن الجدول بـ `Quan1_Out.txt`، ونفس الحاجة بـ `Quan2_input.txt` و 4 levels مع `Quan2_Out.txt`.',
         },
+        { k: 'stage', t: 'إزاي تضيف Feature جديدة' },
+        {
+            k: 'p',
+            t: 'أي عملية جديدة بتتضاف في تلات ملفات وبترتيب ثابت. المثال هنا عملية Absolute، وهي نفس الطريقة اللي اتعملت بيها كل عمليات المشروع.',
+        },
+        {
+            k: 'code',
+            t: 'def absolute_signal(sig):\n    samples = [abs(x) for x in sig.samples]\n    return Signal(sig.name + " abs",\n                  list(sig.indices), samples,\n                  sig.signal_type,\n                  sig.is_periodic)',
+        },
+        {
+            k: 'ol',
+            items: [
+                'في `operations.py`: الدالة الجديدة في الآخر، وترجّع `Signal` جديد بالـ indices والـ samples.',
+                'في `app.py`: ضيف `absolute_signal` جوه `from operations import (...)`، وبعدها `arith_menu.add_command(label="Absolute", command=self.on_absolute)` في `create_menu`، وضيف `("Absolute", self.on_absolute)` في قايمة `buttons`، وبعدها دالة `on_absolute` جنب باقي الـ `on_...`.',
+                'في `run_tests.py`: ضيف الاسم في الـ import، وفي قايمة الاختبارات ضيف `("Absolute", absolute_signal(x).samples == [1, 0.5, 2, 3])`.',
+                'لو العملية محتاجة رقم من المستخدم استخدم `simpledialog.askfloat` زي `on_multiply`، ولو فيها اختيارات استخدم `ask_choice` زي `on_normalize`، ولو محتاجة نافذة نتيجة اعمل كلاس زي `QuantWindow`.',
+            ],
+        },
         {
             k: 'note',
             title: 'الترقيم: 3 و 4 و 6 و 7',
