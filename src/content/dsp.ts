@@ -12,7 +12,7 @@ export const dspLab: Lab = {
     titleAr: 'العملي: التاسكات من 1 لـ 7 على framework',
     titleEn: 'DSP Practical · Tasks 1 to 7',
     source:
-        'المشروع النهائي Task7_Final.zip (signal_framework: signal_file.py و operations.py و frequency_domain.py و quantization.py و fir_filter.py) وملف الشرح Explanation.md اللي جوه نفس الأرشيف',
+        'المشروع النهائي Task7_Final.zip (signal_framework: signal_file.py و operations.py و frequency_domain.py و quantization.py و fir_filter.py) وملف الشرح Explanation.md، وهو جوه نفس الأرشيف',
     goal: 'لكل تاسك: بنود الشيت، والدوال اللي بتنفذها، وكودها، ومثال بالأرقام، وخصائص ممكن المعيد يسألك عليها',
     language: 'Python',
     introBlocks: [
@@ -27,7 +27,7 @@ export const dspLab: Lab = {
         {
             k: 'note',
             title: 'مصدر كل حاجة على الصفحة',
-            t: 'كل سطر كود هنا مقتبس من ملفات `Task7_Final.zip` اللي عندك، وكل رقم مخرج من تشغيلها.',
+            t: 'كل سطر كود هنا مقتبس من ملفات `Task7_Final.zip` بتاعتك، وكل رقم مخرج من تشغيلها.',
         },
         {
             k: 'p',
@@ -130,7 +130,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'p',
-                    t: 'السلايد: signal في الزمن هي مدخل كل حاجة في ديك العملي: `x` اللي بتتحوّل بـ `fft` في سلايد 3، و`noisy` في سلايد 6.',
+                    t: 'السلايد: signal في الزمن هي مدخل كل حاجة في ديك العملي: `x` بتتحوّل بـ `fft` في سلايد 3، و`noisy` في سلايد 6.',
                 },
                 {
                     k: 'code',
@@ -163,7 +163,7 @@ export const dspLab: Lab = {
                 '`read_text_lines` بتشيل السطور الفاضية قبل العد، لأن ملفات الإدخال فيها سطر فاضي في الآخر، ولو اتحسب كانت `count` هتختلف عن عدد السطور الحقيقي.',
                 '`int(float(parts[0]))` بتحوّل `"0.0"` لـ 0، لأن بعض الملفات بتكتب index عشري، و`int("0.0")` بترمي خطأ.',
                 'الفحص `len(samples) != count` مش زيادة: لو الملف مقطوع، الرسالة بتقول لك إن الهيدر مش مطابق بدل ما تكمل بsignal ناقص من غير ما تعرف.',
-                'اسم signal بيتاخد من اسم الملف بعد ما يشيل المسار و`.txt`، ف signal اللي جاية من `Signal1.txt` اسمها `Signal1`، وده اللي بيظهر في القايمة.',
+                'اسم signal بيتاخد من اسم الملف بعد ما يشيل المسار و`.txt`، ف signal جاية من `Signal1.txt` اسمها `Signal1`، وده اللي بيظهر في القايمة.',
                 '`read_text_lines` بترفض ملفات Word برسالة واضحة (`PK` في أول بايت، أو فشل في فك الترميز)، لأن الملفات دي هي أشهر سبب لخطأ قراءة في المشروع.',
             ],
         },
@@ -484,7 +484,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'p',
-                    t: 'ولو الثابت `-1` كل sample بتتعكس فوق المحور الأفقي، وده inversion اللي الشيت بيقصده.',
+                    t: 'ولو الثابت `-1` كل sample بتتعكس فوق المحور الأفقي، وده inversion زي ما الشيت بيقصده.',
                 },
                 {
                     k: 'code',
@@ -517,7 +517,7 @@ export const dspLab: Lab = {
                         'ج: نفس samples.',
                         'الأول بيتوصل بخط والتاني نقط، والقيم مش بتتغير.',
                         'س: لو جمعت إشارتين بطولين مختلفين؟',
-                        'ج: `add_signals` بتجمع على الأرقام: كل index بيتجمع مع اللي بنفسه، و index اللي موجود في واحدة بس بيدخل بقيمته.',
+                        'ج: `add_signals` بتجمع على الأرقام: كل index بيتجمع مع اللي بنفسه، و index موجود في واحدة بس بيدخل بقيمته.',
                         'س: عرض إشارتين مع بعض بيغيّر في الداتا؟ ج: لأ.',
                         'الرسم قراءة بس، و samples بتفضل زي ما هي.',
                     ],
@@ -557,7 +557,7 @@ export const dspLab: Lab = {
                         'كل عينة بتتحول لقيمة المستوى اللي هي جواه.',
                         'كل مستوى ليه رقم من 0 لـ L - 1.',
                         'والرقم ده هو اللي بيتكتب في encoding.',
-                        'عدد bits اللي تكتب بيه الرقم اسمه nb.',
+                        'عدد bits لكتابة الرقم اسمه nb.',
                     ],
                 },
                 {
@@ -693,7 +693,7 @@ export const dspLab: Lab = {
                     items: [
                         'مفيش subtraction مكتوب من الأول: `add_signals([a, multiply_signal(b, -1)])`، فمفيش نسختين من نفس القانون تختلفوا بعدين.',
                         '`result.name` بيتكتب تاني بعد addition، لأن `add_signals` كانت هتسميها `A + B x -1`، والاسم لازم يعبّر عن subtraction.',
-                        'subtraction بيطرح samples اللي عندها نفس رقم sample، فلو الإشارتين بادئين من أرقام مختلفة، الأرقام اللي في واحدة بس بتفضل زي ما هي.',
+                        'subtraction بيطرح samples عندها نفس رقم sample، فلو الإشارتين بادئين من أرقام مختلفة، الأرقام اللي في واحدة بس بتفضل زي ما هي.',
                     ],
                 },
                 {
@@ -1032,7 +1032,7 @@ export const dspLab: Lab = {
                 {
                     k: 'note',
                     title: 'القانون 8 بيمشي على القوانين 7 و 9',
-                    t: 'كل samples اللي بتدخل الملف أرقام حقيقية.',
+                    t: 'كل samples بتدخل الملف أرقام حقيقية.',
                 },
                 {
                     k: 'p',
@@ -1056,20 +1056,20 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'p',
-                    t: 'وإلا signal اللي راجع من IDFT يطلع مركب، مش حقيقي.',
+                    t: 'وإلا signal راجع من IDFT يطلع مركب، مش حقيقي.',
                 },
                 { k: 'stage', t: 'الفكرة في خمس سطور' },
                 {
                     k: 'ul',
                     items: [
-                        'signal اللي في الملف samples في الزمن: كل sample ليها رقم، وليها قيمة.',
+                        'signal في الملف samples في الزمن: كل sample ليها رقم، وليها قيمة.',
                         'Fourier transform بياخد samples دي ويطلع منها frequencies.',
                         'كل frequency ليه amplitude (قد إيه هو قوي) وphase (متأخر عن الصفر بقد إيه).',
                         'DFT هي الحساب اليدوي: لكل frequency `k` بتضرب samples في كوساين وجايب وتجمعهم.',
                         'من هنا بتيجي كلمة Discrete.',
                         'FFT نفس ناتج DFT بالظبط، بس بتحسبه بخطوات أقل، فبتخلص أسرع بكتير.',
                         'محور frequencies بيتحسب بسطر واحد: `freq = k * fs / N`.',
-                        'هنا `fs` sampling frequency اللي المستخدم بيدخله، و `N` عدد samples، و `k` رقم frequency وبيبدأ من صفر.',
+                        'هنا `fs` sampling frequency، والمستخدم بيدخله، و `N` عدد samples، و `k` رقم frequency وبيبدأ من صفر.',
                     ],
                 },
                 { k: 'stage', t: 'الطريق اللي الدكتور قصده — الفنكشنز المساعدة' },
@@ -1334,7 +1334,7 @@ export const dspLab: Lab = {
         { k: 'stage', t: 'بند 2 · dominant_frequencies' },
         {
             k: 'p',
-            t: 'بترجّع components اللي amplitude بتاعها normalized أكبر من حد معيّن (0.5 افتراضيًا).',
+            t: 'بترجّع components عندها amplitude normalized أكبر من حد معيّن (0.5 افتراضيًا).',
         },
         {
             k: 'code',
@@ -1394,7 +1394,7 @@ export const dspLab: Lab = {
                 '`mirror = n - k` لأن component mirror للـ frequency `k` هو `N - k`: نفس frequency من الناحية التانية في اللف الدوري.',
                 'amplitude بتتنقل للـ mirror **بنفس القيمة**، و phase **بالسالب**.',
                 'السبب إن signal الحقيقي شرطها `X(N-k) = X*(k)`، يعني نفس الطول وزاوية معكوسة.',
-                'لو نسيت السالب، signal اللي راجعة من IDFT بتبقى مركبة وفيها جزء تخيلي، والرسم بيطلع مقلوب.',
+                'لو نسيت السالب، signal راجعة من IDFT بتبقى مركبة وفيها جزء تخيلي، والرسم بيطلع مقلوب.',
                 '`has_mirror` بيمنع حالتين.',
                 'الأولى: `k = 0`، وده DC، وملوش mirror. لو عدّلته بـ `N - 0 = N` هتطلع برة القايمة.',
                 'التانية: `k = N/2` لما `N` تبقى زوجية، وmirror هي نفسها. تعديلها مرتين بيلغي تعديل phase.',
@@ -1409,7 +1409,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'p',
-                    t: 'السلايد: `np.abs(X)` في سلايد 3 هو amplitude اللي بيتطبع، وcomponent `k = 0` هو DC اللي بيتشال في بند 4.',
+                    t: 'السلايد: في سلايد 3 بيتطبع amplitude من `np.abs(X)`، وcomponent `k = 0` هو DC، وده اللي بيتشال في بند 4.',
                 },
                 {
                     k: 'code',
@@ -1423,7 +1423,7 @@ export const dspLab: Lab = {
                         'اللي بيتخسر: مفيش حاجة مهمة، الاتنين بيقروا نفس الأرقام.',
                         'الفرق إن comprehension بتبني قايمة جديدة كل مرة، والحلقة كانت بتضيف على قايمة موجودة.',
                         'س: ليه المقارنة `>` مش `>=`؟',
-                        'ج: لأن البند بيقول أكبر من 0.5، فcomponent اللي amplitude بتاعه 0.5 بالظبط مش مسيطر.',
+                        'ج: لأن البند بيقول أكبر من 0.5، فcomponent عنده amplitude 0.5 بالظبط مش مسيطر.',
                         'س: ليه بنطبّع قبل المقارنة؟',
                         'ج: لأن 0.5 في البند نسبة من أكبر amplitude، مش قيمة مطلقة.',
                         'س: ليه بنصفّر phase كمان؟',
@@ -1492,7 +1492,7 @@ export const dspLab: Lab = {
                 'ده عكس اللي `compute_dft` عملته بـ `sqrt` و `atan2`',
                 'subtraction `real·cos - imag·sin` هو فك `X(k)·e^(+j2πkn/N)`، وعلامة الموجب في الأس هي الفرق بين IDFT و DFT.',
                 'القسمة على `n` في الآخر هي `1/N` في قانون IDFT.',
-                'من غيرها signal اللي راجعة بتطلع مكبّرة `N` مرة، و signal اللي راجعة مش هتساوي الأصل.',
+                'من غيرها signal راجعة بتطلع مكبّرة `N` مرة، و signal راجعة مش هتساوي الأصل.',
                 'بترجع `samples` لوحدها مش `Signal`، لأن `reconstruct_signal` هي اللي بتبني signal وتدّيها أرقام.',
             ],
         },
@@ -1522,7 +1522,7 @@ export const dspLab: Lab = {
         {
             k: 'ul',
             items: [
-                'بتاخد amplitude و phase الحاليين، فأي تعديل عملته بـ `modify_component` أو `remove_dc_freq` بيظهر في signal اللي بترجع.',
+                'بتاخد amplitude و phase الحاليين، فأي تعديل عملته بـ `modify_component` أو `remove_dc_freq` بيظهر في signal بترجع.',
                 'ده اللي بيخليك تشوف أثر التعديل.',
                 'الأرقام `0 ..',
                 'N-1`، لأن بيانات frequency مش شايلة أرقام samples الأصلية، و IDFT بيرجّع signal من أول الصفر.',
@@ -1544,7 +1544,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'p',
-                    t: 'الصيغة دي جاية من ملفات spectrum اللي بيكتبها المشروع نفسه.',
+                    t: 'الصيغة دي جاية من ملفات spectrum بتاعة المشروع نفسه.',
                 },
                 {
                     k: 'code',
@@ -1661,7 +1661,7 @@ export const dspLab: Lab = {
                     answer: 'frequencies `[0, 1, 2, 3]`، و amplitude `[10, 2.8284, 2, 2.8284]`، و phase `[0, 2.3562, -3.1416, -2.3562]`، والمسيطر `k = 0`، وإزالة DC بترجّع `[-1.5, -0.5, 0.5, 1.5]`',
                     mistakes: [
                         'تطبّع على المجموع بدل أكبر قيمة، فأعلى component ما يبقاش 1.',
-                        'تعدّل component وتسيب مرايته `N - k`، ف signal اللي راجعة مش حقيقية.',
+                        'تعدّل component وتسيب مرايته `N - k`، ف signal راجعة مش حقيقية.',
                         'تعتبر `X(0)` component ترددي عادي، وهو DC يعني متوسط signal مضروب في `N`',
                     ],
                 },
@@ -1674,11 +1674,11 @@ export const dspLab: Lab = {
                     k: 'ul',
                     items: [
                         'symmetry: تغيير `amp` عند `k` بيغيّر `N - k` بنفس القيمة، وتغيير `phase` بيغيّره بالسالب.',
-                        'الشرط ده هو اللي بيخلي signal اللي راجعة من IDFT حقيقية.',
+                        'الشرط ده هو اللي بيخلي signal راجعة من IDFT حقيقية.',
                         '`X(0)` هو DC، وقيمته مجموع samples = المتوسط × `N`.',
                         'إزالة DC في frequency = subtraction المتوسط في الزمن، والاتنين بيدّوا نفس النتيجة.',
-                        'amplitude اللي بيترسم normalized بين 0 و 1 (على أكبر قيمة)، لكن اللي بيتعدّل في `Modify` هي amplitude الحقيقي، و phase بالراديان.',
-                        'DFT مش FFT: الحساب `N × N` عملية، و frequencies اللي بتترسم من `k = 0` لـ `N/2` هي المفيدة، والباقي mirror.',
+                        'amplitude في الرسم normalized بين 0 و 1 (على أكبر قيمة)، لكن اللي بيتعدّل في `Modify` هي amplitude الحقيقي، و phase بالراديان.',
+                        'DFT مش FFT: الحساب `N × N` عملية، و frequencies في الرسم من `k = 0` لـ `N/2` هي المفيدة، والباقي mirror.',
                         'ملف الفريكونسي (`signal_type = 1`) مش محتاج DFT، لأن `read_freq_file` بتقراه frequencies جاهزة.',
                         'signal صغير `[1, 2, 3, 4]` عشان الحساب يبان سطر بسطر، والقيم اللي تحت مخرجة من الكود نفسه.',
                     ],
@@ -1815,10 +1815,10 @@ export const dspLab: Lab = {
                 {
                     k: 'ul',
                     items: [
-                        'moving average: متوسط آخر `w` sample، والمتوسط ده بتحل قيمته مكان كل sample.',
+                        'moving average: متوسط آخر `w` sample، وكل sample بتاخد قيمة المتوسط بدل قيمتها.',
                         'derivative: الفرق بين كل sample والقيمة اللي قبله.',
-                        'delay: كل قيمة بتحصل بعدد خطوات، ورقم كل sample بيزيد.',
-                        'advance: كل قيمة بتحصل قبل ميعادها بعدد خطوات، ورقم كل sample بيقل.',
+                        'delay: كل قيمة بتتأخر بعدد خطوات، ورقم كل sample بيزيد.',
+                        'advance: كل قيمة بتتقدّم بعدد خطوات، ورقم كل sample بيقل.',
                         'folding: قلب الترتيب حوالين الصفر، فأول sample يبقى آخر واحد.',
                         'mean: مجموع samples مقسوم على عددهم.',
                     ],
@@ -2179,7 +2179,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'p',
-                    t: 'السلايد: `ifft` في سلايد 3 هي نفس `reconstruct_signal`، و subtraction ده اللي بيشيل DC component اللي بيتصفّر في بند 4.',
+                    t: 'السلايد: `ifft` في سلايد 3 هي نفس `reconstruct_signal`، و subtraction ده اللي بيشيل DC component في بند 4.',
                 },
                 {
                     k: 'code',
@@ -2472,7 +2472,7 @@ export const dspLab: Lab = {
             k: 'ul',
             items: [
                 'الفحص الأول بيرفض أي signal أرقامها مش بتزيد بواحد.',
-                'السبب إن القانون بيفترض إن sample اللي بعد `k` هي `k + 1`.',
+                'السبب إن القانون بيفترض إن sample بعد `k` هي `k + 1`.',
                 'فلو فيه فجوة (زي `0, 1, 3`)، يبقى `h(n - k)` مش هيلاقي sample الصح.',
                 'والنتيجة تطلع غلط من غير ما تحس، عشان كده فيه فحص.',
                 'الرسالة بتقول اسم signal الغلطان.',
@@ -2526,7 +2526,7 @@ export const dspLab: Lab = {
                 {
                     k: 'ul',
                     items: [
-                        'أبسط: `np.convolve` سطر واحد، أو comprehension اللي فوق اللي بتفضل مكتوبة بالقانون.',
+                        'أبسط: `np.convolve` سطر واحد، أو comprehension فوق، وهي اللي بتفضل مكتوبة بالقانون.',
                         'اللي بيتخسر في `np.convolve`: مش بترجّع `Signal` ولا indices، ومش بتفحص إن الأرقام بتزيد واحد.',
                         'واللي بيتخسر في comprehension: أصعب في القراءة من حلقتين واضحتين، وأبطأ لأنها بتحسب الحدود من الأول كل مرة.',
                         'س: ليه الطول `N1 + N2 - 1`؟',
@@ -2931,7 +2931,7 @@ export const dspLab: Lab = {
                         'filter بيتوصف بـ magnitude response: بيعدي أنهي frequencies وبيوقف أنهي.',
                         'passband: النطاق اللي بيعدي.',
                         'stopband: النطاق اللي بيوقف.',
-                        'cutoff: frequency اللي بين الاتنين، يعني الحافة.',
+                        'cutoff: frequency بين الاتنين، يعني الحافة.',
                         'transition band: المسافة بين آخر passband وأول stopband.',
                         'stopband attenuation: قد إيه filter بيقلل stopband، وبيتقاس بـ dB.',
                         'window: دالة بتقص impulse response المثالية عند N عينة.',
@@ -2951,7 +2951,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'p',
-                    t: 'والكود بيختار من الجدول ده على حسب attenuation اللي الشيت بيديه.',
+                    t: 'والكود بيختار من الجدول ده على حسب attenuation من الشيت.',
                 },
                 { k: 'stage', t: 'بنود شيت Task 7 — Filtering' },
                 {
@@ -3000,7 +3000,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'p',
-                    t: 'اللي بيحصل في الكود إن `h(n)` النظري (`ideal_value`) طوله لا نهائي فعلاً، و window بتقصه عند `N` sample، ف coefficients اللي بتتحسب وتتحفظ هي `N` sample بس.',
+                    t: 'اللي بيحصل في الكود إن `h(n)` النظري (`ideal_value`) طوله لا نهائي فعلاً، و window بتقصه عند `N` sample، ف coefficients بتتحسب وتتحفظ هي `N` sample بس.',
                 },
                 {
                     k: 'p',
@@ -3075,7 +3075,7 @@ export const dspLab: Lab = {
                         'النوع بيتحدد من إيه اللي عايز تسيبه: low بيسيب الواطي، high بيسيب العالي، band pass بيسيب نطاق، band stop بيشيله.',
                         'filter FIR معناه الخرج بيعتمد على samples الدخل بس، مفيش feedback، فمفيش خطر إنه يفرقع (مستقر دايمًا).',
                         'الطريقة: تصمم شكل filter المثالي `hd(n)`، وتقصه بـ window، والقص هو اللي بيحدد شكل الحافة.',
-                        'attenuation اللي انت عايزه بيختار window، و transition band هو اللي بيحدد طول filter `N` بالظبط.',
+                        'اختيار window بيتم على حسب attenuation في الشيت، و transition band هو اللي بيحدد طول filter `N` بالظبط.',
                         'كل frequencies بتتحسب نسبة لsampling frequency `FS`، عشان كده بتقسم على `FS` في الآخر.',
                     ],
                 },
@@ -3125,7 +3125,7 @@ export const dspLab: Lab = {
                     items: [
                         'الـ 101 اللي في الشريحة رقم اختاره اللي كتبها، مش ناتج من المواصفات.',
                         '`width` في firwin معناها عرض transition band، ومش هي اللي بتحدد طول filter.',
-                        'طول filter هو `n` اللي انت بتديه، وفي المشروع `design_fir` هي اللي بتحسبه.',
+                        'طول filter بيتحدد بـ `n`، والمشروع بيحسبه في `design_fir`.',
                     ],
                 },
                 {
@@ -3226,7 +3226,7 @@ export const dspLab: Lab = {
                         'تعمل convolution مع `hd` من غير window، فده مش filter، ده استجابة مثالية مقطوعة بريبلز كبيرة.',
                     ],
                 },
-                { k: 'stage', t: 'الأربع filters اللي في المشروع' },
+                { k: 'stage', t: 'الأربع filters في المشروع' },
         {
             k: 'code',
             t: 'LPF  Hamming  N=53   h(0)=0.4375  sum=0.9996\n     fs 8000, fc 1500, TB 500, 50 dB\n     ECG out 452 samples\nHPF  Blackman N=89   h(0)=0.6875  sum=0\n     fs 8000, fc 1500, TB 500, 70 dB\n     ECG out 488 samples\nBPF  Blackman N=111  h(0)=0.3     sum=0\n     fs 1000, f1 150, f2 250, TB 50, 60 dB\n     ECG out 510 samples\nBSF  Blackman N=111  h(0)=0.9     sum=1\n     fs 1000, f1 150, f2 250, TB 50, 60 dB\n     ECG out 510 samples',
@@ -3245,7 +3245,7 @@ export const dspLab: Lab = {
 { k: 'stage', t: 'بند i · read_filter_spec' },
         {
             k: 'p',
-            t: 'بتقرا ملف specifications وتحوّله قاموس فيه نوع filter وsampling frequency و attenuation و transition، و frequencies اللي النوع بيحددها.',
+            t: 'بتقرا ملف specifications وتحوّله قاموس فيه نوع filter وsampling frequency و attenuation و transition، و frequencies حسب نوع filter.',
         },
         {
             k: 'code',
@@ -3273,7 +3273,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'p',
-                    t: 'الحاجة الذكية فيها `number(*names)` اللي بتقبل أكتر من اسم لنفس القيمة، و`key.strip().lower().replace(" ", "").replace("_", "")` اللي بيخلي `StopBand_Attenuation` و`stop band attenuation` نفس المفتاح.',
+                    t: 'الحاجة الذكية فيها `number(*names)` بتقبل أكتر من اسم لنفس القيمة، و`key.strip().lower().replace(" ", "").replace("_", "")` بيخلي `StopBand_Attenuation` و`stop band attenuation` نفس المفتاح.',
                 },
                 {
                     k: 'p',
@@ -3307,7 +3307,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'p',
-                    t: 'السلايد: الفلترة في سلايد 6 بتستخدم `window="ham"`، وده نفس Hamming اللي هنا.',
+                    t: 'السلايد: الفلترة في سلايد 6 بتستخدم `window="ham"`، وده نفس Hamming في السلايد.',
                 },
                 {
                     k: 'p',
