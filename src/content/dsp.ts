@@ -177,149 +177,17 @@ export const dspLab: Lab = {
                         'س: ليه الهيدر تلات سطور؟ ج: نفس ترتيب القراءة: النوع، الدوري، العدد.',
                     ],
                 },
-        { k: 'stage', t: 'شرح الكود — operations.py: العمليات الأساسية' },
-        { k: 'stage', t: 'add_signals' },
-        {
-            k: 'p',
-            t: 'بتجمع أي عدد من الإشارات في إشارة واحدة، ولو إشارتين منهم عندهم نفس رقم العينة بتجمع قيمتهم.',
-        },
-        {
-            k: 'code',
-            t: 'def add_signals(signals):\n    if len(signals) < 2:\n        raise ValueError("Select at least two signals")\n\n    totals = {}\n    for sig in signals:\n        for i in range(sig.length()):\n            idx = sig.indices[i]\n            if idx in totals:\n                totals[idx] += sig.samples[i]\n            else:\n                totals[idx] = sig.samples[i]\n\n    indices = sorted(totals.keys())\n    samples = [totals[idx] for idx in indices]\n    name = "+".join([s.name for s in signals])\n    return Signal(name, indices, samples)',
-        },
-        {
-            k: 'ul',
-            items: [
-                '`totals` قاموس مفتاحه رقم العينة، مش قايمة. السبب إن الإشارتين ممكن يبدأوا من أرقام مختلفة (وحتى سالبة)، فالجمع بالترتيب (`samples[i] + samples[i]`) كان هيجمع عينة عند 0 مع عينة عند 1000 ويطلع نتيجة ملهاش معنى.',
-                '`sorted(totals.keys())` بعد الجمع، لأن القاموس مش بيحفظ الترتيب، والإشارة لازم تطلع مرتبة تصاعدي في أرقامها عشان الرسم والقراءة.',
-                'الناتج بيشيل الأرقام الحقيقية مش `0 .. N-1`، فأول عينة فيه بتبقى نفس أول رقم في المدخلات. ده اللي بيخلي `Signal1 + Signal2` يطابق ملف المعيد.',
-                'الفحص `len(signals) < 2` بيمنع جمع إشارة واحدة مع نفسها بالغلط من غير ما تحس.',
-                'الاسم بيتكتب بـ `+` بين الأسماء، وده سبب إن `subtract_signals` لازم تغيّره بعدها.',
-            ],
-        },
-        {
-            k: 'code',
-            t: 'Signal1  (0,0) (1,1) (2,2)\nSignal2  (0,1000) (1,1001) (2,1002)\nadd -> (0,1000) (1,1002) (2,1004)',
-        },
-                { k: 'stage', t: 'add_signals — القانون، والأبسط، والأسئلة' },
-                {
-                    k: 'p',
-                    t: 'القانون: الجمع عينة بعينة على نفس رقم العينة، مش على نفس الترتيب في القايمة. `totals[idx] += sig.samples[i]` هو القانون نفسه: مجموع القيم اللي بتحمل نفس `idx`. و`indices = sorted(totals.keys())` بيرجّع الأرقام مرتبة، لأن القاموس مش بيحفظ الترتيب.',
-                },
-                {
-                    k: 'p',
-                    t: 'السلايد: الجمع مش موجود في ديك المحاضرة بتاع العملي، اللي فيه FFT والفلترة بس. مصدره بند Addition في الشيت.',
-                },
-                {
-                    k: 'code',
-                    t: 'def add_signals(signals):\n    totals = {}\n    for sig in signals:\n        for idx, v in zip(sig.indices,\n                          sig.samples):\n            totals[idx] = totals.get(idx, 0) + v\n    keys = sorted(totals)\n    return Signal("+".join(s.name for s in signals),\n                  keys, [totals[k] for k in keys])',
-                },
-                {
-                    k: 'ul',
-                    items: [
-                        'أبسط في السطور: `zip` بدل حلقة على الأرقام، و`dict.get(idx, 0)` بدل `if idx in totals`. من 11 سطر لـ 8.',
-                        'اللي بيتخسر: الشرط `if len(signals) < 2: raise` مش موجود في النسخة المختصرة، ولازم يفضل. والأهم إن `zip` بتخفي إن الأرقام ممكن تبدأ من قيمة سالبة، وده سبب وجود القاموس أصلاً.',
-                        'س: ليه مش `samples[i] + samples[i]`؟ ج: لأن الإشارتين ممكن يبدأوا من أرقام مختلفة، فالجمع بالترتيب بيخلط عينة عند 0 مع عينة عند 1000.',
-                        'س: ليه الناتج مرتب؟ ج: عشان الرسم والمقارنة، والقاموس مش بيحفظ ترتيب الإدخال.',
-                    ],
-                },
-        { k: 'stage', t: 'multiply_signal و subtract_signals' },
-        {
-            k: 'p',
-            t: 'الضرب في ثابت بيضرب كل عينة في رقم، والطرح هو جمع مع ضرب في -1.',
-        },
-        {
-            k: 'code',
-            t: 'def multiply_signal(sig, c):\n    samples = [x * c for x in sig.samples]\n    return Signal(sig.name + " x " + fmt(c),\n                  list(sig.indices), samples,\n                  sig.signal_type,\n                  sig.is_periodic)',
-        },
-        {
-            k: 'ul',
-            items: [
-                '`list(sig.indices)` بتعمل نسخة، مش بتمرّر نفس القايمة. لو اتمررت نفسها، أي تعديل بعدين على إشارة كان هيعدّل التانية، لأن القوايم في بايثون بتتمرر بالمرجع.',
-                '`signal_type` و `is_periodic` بيتنقلوا زي ما هم، لأن الضرب في ثابت مش بيغير نوع الإشارة ولا دوريتها.',
-                '`subtract_signals` مش فيها طرح مكتوب من الأول: هي `add_signals([a, -1 * b])`. ده بيضمن إن الطرح بياخد نفس منطق الأرقام والترتيب بتاع الجمع.',
-                '`result.name` بيتكتب تاني بعد الجمع، لأن `add_signals` كانت هتسميها `A + B x -1`، والاسم لازم يعبّر عن الطرح.',
-            ],
-        },
-        {
-            k: 'note',
-            title: 'فخ الطرح في الملفات',
-            t: '`subtract_signals(Signal2, Signal1)` هو اللي بيطابق ملف `signal1-signal2.txt` (قيمته +1000). لو عملتها بالعكس هتطلع -1000، والسبب إن اسم الملف مش بيقول الترتيب.',
-            tone: 'warning',
-        },
-        { k: 'stage', t: 'square_signal و accumulate_signal' },
-        {
-            k: 'p',
-            t: 'التربيع بيضرب كل عينة في نفسها، والـ accumulate بيجمع تراكمي: كل عينة بتبقى مجموع اللي قبلها معاها.',
-        },
-        {
-            k: 'code',
-            t: 'def square_signal(sig):\n    samples = [x * x for x in sig.samples]\n    return Signal(sig.name + "^2",\n                  list(sig.indices), samples,\n                  sig.signal_type,\n                  sig.is_periodic)',
-        },
-        {
-            k: 'ul',
-            items: [
-                'التربيع `x * x` مش `x ** 2`، والفرق إن الاتنين بيدّوا نفس النتيجة للأرقام العادية، بس الأول أسرع ومش بيعمل مشاكل مع الأنواع.',
-                '`total` متغير واحد برة اللوب وبيزيد جوّه: ده تعريف المجموع التراكمي، ولو كان اتحسب في لوب جديد كل مرة كان هيبقى `O(N²)`.',
-                'الطول والأرقام مش بيتغيروا في الدالتين، فالـ indices بتتنقل زي ما هي.',
-                '`[1, 2, 3, 4]` بتطلع `[1, 3, 6, 10]`، وده الناتج اللي بيتقارن بالملف المتوقع.',
-            ],
-        },
-        { k: 'stage', t: 'normalize_signal' },
-        {
-            k: 'p',
-            t: 'بتنقل الإشارة من مداها الحالي لمدى تحدده انت: من 0 لـ 1، أو من -1 لـ 1.',
-        },
-        {
-            k: 'code',
-            t: 'def normalize_signal(sig, low, high):\n    mn = min(sig.samples)\n    mx = max(sig.samples)\n    samples = []\n    for x in sig.samples:\n        if mx == mn:\n            samples.append(low)\n        else:\n            step = (x - mn) * (high - low)\n            samples.append(low + step / (mx - mn))\n    name = sig.name + " norm["\n    name += fmt(low) + "," + fmt(high) + "]"\n    return Signal(name, list(sig.indices), samples,\n                  sig.signal_type,\n                  sig.is_periodic)',
-        },
-        {
-            k: 'ul',
-            items: [
-                'المعادلة دي بالظبط التحويل الخطي اللي بيبعت `mn` لـ `low` و `mx` لـ `high`: لو حطيت `x = mn` الطرف التاني بيبقى صفر فتبقى `low`، ولو حطيت `x = mx` الكسر بيبقى واحد فتبقى `high`.',
-                'الفحص `mx == mn` مش شكليات: إشارة ثابتة (كل عيناتها نفس القيمة) بتخلي المقام صفر، والقسمة على صفر في بايثون بترمي `ZeroDivisionError`، فالفحص بيرجّع `low` لكل العينات بدل ما يقع.',
-                '`(high - low) / (mx - mn)` هي نسبة التحجيم، و`(x - mn)` هي الإزاحة. الفصل بينهم هو اللي بيخلي نفس الدالة تنفع للمدى (0,1) و (-1,1) من غير كود تاني.',
-                'الاسم بيشيل المدى (`norm[-1,1]`) عشان تعرف من القايمة أي نسخة معاك.',
-            ],
-        },
-        {
-            k: 'code',
-            t: 'x = [2, 4, 6]   min 2, max 6\nnormalize to (0,1):   (2-2)*1/4 = 0\n                      (4-2)*1/4 = 0.5\n                      (6-2)*1/4 = 1',
-        },
     ],
     tasks: [
         {
             n: 1,
-            title: 'Task 1 و 2 · الـ Quantization',
+            title: 'Task 1 · الـ Quantization',
             blocks: [
-                { k: 'stage', t: 'normalize_signal — القانون، والأبسط، والأسئلة' },
-                {
-                    k: 'p',
-                    t: 'القانون: تحويل خطي بيحط أصغر قيمة عند `low` وأكبر قيمة عند `high`: `y = low + (x - mn) * (high - low) / (mx - mn)`. سطر الكود هو نفس المعادلة بالحرف.',
-                },
-                {
-                    k: 'p',
-                    t: 'السلايد: مش في ديك العملي. مصدره بند Normalization في الشيت، والمدى المطلوب بيتحدد من المستخدم: من 0 لـ 1 أو من -1 لـ 1.',
-                },
-                {
-                    k: 'code',
-                    t: 'def normalize_signal(sig, low, high):\n    mn, mx = min(sig.samples), max(sig.samples)\n    span = (mx - mn) or 1\n    return Signal(sig.name + " norm",\n                  list(sig.indices),\n                  [low + (x - mn) * (high - low) / span\n                   for x in sig.samples],\n                  sig.signal_type, sig.is_periodic)',
-                },
-                {
-                    k: 'ul',
-                    items: [
-                        'أبسط: `min` و`max` في سطر، و list comprehension بدل الحلقة، و`(mx - mn) or 1` بدل `if mx == mn`. من 9 سطور لـ 5.',
-                        'اللي بيتخسر: `(mx - mn) or 1` أذكى وأصعب في القراءة، ولو المدى صفر بيحط كل القيم عند `low` بدل ما يقسم على صفر، ونفس النتيجة اللي في نسختك. الاسم كمان بيخسر المدى اللي في `norm[-1,1]`، وده كان بيفرق لو عندك نسختين من نفس الإشارة.',
-                        'س: لو الإشارة كلها صفر؟ ج: `mx == mn`، فالناتج كله `low`، من غير قسمة على صفر.',
-                        'س: ليه بنطرح `mn` الأول؟ ج: عشان نبدأ من صفر، وبعدين نقسم على المدى فنطلع نسبة بين 0 و 1، وبعدين نمدّها على المدى المطلوب.',
-                    ],
-                },
-                { k: 'stage', t: 'بنود التاسكين' },
+                { k: 'stage', t: 'بنود شيت Task 1 — التكميم' },
                 {
                     k: 'note',
                     title: 'مصدر البنود',
-                    t: 'شيتات Task 1 و 2 لسه مجتش، فالبنود دي متاخدة من أسماء الدوال ومن عناصر البرنامج: التاسك الأول بيتحدد بالـ bits، والتاني بالـ levels. أول ما الشيت يوصل البنود بتتكتب بنصه.',
+                    t: 'شيت Task 1 لسه مجتش، فالبنود دي متاخدة من اسم الدالة `quantize_signal` ومن عناصر البرنامج: التكميم بعدد البتات، والتكميم بعدد المستويات، ولكل عينة رقم الفترة والكود الثنائي والقيمة بعد التكميم والخطأ.',
                     tone: 'warning',
                 },
                 {
@@ -411,6 +279,162 @@ export const dspLab: Lab = {
                         'عدد البتات بيتحسب من عدد المستويات، فـ 6 مستويات بتاخد 3 بتات مش 2.',
                         'أصغر قيمة بعد التكميم هي mn + delta/2، مش mn: الكمّية بتحرّك المدى لنص فترة من الجهتين.',
                         'الخطأ محسوب quantized - original، فإشارته بتدور حوالين الصفر ومجموعه مش لازم يكون صفر.',
+                    ],
+                },
+            ],
+        },
+        {
+            n: 2,
+            title: 'Task 2 · العمليات الأساسية على الإشارات',
+            blocks: [
+                { k: 'stage', t: 'بنود شيت Task 2 — العمليات على الإشارات' },
+                {
+                    k: 'note',
+                    title: 'مصدر البنود',
+                    t: 'شيت Task 2 لسه مجتش، فالبنود دي متاخدة من أسماء الدوال في `operations.py` ومن عناصر البرنامج: جمع إشارتين أو أكتر، الطرح، الضرب في ثابت، التربيع، المجموع التراكمي، وتطبيع الإشارة لمدى انت بتحدده.',
+                    tone: 'warning',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'الجمع: عينة بعينة على نفس رقم العينة، مهما كانت الإشارتين بادئين من أرقام مختلفة (`add_signals`).',
+                        'الطرح: نفس الجمع بعد ضرب التانية في -1، والاسم بيتغير لـ `A - B` (`subtract_signals`).',
+                        'الضرب في ثابت: كل عينة بتتضرب في نفس الرقم (`multiply_signal`).',
+                        'التربيع: كل عينة بتتضرب في نفسها (`square_signal`).',
+                        'المجموع التراكمي: كل عينة بتبقى مجموع اللي قبلها معاها (`accumulate_signal`).',
+                        'التطبيع: الإشارة بتتنقل من مداها لمدى انت بتحدده، زي من صفر لواحد أو من سالب واحد لسالب واحد (`normalize_signal`).',
+                    ],
+                },
+                { k: 'stage', t: 'شرح الكود — operations.py: العمليات الأساسية' },
+                { k: 'stage', t: 'add_signals' },
+                {
+                    k: 'p',
+                    t: 'بتجمع أي عدد من الإشارات في إشارة واحدة، ولو إشارتين منهم عندهم نفس رقم العينة بتجمع قيمتهم.',
+                },
+                {
+                    k: 'code',
+                    t: 'def add_signals(signals):\n    if len(signals) < 2:\n        raise ValueError("Select at least two signals")\n\n    totals = {}\n    for sig in signals:\n        for i in range(sig.length()):\n            idx = sig.indices[i]\n            if idx in totals:\n                totals[idx] += sig.samples[i]\n            else:\n                totals[idx] = sig.samples[i]\n\n    indices = sorted(totals.keys())\n    samples = [totals[idx] for idx in indices]\n    name = "+".join([s.name for s in signals])\n    return Signal(name, indices, samples)',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        '`totals` قاموس مفتاحه رقم العينة، مش قايمة. السبب إن الإشارتين ممكن يبدأوا من أرقام مختلفة (وحتى سالبة)، فالجمع بالترتيب (`samples[i] + samples[i]`) كان هيجمع عينة عند 0 مع عينة عند 1000 ويطلع نتيجة ملهاش معنى.',
+                        '`sorted(totals.keys())` بعد الجمع، لأن القاموس مش بيحفظ الترتيب، والإشارة لازم تطلع مرتبة تصاعدي في أرقامها عشان الرسم والقراءة.',
+                        'الناتج بيشيل الأرقام الحقيقية مش `0 .. N-1`، فأول عينة فيه بتبقى نفس أول رقم في المدخلات. ده اللي بيخلي `Signal1 + Signal2` يطابق ملف المعيد.',
+                        'الفحص `len(signals) < 2` بيمنع جمع إشارة واحدة مع نفسها بالغلط من غير ما تحس.',
+                        'الاسم بيتكتب بـ `+` بين الأسماء، وده سبب إن `subtract_signals` لازم تغيّره بعدها.',
+                    ],
+                },
+                {
+                    k: 'code',
+                    t: 'Signal1  (0,0) (1,1) (2,2)\nSignal2  (0,1000) (1,1001) (2,1002)\nadd -> (0,1000) (1,1002) (2,1004)',
+                },
+                        { k: 'stage', t: 'add_signals — القانون، والأبسط، والأسئلة' },
+                        {
+                            k: 'p',
+                            t: 'القانون: الجمع عينة بعينة على نفس رقم العينة، مش على نفس الترتيب في القايمة. `totals[idx] += sig.samples[i]` هو القانون نفسه: مجموع القيم اللي بتحمل نفس `idx`. و`indices = sorted(totals.keys())` بيرجّع الأرقام مرتبة، لأن القاموس مش بيحفظ الترتيب.',
+                        },
+                        {
+                            k: 'p',
+                            t: 'السلايد: الجمع مش موجود في ديك المحاضرة بتاع العملي، اللي فيه FFT والفلترة بس. مصدره بند Addition في الشيت.',
+                        },
+                        {
+                            k: 'code',
+                            t: 'def add_signals(signals):\n    totals = {}\n    for sig in signals:\n        for idx, v in zip(sig.indices,\n                          sig.samples):\n            totals[idx] = totals.get(idx, 0) + v\n    keys = sorted(totals)\n    return Signal("+".join(s.name for s in signals),\n                  keys, [totals[k] for k in keys])',
+                        },
+                        {
+                            k: 'ul',
+                            items: [
+                                'أبسط في السطور: `zip` بدل حلقة على الأرقام، و`dict.get(idx, 0)` بدل `if idx in totals`. من 11 سطر لـ 8.',
+                                'اللي بيتخسر: الشرط `if len(signals) < 2: raise` مش موجود في النسخة المختصرة، ولازم يفضل. والأهم إن `zip` بتخفي إن الأرقام ممكن تبدأ من قيمة سالبة، وده سبب وجود القاموس أصلاً.',
+                                'س: ليه مش `samples[i] + samples[i]`؟ ج: لأن الإشارتين ممكن يبدأوا من أرقام مختلفة، فالجمع بالترتيب بيخلط عينة عند 0 مع عينة عند 1000.',
+                                'س: ليه الناتج مرتب؟ ج: عشان الرسم والمقارنة، والقاموس مش بيحفظ ترتيب الإدخال.',
+                            ],
+                        },
+                { k: 'stage', t: 'multiply_signal و subtract_signals' },
+                {
+                    k: 'p',
+                    t: 'الضرب في ثابت بيضرب كل عينة في رقم، والطرح هو جمع مع ضرب في -1.',
+                },
+                {
+                    k: 'code',
+                    t: 'def multiply_signal(sig, c):\n    samples = [x * c for x in sig.samples]\n    return Signal(sig.name + " x " + fmt(c),\n                  list(sig.indices), samples,\n                  sig.signal_type,\n                  sig.is_periodic)',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        '`list(sig.indices)` بتعمل نسخة، مش بتمرّر نفس القايمة. لو اتمررت نفسها، أي تعديل بعدين على إشارة كان هيعدّل التانية، لأن القوايم في بايثون بتتمرر بالمرجع.',
+                        '`signal_type` و `is_periodic` بيتنقلوا زي ما هم، لأن الضرب في ثابت مش بيغير نوع الإشارة ولا دوريتها.',
+                        '`subtract_signals` مش فيها طرح مكتوب من الأول: هي `add_signals([a, -1 * b])`. ده بيضمن إن الطرح بياخد نفس منطق الأرقام والترتيب بتاع الجمع.',
+                        '`result.name` بيتكتب تاني بعد الجمع، لأن `add_signals` كانت هتسميها `A + B x -1`، والاسم لازم يعبّر عن الطرح.',
+                    ],
+                },
+                {
+                    k: 'note',
+                    title: 'فخ الطرح في الملفات',
+                    t: '`subtract_signals(Signal2, Signal1)` هو اللي بيطابق ملف `signal1-signal2.txt` (قيمته +1000). لو عملتها بالعكس هتطلع -1000، والسبب إن اسم الملف مش بيقول الترتيب.',
+                    tone: 'warning',
+                },
+                { k: 'stage', t: 'square_signal و accumulate_signal' },
+                {
+                    k: 'p',
+                    t: 'التربيع بيضرب كل عينة في نفسها، والـ accumulate بيجمع تراكمي: كل عينة بتبقى مجموع اللي قبلها معاها.',
+                },
+                {
+                    k: 'code',
+                    t: 'def square_signal(sig):\n    samples = [x * x for x in sig.samples]\n    return Signal(sig.name + "^2",\n                  list(sig.indices), samples,\n                  sig.signal_type,\n                  sig.is_periodic)',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'التربيع `x * x` مش `x ** 2`، والفرق إن الاتنين بيدّوا نفس النتيجة للأرقام العادية، بس الأول أسرع ومش بيعمل مشاكل مع الأنواع.',
+                        '`total` متغير واحد برة اللوب وبيزيد جوّه: ده تعريف المجموع التراكمي، ولو كان اتحسب في لوب جديد كل مرة كان هيبقى `O(N²)`.',
+                        'الطول والأرقام مش بيتغيروا في الدالتين، فالـ indices بتتنقل زي ما هي.',
+                        '`[1, 2, 3, 4]` بتطلع `[1, 3, 6, 10]`، وده الناتج اللي بيتقارن بالملف المتوقع.',
+                    ],
+                },
+                { k: 'stage', t: 'normalize_signal' },
+                {
+                    k: 'p',
+                    t: 'بتنقل الإشارة من مداها الحالي لمدى تحدده انت: من 0 لـ 1، أو من -1 لـ 1.',
+                },
+                {
+                    k: 'code',
+                    t: 'def normalize_signal(sig, low, high):\n    mn = min(sig.samples)\n    mx = max(sig.samples)\n    samples = []\n    for x in sig.samples:\n        if mx == mn:\n            samples.append(low)\n        else:\n            step = (x - mn) * (high - low)\n            samples.append(low + step / (mx - mn))\n    name = sig.name + " norm["\n    name += fmt(low) + "," + fmt(high) + "]"\n    return Signal(name, list(sig.indices), samples,\n                  sig.signal_type,\n                  sig.is_periodic)',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'المعادلة دي بالظبط التحويل الخطي اللي بيبعت `mn` لـ `low` و `mx` لـ `high`: لو حطيت `x = mn` الطرف التاني بيبقى صفر فتبقى `low`، ولو حطيت `x = mx` الكسر بيبقى واحد فتبقى `high`.',
+                        'الفحص `mx == mn` مش شكليات: إشارة ثابتة (كل عيناتها نفس القيمة) بتخلي المقام صفر، والقسمة على صفر في بايثون بترمي `ZeroDivisionError`، فالفحص بيرجّع `low` لكل العينات بدل ما يقع.',
+                        '`(high - low) / (mx - mn)` هي نسبة التحجيم، و`(x - mn)` هي الإزاحة. الفصل بينهم هو اللي بيخلي نفس الدالة تنفع للمدى (0,1) و (-1,1) من غير كود تاني.',
+                        'الاسم بيشيل المدى (`norm[-1,1]`) عشان تعرف من القايمة أي نسخة معاك.',
+                    ],
+                },
+                {
+                    k: 'code',
+                    t: 'x = [2, 4, 6]   min 2, max 6\nnormalize to (0,1):   (2-2)*1/4 = 0\n                      (4-2)*1/4 = 0.5\n                      (6-2)*1/4 = 1',
+                },
+                { k: 'stage', t: 'normalize_signal — القانون، والأبسط، والأسئلة' },
+                {
+                    k: 'p',
+                    t: 'القانون: تحويل خطي بيحط أصغر قيمة عند `low` وأكبر قيمة عند `high`: `y = low + (x - mn) * (high - low) / (mx - mn)`. سطر الكود هو نفس المعادلة بالحرف.',
+                },
+                {
+                    k: 'p',
+                    t: 'السلايد: مش في ديك العملي. مصدره بند Normalization في الشيت، والمدى المطلوب بيتحدد من المستخدم: من 0 لـ 1 أو من -1 لـ 1.',
+                },
+                {
+                    k: 'code',
+                    t: 'def normalize_signal(sig, low, high):\n    mn, mx = min(sig.samples), max(sig.samples)\n    span = (mx - mn) or 1\n    return Signal(sig.name + " norm",\n                  list(sig.indices),\n                  [low + (x - mn) * (high - low) / span\n                   for x in sig.samples],\n                  sig.signal_type, sig.is_periodic)',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'أبسط: `min` و`max` في سطر، و list comprehension بدل الحلقة، و`(mx - mn) or 1` بدل `if mx == mn`. من 9 سطور لـ 5.',
+                        'اللي بيتخسر: `(mx - mn) or 1` أذكى وأصعب في القراءة، ولو المدى صفر بيحط كل القيم عند `low` بدل ما يقسم على صفر، ونفس النتيجة اللي في نسختك. الاسم كمان بيخسر المدى اللي في `norm[-1,1]`، وده كان بيفرق لو عندك نسختين من نفس الإشارة.',
+                        'س: لو الإشارة كلها صفر؟ ج: `mx == mn`، فالناتج كله `low`، من غير قسمة على صفر.',
+                        'س: ليه بنطرح `mn` الأول؟ ج: عشان نبدأ من صفر، وبعدين نقسم على المدى فنطلع نسبة بين 0 و 1، وبعدين نمدّها على المدى المطلوب.',
                     ],
                 },
             ],
