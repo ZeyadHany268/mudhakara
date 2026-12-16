@@ -96,6 +96,15 @@ export function LessonBlock({ block }: { block: LBlock }) {
     if (block.k === 'stage') return <h3 className="stage-h">{rich(block.t)}</h3>;
     if (block.k === 'steps') return <Steps block={block} />;
     if (block.k === 'ex') return <Example block={block} />;
+    if (block.k === 'fold')
+        return (
+            <details className="fold">
+                <summary>{rich(block.t)}</summary>
+                {block.blocks.map((b, i) => (
+                    <LessonBlock key={i} block={b} />
+                ))}
+            </details>
+        );
     return <BlockView block={block as Block} />;
 }
 

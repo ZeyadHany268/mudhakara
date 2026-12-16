@@ -1148,6 +1148,81 @@ export const dspLab: Lab = {
                         'ج: `y(n) = sum x(k)` من البداية لـ n، وده تكامل تقريبي في الزمن المتقطع.',
                     ],
                 },
+        { k: 'stage', t: 'النسخة numpy — الطريق القصير' },
+        {
+            k: 'p',
+            t: 'من هنا الشغل بقى بـ `numpy`. `np.fft.fft` تنفيذ لنفس قانون DFT، مش تقريب ليه، فالأرقام هي هي بالظبط.',
+        },
+        {
+            k: 'code',
+            t: "import numpy as np\n\ndef dft(samples):\n    # X[k] = sum x[i] * e^(-j 2*pi*k*i/N)\n    return np.fft.fft(samples)\n\ndef compute_dft(sig, fs):\n    X = np.fft.fft(sig.samples)\n    n = sig.length()\n    freqs = [k * fs / n for k in range(n)]\n    return FreqData(sig.name, freqs, np.abs(X), np.angle(X), fs)\n\ndef idft(X):\n    # القسمة على N جوه ifft\n    return np.real_if_close(np.fft.ifft(X))\n\ndef reconstruct_signal(freq):\n    X = np.array(freq.amps) * np.exp(1j * np.array(freq.phases))\n    samples = np.real_if_close(np.fft.ifft(X))\n    return Signal(freq.name + \" IDFT\",\n                  list(range(freq.length())), samples.tolist())",
+        },
+        {
+            k: 'ul',
+            items: [
+                '`np.fft.fft` بترجع array مركب فيه `N` عنصر، والعنصر رقم `k` هو `X(k)` بالظبط.',
+                '`np.abs` هي `sqrt(re**2 + im**2)`، و `np.angle` هي `atan2(im, re)`، فمخرج `compute_dft` ما اتغيرش.',
+                '`np.fft.ifft` فيها القسمة على `N` جواها، فمش محتاج تقسم بنفسك.',
+                '`np.real_if_close` بترجّع `1.0` بدل `1.0000000000000002+0j`، وده اللي بيخلي الإرجاع يساوي الأصل في المقارنة.',
+                'الوقت بقى `N log N` بدل `N²`، لأن `fft` بتستغل تكرار الزوايا بدل ما تحسبها كلها.',
+            ],
+        },
+        {
+            k: 'table',
+            head: ['الدالة القديمة', 'النسخة numpy'],
+            rows: [
+                ['`make_tables`', 'مفيش، `fft` بتحسب الزوايا جواها'],
+                ['`dft`', '`np.fft.fft(samples)`'],
+                ['`idft`', '`np.fft.ifft(X)`'],
+                ['`compute_dft`', '`np.abs(X)` و `np.angle(X)`'],
+                ['`reconstruct_signal`', '`np.real_if_close(np.fft.ifft(X))`'],
+                ['`normalized_amps`', 'نفسها، أو `amps / np.max(amps)`'],
+            ],
+        },
+        {
+            k: 'note',
+            title: 'الـ phase عند بند amplitude بتاعه صفر',
+            t: 'الـ amplitude في كل بند زي ما هو في النسختين. الـ phase كمان زي ما هو في كل بند amplitude بتاعه مش صفر. عند بند amplitude بتاعه صفر الزاوية مالها معنى، والنسختين ممكن يطبعوا رقمين مختلفين، وده مش بيأثر على الإرجاع.',
+            tone: 'note',
+        },
+        { k: 'stage', t: 'بند 1 · dft — النسخة numpy' },
+        {
+            k: 'p',
+            t: 'السطر اللي بيعمل الـ DFT كله:',
+        },
+        {
+            k: 'code',
+            t: "X = np.fft.fft(samples)     # array مركب، طوله N\nX[0]                         # (2+0j) لو samples = [1, 0, 0, 1]\nX[1]                         # (1+1j)",
+        },
+        {
+            k: 'ul',
+            items: [
+                'مخرج `fft` مركب، فمش محتاج ترجّع `real` و `imag` منفصلين زي النسخة القديمة.',
+                '`X[k]` هو نفس `X(k)` في القانون: `sum x[i] e^(-j 2 pi k i / N)`.',
+                'لو الامتحان طلب التنفيذ بالإيد، النسخة الطويلة تحت هي اللي تفتحها.',
+            ],
+        },
+        { k: 'stage', t: 'بند 1 · compute_dft — النسخة numpy' },
+        {
+            k: 'p',
+            t: 'الـ amplitude والـ phase بقوا استدعاءين:',
+        },
+        {
+            k: 'code',
+            t: "X = np.fft.fft(sig.samples)\namps = np.abs(X)         # sqrt(re**2 + im**2)\nphases = np.angle(X)     # atan2(im, re)",
+        },
+        {
+            k: 'ul',
+            items: [
+                'نفس الأرقام اللي كانت بتطلع من `sqrt` و `atan2` في الحلقات.',
+                '`np.abs` و `np.angle` بيشتغلوا على الـ array كله مرة واحدة، مش عنصر عنصر.',
+                '`FreqData` نفسه ما اتغيرش، فباقي الصفحة بتقرأ `f.amps` و `f.phases` زي ما هي.',
+            ],
+        },
+        {
+            k: 'fold',
+            t: 'النسخة الطويلة — dft و compute_dft بالجداول والحلقات',
+            blocks: [
 { k: 'stage', t: 'بند 1 · make_tables — جداول الجيب والجيب التمام' },
         {
             k: 'p',
@@ -1314,6 +1389,8 @@ export const dspLab: Lab = {
                         'ج: لأن `atan2` بتعرف الربع من signal الجزء الحقيقي والتخيلي، ف phase يطلع صح في الأربع أرباع.',
                     ],
                 },
+            ],
+        },
         { k: 'stage', t: 'بند 1 · normalized_amps — normalization بين 0 و 1' },
         {
             k: 'p',
@@ -1476,6 +1553,27 @@ export const dspLab: Lab = {
                         'ج: signal الراجع تطلع مكبّرة `N` مرة، والشكل صح والقيم غلط.',
                     ],
                 },
+        { k: 'stage', t: 'بند 5 · idft — النسخة numpy' },
+        {
+            k: 'p',
+            t: 'الإرجاع من التردد للزمن بقى سطر واحد:',
+        },
+        {
+            k: 'code',
+            t: "x = np.real_if_close(np.fft.ifft(X))\n\n# من amplitude و phase\nX = np.array(freq.amps) * np.exp(1j * np.array(freq.phases))\nx = np.real_if_close(np.fft.ifft(X))",
+        },
+        {
+            k: 'ul',
+            items: [
+                '`np.fft.ifft` بتقسم على `N` جواها، فمفيش `total / n` مكتوب بالإيد.',
+                'العدد المركب بيتبني من amplitude و phase بـ `amp * exp(1j * phase)`، وده نفس `amp*cos` و `amp*sin` في النسخة القديمة.',
+                '`np.real_if_close` بترجّع `[1.0, 0.0, 0.0, 1.0]` بدل أرقام مرافلها التخيلي قريب من الصفر.',
+            ],
+        },
+        {
+            k: 'fold',
+            t: 'النسخة الطويلة — idft بالحلقات',
+            blocks: [
         { k: 'stage', t: 'بند 5 · idft' },
         {
             k: 'p',
@@ -1509,6 +1607,8 @@ export const dspLab: Lab = {
         {
             k: 'p',
             t: 'أي غلط في واحدة من الاتنين بيخلي `IDFT` ما ترجّعش الأصل، والفرق بيبان في الناتج.',
+        },
+            ],
         },
         { k: 'stage', t: 'بند 5 · reconstruct_signal' },
         {

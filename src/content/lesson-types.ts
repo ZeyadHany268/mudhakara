@@ -14,7 +14,9 @@ export type CalcBlock = {
 export type StageBlock = { k: 'stage'; t: string };
 export type ExampleBlock = { k: 'ex'; t: string; label?: string };
 export type StepsBlock = { k: 'steps'; items: { label: string; detail?: string }[] };
-export type LBlock = Block | FlowBlock | CalcBlock | StageBlock | StepsBlock | ExampleBlock;
+/** A collapsible run of blocks: the long way, kept on the page but folded away. */
+export type FoldBlock = { k: 'fold'; t: string; blocks: LBlock[] };
+export type LBlock = Block | FlowBlock | CalcBlock | StageBlock | StepsBlock | ExampleBlock | FoldBlock;
 
 export type Concept = {
     id: string;
