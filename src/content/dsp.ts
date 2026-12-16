@@ -114,8 +114,8 @@ export const dspLab: Lab = {
         },
         {
             k: 'note',
-            title: 'الترقيم: 3 و 4 و 6 و 7',
-            t: 'المشروع والتستات بيترقموا كده: Task 3 للفريكونسي والزمن، Task 4 للـ convolution، Task 6 للـ correlation، Task 7 للفلاتر. التاسك 5 مش في المشروع ولا في ملف الشرح، والصفحة دي بتغطي اللي في المشروع بنفس ترقيمه.',
+            title: 'الترقيم: 3 و 4 و 5 و 6 و 7',
+            t: 'الترقيم هنا زي الشيتات: Task 3 الفريكونسي، Task 4 الزمن، Task 5 الـ convolution، Task 6 الـ correlation، Task 7 الفلاتر. تستات `run_tests.py` بتجمع الفريكونسي والزمن مع بعض تحت رقم 3، فلو الترقيم في التست مطلوب بالحرف، ده الفرق الوحيد.',
                 tone: 'warning',
         },
 { k: 'stage', t: 'شرح الكود — signal_file.py' },
@@ -275,7 +275,7 @@ export const dspLab: Lab = {
     tasks: [
 {
             n: 3,
-            title: 'Task 3 · Frequency Domain و Time Domain',
+            title: 'Task 3 · Frequency Domain',
             blocks: [
                 { k: 'stage', t: 'بنود شيت Task 3 — Frequency Domain' },
                 {
@@ -604,6 +604,12 @@ export const dspLab: Lab = {
                         '**File > Save Selected Signal...** لو عايز تحفظ الناتج في `results/`، و**Frequency Domain > Save Frequency Domain Data...** لو عايز تحفظ الترددات نفسها.',
                     ],
                 },
+            ],
+        },
+        {
+            n: 4,
+            title: 'Task 4 · Time Domain',
+            blocks: [
                 { k: 'stage', t: 'بنود شيت Task 4 — Time Domain' },
                 {
                     k: 'note',
@@ -849,9 +855,27 @@ export const dspLab: Lab = {
         },
 
 {
-            n: 4,
-            title: 'Task 4 · الـ Convolution',
+            n: 5,
+            title: 'Task 5 · الـ Convolution',
             blocks: [
+                { k: 'stage', t: 'بنود شيت Task 5 — Convolution' },
+                {
+                    k: 'note',
+                    title: 'مصدر البند',
+                    t: 'الشيت سطر واحد، منقول زي ما هو. البند الواحد ده هو المكان اللي فيه كل قواعد الـ convolution، فالصفحة هنا بتفصّلها: الطول، وأول وآخر index، وشرط الـ indices، وسبب البداية من `i + j`، والخصائص اللي بتتسأل في التست، وتشغيل `ConvTest` رقم برقم.',
+                    tone: 'note',
+                },
+                {
+                    k: 'ol',
+                    items: ['Add to your framework: The ability to convolve two signals.'],
+                },
+                {
+                    k: 'table',
+                    ltr: true,
+                    head: ['بند', 'الدالة', 'المكان'],
+                    rows: [['1', 'on_convolve -> convolve_signals', 'app.py, operations.py']],
+                    caption: 'البند بيتحقق بالكامل في `convolve_signals`، والتست بتاعه `ConvTest` في `run_tests.py`.',
+                },
                 { k: 'stage', t: 'الفكرة' },
                 {
                     k: 'p',
