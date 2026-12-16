@@ -74,14 +74,16 @@ export function BlockView({ block }: { block: Block }) {
                     ))}
                 </ul>
             );
-        case 'ol':
+        case 'ol': {
+            const english = !block.items.some((s) => /[\u0600-\u06FF]/.test(s));
             return (
-                <ol>
+                <ol dir={english ? 'ltr' : undefined}>
                     {block.items.map((item, i) => (
                         <li key={i}>{rich(item)}</li>
                     ))}
                 </ol>
             );
+        }
         case 'note':
             return (
                 <div className={`callout${block.tone === 'warning' ? ' callout--warning' : ''}`}>
