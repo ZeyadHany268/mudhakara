@@ -32,20 +32,6 @@ export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: She
                 {`${sheet.source} — ${sheet.covers}`}
             </div>
 
-            <nav className="chips tabs" aria-label="تاسكات اللاب">
-                <Link className={tab(!active)} to={`/${subject.id}/lab/${lab.slug}`}>
-                    المقدمة
-                </Link>
-                {lab.tasks.map((t) => (
-                    <Link
-                        key={t.n}
-                        className={tab(!!active && active.n === t.n)}
-                        to={`/${subject.id}/lab/${lab.slug}/${t.n}`}
-                    >
-                        {`تاسك ${t.n}`}
-                    </Link>
-                ))}
-            </nav>
 
             <nav className="chips" aria-label="مسائل الشيت">
                 {sheet.problems.map((p) => (
@@ -113,6 +99,21 @@ export function LabPage({ subject, lab, task }: { subject: FullSubject; lab: Lab
                 <b>المصدر</b>
                 {`${lab.source} — ${lab.goal}`}
             </div>
+
+            <nav className="chips tabs" aria-label="تاسكات اللاب">
+                <Link className={tab(!active)} to={`/${subject.id}/lab/${lab.slug}`}>
+                    المقدمة
+                </Link>
+                {lab.tasks.map((t) => (
+                    <Link
+                        key={t.n}
+                        className={tab(!!active && active.n === t.n)}
+                        to={`/${subject.id}/lab/${lab.slug}/${t.n}`}
+                    >
+                        {`تاسك ${t.n}`}
+                    </Link>
+                ))}
+            </nav>
 
             {!active && lab.introBlocks?.length ? (
                 <section className="section">
