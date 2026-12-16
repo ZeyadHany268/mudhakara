@@ -532,7 +532,15 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'p',
-                    t: 'وقبلها لازم تكون مذاكر حاجتين: من محاضرة 1 معنى discrete signal زي `x(n)`، ومن محاضرة 2 إن الـ sampling frequency هي مقلوب الزمن بين عينتين، وإن أي frequency بتتقاس نسبة ليها.',
+                    t: 'وقبلها لازم تكون مذاكر حاجتين. من محاضرة 1: معنى discrete signal، ورمزها في الزمن في السطر اللي تحت.',
+                },
+                {
+                    k: 'code',
+                    t: 'x(n)   # n = sample number',
+                },
+                {
+                    k: 'p',
+                    t: 'ومن محاضرة 2: إن الـ sampling frequency هي مقلوب الزمن بين عينتين، وإن أي frequency بتتقاس نسبة ليها.',
                 },
                 {
                     k: 'code',
