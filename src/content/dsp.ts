@@ -18,16 +18,12 @@ export const dspLab: Lab = {
     introBlocks: [
         {
             k: 'p',
-            t: 'الصفحة دي شرح للمشروع كله، مش ملخص لتاسك. فيها التشغيل، وملفات المشروع، وجدول واحد بكل الاختبارات، وبعدهم كل تاسك بالشكل اللي بيمشي في مرجعك: الفكرة، القانون، مثال بالإيد، الكود، خصائص مهمة، إزاي تستخدمها من البرنامج، واللي اتعدل في المشروع.',
+            t: 'الصفحة دي شرح لفنكشنز اللوجيك اللي ليها علاقة بالمادة: بنود الشيت، والدالة اللي بتنفذ كل بند، وكودها، ومثال بالأرقام، وخصائص ممكن المعيد يسألك عليها. الواجهة والتيست مش جزء من الصفحة.',
         },
         {
             k: 'note',
             title: 'مصدر كل حاجة على الصفحة',
-            t: 'كل سطر كود هنا مقتبس من ملفات `Task7_Final.zip` اللي عندك، وكل رقم مخرج من تشغيلها، وكل سطر اختبار مكتوب هو اللي بيتطبع فعلًا لما تشغّل `run_tests.py`. الملف ده هو اللي بيتصحح، فأي حاجة على الصفحة ترجع له لو حصل خلاف.',
-        },
-        {
-            k: 'code',
-            t: 'pip install matplotlib numpy\npython app.py        # opens the program\npython run_tests.py  # runs the tests',
+            t: 'كل سطر كود هنا مقتبس من ملفات `Task7_Final.zip` اللي عندك، وكل رقم مخرج من تشغيلها. الملفات دي هي اللي بتتصحح، فأي حاجة على الصفحة ترجع لها لو حصل خلاف.',
         },
         {
             k: 'p',
@@ -50,24 +46,11 @@ export const dspLab: Lab = {
         },
         {
             k: 'p',
-            t: 'اللي المفروض تعمله قدام المعيد: شغّل `run_tests.py` واتأكد إن كله `passed`، بعدين نفّذ العملية من الواجهة وورّيه النتيجة، بعدين حمّل `Quan1_input.txt` واعمل Quantize بـ 3 bits وقارن الجدول بـ `Quan1_Out.txt`، ونفس الحاجة بـ `Quan2_input.txt` و 4 levels مع `Quan2_Out.txt`.',
-        },
-        {
-            k: 'p',
             t: 'أي عملية جديدة بتتضاف في تلات ملفات وبترتيب ثابت. المثال هنا عملية Absolute، وهي نفس الطريقة اللي اتعملت بيها كل عمليات المشروع.',
         },
         {
             k: 'code',
             t: 'def absolute_signal(sig):\n    samples = [abs(x) for x in sig.samples]\n    return Signal(sig.name + " abs",\n                  list(sig.indices), samples,\n                  sig.signal_type,\n                  sig.is_periodic)',
-        },
-        {
-            k: 'ol',
-            items: [
-                'في `operations.py`: الدالة الجديدة في الآخر، وترجّع `Signal` جديد بالـ indices والـ samples.',
-                'في `app.py`: ضيف `absolute_signal` جوه `from operations import (...)`، وبعدها `arith_menu.add_command(label="Absolute", command=self.on_absolute)` في `create_menu`، وضيف `("Absolute", self.on_absolute)` في قايمة `buttons`، وبعدها دالة `on_absolute` جنب باقي الـ `on_...`.',
-                'في `run_tests.py`: ضيف الاسم في الـ import، وفي قايمة الاختبارات ضيف `("Absolute", absolute_signal(x).samples == [1, 0.5, 2, 3])`.',
-                'لو العملية محتاجة رقم من المستخدم استخدم `simpledialog.askfloat` زي `on_multiply`، ولو فيها اختيارات استخدم `ask_choice` زي `on_normalize`، ولو محتاجة نافذة نتيجة اعمل كلاس زي `QuantWindow`.',
-            ],
         },
         {
             k: 'note',
@@ -257,11 +240,11 @@ export const dspLab: Lab = {
                     ltr: true,
                     head: ['بند', 'الدالة', 'المكان'],
                     rows: [
-                        ['1', 'on_dft -> compute_dft -> dft, normalized_amps', 'app.py, frequency_domain.py'],
-                        ['2', 'on_dominant -> dominant_frequencies', 'app.py, frequency_domain.py'],
-                        ['3', 'on_modify -> modify_component', 'app.py, frequency_domain.py'],
-                        ['4', 'on_remove_dc_freq -> remove_dc_freq', 'app.py, frequency_domain.py'],
-                        ['5', 'on_idft -> reconstruct_signal -> idft', 'app.py, frequency_domain.py'],
+                        ['1', 'dft -> compute_dft -> dft, normalized_amps', 'frequency_domain.py'],
+                        ['2', 'dominant -> dominant_frequencies', 'frequency_domain.py'],
+                        ['3', 'modify -> modify_component', 'frequency_domain.py'],
+                        ['4', 'remove_dc_freq -> remove_dc_freq', 'frequency_domain.py'],
+                        ['5', 'idft -> reconstruct_signal -> idft', 'frequency_domain.py'],
                     ],
                     caption: 'كل بند وله زرار في قايمة Frequency Domain، والزرار بينده دالة واحدة. الطيف بيظهر في نافذة FreqWindow، والأمبليتيود بيتطبع بعد التطبيع بين 0 و 1.',
                 },
@@ -583,7 +566,7 @@ export const dspLab: Lab = {
                         'الأمبليتيود اللي بيترسم مطبّعة بين 0 و 1 (على أكبر قيمة)، لكن اللي بيتعدّل في `Modify` هي الأمبليتيود الحقيقية، والفايز بالراديان.',
                         'الـ DFT مش FFT: الحساب `N × N` عملية، والترددات اللي بتترسم من `k = 0` لـ `N/2` هي المفيدة، والباقي مرايا.',
                         'ملف الفريكونسي (`signal_type = 1`) مش محتاج DFT، لأن `read_freq_file` بتقراه ترددات جاهزة.',
-                        'مفيش ملفات اختبار DFT من المعيد، فالاختبارات بتقارن بإشارة صغيرة `[1, 2, 3, 4]` وقيم محسوبة بالإيد جوه `run_tests.py`.',
+                        'الإشارة صغيرة `[1, 2, 3, 4]` عشان الحساب يبان سطر بسطر، والقيم اللي تحت مخرجة من الكود نفسه.',
                     ],
                 },
             ],
@@ -615,12 +598,12 @@ export const dspLab: Lab = {
                     ltr: true,
                     head: ['بند', 'الدالة', 'المكان'],
                     rows: [
-                        ['1', 'on_moving_average -> moving_average', 'app.py, operations.py'],
-                        ['2', 'on_first_derivative, on_second_derivative', 'app.py, operations.py'],
-                        ['3', 'on_shift -> shift_signal', 'app.py, operations.py'],
-                        ['4', 'on_fold -> fold_signal', 'app.py, operations.py'],
-                        ['5', 'shift_signal(fold_signal(sig), k)', 'app.py, operations.py'],
-                        ['6', 'on_remove_dc_time -> remove_dc_time', 'app.py, operations.py'],
+                        ['1', 'moving_average -> moving_average', 'operations.py'],
+                        ['2', 'first_derivative, second_derivative', 'operations.py'],
+                        ['3', 'shift -> shift_signal', 'operations.py'],
+                        ['4', 'fold -> fold_signal', 'operations.py'],
+                        ['5', 'shift_signal(fold_signal(sig), k)', 'operations.py'],
+                        ['6', 'remove_dc_time -> remove_dc_time', 'operations.py'],
                     ],
                     caption: 'بند 5 مش دالة تانية: هو fold بعدها shift، وده سبب إن طول الإشارة ونقط بدايتها بيتحسبوا من الدالتين. وبند 2 هو سبب إن المخرج أقصر من الدخل بعينة أو عينتين، لأن القانون نفسه بيقارن العينة باللي قبلها أو باللي قبلها واللي بعدها.',
                 },
@@ -780,7 +763,7 @@ export const dspLab: Lab = {
             items: [
                 'المتوسط بيتحسب مرة واحدة قبل اللوب، مش جوه، لأنه رقم ثابت للإشارة كلها.',
                 '`x - mean` لكل عينة بيخلّي مجموع الناتج صفر تقريبًا، وده معنى إزالة الـ DC. بعد الإزالة مجموع الناتج قريب من صفر.',
-                'النتيجة نفس نتيجة `remove_dc_freq` بالظبط، والاتنين بيتستوا في `run_tests.py` على نفس الإشارة.',
+                'النتيجة نفس نتيجة `remove_dc_freq` بالظبط، لأن الاتنين بيشيلوا نفس المكوّن.',
                 'الطول والأرقام مش بيتغيروا، لأن العملية على القيم بس.',
             ],
         },
@@ -831,8 +814,8 @@ export const dspLab: Lab = {
                     k: 'table',
                     ltr: true,
                     head: ['بند', 'الدالة', 'المكان'],
-                    rows: [['1', 'on_convolve -> convolve_signals', 'app.py, operations.py']],
-                    caption: 'البند بيتحقق بالكامل في `convolve_signals`، والتست بتاعه `ConvTest` في `run_tests.py`.',
+                    rows: [['1', 'convolve -> convolve_signals', 'operations.py']],
+                    caption: 'البند كله في `convolve_signals`: الطول، والـ indices، والقيم.',
                 },
                 { k: 'stage', t: 'الفكرة' },
                 {
@@ -948,7 +931,7 @@ export const dspLab: Lab = {
                 {
                     k: 'ul',
                     items: [
-                        '**Commutative:** `a * b = b * a`، والترتيب مش فارق، وده متأكد منه في `run_tests.py` في سطر لوحده.',
+                        '**Commutative:** `a * b = b * a`، والترتيب مش فارق.',
                         '**الطول:** مهما اختلف طول الإشارتين، الناتج دايمًا `N1 + N2 − 1`.',
                         '**التعقيد:** حلقتين متداخلتين يعني `N1 × N2` عملية، زي الـ DFT.',
                         'لو `h` نبضة واحدة `[1]`، الناتج هو `x` نفسها، لأن النبضة هي العنصر المحايد في الـ convolution.',
@@ -982,9 +965,9 @@ export const dspLab: Lab = {
                     ltr: true,
                     head: ['بند', 'الدالة', 'المكان'],
                     rows: [
-                        ['1', 'on_correlate -> cross_correlation, auto_correlation', 'app.py, operations.py'],
+                        ['1', 'correlate -> cross_correlation, auto_correlation', 'operations.py'],
                         ['2', 'نفس cross_correlation: فرع الطولين المختلفين', 'operations.py'],
-                        ['3', 'on_time_delay -> time_delay', 'app.py, operations.py'],
+                        ['3', 'time_delay -> time_delay', 'operations.py'],
                     ],
                     caption: 'بند 1 وبند 2 نفس الدالة. الفرق إن بند 1 بيتحقق بالطول المتساوي والتطبيع، وبند 2 بيتحقق بفرع N = N1 + N2 - 1 والـ % n اللي بيلف حول الإشارة، وهو اللي بيخلي Corr_Test2 (4 عينات و 3 عينات) تطلع 6 عينات.',
                 },
