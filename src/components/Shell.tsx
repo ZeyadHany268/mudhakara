@@ -280,16 +280,43 @@ export function Sidebar({
                             </p>
                             {subject.labs.map((lab) => {
                                 const to = `/${subject.id}/lab/${lab.slug}`;
+                                const inside = isActive(path, to);
                                 return (
-                                    <Link
-                                        key={lab.slug}
-                                        to={to}
-                                        className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
-                                        onClick={onClose}
-                                    >
-                                        <span className="side-num">{lab.num}</span>
-                                        <span className="side-txt">{lab.titleAr}</span>
-                                    </Link>
+                                    <React.Fragment key={lab.slug}>
+                                        <Link
+                                            to={to}
+                                            className={`side-link${inside ? ' is-active' : ''}`}
+                                            onClick={onClose}
+                                        >
+                                            <span className="side-num">{lab.num}</span>
+                                            <span className="side-txt">{lab.titleAr}</span>
+                                        </Link>
+                                        {inside ? (
+                                            <div className="side-sub">
+                                                <Link
+                                                    to={to}
+                                                    className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
+                                                    onClick={onClose}
+                                                >
+                                                    <span className="side-txt">المقدمة</span>
+                                                </Link>
+                                                {lab.tasks.map((task) => {
+                                                    const taskTo = `${to}/${task.n}`;
+                                                    return (
+                                                        <Link
+                                                            key={task.n}
+                                                            to={taskTo}
+                                                            className={`side-link${isActive(path, taskTo, true) ? ' is-active' : ''}`}
+                                                            onClick={onClose}
+                                                        >
+                                                            <span className="side-num">{task.n}</span>
+                                                            <span className="side-txt">{`تاسك ${task.n}`}</span>
+                                                        </Link>
+                                                    );
+                                                })}
+                                            </div>
+                                        ) : null}
+                                    </React.Fragment>
                                 );
                             })}
                         </div>

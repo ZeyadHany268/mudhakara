@@ -345,6 +345,24 @@
     color: var(--accent);
 }
 
+.side-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin: 1px 0 4px;
+    padding-inline-start: 10px;
+    border-inline-start: 1px solid var(--line);
+}
+
+.side-sub .side-link {
+    padding-block: 5px;
+    font-size: 12.5px;
+}
+
+.side-sub .side-link.is-active::before {
+    display: none;
+}
+
 .side-txt {
     flex: 1;
     min-width: 0;

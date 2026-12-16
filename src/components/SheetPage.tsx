@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import type { Lab, Sheet } from '../content/types';
 import type { FullSubject } from '../site-types';
 import { BlockList } from '../components/Blocks';
@@ -74,14 +74,6 @@ export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: She
 export function LabPage({ subject, lab, task }: { subject: FullSubject; lab: Lab; task?: string }) {
     const active = lab.tasks.find((item) => String(item.n) === task) ?? null;
     const shown = active ? [active] : lab.tasks;
-    const tab = (isActive: boolean) => `chip${isActive ? ' is-active' : ''}`;
-    const stripRef = useRef<HTMLElement>(null);
-    useEffect(() => {
-        const strip = stripRef.current;
-        if (!strip) return;
-        const el = strip.querySelector('.chip.is-active') as HTMLElement | null;
-        if (el) el.scrollIntoView({ inline: 'center', block: 'nearest' });
-    }, [task]);
     return (
         <article className="prose">
             <header className="page-head">
@@ -106,21 +98,6 @@ export function LabPage({ subject, lab, task }: { subject: FullSubject; lab: Lab
                 <b>المصدر</b>
                 {`${lab.source} — ${lab.goal}`}
             </div>
-
-            <nav className="chips tabs" aria-label="تاسكات اللاب" ref={stripRef}>
-                <Link className={tab(!active)} to={`/${subject.id}/lab/${lab.slug}`}>
-                    المقدمة
-                </Link>
-                {lab.tasks.map((t) => (
-                    <Link
-                        key={t.n}
-                        className={tab(!!active && active.n === t.n)}
-                        to={`/${subject.id}/lab/${lab.slug}/${t.n}`}
-                    >
-                        {`تاسك ${t.n}`}
-                    </Link>
-                ))}
-            </nav>
 
             {!active && lab.introBlocks?.length ? (
                 <section className="section">
