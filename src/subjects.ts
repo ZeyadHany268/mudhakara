@@ -1,5 +1,6 @@
 import { buildSearchIndex, labs as osLabs, lectures as osLectures, sheets as osSheets } from './content';
 import { dspLab } from './content/dsp';
+import { dspLectures } from './content/dspLectures';
 import type { SearchItem } from './content';
 import { otherSubjects } from './data/other-subjects';
 import type { FullSubject, OutlineSubject, OutlineSubjectBase, SearchHit, Subject } from './site-types';
@@ -57,13 +58,13 @@ export const dspSubject: FullSubject = {
         'العملي بتاع DSP مبني على الـ framework اللي التاسكات بتشتغل عليه: كل تاسك بدالته الحقيقية، بتاخد إيه وبترجع إيه، مثال بالأرقام من الكود نفسه، والتست اللي بيثبت إنه صح، وتحتها خريطة ملفات المادة على الدرايف.',
     sourceNote: 'signal_framework.zip — التاسكات من 3 لـ 7، وخريطة فولدر المادة من درايفك',
     driveFolder: dspBase?.driveFolder,
-    lectures: [],
+    lectures: dspLectures,
     sheets: [],
     labs: [dspLab],
     groups: dspBase?.groups,
     status: dspBase?.status,
     searchIndex: [
-        ...buildSearchIndex('/dsp', [], [], [dspLab]),
+        ...buildSearchIndex('/dsp', dspLectures, [], [dspLab]),
         ...(dspBase ? outlineIndex(dspBase) : []),
     ],
 };
