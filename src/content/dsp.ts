@@ -181,129 +181,39 @@ export const dspLab: Lab = {
     tasks: [
         {
             n: 1,
-            title: 'Task 1 · الـ Quantization',
+            title: 'Task 1 · بناء الـ framework والعمليات',
             blocks: [
-                { k: 'stage', t: 'بنود شيت Task 1 — التكميم' },
+                { k: 'stage', t: 'بنود شيت Task 1 — بناء الـ framework' },
                 {
                     k: 'note',
                     title: 'مصدر البنود',
-                    t: 'شيت Task 1 لسه مجتش، فالبنود دي متاخدة من اسم الدالة `quantize_signal` ومن عناصر البرنامج: التكميم بعدد البتات، والتكميم بعدد المستويات، ولكل عينة رقم الفترة والكود الثنائي والقيمة بعد التكميم والخطأ.',
-                    tone: 'warning',
+                    t: 'البنود دي منقولة زي ما هي من شيت Task 1 اللي في الدريف، والشيت بيسماها Task 1.',
                 },
                 {
-                    k: 'ul',
+                    k: 'ol',
                     items: [
-                        'Quantization بالـ bits: المستخدم يدخل عدد البتات، وعدد المستويات يبقى 2^bits.',
-                        'Quantization بالـ levels: المستخدم يدخل عدد المستويات مباشرة.',
-                        'لكل عينة: رقم الفترة، والكود الثنائي، والقيمة بعد التكميم، والخطأ.',
+                        'Build your framework for Signal processing.',
+                        'The ability to read samples of a signal from a txt file and display it in both continuous and discrete representations.',
+                        'Add to your framework the menu Arithmetic Operations that includes the following items: Addition: add input signals (any number) and display the resulting signal. Multiplication: multiply a signal by a constant value to amplify or reduce the signal amplitude. (If constant equals -1, then signal will be inverted).',
+                        'Your framework should have the ability to display two signals at same time.',
                     ],
                 },
-                { k: 'stage', t: 'الدالة اللي بتنفذ البنود' },
                 {
                     k: 'table',
                     ltr: true,
                     head: ['بند', 'الدالة', 'المكان'],
-                    rows: [['1 و 2 و 3', 'quantize_signal -> QuantResult', 'quantization.py']],
-                    caption: 'دالة واحدة بتغطي التلاتة، والفرق بين التاسكين إن واحدة بتاخد bits والتانية levels.',
-                },
-                { k: 'stage', t: 'القانون' },
-                {
-                    k: 'code',
-                    t: 'delta = (max - min) / levels\nk     = floor((x - min) / delta)\nmid   = min + (k + 0.5) * delta\nerror = mid - x\nnbits = ceil(log2(levels))',
-                },
-                {
-                    k: 'p',
-                    t: 'الفكرة إن المدى بين أصغر عينة وأكبر عينة بيتقسم لعدد المستويات، وكل عينة بتتحول لرقم الفترة اللي هي جواها، وبعدين الفترة بتتمثل بنقطة في نصها. الخطأ هو الفرق بين النص ده والعينة الأصلية، وأقصى قيمة ليه delta/2.',
-                },
-                { k: 'stage', t: 'شرح الكود — quantize_signal' },
-                {
-                    k: 'code',
-                    t: 'def quantize_signal(sig, bits=None, levels=None):\n    if (bits is None) == (levels is None):\n        raise ValueError(\n            "Give either bits or levels")\n    if bits is not None:\n        if bits < 1:\n            raise ValueError(\n                "Bits must be at least 1")\n        levels = 2 ** bits\n    if levels < 2:\n        raise ValueError(\n            "Levels must be at least 2")',
-                },
-                {
-                    k: 'ul',
-                    items: [
-                        'الشرط `(bits is None) == (levels is None)` بيمنع الحالتين الغلط: مفيش أي واحد منهم، أو الاتنين مع بعض. المقارنة بتتحقق إن الاتنين في نفس الحالة، فلو الاتنين None أو الاتنين مش None يبقى فيه غلط.',
-                        '`levels = 2 ** bits` هي العلاقة بين التاسكين: عدد البتات بيحدد عدد المستويات.',
-                        '`if levels < 2: raise` لأن مستوى واحد معناه كل العينات بتتحول لنفس القيمة، والمدى بيبقى صفر.',
+                    rows: [
+                        ['2', 'read_signal_file -> read_text_lines', 'signal_file.py'],
+                        ['3 · addition', 'add_signals', 'operations.py'],
+                        ['3 · multiplication', 'multiply_signal', 'operations.py'],
+                        ['4', 'Signal.indices و Signal.samples', 'signal_file.py'],
                     ],
+                    caption: 'بند 1 هو الـ framework نفسه اللي بيتبني عليه كل حاجة في الصفحة. بند 2 و 4 مالهمش دالة حسابية زيادة: القراءة في `read_signal_file`، والعرض بياخد `indices` و`samples` من `Signal`.',
                 },
-                {
-                    k: 'code',
-                    t: '    nbits = 1\n    while 2 ** nbits < levels:\n        nbits += 1\n\n    mn = min(sig.samples)\n    mx = max(sig.samples)\n    delta = (mx - mn) / levels',
-                },
-                {
-                    k: 'ul',
-                    items: [
-                        'حلقة nbits بتحسب عدد البتات اللازمة لكتابة أعلى رقم فترة. لو المستخدم دخل levels مباشرة والرقم مش قوة للاتنين (مثلاً 6)، الحلقة بتطلع 3 بتات.',
-                        'mn و mx من العينات نفسها، فالكمّية بتتأقلم مع الإشارة من غير أي رقم من بره.',
-                        '`delta = (mx - mn) / levels` عرض الفترة، والقسمة على levels مش levels - 1 لأن كل مستوى بيمثل فترة كاملة.',
-                    ],
-                },
-                {
-                    k: 'code',
-                    t: '    for x in sig.samples:\n        if delta == 0:\n            k = 0\n        else:\n            k = int((x - mn) / delta)\n            if k > levels - 1:\n                k = levels - 1\n        mid = mn + (k + 0.5) * delta',
-                },
-                {
-                    k: 'ul',
-                    items: [
-                        '`if delta == 0: k = 0` بتمسك الإشارة الثابتة: المدى صفر، والقسمة على صفر كانت هتوقع الدالة.',
-                        '`if k > levels - 1: k = levels - 1` بتمسك أكبر عينة: (mx - mn)/delta بيساوي levels بالظبط، وده رقم فترة برة المدى.',
-                        '`mid = mn + (k + 0.5) * delta` بياخد نص الفترة، فأقصى خطأ delta/2 بدل delta.',
-                        '`intervals.append(k + 1)` بيبدأ الترقيم من 1، و k الداخلي بيفضل من 0 عشان يتحول لكود.',
-                    ],
-                },
-                {
-                    k: 'code',
-                    t: '        intervals.append(k + 1)\n        encoded.append(\n            format(k, "0" + str(nbits) + "b"))\n        quantized.append(mid)\n        error.append(mid - x)\n\n    return QuantResult(levels, nbits, delta,\n                       intervals, encoded,\n                       quantized, error)',
-                },
-                {
-                    k: 'p',
-                    t: 'format(k, "03b") بتحوّل الرقم لكود ثنائي بطول ثابت. الطول الثابت مهم لأن المقارنة نصية: 1 و 001 مختلفين، و nbits هي اللي بتحدد كام صفر في الأول.',
-                },
-                { k: 'stage', t: 'مثال بالأرقام' },
-                {
-                    k: 'code',
-                    t: 'x = [0, 1, 2, 3, 4]   levels = 4\nmn = 0, mx = 4, delta = 1.0\nnbits = 2\n\nk         = [0, 1, 2, 3, 3]\nintervals = [1, 2, 3, 4, 4]\nencoded   = [00, 01, 10, 11, 11]\nquantized = [0.5, 1.5, 2.5, 3.5, 3.5]\nerror     = [0.5, 0.5, 0.5, 0.5, -0.5]',
-                },
-                {
-                    k: 'p',
-                    t: 'وبـ bits = 3 على نفس الإشارة: المستويات 8، و delta = 0.5، فالفترات [1, 3, 5, 7, 8] والأكواد [000, 010, 100, 110, 111]. زيادة بت واحد بتقصّ نص عرض الفترة، فبتقصّ نص الخطأ.',
-                },
-                { k: 'stage', t: 'خصائص مهمة (ممكن المعيد يسألك عليها)' },
-                {
-                    k: 'ul',
-                    items: [
-                        'أقصى خطأ delta/2، ومتوسط قدرة الخطأ بتقل 4 مرات (6 dB) كل ما تضيف بت، لأن delta بتقسم على 2.',
-                        'الترقيم بيبدأ من 1 في intervals ومن 0 في k، والفرق مقصود: الأول للعرض، والتاني للتحويل لثنائي.',
-                        'عدد البتات بيتحسب من عدد المستويات، فـ 6 مستويات بتاخد 3 بتات مش 2.',
-                        'أصغر قيمة بعد التكميم هي mn + delta/2، مش mn: الكمّية بتحرّك المدى لنص فترة من الجهتين.',
-                        'الخطأ محسوب quantized - original، فإشارته بتدور حوالين الصفر ومجموعه مش لازم يكون صفر.',
-                    ],
-                },
-            ],
-        },
-        {
-            n: 2,
-            title: 'Task 2 · العمليات الأساسية على الإشارات',
-            blocks: [
-                { k: 'stage', t: 'بنود شيت Task 2 — العمليات على الإشارات' },
                 {
                     k: 'note',
-                    title: 'مصدر البنود',
-                    t: 'شيت Task 2 لسه مجتش، فالبنود دي متاخدة من أسماء الدوال في `operations.py` ومن عناصر البرنامج: جمع إشارتين أو أكتر، الطرح، الضرب في ثابت، التربيع، المجموع التراكمي، وتطبيع الإشارة لمدى انت بتحدده.',
-                    tone: 'warning',
-                },
-                {
-                    k: 'ul',
-                    items: [
-                        'الجمع: عينة بعينة على نفس رقم العينة، مهما كانت الإشارتين بادئين من أرقام مختلفة (`add_signals`).',
-                        'الطرح: نفس الجمع بعد ضرب التانية في -1، والاسم بيتغير لـ `A - B` (`subtract_signals`).',
-                        'الضرب في ثابت: كل عينة بتتضرب في نفس الرقم (`multiply_signal`).',
-                        'التربيع: كل عينة بتتضرب في نفسها (`square_signal`).',
-                        'المجموع التراكمي: كل عينة بتبقى مجموع اللي قبلها معاها (`accumulate_signal`).',
-                        'التطبيع: الإشارة بتتنقل من مداها لمدى انت بتحدده، زي من صفر لواحد أو من سالب واحد لسالب واحد (`normalize_signal`).',
-                    ],
+                    title: 'بند العرض (2 و 4)',
+                    t: 'الرسم نفسه مش موجود على الصفحة دي بقرار منك. اللي يخص الكود إن `Signal` بتحفظ `indices` و`samples` في قايمتين، فالرسم المتقطع بيحط نقطة عند كل عينة، والمتصل بيوصل نفس النقط بخطوط، واتنين إشارات في نفس الوقت معناه نفس المحور الأفقي للاتنين.',
                 },
                 { k: 'stage', t: 'شرح الكود — operations.py: العمليات الأساسية' },
                 { k: 'stage', t: 'add_signals' },
@@ -351,10 +261,10 @@ export const dspLab: Lab = {
                                 'س: ليه الناتج مرتب؟ ج: عشان الرسم والمقارنة، والقاموس مش بيحفظ ترتيب الإدخال.',
                             ],
                         },
-                { k: 'stage', t: 'multiply_signal و subtract_signals' },
+                { k: 'stage', t: 'multiply_signal' },
                 {
                     k: 'p',
-                    t: 'الضرب في ثابت بيضرب كل عينة في رقم، والطرح هو جمع مع ضرب في -1.',
+                    t: 'الضرب في ثابت بيضرب كل عينة في نفس الرقم، فالأمبليتيود بيزيد أو يقل من غير ما شكل الإشارة يتغير. ولو الثابت -1 كل عينة بتتعكس فوق المحور الأفقي، وده الـ inversion اللي الشيت بيقصده.',
                 },
                 {
                     k: 'code',
@@ -363,10 +273,62 @@ export const dspLab: Lab = {
                 {
                     k: 'ul',
                     items: [
-                        '`list(sig.indices)` بتعمل نسخة، مش بتمرّر نفس القايمة. لو اتمررت نفسها، أي تعديل بعدين على إشارة كان هيعدّل التانية، لأن القوايم في بايثون بتتمرر بالمرجع.',
+                        '`list(sig.indices)` بتعمل نسخة من الأرقام مش بتمرّر نفس القايمة. لو اتمررت نفسها، أي تعديل بعدين على إشارة كان هيعدّل التانية كمان.',
                         '`signal_type` و `is_periodic` بيتنقلوا زي ما هم، لأن الضرب في ثابت مش بيغير نوع الإشارة ولا دوريتها.',
-                        '`subtract_signals` مش فيها طرح مكتوب من الأول: هي `add_signals([a, -1 * b])`. ده بيضمن إن الطرح بياخد نفس منطق الأرقام والترتيب بتاع الجمع.',
+                        'الثابت -1 مش حالة خاصة في الكود: `x * -1` بتعكس كل عينة بنفس السطر، والشيت بس بيسميها inversion عشان تفرقها بالعين.',
+                        'الاسم بيزود الثابت في آخره (`x  x 5` لو الإشارة اسمها x وضربتها في 5)، فتعرف من القايمة انت ضربت في كام من غير ما تفتحها.',
+                    ],
+                },
+            ],
+        },
+        {
+            n: 2,
+            title: 'Task 2 · الطرح والتربيع والتطبيع والتكميم',
+            blocks: [
+                { k: 'stage', t: 'بنود شيت Task 2 — الطرح والتربيع والتطبيع والتكميم' },
+                {
+                    k: 'note',
+                    title: 'مصدر البنود',
+                    t: 'البنود دي منقولة زي ما هي من شيت Task 2 اللي في الدريف، والشيت بيسماها Task 2.',
+                },
+                {
+                    k: 'ol',
+                    items: [
+                        'Add to your framework the menu Arithmetic Operations that includes the following items: Subtraction: subtract input signals and display the resulting signal.',
+                        'Squaring: squaring a signal and displaying the resulting signal.',
+                        'Normalization: normalize the signal from -1 to 1 or 0 to 1 depending on user choice.',
+                        'Accumulation of input signal.',
+                        'The ability to quantize an input signal (its samples), the application should ask the user for the needed levels or number of bits available (in case of number of bits the application should compute from it the appropriate number of levels). Thereafter, the application should display the quantized signal and quantization error besides the encoded signal.',
+                    ],
+                },
+                {
+                    k: 'table',
+                    ltr: true,
+                    head: ['بند', 'الدالة', 'المكان'],
+                    rows: [
+                        ['1', 'subtract_signals -> add_signals + multiply_signal', 'operations.py'],
+                        ['2', 'square_signal', 'operations.py'],
+                        ['3', 'normalize_signal', 'operations.py'],
+                        ['4', 'accumulate_signal', 'operations.py'],
+                        ['5', 'quantize_signal -> QuantResult', 'quantization.py'],
+                    ],
+                    caption: 'بند 1 مش دالة مستقلة: الطرح هو `add_signals([a, multiply_signal(b, -1)])`. وبند 5 بيرجّع المستويات والكود والقيمة والخطأ مع بعض في `QuantResult`، فالبنود التلاتة بتوع التكميم بتتغطى بنداء واحد.',
+                },
+                { k: 'stage', t: 'subtract_signals' },
+                {
+                    k: 'p',
+                    t: 'الطرح مش عملية جديدة: هو جمع الإشارة الأولى مع التانية مضروبة في -1، فبياخد نفس منطق الأرقام المتقابلة اللي في الجمع.',
+                },
+                {
+                    k: 'code',
+                    t: 'def subtract_signals(a, b):\n    result = add_signals([a,\n                          multiply_signal(b, -1)])\n    result.name = a.name + "-" + b.name\n    return result',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'مفيش طرح مكتوب من الأول: `add_signals([a, multiply_signal(b, -1)])`، فمفيش نسختين من نفس القانون تختلفوا بعدين.',
                         '`result.name` بيتكتب تاني بعد الجمع، لأن `add_signals` كانت هتسميها `A + B x -1`، والاسم لازم يعبّر عن الطرح.',
+                        'الطرح بيطرح العينات اللي عندها نفس رقم العينة، فلو الإشارتين بادئين من أرقام مختلفة، الأرقام اللي في واحدة بس بتفضل زي ما هي.',
                     ],
                 },
                 {
@@ -435,6 +397,82 @@ export const dspLab: Lab = {
                         'اللي بيتخسر: `(mx - mn) or 1` أذكى وأصعب في القراءة، ولو المدى صفر بيحط كل القيم عند `low` بدل ما يقسم على صفر، ونفس النتيجة اللي في نسختك. الاسم كمان بيخسر المدى اللي في `norm[-1,1]`، وده كان بيفرق لو عندك نسختين من نفس الإشارة.',
                         'س: لو الإشارة كلها صفر؟ ج: `mx == mn`، فالناتج كله `low`، من غير قسمة على صفر.',
                         'س: ليه بنطرح `mn` الأول؟ ج: عشان نبدأ من صفر، وبعدين نقسم على المدى فنطلع نسبة بين 0 و 1، وبعدين نمدّها على المدى المطلوب.',
+                    ],
+                },
+                { k: 'stage', t: 'التكميم — بند 5 في الشيت' },
+                { k: 'stage', t: 'القانون' },
+                {
+                    k: 'code',
+                    t: 'delta = (max - min) / levels\nk     = floor((x - min) / delta)\nmid   = min + (k + 0.5) * delta\nerror = mid - x\nnbits = ceil(log2(levels))',
+                },
+                {
+                    k: 'p',
+                    t: 'الفكرة إن المدى بين أصغر عينة وأكبر عينة بيتقسم لعدد المستويات، وكل عينة بتتحول لرقم الفترة اللي هي جواها، وبعدين الفترة بتتمثل بنقطة في نصها. الخطأ هو الفرق بين النص ده والعينة الأصلية، وأقصى قيمة ليه delta/2.',
+                },
+                { k: 'stage', t: 'شرح الكود — quantize_signal' },
+                {
+                    k: 'code',
+                    t: 'def quantize_signal(sig, bits=None, levels=None):\n    if (bits is None) == (levels is None):\n        raise ValueError(\n            "Give either bits or levels")\n    if bits is not None:\n        if bits < 1:\n            raise ValueError(\n                "Bits must be at least 1")\n        levels = 2 ** bits\n    if levels < 2:\n        raise ValueError(\n            "Levels must be at least 2")',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'الشرط `(bits is None) == (levels is None)` بيمنع الحالتين الغلط: مفيش أي واحد منهم، أو الاتنين مع بعض. المقارنة بتتحقق إن الاتنين في نفس الحالة، فلو الاتنين None أو الاتنين مش None يبقى فيه غلط.',
+                        '`levels = 2 ** bits` هي العلاقة بين عدد البتات وعدد المستويات: عدد البتات بيحدد عدد المستويات.',
+                        '`if levels < 2: raise` لأن مستوى واحد معناه كل العينات بتتحول لنفس القيمة، والمدى بيبقى صفر.',
+                    ],
+                },
+                {
+                    k: 'code',
+                    t: '    nbits = 1\n    while 2 ** nbits < levels:\n        nbits += 1\n\n    mn = min(sig.samples)\n    mx = max(sig.samples)\n    delta = (mx - mn) / levels',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'حلقة nbits بتحسب عدد البتات اللازمة لكتابة أعلى رقم فترة. لو المستخدم دخل levels مباشرة والرقم مش قوة للاتنين (مثلاً 6)، الحلقة بتطلع 3 بتات.',
+                        'mn و mx من العينات نفسها، فالكمّية بتتأقلم مع الإشارة من غير أي رقم من بره.',
+                        '`delta = (mx - mn) / levels` عرض الفترة، والقسمة على levels مش levels - 1 لأن كل مستوى بيمثل فترة كاملة.',
+                    ],
+                },
+                {
+                    k: 'code',
+                    t: '    for x in sig.samples:\n        if delta == 0:\n            k = 0\n        else:\n            k = int((x - mn) / delta)\n            if k > levels - 1:\n                k = levels - 1\n        mid = mn + (k + 0.5) * delta',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        '`if delta == 0: k = 0` بتمسك الإشارة الثابتة: المدى صفر، والقسمة على صفر كانت هتوقع الدالة.',
+                        '`if k > levels - 1: k = levels - 1` بتمسك أكبر عينة: (mx - mn)/delta بيساوي levels بالظبط، وده رقم فترة برة المدى.',
+                        '`mid = mn + (k + 0.5) * delta` بياخد نص الفترة، فأقصى خطأ delta/2 بدل delta.',
+                        '`intervals.append(k + 1)` بيبدأ الترقيم من 1، و k الداخلي بيفضل من 0 عشان يتحول لكود.',
+                    ],
+                },
+                {
+                    k: 'code',
+                    t: '        intervals.append(k + 1)\n        encoded.append(\n            format(k, "0" + str(nbits) + "b"))\n        quantized.append(mid)\n        error.append(mid - x)\n\n    return QuantResult(levels, nbits, delta,\n                       intervals, encoded,\n                       quantized, error)',
+                },
+                {
+                    k: 'p',
+                    t: 'format(k, "03b") بتحوّل الرقم لكود ثنائي بطول ثابت. الطول الثابت مهم لأن المقارنة نصية: 1 و 001 مختلفين، و nbits هي اللي بتحدد كام صفر في الأول.',
+                },
+                { k: 'stage', t: 'مثال بالأرقام' },
+                {
+                    k: 'code',
+                    t: 'x = [0, 1, 2, 3, 4]   levels = 4\nmn = 0, mx = 4, delta = 1.0\nnbits = 2\n\nk         = [0, 1, 2, 3, 3]\nintervals = [1, 2, 3, 4, 4]\nencoded   = [00, 01, 10, 11, 11]\nquantized = [0.5, 1.5, 2.5, 3.5, 3.5]\nerror     = [0.5, 0.5, 0.5, 0.5, -0.5]',
+                },
+                {
+                    k: 'p',
+                    t: 'وبـ bits = 3 على نفس الإشارة: المستويات 8، و delta = 0.5، فالفترات [1, 3, 5, 7, 8] والأكواد [000, 010, 100, 110, 111]. زيادة بت واحد بتقصّ نص عرض الفترة، فبتقصّ نص الخطأ.',
+                },
+                { k: 'stage', t: 'خصائص مهمة (ممكن المعيد يسألك عليها)' },
+                {
+                    k: 'ul',
+                    items: [
+                        'أقصى خطأ delta/2، ومتوسط قدرة الخطأ بتقل 4 مرات (6 dB) كل ما تضيف بت، لأن delta بتقسم على 2.',
+                        'الترقيم بيبدأ من 1 في intervals ومن 0 في k، والفرق مقصود: الأول للعرض، والتاني للتحويل لثنائي.',
+                        'عدد البتات بيتحسب من عدد المستويات، فـ 6 مستويات بتاخد 3 بتات مش 2.',
+                        'أصغر قيمة بعد التكميم هي mn + delta/2، مش mn: الكمّية بتحرّك المدى لنص فترة من الجهتين.',
+                        'الخطأ محسوب quantized - original، فإشارته بتدور حوالين الصفر ومجموعه مش لازم يكون صفر.',
                     ],
                 },
             ],
