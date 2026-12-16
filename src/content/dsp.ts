@@ -961,14 +961,14 @@ export const dspLab: Lab = {
             k: 'code',
             t: 'a: (0,1) (1,2)   b: (0,1) (1,-1)\nstart = 0 + 0 = 0, length = 2 + 2 - 1 = 3\n\npairs: a0b0 -> slot 0   1*1  = 1\na0b1 -> slot 1   1*-1 = -1\na1b0 -> slot 1   2*1  = +2\na1b1 -> slot 2   2*-1 = -2\nresult: (0,1) (1,1) (2,-2)',
         },
-        { k: 'stage', t: 'cross_correlation' },
+        { k: 'stage', t: 'بند 1 و 2 · cross_correlation' },
         {
             k: 'p',
             t: 'بتقيس التشابه بين إشارتين عند كل إزاحة، والقيمة المطبّعة بين -1 و 1.',
         },
         {
             k: 'code',
-            t: 'def cross_correlation(a, b, normalized=True):\n    if a.length() == b.length():\n        n = a.length()\n    else:\n        n = a.length() + b.length() - 1\n    x = list(a.samples) + [0] * (n - a.length())\n    y = list(b.samples) + [0] * (n - b.length())\n\n    for j in range(n):\n        total = 0\n        for i in range(n):\n            total += x[i] * y[(i + j) % n]\n        samples.append(total / n)\n\n    if normalized:\n        energy_x = sum(v * v for v in x)\n        energy_y = sum(v * v for v in y)\n        scale = (energy_x * energy_y) ** 0.5 / n\n        samples = [v / scale for v in samples]',
+            t: 'def cross_correlation(a, b, normalized=True):\n    if a.length() == b.length():\n        n = a.length()\n    else:\n        n = a.length() + b.length() - 1\n    x = list(a.samples) + [0] * (n - a.length())\n    y = list(b.samples) + [0] * (n - b.length())\n\n    for j in range(n):\n        total = 0\n        for i in range(n):\n            total += x[i] * y[(i + j) % n]\n        samples.append(total / n)\n\n    if normalized:\n        energy_x = sum(v * v for v in x)\n        energy_y = sum(v * v for v in y)\n        scale = (energy_x * energy_y) ** 0.5 / n\n        if scale == 0:\n            raise ValueError(\n                "Cannot normalize: one of"\n                " the signals is all zeros")\n        samples = [v / scale for v in samples]',
         },
         {
             k: 'ul',
@@ -1026,6 +1026,32 @@ export const dspLab: Lab = {
             n: 6,
             title: 'Task 6 · الـ Correlation وتحليل التأخير',
             blocks: [
+                { k: 'stage', t: 'بنود شيت Task 6 — Correlation' },
+                {
+                    k: 'note',
+                    title: 'مصدر البنود',
+                    t: 'التلاتة بنود منقولين زي ما هم من الشيت. وكل سطر كود في الصفحة متاخد من `operations.py` في `Task7_Final` مش من أي نسخة مكتوبة بالإيد: نسخة `n = max(a.length(), b.length())` مش موجودة في الملف، والملف بيستخدم فرع الطولين المختلفين اللي تحت.',
+                    tone: 'warning',
+                },
+                {
+                    k: 'ol',
+                    items: [
+                        'The ability to compute normalized cross-correlation of two signals or normalized autocorrelation of a signal.',
+                        'The ability to compute the normalized cross-correlation of periodic signals (not necessarily of same length).',
+                        'Time Analysis: perform time delay analysis, given two periodic signals and the sampling period, find approximately the delay between them.',
+                    ],
+                },
+                {
+                    k: 'table',
+                    ltr: true,
+                    head: ['بند', 'الدالة', 'المكان'],
+                    rows: [
+                        ['1', 'on_correlate -> cross_correlation, auto_correlation', 'app.py, operations.py'],
+                        ['2', 'نفس cross_correlation: فرع الطولين المختلفين', 'operations.py'],
+                        ['3', 'on_time_delay -> time_delay', 'app.py, operations.py'],
+                    ],
+                    caption: 'بند 1 وبند 2 نفس الدالة. الفرق إن بند 1 بيتحقق بالطول المتساوي والتطبيع، وبند 2 بيتحقق بفرع N = N1 + N2 - 1 والـ % n اللي بيلف حول الإشارة، وهو اللي بيخلي Corr_Test2 (4 عينات و 3 عينات) تطلع 6 عينات.',
+                },
                 { k: 'stage', t: 'الفكرة' },
                 {
                     k: 'p',
@@ -1098,7 +1124,7 @@ export const dspLab: Lab = {
                     t: 'الإشارة السالبة معناها إن `b` جاية قبل `a`. والبرنامج بيعرض الاتنين في الرسالة: رقم الإزاحة عند الـ peak، والمعادل الدوري لو الـ lag سالب، وهما وصف لنفس الحاجة.',
                 },
                 { k: 'stage', t: 'شرح الكود — operations.py (الكوريلاشن)' },
-{ k: 'stage', t: 'auto_correlation' },
+{ k: 'stage', t: 'بند 1 · auto_correlation' },
         {
             k: 'p',
             t: 'نفس الـ correlation بس الإشارة مع نفسها، فبتقيس تشابهها مع نسخة متزحزحة منها.',
@@ -1116,7 +1142,7 @@ export const dspLab: Lab = {
                 'مثال `[2,1,0,0,3]`: الناتج `[1.0, 0.5714, 0.2143, 0.2143, 0.5714]`، ومتماثل حوالين الصفر زي أي auto-correlation.',
             ],
         },
-        { k: 'stage', t: 'time_delay' },
+        { k: 'stage', t: 'بند 3 · time_delay' },
         {
             k: 'p',
             t: 'بتطلّع التأخير بين إشارتين: الـ lag بالعينات، والتأخير بالثواني، وإشارة الكوريلاشن.',
