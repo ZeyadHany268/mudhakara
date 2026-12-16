@@ -18,12 +18,62 @@ export const dspLab: Lab = {
     introBlocks: [
         {
             k: 'p',
-            t: 'الصفحة دي شرح لفنكشنز اللوجيك اللي ليها علاقة بالمادة، مش ملخص لتاسك ومش شرح للواجهة. كل تاسك بيبدأ ببنود الشيت، وبعدها الدالة اللي بتنفذ كل بند، وبعدها الكود بتاعها سطر بسطر، وبعدها مثال بالأرقام، وبعدها خصائص مهمة.',
+            t: 'الصفحة دي شرح للمشروع كله، مش ملخص لتاسك. فيها التشغيل، وملفات المشروع، وجدول واحد بكل الاختبارات، وبعدهم كل تاسك بالشكل اللي بيمشي في مرجعك: الفكرة، القانون، مثال بالإيد، الكود، خصائص مهمة، إزاي تستخدمها من البرنامج، واللي اتعدل في المشروع.',
         },
         {
             k: 'note',
             title: 'مصدر كل حاجة على الصفحة',
-            t: 'كل سطر كود هنا مقتبس من ملفات `Task7_Final.zip` اللي عندك، وكل رقم مخرج من تشغيلها. الملفات دي هي اللي بتتصحح، فأي حاجة على الصفحة ترجع لها لو حصل خلاف.',
+            t: 'كل سطر كود هنا مقتبس من ملفات `Task7_Final.zip` اللي عندك، وكل رقم مخرج من تشغيلها، وكل سطر اختبار مكتوب هو اللي بيتطبع فعلًا لما تشغّل `run_tests.py`. الملف ده هو اللي بيتصحح، فأي حاجة على الصفحة ترجع له لو حصل خلاف.',
+        },
+        {
+            k: 'code',
+            t: 'pip install matplotlib numpy\npython app.py        # opens the program\npython run_tests.py  # runs the tests',
+        },
+        {
+            k: 'p',
+            t: 'الأوامر دي وانت جوه فولدر `signal_framework`. ولو `python` مش شغال، جرّب `python3` أو `py`.',
+        },
+        {
+            k: 'note',
+            title: 'فخ الطرح: الملف اسمه signal1-signal2 والقيمة +1000',
+            t: 'Signal1 قيمها 0 و 1 و 2 و 3، و Signal2 قيمها 1000 و 1001 و 1002. فملف `signal1-signal2.txt` قيمته +1000، يعني هو `Signal2 − Signal1` مش `Signal1 − Signal2` (اللي هيدي -1000). جرّبتها بالكود: `subtract_signals(Signal2, Signal1)` بيطلع 1000 و 1000 و 1000 مطابق للملف، والعكس بيطلع -1000. فلما تعمل الطرح في البرنامج اختار `A = Signal2` و `B = Signal1`. ولو سألك المعيد، قوله إن الملف المتوقع بيطلع بالترتيب ده.',
+            tone: 'warning',
+        },
+        {
+            k: 'note',
+            title: 'ملفات المعيد اتصلحت، ومنطق المقارنة زي ما هو',
+            t: 'Task1Test.py الأصلي كان فيه أخطاء (`else if` و `User_Const.str` ومسارات فاضية) فاتصلّح، ومنطق المقارنة زي ما هو. QuanTest1.py و QuanTest2.py و ConvTest.py مستخدمين زي ما هم من غير تعديل، و CompareSignal.py آخر نسخة من المعيد.',
+        },
+        {
+            k: 'p',
+            t: '`output/` دي النتايج الصح اللي المعيد حاططها. وظيفتها إنك تقارن بيها نتيجتك، ومتحطهاش كمدخلات في البرنامج ومتعدلش فيها. و`results/` دي بتاعتك: البرنامج بيحفظ فيها الإشارات اللي بتحفظها بـ `File > Save Selected Signal`، فتقدر تفتحها وتقارنها باللي في `output/` بإيدك.',
+        },
+        {
+            k: 'p',
+            t: 'اللي المفروض تعمله قدام المعيد: شغّل `run_tests.py` واتأكد إن كله `passed`، بعدين نفّذ العملية من الواجهة وورّيه النتيجة، بعدين حمّل `Quan1_input.txt` واعمل Quantize بـ 3 bits وقارن الجدول بـ `Quan1_Out.txt`، ونفس الحاجة بـ `Quan2_input.txt` و 4 levels مع `Quan2_Out.txt`.',
+        },
+        {
+            k: 'p',
+            t: 'أي عملية جديدة بتتضاف في تلات ملفات وبترتيب ثابت. المثال هنا عملية Absolute، وهي نفس الطريقة اللي اتعملت بيها كل عمليات المشروع.',
+        },
+        {
+            k: 'code',
+            t: 'def absolute_signal(sig):\n    samples = [abs(x) for x in sig.samples]\n    return Signal(sig.name + " abs",\n                  list(sig.indices), samples,\n                  sig.signal_type,\n                  sig.is_periodic)',
+        },
+        {
+            k: 'ol',
+            items: [
+                'في `operations.py`: الدالة الجديدة في الآخر، وترجّع `Signal` جديد بالـ indices والـ samples.',
+                'في `app.py`: ضيف `absolute_signal` جوه `from operations import (...)`، وبعدها `arith_menu.add_command(label="Absolute", command=self.on_absolute)` في `create_menu`، وضيف `("Absolute", self.on_absolute)` في قايمة `buttons`، وبعدها دالة `on_absolute` جنب باقي الـ `on_...`.',
+                'في `run_tests.py`: ضيف الاسم في الـ import، وفي قايمة الاختبارات ضيف `("Absolute", absolute_signal(x).samples == [1, 0.5, 2, 3])`.',
+                'لو العملية محتاجة رقم من المستخدم استخدم `simpledialog.askfloat` زي `on_multiply`، ولو فيها اختيارات استخدم `ask_choice` زي `on_normalize`، ولو محتاجة نافذة نتيجة اعمل كلاس زي `QuantWindow`.',
+            ],
+        },
+        {
+            k: 'note',
+            title: 'الترقيم: 3 و 4 و 5 و 6 و 7',
+            t: 'الترقيم هنا زي الشيتات: Task 3 الفريكونسي، Task 4 الزمن، Task 5 الـ convolution، Task 6 الـ correlation، Task 7 الفلاتر. تستات `run_tests.py` بتجمع الفريكونسي والزمن مع بعض تحت رقم 3، فلو الترقيم في التست مطلوب بالحرف، ده الفرق الوحيد.',
+                tone: 'warning',
         },
 { k: 'stage', t: 'شرح الكود — signal_file.py' },
         {
@@ -207,11 +257,11 @@ export const dspLab: Lab = {
                     ltr: true,
                     head: ['بند', 'الدالة', 'المكان'],
                     rows: [
-                        ['1', 'dft -> compute_dft -> normalized_amps', 'frequency_domain.py'],
-                        ['2', 'dominant_frequencies', 'frequency_domain.py'],
-                        ['3', 'modify_component', 'frequency_domain.py'],
-                        ['4', 'remove_dc_freq', 'frequency_domain.py'],
-                        ['5', 'idft -> reconstruct_signal', 'frequency_domain.py'],
+                        ['1', 'on_dft -> compute_dft -> dft, normalized_amps', 'app.py, frequency_domain.py'],
+                        ['2', 'on_dominant -> dominant_frequencies', 'app.py, frequency_domain.py'],
+                        ['3', 'on_modify -> modify_component', 'app.py, frequency_domain.py'],
+                        ['4', 'on_remove_dc_freq -> remove_dc_freq', 'app.py, frequency_domain.py'],
+                        ['5', 'on_idft -> reconstruct_signal -> idft', 'app.py, frequency_domain.py'],
                     ],
                     caption: 'كل بند وله زرار في قايمة Frequency Domain، والزرار بينده دالة واحدة. الطيف بيظهر في نافذة FreqWindow، والأمبليتيود بيتطبع بعد التطبيع بين 0 و 1.',
                 },
@@ -338,7 +388,7 @@ export const dspLab: Lab = {
         {
             k: 'ul',
             items: [
-                '`freqs.append(k * fs / n)` بتحوّل رقم المكوّن `k` لتردد بالهرتز. من غير `fs` مفيش طريقة تعرف التردد الحقيقي، وده سبب إن `fs` لازم تتحدد قبل أي تحويل.',
+                '`freqs.append(k * fs / n)` بتحوّل رقم المكوّن `k` لتردد بالهرتز. من غير `fs` مفيش طريقة تعرف التردد الحقيقي، وده سبب إن البرنامج بيسألك على الـ sampling frequency قبل التحويل.',
                 '`amps` = `sqrt(re² + im²)`، وده طول العدد المركب، يعني مقدار التردد ده في الإشارة.',
                 '`math.atan2(imag, real)` مش `atan(imag/real)`، لأن `atan2` بتعرف الربع من إشارة الاتنين: مكوّن في الربع التاني والتالت بيطلعوا زاوية صح، و`atan` لوحدها بتلخبطهم.',
                 '`FreqData` بتشيل `fs` معاها، لأن `reconstruct_signal` والرسم محتاجينه بعدين من غير ما تسأل تاني.',
@@ -376,7 +426,7 @@ export const dspLab: Lab = {
             items: [
                 'المقارنة `> limit` مش `>=`، فمكوّن أمبليتيوده المطبّع 0.5 بالظبط مش بيتحسب، وده اللي الفرق بيبان فيه.',
                 'الرجوع تلاتة مع بعض `(k, freq, amp)` مش رقم واحد، لأن اللي بيترسم أو يتكتب في الرسالة محتاج التلاتة.',
-                'بترجّع قايمة ممكن تبقى فاضية لو مفيش مكوّن فوق 0.5، فلازم تتعامل مع الحالة دي.',
+                'بترجّع قايمة ممكن تبقى فاضية، والبرنامج بيتعامل مع الحالة دي برسالة "No component has amplitude > 0.5" بدل ما يقع.',
             ],
         },
         { k: 'stage', t: 'بند 3 · modify_component' },
@@ -533,9 +583,15 @@ export const dspLab: Lab = {
                         'الأمبليتيود اللي بيترسم مطبّعة بين 0 و 1 (على أكبر قيمة)، لكن اللي بيتعدّل في `Modify` هي الأمبليتيود الحقيقية، والفايز بالراديان.',
                         'الـ DFT مش FFT: الحساب `N × N` عملية، والترددات اللي بتترسم من `k = 0` لـ `N/2` هي المفيدة، والباقي مرايا.',
                         'ملف الفريكونسي (`signal_type = 1`) مش محتاج DFT، لأن `read_freq_file` بتقراه ترددات جاهزة.',
-                        'الإشارة صغيرة `[1, 2, 3, 4]` عشان الحساب يبان سطر بسطر، والقيم اللي تحت مخرجة من الكود نفسه.',
+                        'مفيش ملفات اختبار DFT من المعيد، فالاختبارات بتقارن بإشارة صغيرة `[1, 2, 3, 4]` وقيم محسوبة بالإيد جوه `run_tests.py`.',
                     ],
                 },
+            ],
+        },
+        {
+            n: 4,
+            title: 'Task 4 · Time Domain',
+            blocks: [
                 { k: 'stage', t: 'بنود شيت Task 4 — Time Domain' },
                 {
                     k: 'note',
@@ -559,12 +615,12 @@ export const dspLab: Lab = {
                     ltr: true,
                     head: ['بند', 'الدالة', 'المكان'],
                     rows: [
-                        ['1', 'moving_average', 'operations.py'],
-                        ['2', 'first_derivative, second_derivative', 'operations.py'],
-                        ['3', 'shift_signal', 'operations.py'],
-                        ['4', 'fold_signal', 'operations.py'],
-                        ['5', 'shift_signal(fold_signal(sig), k)', 'operations.py'],
-                        ['6', 'remove_dc_time', 'operations.py'],
+                        ['1', 'on_moving_average -> moving_average', 'app.py, operations.py'],
+                        ['2', 'on_first_derivative, on_second_derivative', 'app.py, operations.py'],
+                        ['3', 'on_shift -> shift_signal', 'app.py, operations.py'],
+                        ['4', 'on_fold -> fold_signal', 'app.py, operations.py'],
+                        ['5', 'shift_signal(fold_signal(sig), k)', 'app.py, operations.py'],
+                        ['6', 'on_remove_dc_time -> remove_dc_time', 'app.py, operations.py'],
                     ],
                     caption: 'بند 5 مش دالة تانية: هو fold بعدها shift، وده سبب إن طول الإشارة ونقط بدايتها بيتحسبوا من الدالتين. وبند 2 هو سبب إن المخرج أقصر من الدخل بعينة أو عينتين، لأن القانون نفسه بيقارن العينة باللي قبلها أو باللي قبلها واللي بعدها.',
                 },
@@ -687,7 +743,7 @@ export const dspLab: Lab = {
             k: 'ul',
             items: [
                 'التأخير في الزمن معناه إن نفس القيمة بتحصل بعدين، فالقيم بتفضل في مكانها وأرقام العينات هي اللي بتزيد. لو حرّكت القيم بدل الأرقام كنت هتغيّر الإشارة نفسها مش موقعها.',
-                '`k` موجب تأخير و`s` سالب تقديم: التأخير بيضيف `k` على الـ indices، والتقديم بيشيل `k`.',
+                '`k` موجب تأخير و`s` سالب تقديم، وده اللي البرنامج بيطبّقه لما تختار Delay أو Advance: بيسألك على `k` موجب وبعدين بيحوّله لسالب في حالة التقديم.',
                 'الطول مش بيتغير، لأن مفيش عينات بتتشال ولا بتتضاف.',
                 'الاسم بيفرّق بين delay و advance، و`str(-k)` بتخلي الرقم موجب في الاسم حتى لو `k` سالب.',
             ],
@@ -724,7 +780,7 @@ export const dspLab: Lab = {
             items: [
                 'المتوسط بيتحسب مرة واحدة قبل اللوب، مش جوه، لأنه رقم ثابت للإشارة كلها.',
                 '`x - mean` لكل عينة بيخلّي مجموع الناتج صفر تقريبًا، وده معنى إزالة الـ DC. بعد الإزالة مجموع الناتج قريب من صفر.',
-                'النتيجة نفس نتيجة `remove_dc_freq` بالظبط، لأن الاتنين بيشيلوا نفس المكوّن، واحد في الزمن وواحد في التردد.',
+                'النتيجة نفس نتيجة `remove_dc_freq` بالظبط، والاتنين بيتستوا في `run_tests.py` على نفس الإشارة.',
                 'الطول والأرقام مش بيتغيروا، لأن العملية على القيم بس.',
             ],
         },
@@ -752,6 +808,14 @@ export const dspLab: Lab = {
                         'ملف تعليمات الـ moving average طلب `CompareSignals` بس الدالة ما اتبعتتش، فالمشروع استخدم `SignalSamplesAreEqual` بدالها.',
                     ],
                 },
+            ],
+            fix: 'الـ DFT بيرجع تردد وأمبليتيود وفايز، وتعديل مكوّن بيعدّل مرايته. وفي الزمن كل دالة بتغيّر الطول أو الـ indices، فخد الناتج من الدالة زي ما هو.',
+        },
+
+{
+            n: 5,
+            title: 'Task 5 · الـ Convolution',
+            blocks: [
                 { k: 'stage', t: 'بنود شيت Task 5 — Convolution' },
                 {
                     k: 'note',
@@ -767,8 +831,8 @@ export const dspLab: Lab = {
                     k: 'table',
                     ltr: true,
                     head: ['بند', 'الدالة', 'المكان'],
-                    rows: [['1', 'convolve_signals', 'operations.py']],
-                    caption: 'البند كله في `convolve_signals`: الطول، والـ indices، والقيم.',
+                    rows: [['1', 'on_convolve -> convolve_signals', 'app.py, operations.py']],
+                    caption: 'البند بيتحقق بالكامل في `convolve_signals`، والتست بتاعه `ConvTest` في `run_tests.py`.',
                 },
                 { k: 'stage', t: 'الفكرة' },
                 {
@@ -884,13 +948,20 @@ export const dspLab: Lab = {
                 {
                     k: 'ul',
                     items: [
-                        '**Commutative:** `a * b = b * a`، والترتيب مش فارق.',
+                        '**Commutative:** `a * b = b * a`، والترتيب مش فارق، وده متأكد منه في `run_tests.py` في سطر لوحده.',
                         '**الطول:** مهما اختلف طول الإشارتين، الناتج دايمًا `N1 + N2 − 1`.',
                         '**التعقيد:** حلقتين متداخلتين يعني `N1 × N2` عملية، زي الـ DFT.',
                         'لو `h` نبضة واحدة `[1]`، الناتج هو `x` نفسها، لأن النبضة هي العنصر المحايد في الـ convolution.',
                         'الـ convolution في الزمن = ضرب في التردد (`Y(k) = X(k)·H(k)`)، وده اللي بيخلي الفلترة في التردد أسهل.',
                     ],
                 },
+            ],
+            fix: 'الطول N1 + N2 − 1، والبداية مجموع أول index، وكل حاصل ضرب بيروح مكان i + j. الـ indices لازم تزيد بواحد.',
+        },
+        {
+            n: 6,
+            title: 'Task 6 · الـ Correlation وتحليل التأخير',
+            blocks: [
                 { k: 'stage', t: 'بنود شيت Task 6 — Correlation' },
                 {
                     k: 'note',
@@ -911,9 +982,9 @@ export const dspLab: Lab = {
                     ltr: true,
                     head: ['بند', 'الدالة', 'المكان'],
                     rows: [
-                        ['1', 'cross_correlation, auto_correlation', 'operations.py'],
+                        ['1', 'on_correlate -> cross_correlation, auto_correlation', 'app.py, operations.py'],
                         ['2', 'نفس cross_correlation: فرع الطولين المختلفين', 'operations.py'],
-                        ['3', 'time_delay', 'operations.py'],
+                        ['3', 'on_time_delay -> time_delay', 'app.py, operations.py'],
                     ],
                     caption: 'بند 1 وبند 2 نفس الدالة. الفرق إن بند 1 بيتحقق بالطول المتساوي والتطبيع، وبند 2 بيتحقق بفرع N = N1 + N2 - 1 والـ % n اللي بيلف حول الإشارة، وهو اللي بيخلي Corr_Test2 (4 عينات و 3 عينات) تطلع 6 عينات.',
                 },
@@ -1022,8 +1093,8 @@ export const dspLab: Lab = {
                 'البحث بيبدأ من `j = 1` لأن `best` متعرّف من الأول على 0، فمقارنة `j = 0` بنفسه ملهاش معنى.',
                 '`>` مش `>=`، فأول إزاحة بتوصل لأعلى قيمة هي اللي بتتكسب. لو استخدمت `>=` كانت آخر واحدة تكسب، وفي إشارة دورية فيه أكتر من قمة بنفس القيمة، فالنتيجة كانت تتغير.',
                 '`lag = best if best <= n // 2 else best - n`: لأن الإشارة دورية، فالإزاحة 5 في إشارة طولها 8 هي نفسها -3. الشرط `n // 2` هو نص الطول، وأي إزاحة أكبر منه معناها إن `b` جاية قبل `a` مش بعدها.',
-                '`lag * sampling_period` بيحوّل من عينات لثواني. من غير `Ts` مفيش طريقة تعرف التأخير الحقيقي.',
-                'بترجع إشارة الكوريلاشن كمان، فتقدر تشوف القمة بنفسك من الأرقام.',
+                '`lag * sampling_period` بيحوّل من عينات لثواني. من غير `Ts` مفيش طريقة تعرف التأخير الحقيقي، وده سبب إن البرنامج بيسألك عليه.',
+                'بترجع إشارة الكوريلاشن كمان، فالبرنامج بيرسمها فتشوف القمة بنفسك.',
                 'مثال: `lag = 3` و `Ts = 0.1` بيدّي `0.3` ثانية. والعكس `lag = -3` و `-0.3` ثانية، والاتنين وصف لنفس الحالة.',
             ],
         },
@@ -1039,6 +1110,14 @@ export const dspLab: Lab = {
                         'الطولين المختلفين بيتكملوا بأصفار لحد `N1 + N2 − 1`، وده اللي أكدته ملفات `Corr_Test2` (4 و 3 ← 6).',
                     ],
                 },
+            ],
+            fix: 'الكوريلاشن مقسومة على N ومطبّعة بجزر حاصل ضرب الطاقتين. التأخير هو مكان أكبر قيمة × Ts، والسالب بيتصلّح بـ best − N.',
+        },
+
+{
+            n: 7,
+            title: 'Task 7 · فلاتر FIR بطريقة الـ Window',
+            blocks: [
                 { k: 'stage', t: 'نفس الشغل بـ scipy (شريحة الفلترة)' },
                 {
                     k: 'p',
@@ -1104,7 +1183,7 @@ export const dspLab: Lab = {
                         ['ii', 'half = spec["transition"] / 2'],
                         ['iii', '(spec["fc"] + half) / fs'],
                         ['iv', 'if size % 2 == 0: size += 1'],
-                        ['1', 'choose_window -> design_fir -> apply_fir'],
+                        ['1', 'on_filter -> choose_window -> design_fir -> apply_fir'],
                     ],
                     caption: 'كل ملاحظة من الأربعة ليها سطر واحد مسؤول عنها، والناتج النهائي بيبان بعد الأربعة مع بعض.',
                 },
@@ -1113,6 +1192,10 @@ export const dspLab: Lab = {
                     title: 'الشيت بيقول infinite impulse response',
                     t: 'الشيت مكتوب فيه "the appropriate infinite impulse response h(n)"، والفلتر المطلوب FIR يعني finite impulse response. اللي بيحصل في الكود إن `h(n)` النظري (`ideal_value`) طوله لا نهائي فعلاً، والـ window بتقصه عند `N` عينة، فالمعاملات اللي بتتحسب وتتحفظ هي الـ `N` عينة بس. يعني الشيت بيوصف الـ `hd(n)` قبل القص، والكود بيحسب بعد القص.',
                     tone: 'warning',
+                },
+                {
+                    k: 'p',
+                    t: 'الشيت بيحط الفلترة تحت قايمة Time Domain، والبرنامج بيعمل نفس الحاجة: `Filter` جوه منيو Time Domain، لأن الفلترة شغل على الإشارة في الزمن عن طريق الـ convolution، مش على الطيف.',
                 },
                 { k: 'stage', t: 'الفكرة' },
                 {
@@ -1350,3 +1433,23 @@ export const dspLab: Lab = {
                         'تطبيق الفلتر هو نفسه الـ convolution بتاع Task 4، فطول الخرج `400 + N − 1` وأول index `−(N−1)/2`.',
                     ],
                 },
+            ],
+            fix: 'الفلتر بيتبني بأربع خطوات: window من الـ attenuation، N من الـ transition، cutoff مزحزح بنص الـ transition، وضرب في الـ window. والتطبيق convolution.',
+        },
+    ],
+    gotchas: [
+        'No module named matplotlib ← ناقص باكيج: pip install matplotlib numpy.',
+        'No module named tkinter ← على لينكس: sudo apt install python3-tk.',
+        'NameError ← غالبًا نسيت تضيف اسم الدالة في الـ import.',
+        'رسالة "Select exactly one signal" ← الإشارة مش مختارة، لازم تبقى ملوّنة في القايمة.',
+        'IndentationError ← المسافات: كل سطر جوه الدالة مزاح بنفس القدر.',
+        'Test case failed, different length ← الطول غلط: المتوسط N - w + 1، والـ convolution N1 + N2 - 1، والإشارة المفلترة 400 + N - 1.',
+        'Test case failed, different indices ← الأرقام صح والـ indices غلط: خد الـ indices من الدالة نفسها ومتصلّحهاش بإيدك.',
+        'Test case failed, different values ← فرق أكبر من 0.01، أو تعديل على مكوّن من غير مرايته N - k.',
+        'ValueError: Indices of ... must increase by 1 ← الإشارة الداخلة للـ convolution فيها فجوة في الـ indices.',
+        'ValueError: This looks like a Word file ← الملف مش txt، انسخ المحتوى في ملف نصي جديد.',
+        'ValueError: Stop band attenuation is too high (maximum is 74 dB) ← المطلوب أكبر من الـ Blackman، فمفيش window تكفي.',
+        'ValueError: F1 must be smaller than F2 ← بعد تعديل الـ band pass بنص الـ transition الترتيب اتقلب.',
+        'ValueError: The cut off frequencies must stay between 0 and FS/2 ← التعديل طلّع التردد برا المدى، راجع FS والـ transition.',
+    ],
+};
