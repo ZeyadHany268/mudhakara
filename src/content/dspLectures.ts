@@ -2142,4 +2142,287 @@ export const dspL05: Lecture = {
     },
 };
 
-export const dspLectures: Lecture[] = [dspL01, dspL02, dspL03, dspL04, dspL05];
+export const dspL06: Lecture = {
+    slug: 'l06',
+    num: '6',
+    titleAr: 'الـ Z transform وبداية الـ FIR والـ IIR',
+    titleEn: 'Z Transform and Intro to FIR and IIR (Part 4)',
+    source: 'محاضرة 6 | DSP — 38 سلايد، د. منال محسن طنطاوي',
+    slideCount: 38,
+    hiddenCount: 0,
+    hiddenList: 'مفيش',
+    visibleCount: 38,
+    minutes: 55,
+    sections: [
+        {
+            id: 'where',
+            label: 'المحاضرة',
+            title: 'المحاضرة — إيه هي، وإيه اللي تدرسه قبلها',
+            blocks: [
+                { k: 'p', t: 'دي محاضرة 6 في DSP، الجزء 4، من د. منال محسن طنطاوي. عدد السلايدات 38.' },
+                { k: 'p', t: 'عنوانها Z transform & Intro to FIR & IIR Systems، وهي أول محاضرة في الـ digital filtering.' },
+                { k: 'p', t: 'المحاضرة بتعمل حاجتين: بتقسم الـ systems لـ FIR و IIR، وبتعرّف الـ z transform اللي بيوصف بيه الـ system بـ polynomial.' },
+                { k: 'p', t: 'اللي تدرسه قبلها:' },
+                {
+                    k: 'ul',
+                    items: [
+                        'الـ convolution sum و `h(n)`، من محاضرة 5.',
+                        'الـ DFT والترددات `k fs / N`، من محاضرة 3.',
+                        'تصنيف الـ system: linear و time invariant، من محاضرة 4.',
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'bunud',
+            label: 'البنود',
+            title: 'بنود المحاضرة',
+            blocks: [
+                { k: 'p', t: 'أربعتاشر بند، بالترتيب اللي جاي بيهم الدكتور:' },
+                {
+                    k: 'ul',
+                    items: [
+                        'تصنيف الـ systems حسب الـ impulse response: FIR لما تكون محدودة، و IIR لما تكون غير محدودة.',
+                        'إن الاتنين بيتوصفوا بـ convolution sum، لكن تنفيذ IIR بالـ convolution مستحيل عمليًا لأنه محتاج عدد لا نهائي من الـ memory والعمليات.',
+                        'recursive و non-recursive: الـ memory في الـ non-recursive بتزيد خطيًا مع الزمن.',
+                        'الـ difference equation: `y(n) = sum b_k x(n-k) - sum a_k y(n-k)`، و `N` اسمها order الـ equation أو order الـ system.',
+                        'لو كل الـ `a` بصفر، الـ equation بتبقى convolution والـ `b_k` هي الـ impulse response.',
+                        'تعريف الـ z transform: `X(z) = sum x(n) z^(-n)`، وفي نسختين: one-sided للـ causal، و two-sided.',
+                        'علاقة الـ z transform بالـ DFT: هي أعم منها، وبتوجد لإشارات الـ DFT مش موجود ليها بسبب شرط الـ convergence.',
+                        'علاقتها بالـ Fourier transform: بوضع `z = r e^(j omega)`، وعند `r = 1` بتبقى FT.',
+                        'الـ Region of Convergence: القيم اللي الـ sum بتتقارب عندها.',
+                        'التمثيل الـ polynomial: الـ exponent بيقول مكان العينة في الزمن.',
+                        'الـ poles والـ zeros من الشكل الـ rational.',
+                        'الاستقرار: الـ system stable لما كل الـ poles تكون جوه الـ unit circle.',
+                        'تعريف الـ digital filter، والفرق بينه وبين الـ analog filter، وإنه نوعين FIR و IIR.',
+                        'خطوات تصميم الـ filter والـ specification: الـ edge frequencies بتتكتب كسر من `Fs`.',
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'laws',
+            label: 'القوانين',
+            title: 'القوانين — كل اللي الكود مبني عليه',
+            blocks: [
+                { k: 'p', t: 'كل قانون مربوط بالبند بتاعه، وكلهم في بلوك واحد قبل أي كود.' },
+                {
+                    k: 'table',
+                    head: ['البند', 'القانون'],
+                    rows: [
+                        ['4', '`y(n) = sum b_k x(n-k) - sum a_k y(n-k)`'],
+                        ['5', '`y(n) = sum b_k x(n-k)` — FIR'],
+                        ['6', '`X(z) = sum x(n) z^(-n)`'],
+                        ['8', '`z = r e^(j omega)`، وعند `r = 1` بتبقى `X(e^(j omega))`'],
+                        ['10', '`X(z) = x(0) + x(1) z^(-1) + x(2) z^(-2) + ...`'],
+                        ['11', '`H(z) = B(z) / A(z)`، جذور `B` هي الـ zeros وجذور `A` هي الـ poles'],
+                        ['12', 'stable لو كل pole بحيث `|p| < 1`'],
+                        ['13', 'FIR: `h(n)` محدودة، IIR: `h(n)` غير محدودة'],
+                        ['14', 'edge frequency normalized `= f / Fs`'],
+                    ],
+                },
+                {
+                    k: 'code',
+                    caption: 'القوانين كلها في مكان واحد',
+                    t: '1   y(n) = sum over k of b_k x(n-k) - sum over k of a_k y(n-k)     difference equation\n2   N = order of the difference equation                          biggest index in a and b\n3   all a_k = 0  =>  y(n) = sum b_k x(n-k)                        FIR, b_k is h(k)\n4   X(z) = sum over n of x(n) z^(-n)                               z transform\n5   z = r e^(j omega)   and r = 1  =>  X(e^(j omega)) = FT        relation to Fourier\n6   X(z) = x(0) + x(1) z^(-1) + x(2) z^(-2) + ...                  exponent gives the time location\n7   H(z) = B(z) / A(z)                                            rational form\n8   zeros = roots of B(z)   poles = roots of A(z)\n9   stable  <=>  every pole has |p| < 1                           poles inside the unit circle\n10  FIR: h(n) has finite length   IIR: h(n) has infinite length\n11  IIR needs a recursive form, the convolution sum is not practical\n12  normalized edge frequency = f / Fs                             filter specification',
+                },
+            ],
+        },
+        {
+            id: 'symbols',
+            label: 'الرموز',
+            title: 'رموز القوانين',
+            blocks: [
+                {
+                    k: 'table',
+                    head: ['الرمز', 'معناه'],
+                    rows: [
+                        ['`z`', 'المتغير المركب في الـ z transform'],
+                        ['`X(z)`', 'الـ z transform بتاع الإشارة'],
+                        ['`H(z)`', 'الـ z transform بتاع الـ impulse response، يعني transfer function'],
+                        ['`b_k`', 'معاملات الإدخال في الـ difference equation، وهي `h(k)` في FIR'],
+                        ['`a_k`', 'معاملات الإخراج، والـ feedback اللي بيخلي الـ system recursive'],
+                        ['`N`', 'order الـ difference equation'],
+                        ['`r`', 'مقياس `z`، وعند `r = 1` بنكون على الـ unit circle'],
+                        ['`omega`', 'الزاوية بالـ radian، وهي التردد في حالة الـ FT'],
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'idea',
+            label: 'الفكرة',
+            title: 'الفكرة في خمس سطور',
+            blocks: [
+                {
+                    k: 'ul',
+                    items: [
+                        'الـ system بيتوصف بشكلين: `h(n)` في الزمن، و `H(z)` في الـ z domain.',
+                        '`H(z)` هي `h(n)` مكتوبة كـ polynomial، والأُس بيقول العينة في أي زمن.',
+                        'لو الـ polynomial ده قسمة، جذور البسط zeros وجذور المقام poles.',
+                        'مكان الـ poles بيقول الاستقرار من غيره، من غير ما تحسب `h(n)`.',
+                        'الـ filter نظام بيغيّر شكل الإشارة، وبيتصمم بمواصفات على الترددات.',
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'example',
+            label: 'مثال',
+            title: 'مثال بالإيد: أمثلة المحاضرة بأرقامها',
+            blocks: [
+                { k: 'p', t: 'المحاضرة فيها مثالين للـ z transform، والاتنين ورا بعضهم هنا.' },
+                { k: 'p', t: 'الأول: `h(n) = {2, 0, -3, 0, 2}`، فالـ polynomial بياخد الأُس من مكان كل عينة:' },
+                {
+                    k: 'code',
+                    t: 'H(z) = 2 z^0 + 0 z^-1 - 3 z^-2 + 0 z^-3 + 2 z^-4\n     = 2 - 3 z^-2 + 2 z^-4',
+                    caption: 'من الإشارة للـ polynomial',
+                },
+                { k: 'p', t: 'التاني بالعكس: من `X(z) = 1 - 2 z^-1 + 3 z^-3 - z^-5` للعينات. الأُس هو الـ index، والغايب عينته صفر:' },
+                {
+                    k: 'code',
+                    t: 'x(0) = 1\nx(1) = -2\nx(2) = 0     # مفيش z^-2\nx(3) = 3\nx(4) = 0     # مفيش z^-4\nx(5) = -1\nx(n) = {1, -2, 0, 3, 0, -1}',
+                    caption: 'من الـ polynomial للإشارة',
+                },
+                { k: 'p', t: 'والـ zeros بتاعة `H(z) = 2 - 3 z^-2 + 2 z^-4`، محسوبة بـ `numpy.roots` على المعاملات `[2, 0, -3, 0, 2]`:' },
+                {
+                    k: 'table',
+                    ltr: true,
+                    head: ['zero', '|z|'],
+                    rows: [
+                        ['0.935414 + 0.353553j', '1.0'],
+                        ['0.935414 - 0.353553j', '1.0'],
+                        ['-0.935414 + 0.353553j', '1.0'],
+                        ['-0.935414 - 0.353553j', '1.0'],
+                    ],
+                },
+                { k: 'p', t: 'الأربعة على الـ unit circle بالظبط، ومفيش poles خالص، لأن `A(z) = 1`.' },
+                { k: 'p', t: 'والـ difference equation بتاعة نفس الـ filter على `x = {1, 1, 1, 1}`، بـ `apply_fir` من الـ framework:' },
+                {
+                    k: 'code',
+                    t: "from signal_file import Signal\nfrom fir_filter import apply_fir\n\nx = Signal('x', [0, 1, 2, 3], [1, 1, 1, 1])\nh = Signal('h', [0, 1, 2, 3, 4], [2, 0, -3, 0, 2])\n\ny = apply_fir(x, h)\nprint(y.indices, y.samples)\n# [0, 1, 2, 3, 4, 5, 6, 7] [2, 2, -1, -1, -1, -1, 2, 2]",
+                    caption: 'الـ FIR كـ difference equation',
+                },
+                { k: 'p', t: 'الاستقرار: pole عند `0.5` يعني `|p| < 1` فالـ system stable، و pole عند `1.2` يعني `|p| > 1` فمش stable، وده من غير ما تحسب `h(n)` أصلاً.' },
+                {
+                    k: 'note',
+                    title: 'الفرق اللي بيسألوا عليه',
+                    t: 'FIR دايمًا stable لأن مفيش `a` يعني مفيش poles غير عند الصفر. الـ IIR هو اللي محتاج فحص الـ poles.',
+                    tone: 'note',
+                },
+            ],
+        },
+        {
+            id: 'helpers',
+            label: 'الفنكشنز',
+            title: 'فنكشنز الدكتور اللي في الديك',
+            blocks: [
+                { k: 'p', t: 'الـ framework فيه الـ filter نفسه، لكن مفيش فيه z transform. الحساب اللي في المحاضرة دي نظري، وأي جذور بتتحسب بـ `numpy.roots`.' },
+                {
+                    k: 'table',
+                    head: ['الفنكشن', 'بتاخد', 'بترجع'],
+                    rows: [
+                        ['`apply_fir(sig, coefficients)`', 'إشارة الإدخال، وإشارة المعاملات `h`', '`Signal` جديد، وهو الـ convolution بين الاتنين'],
+                    ],
+                },
+                {
+                    k: 'code',
+                    caption: 'مثال شغال',
+                    t: "x = Signal('x', [0, 1, 2], [1, 2, 3])\nh = Signal('h', [0, 1], [1, 1])\nprint(apply_fir(x, h).samples)   # [1, 3, 5, 3]",
+                },
+            ],
+        },
+        {
+            id: 'under',
+            label: 'الكود',
+            title: 'الطبقة اللي تحت: إزاي الـ FIR بيتنفذ',
+            blocks: [
+                { k: 'p', t: 'الـ FIR كله convolution، فالكود اللي تحته هو نفس كود محاضرة 5:' },
+                {
+                    k: 'code',
+                    t: 'def apply_fir(sig, coefficients):\n    # y(n) = x(n) * h(n)   (uses the convolution of Task 4)\n    result = convolve_signals(sig, coefficients)\n    result.name = sig.name + " filtered"\n    return result',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'الـ function مش بتعمل حساب جديد: بتنادي `convolve_signals` وتغيّر الاسم بس.',
+                        'ده مشهد القانون 3: لما كل الـ `a` بصفر، الـ difference equation بتبقى `sum b_k x(n-k)`، يعني convolution.',
+                        'الـ `coefficients` لازم تكون `Signal` مش ليستة، لأن `convolve_signals` بتقرا `indices` و `samples`.',
+                        'لو حاولت تديها ليستة، الخطأ هيطلع من `length()` مش من الـ filter.',
+                    ],
+                },
+                {
+                    k: 'note',
+                    title: 'حاجة تفرق',
+                    t: 'الـ IIR مش هتلاقي له function في الـ framework، لأن شغله في محاضرة 8. اللي هنا الـ FIR بس.',
+                    tone: 'warning',
+                },
+            ],
+        },
+        {
+            id: 'exam',
+            label: 'الامتحان',
+            title: 'أسئلة المعيد',
+            blocks: [
+                {
+                    k: 'table',
+                    head: ['السؤال', 'الإجابة'],
+                    rows: [
+                        ['إيه الفرق بين FIR و IIR؟', 'الـ FIR طول `h(n)` بتاعه محدود، والـ IIR غير محدود، فمحتاج شكل recursive.'],
+                        ['ليه الـ IIR مش بيتنفذ بالـ convolution sum؟', 'لأنه محتاج عدد لا نهائي من الـ memory والضرب والجمع.'],
+                        ['إيه معنى `N` في الـ difference equation؟', 'الـ order، وهو أكبر index في المعاملات `a` و `b`.'],
+                        ['إيه علاقة الـ `b_k` بالـ `h(k)`؟', 'لو كل الـ `a` بصفر، الـ `b_k` هي نفسها الـ impulse response.'],
+                        ['إزاي تحوّل `h(n) = {2, 0, -3, 0, 2}` لـ `H(z)`؟', 'كل عينة بتاخد `z^-n` بتاعتها: `2 - 3 z^-2 + 2 z^-4`.'],
+                        ['إيه الفرق بين one-sided و two-sided z transform؟', 'الـ one-sided بتبدأ من `n = 0` وبتستخدم للـ causal، والـ two-sided من `-inf` لـ `+inf`.'],
+                        ['إزاي تطلع الـ Fourier transform من الـ z transform؟', 'بوضع `z = e^(j omega)`، يعني `r = 1` على الـ unit circle.'],
+                        ['إزاي تحكم على الاستقرار من `H(z)`؟', 'كل الـ poles لازم تكون جوه الـ unit circle، يعني `|p| < 1`.'],
+                        ['إيه الـ zeros وإيه الـ poles؟', 'zeros هي جذور البسط `B(z)`، و poles هي جذور المقام `A(z)`.'],
+                        ['إيه معنى normalized edge frequency؟', 'التردد مقسوم على `Fs`، فبيبقى كسر بين 0 و `0.5`.'],
+                    ],
+                },
+            ],
+        },
+    ],
+    review: {
+        summary: [
+            'الـ systems بتتقسم حسب `h(n)` لـ FIR و IIR.',
+            'الـ difference equation هي الشكل اللي بيتنفذ، والـ FIR حالة خاصة منها لما كل الـ `a` بصفر.',
+            'الـ z transform بتحوّل الإشارة لـ polynomial، والأُس بيقول مكان العينة.',
+            'الشكل الـ rational بيديك zeros و poles، والـ poles بتقول الاستقرار.',
+            'الـ filter بيتصمم بمواصفات على الترددات مكتوبة كسر من `Fs`.',
+        ],
+        terms: [
+            { en: 'FIR', ar: 'filter الـ impulse response بتاعه محدودة' },
+            { en: 'IIR', ar: 'filter الـ impulse response بتاعه غير محدودة' },
+            { en: 'recursive system', ar: 'system بيستخدم إخراجه القديم في حساب الإخراج الجديد' },
+            { en: 'difference equation', ar: 'معادلة بتكتب `y(n)` من `x` و `y` القديمة' },
+            { en: 'z transform', ar: 'تحويل الإشارة لـ polynomial في `z`' },
+            { en: 'region of convergence', ar: 'القيم اللي الـ sum بتتقارب عندها' },
+            { en: 'pole', ar: 'جذر المقام في `H(z)`' },
+            { en: 'zero', ar: 'جذر البسط في `H(z)`' },
+            { en: 'unit circle', ar: 'دايرة نصف قطرها 1 في مستوى `z`' },
+            { en: 'digital filter', ar: 'algorithm بيغيّر شكل الإشارة أو تردداتها' },
+        ],
+        equations: [
+            { name: 'Difference equation', formula: 'y(n) = sum b_k x(n-k) - sum a_k y(n-k)', symbols: [{ sym: 'N', mean: 'order' }], when: 'وصف أي filter رقمي', example: '`y(n) = 2x(n) - 3x(n-2) + 2x(n-4)`' },
+            { name: 'Z transform', formula: 'X(z) = sum x(n) z^(-n)', symbols: [{ sym: 'z', mean: 'متغير مركب' }], when: 'تحويل الإشارة لـ polynomial', example: '`{2, 0, -3, 0, 2}` تصبح `2 - 3 z^-2 + 2 z^-4`' },
+            { name: 'Relation to Fourier', formula: 'z = r e^(j omega)', symbols: [], when: '`r = 1` بتبقى FT', example: 'على الـ unit circle الـ z transform بتساوي FT' },
+            { name: 'Stability', formula: '|p| < 1 لكل pole', symbols: [{ sym: 'p', mean: 'pole' }], when: 'فحص استقرار IIR', example: 'pole 0.5 stable، pole 1.2 unstable' },
+        ],
+        questions: [
+            'ليه الـ IIR مش ينفع يتنفذ بالـ convolution؟',
+            'إزاي تطلع `H(z)` من `h(n)`؟',
+            'إيه اللي بيحدد الاستقرار في `H(z)`؟',
+            'إيه الفرق بين FIR و IIR في المعاملات؟',
+            'إيه معنى normalized edge frequency؟',
+        ],
+        quiz: [
+            { q: '`h(n) = {2, 0, -3, 0, 2}`، الـ `H(z)` إيه؟', options: ['`2 - 3z^-2 + 2z^-4`', '`2 + 3z^2 + 2z^4`', '`2 - 3z^2 + 2z^4`', '`2 z^-2 - 3 z^-4`'], correct: 0, why: 'كل عينة بتاخد `z^-n` بتاعتها، والعينة الصفر مش بتظهر.' },
+            { q: 'system الـ poles بتاعته `0.5` و `-0.8`، حكمه إيه؟', options: ['stable', 'unstable', 'مش نافع نحكم', 'critical'], correct: 0, why: 'الاتنين `|p| < 1`، فكل الـ poles جوه الـ unit circle.' },
+            { q: 'الـ FIR بيتنفذ إزاي؟', options: ['convolution مع `h`', 'معادلة recursive', 'DFT', 'Z transform'], correct: 0, why: 'لما كل الـ `a` بصفر، الـ difference equation بتبقى convolution.' },
+            { q: '`z` على الـ unit circle معناه إيه؟', options: ['`r = 1` والتحويل بيبقى FT', '`r = 0`', '`omega = 0`', 'الـ system unstable'], correct: 0, why: '`z = r e^(j omega)`، وعند `r = 1` بنطلع الـ Fourier transform.' },
+        ],
+    },
+};
+
+export const dspLectures: Lecture[] = [dspL01, dspL02, dspL03, dspL04, dspL05, dspL06];
