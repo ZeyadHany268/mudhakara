@@ -49,11 +49,11 @@ export const dspLab: Lab = {
         },
         {
             k: 'p',
-            t: 'فملف `signal1-signal2.txt` قيمته +1000، يعني هو `Signal2 − Signal1` مش `Signal1 − Signal2` (اللي هيدي -1000).',
+            t: 'فملف `signal1-signal2.txt` قيمته `+1000`، يعني هو `Signal2 − Signal1` مش `Signal1 − Signal2` (اللي هيدي `-1000`).',
         },
         {
             k: 'p',
-            t: 'جرّبتها بالكود: `subtract_signals(Signal2, Signal1)` بيطلع 1000 و 1000 و 1000 مطابق للملف، والعكس بيطلع -1000.',
+            t: 'جرّبتها بالكود: `subtract_signals(Signal2, Signal1)` بيطلع 1000 و 1000 و 1000 مطابق للملف، والعكس بيطلع `-1000`.',
         },
         {
             k: 'p',
@@ -155,7 +155,7 @@ export const dspLab: Lab = {
         },
         {
             k: 'code',
-            t: 'def read_signal_file(path):\n    data = read_text_lines(path)\n    signal_type = int(data[0])\n    is_periodic = int(data[1])\n    count = int(data[2])\n\n    for line in data[3:3 + count]:\n        parts = line.split()\n        indices.append(int(float(parts[0])))\n        samples.append(float(parts[1]))\n\n    if len(samples) != count:\n        raise ValueError(\n            "Number of rows does not match"\n            " the header")\n\n    name = path.replace("\\\\", "/")\n    name = name.split("/")[-1].replace(".txt", "")\n    return Signal(name, indices, samples,\n                  signal_type, is_periodic)',
+            t: 'def read_signal_file(path):\n    data = read_text_lines(path)\n    signal_type = int(data[0])\n    is_periodic = int(data[1])\n    count = int(data[2])\n\n    for line in data[3:3 + count]:\n        parts = line.split()\n        indices.append(int(float(parts[0])))\n        samples.append(float(parts[1]))\n\n    if len(samples) != count:\n        raise ValueError(\n            "Number of rows does not match"\n            " the header")\n\n    name = path.replace("\\\\", "/")\n    name = name.split("/")[`-1`].replace(".txt", "")\n    return Signal(name, indices, samples,\n                  signal_type, is_periodic)',
         },
         {
             k: 'ul',
@@ -182,7 +182,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'code',
-                    t: 'indices, samples = [], []\nfor line in data[3:3 + count]:\n    i, v = line.split()[:2]\n    indices.append(int(float(i)))\n    samples.append(float(v))\n\nname = path.replace("\\\\", "/").split("/")[-1][:-4]\nfmt = lambda x: str(int(x)) if float(x).is_integer() else str(round(x, 10))',
+                    t: 'indices, samples = [], []\nfor line in data[3:3 + count]:\n    i, v = line.split()[:2]\n    indices.append(int(float(i)))\n    samples.append(float(v))\n\nname = path.replace("\\\\", "/").split("/")[`-1`][:`-4`]\nfmt = lambda x: str(int(x)) if float(x).is_integer() else str(round(x, 10))',
                 },
                 {
                     k: 'ul',
@@ -312,7 +312,7 @@ export const dspLab: Lab = {
                     items: [
                         'Build your framework for Signal processing.',
                         'The ability to read samples of a signal from a txt file and display it in both continuous and discrete representations.',
-                        'Add to your framework the menu Arithmetic Operations that includes the following items: Addition: add input signals (any number) and display the resulting signal. Multiplication: multiply a signal by a constant value to amplify or reduce the signal amplitude. (If constant equals -1, then signal will be inverted).',
+                        'Add to your framework the menu Arithmetic Operations that includes the following items: Addition: add input signals (any number) and display the resulting signal. Multiplication: multiply a signal by a constant value to amplify or reduce the signal amplitude. (If constant equals `-1`, then signal will be inverted).',
                         'Your framework should have the ability to display two signals at same time.',
                     ],
                 },
@@ -369,7 +369,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'code',
-                    t: '1)  sample number:  n = 0, 1, ... , N - 1\n2)  sample value:   x(n), one for each n\n3)  length:         N = number of samples\n4)  addition:       y(n) = x1(n) + x2(n)\n5)  multiply:       y(n) = c * x(n)\n6)  inversion:      y(n) = -x(n) , c = -1\n7)  same index:     add only if indices match\n8)  amplitude:      max(x) - min(x)',
+                    t: '1)  sample number:  n = 0, 1, ... , N - 1\n2)  sample value:   x(n), one for each n\n3)  length:         N = number of samples\n4)  addition:       y(n) = x1(n) + x2(n)\n5)  multiply:       y(n) = c * x(n)\n6)  inversion:      y(n) = -x(n) , c = `-1`\n7)  same index:     add only if indices match\n8)  amplitude:      max(x) - min(x)',
                 },
                 { k: 'stage', t: 'رموز القوانين' },
                 {
@@ -484,7 +484,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'p',
-                    t: 'ولو الثابت -1 كل sample بتتعكس فوق المحور الأفقي، وده inversion اللي الشيت بيقصده.',
+                    t: 'ولو الثابت `-1` كل sample بتتعكس فوق المحور الأفقي، وده inversion اللي الشيت بيقصده.',
                 },
                 {
                     k: 'code',
@@ -496,7 +496,7 @@ export const dspLab: Lab = {
                         '`list(sig.indices)` بتعمل نسخة من الأرقام مش بتمرّر نفس القايمة.',
                         'لو اتمررت نفسها، أي تعديل بعدين على signal كان هيعدّل التانية كمان.',
                         '`signal_type` و `is_periodic` بيتنقلوا زي ما هم، لأن الضرب في ثابت مش بيغير نوع signal ولا دوريتها.',
-                        'الثابت -1 مش حالة خاصة في الكود: `x * -1` بتعكس كل sample بنفس السطر، والشيت بس بيسميها inversion عشان تفرقها بالعين.',
+                        'الثابت `-1` مش حالة خاصة في الكود: `x * -1` بتعكس كل sample بنفس السطر، والشيت بس بيسميها inversion عشان تفرقها بالعين.',
                         'الاسم بيزود الثابت في آخره (`x  x 5` لو signal اسمها x وضربتها في 5)، فتعرف من القايمة انت ضربت في كام من غير ما تفتحها.',
                     ],
                 },
@@ -583,7 +583,7 @@ export const dspLab: Lab = {
                     items: [
                         'Add to your framework the menu Arithmetic Operations that includes the following items: Subtraction: subtract input signals and display the resulting signal.',
                         'Squaring: squaring a signal and displaying the resulting signal.',
-                        'Normalization: normalize the signal from -1 to 1 or 0 to 1 depending on user choice.',
+                        'Normalization: normalize the signal from `-1` to 1 or 0 to 1 depending on user choice.',
                         'Accumulation of input signal.',
                         'The ability to quantize an input signal (its samples), the application should ask the user for the needed levels or number of bits available (in case of number of bits the application should compute from it the appropriate number of levels). Thereafter, the application should display the quantized signal and quantization error besides the encoded signal.',
                     ],
@@ -602,7 +602,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'p',
-                    t: 'بند 1 مش دالة مستقلة: subtraction هو addition مع signal مضروب في -1.',
+                    t: 'بند 1 مش دالة مستقلة: subtraction هو addition مع signal مضروب في `-1`.',
                 },
                 {
                     k: 'p',
@@ -660,9 +660,9 @@ export const dspLab: Lab = {
                     k: 'ul',
                     items: [
                         'التاسك دي خمس عمليات: subtraction، squaring، normalization، accumulation، وquantization.',
-                        'subtraction هو addition مع signal مضروب في -1، فمش محتاج دالة جديدة من الصفر.',
+                        'subtraction هو addition مع signal مضروب في `-1`، فمش محتاج دالة جديدة من الصفر.',
                         'squaring بيضرب كل sample في نفسها، ف signal كلها بتبقى موجبة.',
-                        'normalization بيقسم على أكبر قيمة مطلقة، عشان أعلى قيمة تبقى 1 أو -1.',
+                        'normalization بيقسم على أكبر قيمة مطلقة، عشان أعلى قيمة تبقى 1 أو `-1`.',
                         'accumulation معناها كل sample بقت مجموع كل اللي قبلها، و quantization بيقرّب كل sample لأقرب مستوى.',
                     ],
                 },
@@ -682,11 +682,11 @@ export const dspLab: Lab = {
                 { k: 'stage', t: 'subtract_signals' },
                 {
                     k: 'p',
-                    t: 'subtraction مش عملية جديدة: هو addition signal الأول مع التانية مضروبة في -1، فبياخد نفس منطق الأرقام المتقابلة اللي في addition.',
+                    t: 'subtraction مش عملية جديدة: هو addition signal الأول مع التانية مضروبة في `-1`، فبياخد نفس منطق الأرقام المتقابلة اللي في addition.',
                 },
                 {
                     k: 'code',
-                    t: 'def subtract_signals(a, b):\n    result = add_signals([a,\n                          multiply_signal(b, -1)])\n    result.name = a.name + "-" + b.name\n    return result',
+                    t: 'def subtract_signals(a, b):\n    result = add_signals([a,\n                          multiply_signal(b, `-1`)])\n    result.name = a.name + "-" + b.name\n    return result',
                 },
                 {
                     k: 'ul',
@@ -699,12 +699,12 @@ export const dspLab: Lab = {
                 {
                     k: 'note',
                     title: 'فخ subtraction في الملفات',
-                    t: '`subtract_signals(Signal2, Signal1)` هو اللي بيطابق ملف `signal1-signal2.txt` (قيمته +1000).',
+                    t: '`subtract_signals(Signal2, Signal1)` هو اللي بيطابق ملف `signal1-signal2.txt` (قيمته `+1000`).',
                     tone: 'warning',
                 },
                 {
                     k: 'p',
-                    t: 'لو عملتها بالعكس هتطلع -1000، والسبب إن اسم الملف مش بيقول الترتيب.',
+                    t: 'لو عملتها بالعكس هتطلع `-1000`، والسبب إن اسم الملف مش بيقول الترتيب.',
                 },
                 { k: 'stage', t: 'square_signal و accumulate_signal' },
                 {
@@ -727,7 +727,7 @@ export const dspLab: Lab = {
                 { k: 'stage', t: 'normalize_signal' },
                 {
                     k: 'p',
-                    t: 'بتنقل signal من مداها الحالي لمدى تحدده انت: من 0 لـ 1، أو من -1 لـ 1.',
+                    t: 'بتنقل signal من مداها الحالي لمدى تحدده انت: من 0 لـ 1، أو من `-1` لـ 1.',
                 },
                 {
                     k: 'code',
@@ -744,7 +744,7 @@ export const dspLab: Lab = {
                         'والقسمة على صفر في بايثون بترمي `ZeroDivisionError`.',
                         'فالفحص بيرجّع `low` لكل samples بدل ما يقع.',
                         '`(high - low) / (mx - mn)` هي نسبة التحجيم، و`(x - mn)` هي shift.',
-                        'الفصل بينهم هو اللي بيخلي نفس الدالة تنفع للمدى (0,1) و (-1,1) من غير كود تاني.',
+                        'الفصل بينهم هو اللي بيخلي نفس الدالة تنفع للمدى (0,1) و (`-1`,1) من غير كود تاني.',
                         'الاسم بيشيل المدى (`norm[-1,1]`) عشان تعرف من القايمة أي نسخة معاك.',
                     ],
                 },
@@ -767,7 +767,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'p',
-                    t: 'مصدره بند Normalization في الشيت، والمدى المطلوب بيتحدد من المستخدم: من 0 لـ 1 أو من -1 لـ 1.',
+                    t: 'مصدره بند Normalization في الشيت، والمدى المطلوب بيتحدد من المستخدم: من 0 لـ 1 أو من `-1` لـ 1.',
                 },
                 {
                     k: 'code',
@@ -855,7 +855,7 @@ export const dspLab: Lab = {
                 { k: 'stage', t: 'مثال بالأرقام' },
                 {
                     k: 'code',
-                    t: 'x = [0, 1, 2, 3, 4]   levels = 4\nmn = 0, mx = 4, delta = 1.0\nnbits = 2\n\nk         = [0, 1, 2, 3, 3]\nintervals = [1, 2, 3, 4, 4]\nencoded   = [00, 01, 10, 11, 11]\nquantized = [0.5, 1.5, 2.5, 3.5, 3.5]\nerror     = [0.5, 0.5, 0.5, 0.5, -0.5]',
+                    t: 'x = [0, 1, 2, 3, 4]   levels = 4\nmn = 0, mx = 4, delta = 1.0\nnbits = 2\n\nk         = [0, 1, 2, 3, 3]\nintervals = [1, 2, 3, 4, 4]\nencoded   = [00, 01, 10, 11, 11]\nquantized = [0.5, 1.5, 2.5, 3.5, 3.5]\nerror     = [0.5, 0.5, 0.5, 0.5, `-0`.5]',
                 },
                 {
                     k: 'p',
@@ -1095,7 +1095,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'code',
-                    t: 'from numpy.fft import fft, ifft\nimport numpy as np\n\nx  = [1, 2, 3, 4]   # samples من الملف\nsr = 4              # sampling frequency\n\nX     = fft(x)      # spectrum المركب\nN     = len(X)\nfreq  = np.arange(N) * sr / N\namp   = np.abs(X)\nphase = np.rad2deg(np.angle(X))\n\nprint(freq)    # [0. 1. 2. 3.]\nprint(amp)     # [10. 2.83 2. 2.83]\nprint(phase)   # [0. 135. -180. -135.]\nprint(amp / amp.max())\n# [1. 0.2828 0.2 0.2828]\nprint(np.real(ifft(X)))\n# [1. 2. 3. 4.]',
+                    t: 'from numpy.fft import fft, ifft\nimport numpy as np\n\nx  = [1, 2, 3, 4]   # samples من الملف\nsr = 4              # sampling frequency\n\nX     = fft(x)      # spectrum المركب\nN     = len(X)\nfreq  = np.arange(N) * sr / N\namp   = np.abs(X)\nphase = np.rad2deg(np.angle(X))\n\nprint(freq)    # [0. 1. 2. 3.]\nprint(amp)     # [10. 2.83 2. 2.83]\nprint(phase)   # [0. 135. `-180`. `-135`.]\nprint(amp / amp.max())\n# [1. 0.2828 0.2 0.2828]\nprint(np.real(ifft(X)))\n# [1. 2. 3. 4.]',
                 },
                 {
                     k: 'p',
@@ -1127,7 +1127,7 @@ export const dspLab: Lab = {
                 { k: 'stage', t: 'العمليات البسيطة — مفيش شكل أبسط' },
                 {
                     k: 'p',
-                    t: 'الأربع دوال دول كل واحدة سطر واحد في القانون، ومفيش شكل أبسط منهم بجد: `multiply_signal` بتضرب كل sample في ثابت، و`subtract_signals` بتحوّل subtraction لaddition بعد ضرب في -1، و`square_signal` بتربّع كل sample، و`accumulate_signal` بتحسب accumulation.',
+                    t: 'الأربع دوال دول كل واحدة سطر واحد في القانون، ومفيش شكل أبسط منهم بجد: `multiply_signal` بتضرب كل sample في ثابت، و`subtract_signals` بتحوّل subtraction لaddition بعد ضرب في `-1`، و`square_signal` بتربّع كل sample، و`accumulate_signal` بتحسب accumulation.',
                 },
                 {
                     k: 'p',
@@ -1135,7 +1135,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'code',
-                    t: 'multiply:  samples = [x * c for x in sig.samples]\nsubtract:  return add_signals([a,\n                     multiply_signal(b, -1)])\nsquare:    samples = [x * x for x in sig.samples]\naccumulate: total += x  →  samples.append(total)',
+                    t: 'multiply:  samples = [x * c for x in sig.samples]\nsubtract:  return add_signals([a,\n                     multiply_signal(b, `-1`)])\nsquare:    samples = [x * x for x in sig.samples]\naccumulate: total += x  →  samples.append(total)',
                 },
                 {
                     k: 'ul',
@@ -1667,7 +1667,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'code',
-                    t: 'x = Signal("x", [0,1,2,3], [1,2,3,4])\nf = compute_dft(x, 4)\nf.freqs    # [0.0, 1.0, 2.0, 3.0]\nf.amps     # [10.0, 2.8284, 2.0, 2.8284]\nf.phases   # [0.0, 2.3562, -3.1416, -2.3562]\nnormalized_amps(f)\n# [1.0, 0.2828, 0.2, 0.2828]\ndominant_frequencies(f)\n# [(0, 0.0, 1.0)]\n\nmodify_component(f, 1, new_amp=5, new_phase=0.5)\nf.amps[3], f.phases[3]    # (5, -0.5)\n\nremove_dc_freq(f)\nreconstruct_signal(f).samples\n# [-1.5, -0.5, 0.5, 1.5]',
+                    t: 'x = Signal("x", [0,1,2,3], [1,2,3,4])\nf = compute_dft(x, 4)\nf.freqs    # [0.0, 1.0, 2.0, 3.0]\nf.amps     # [10.0, 2.8284, 2.0, 2.8284]\nf.phases   # [0.0, 2.3562, `-3`.1416, `-2`.3562]\nnormalized_amps(f)\n# [1.0, 0.2828, 0.2, 0.2828]\ndominant_frequencies(f)\n# [(0, 0.0, 1.0)]\n\nmodify_component(f, 1, new_amp=5, new_phase=0.5)\nf.amps[3], f.phases[3]    # (5, `-0`.5)\n\nremove_dc_freq(f)\nreconstruct_signal(f).samples\n# [`-1`.5, `-0`.5, 0.5, 1.5]',
                 },
                 { k: 'stage', t: 'خصائص مهمة (ممكن المعيد يسألك عليها)' },
                 {
@@ -1910,7 +1910,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'code',
-                    t: 'x = [1, 3, 2, 5, 4, 6]  on indices 0..5\n\nmoving_average(x, 3)\n# (0,2.0) (1,3.3333) (2,3.6667) (3,5.0)\nfirst_derivative(x)\n# (1,2) (2,-1) (3,3) (4,-1) (5,2)\nsecond_derivative(x)\n# (1,-3) (2,4) (3,-4) (4,3)\nshift_signal(x, 2)\n# (2,1) (3,3) (4,2) (5,5) (6,4) (7,6)\nshift_signal(x, -1)\n# (-1,1) (0,3) (1,2) (2,5) (3,4) (4,6)\nfold_signal(x)\n# (-5,6) (-4,4) (-3,5) (-2,2) (-1,3) (0,1)\nremove_dc_time(x)\n# (0,-2.5) (1,-0.5) (2,-1.5)\n# (3,1.5) (4,0.5) (5,2.5)',
+                    t: 'x = [1, 3, 2, 5, 4, 6]  on indices 0..5\n\nmoving_average(x, 3)\n# (0,2.0) (1,3.3333) (2,3.6667) (3,5.0)\nfirst_derivative(x)\n# (1,2) (2,`-1`) (3,3) (4,`-1`) (5,2)\nsecond_derivative(x)\n# (1,`-3`) (2,4) (3,`-4`) (4,3)\nshift_signal(x, 2)\n# (2,1) (3,3) (4,2) (5,5) (6,4) (7,6)\nshift_signal(x, `-1`)\n# (`-1`,1) (0,3) (1,2) (2,5) (3,4) (4,6)\nfold_signal(x)\n# (`-5`,6) (`-4`,4) (`-3`,5) (`-2`,2) (`-1`,3) (0,1)\nremove_dc_time(x)\n# (0,`-2`.5) (1,`-0`.5) (2,`-1`.5)\n# (3,1.5) (4,0.5) (5,2.5)',
                 },
                 { k: 'stage', t: 'شرح الكود — operations.py (الزمن)' },
 { k: 'stage', t: 'بند 1 · moving_average' },
@@ -2023,7 +2023,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'code',
-                    t: 'def first_derivative(sig):\n    return Signal(sig.name + " d1", sig.indices[1:],\n                  [sig.samples[i] - sig.samples[i - 1]\n                   for i in range(1, sig.length())])\n\ndef second_derivative(sig):\n    return Signal(sig.name + " d2", sig.indices[1:-1],\n                  [sig.samples[i + 1] - 2 * sig.samples[i]\n                   + sig.samples[i - 1]\n                   for i in range(1, sig.length() - 1)])',
+                    t: 'def first_derivative(sig):\n    return Signal(sig.name + " d1", sig.indices[1:],\n                  [sig.samples[i] - sig.samples[i - 1]\n                   for i in range(1, sig.length())])\n\ndef second_derivative(sig):\n    return Signal(sig.name + " d2", sig.indices[1:`-1`],\n                  [sig.samples[i + 1] - 2 * sig.samples[i]\n                   + sig.samples[i - 1]\n                   for i in range(1, sig.length() - 1)])',
                 },
                 {
                     k: 'ul',
@@ -2113,7 +2113,7 @@ export const dspLab: Lab = {
                         'س: ليه shift مش بتغيّر القيم؟',
                         'ج: لأن signal نفسها اتأخرت في الزمن، مش اتغير شكلها.',
                         'س: ليه folding بيعكس الأرقام كمان؟',
-                        'ج: لأن `x(-n)`: sample اللي كانت عند 3 بقت عند -3، فالأرقام بتتعكس والقيم معاها.',
+                        'ج: لأن `x(-n)`: sample اللي كانت عند 3 بقت عند `-3`، فالأرقام بتتعكس والقيم معاها.',
                         'س: shift signal مقلوب = بند 5 إزاي؟',
                         'ج: `shift_signal(fold_signal(sig), k)`، والترتيب مهم لأن folding بيقلب signal و shift بتزوّد `k` على الأرقام اللي بعد folding.',
                     ],
@@ -2146,16 +2146,16 @@ export const dspLab: Lab = {
         },
         {
             k: 'code',
-            t: 'def fold_signal(sig):\n    indices = []\n    samples = []\n    for i in range(sig.length() - 1, -1, -1):\n        indices.append(-sig.indices[i])\n        samples.append(sig.samples[i])',
+            t: 'def fold_signal(sig):\n    indices = []\n    samples = []\n    for i in range(sig.length() - 1, `-1`, `-1`):\n        indices.append(-sig.indices[i])\n        samples.append(sig.samples[i])',
         },
         {
             k: 'ul',
             items: [
                 'اللوب بيمشي بالعكس (`length - 1` لـ 0) لأن folding بيقلب الترتيب: آخر sample هي أول واحدة بعد folding.',
-                '`-sig.indices[i]` هو folding نفسه: sample اللي عند 5 بتبقى عند -5.',
+                '`-sig.indices[i]` هو folding نفسه: sample اللي عند 5 بتبقى عند `-5`.',
                 'من غير السالب signal هتفضل في مكانها.',
                 'النتيجة أرقامها بتطلع مرتبة تصاعدي تلقائيًا، لأن اللف بالعكس مع السالب بيرتّبهم.',
-                'مثال: signal من 0 لـ 5 بيطلع من -5 لـ 0، وأول sample فيه هي آخر sample من الأصل.',
+                'مثال: signal من 0 لـ 5 بيطلع من `-5` لـ 0، وأول sample فيه هي آخر sample من الأصل.',
                 'لو رجّعت الأرقام `0 ..',
                 'N-1`، الرسم هيطلع مقلوب في المكان الغلط.',
             ],
@@ -2504,7 +2504,7 @@ export const dspLab: Lab = {
         },
         {
             k: 'code',
-            t: 'a: (0,1) (1,2)   b: (0,1) (1,-1)\nstart = 0 + 0 = 0, length = 2 + 2 - 1 = 3\n\npairs: a0b0 -> slot 0   1*1  = 1\na0b1 -> slot 1   1*-1 = -1\na1b0 -> slot 1   2*1  = +2\na1b1 -> slot 2   2*-1 = -2\nresult: (0,1) (1,1) (2,-2)',
+            t: 'a: (0,1) (1,2)   b: (0,1) (1,`-1`)\nstart = 0 + 0 = 0, length = 2 + 2 - 1 = 3\n\npairs: a0b0 -> slot 0   1*1  = 1\na0b1 -> slot 1   1*`-1` = `-1`\na1b0 -> slot 1   2*1  = `+2`\na1b1 -> slot 2   2*`-1` = `-2`\nresult: (0,1) (1,1) (2,`-2`)',
         },
                 { k: 'stage', t: 'convolve_signals — القانون، والأبسط، والأسئلة' },
                 {
@@ -2725,7 +2725,7 @@ export const dspLab: Lab = {
                     k: 'ul',
                     items: [
                         '`mod N` معناه إن signal دوري: لما نطلع برا آخر sample بنرجع لأول sample، وده المطلوب في بند periodic signals.',
-                        'القسمة على `sqrt(Σx1² · Σx2²) / N` هي normalization، وبتخلي القيمة دايمًا بين -1 و 1 (1 يعني تطابق تام).',
+                        'القسمة على `sqrt(Σx1² · Σx2²) / N` هي normalization، وبتخلي القيمة دايمًا بين `-1` و 1 (1 يعني تطابق تام).',
                         'لو الطولين مختلفين، الاتنين بيتكملوا بأصفار لحد `N = N1 + N2 − 1`، وده اللي المعيد عامله في الاختبار التاني: 4 و 3 ← 6 samples.',
                         'auto-correlation هي نفس الدالة بس `x2 = x1`، وأول قيمة فيها `ρ(0) = 1` دايمًا وهي الأكبر.',
                     ],
@@ -2780,7 +2780,7 @@ export const dspLab: Lab = {
                 },
                 {
                     k: 'code',
-                    t: 'delay (seconds) = lag * Ts\n\nlag > N/2  ->  negative lag  ->  lag - N\n\n# b is a delayed by 3 samples, Ts = 0.1\n# lag = 3    delay = 0.3 s\n# reversed: lag = -3   delay = -0.3 s',
+                    t: 'delay (seconds) = lag * Ts\n\nlag > N/2  ->  negative lag  ->  lag - N\n\n# b is a delayed by 3 samples, Ts = 0.1\n# lag = 3    delay = 0.3 s\n# reversed: lag = `-3`   delay = `-0`.3 s',
                 },
                 {
                     k: 'p',
@@ -2813,7 +2813,7 @@ export const dspLab: Lab = {
                         'س: ليه بنحشو بأصفار؟',
                         'ج: عشان الطولين يبقوا متساويين، و `% n` يبقى معرّف على نفس `n` للاتنين.',
                         'س: ليه `scale = sqrt(Ex · Ey) / N`؟',
-                        'ج: لأنه أكبر قيمة ممكنة للضرب المتبادل، فالقسمة عليه بتحط الناتج بين -1 و 1 و1 معناها تطابق تام.',
+                        'ج: لأنه أكبر قيمة ممكنة للضرب المتبادل، فالقسمة عليه بتحط الناتج بين `-1` و 1 و1 معناها تطابق تام.',
                         'س: ليه `n = N1 + N2 - 1` للطولين المختلفين؟',
                         'ج: عشان تغطي كل الإزاحات الممكنة من غير ما تلف على نفسها في حالة signal الأقصر.',
                     ],
@@ -2876,7 +2876,7 @@ export const dspLab: Lab = {
                 'البحث بيبدأ من `j = 1` لأن `best` متعرّف من الأول على 0، فمقارنة `j = 0` بنفسه ملهاش معنى.',
                 '`>` مش `>=`، فأول shift بتوصل لأعلى قيمة هي اللي بتتكسب.',
                 'لو استخدمت `>=` كانت آخر واحدة تكسب، وفي signal دوري فيه أكتر من قمة بنفس القيمة، فالنتيجة كانت تتغير.',
-                '`lag = best if best <= n // 2 else best - n`: لأن signal دوري، ف shift 5 في signal طولها 8 هي نفسها -3.',
+                '`lag = best if best <= n // 2 else best - n`: لأن signal دوري، ف shift 5 في signal طولها 8 هي نفسها `-3`.',
                 'الشرط `n // 2` هو نص الطول، وأي shift أكبر منه معناها إن `b` جاية قبل `a` مش بعدها.',
                 '`lag * sampling_period` بيحوّل من samples لثواني.',
                 'من غير `Ts` مفيش طريقة تعرف التأخير الحقيقي، وده سبب إن البرنامج بيسألك عليه.',
