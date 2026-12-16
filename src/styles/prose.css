@@ -102,7 +102,7 @@
     font-size: var(--fs-md);
     line-height: 1.85;
     color: var(--ink-2);
-    padding-inline-start: 18px;
+    padding-inline-start: 26px;
 }
 
 .prose ul li::before {
@@ -119,6 +119,12 @@
 
 .prose ol {
     counter-reset: step;
+    list-style: none;
+    padding-inline-start: 0;
+}
+
+.prose ul {
+    list-style: none;
 }
 
 .prose ol li::before {

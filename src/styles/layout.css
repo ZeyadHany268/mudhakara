@@ -553,14 +553,28 @@
 }
 
 /* ---------- lab task tabs ---------- */
-.tabs {
+.chips.tabs {
     position: sticky;
     top: calc(var(--nav-h) + 4px);
     z-index: 20;
-    padding: 6px 0;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 6px 2px;
     margin: 0 0 8px;
     background: var(--nav-bg);
     backdrop-filter: blur(10px);
+}
+
+.tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tabs .chip {
+    flex: 0 0 auto;
 }
 
 .tabs .chip {

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import type { Lab, Sheet } from '../content/types';
 import type { FullSubject } from '../site-types';
 import { BlockList } from '../components/Blocks';
@@ -75,6 +75,13 @@ export function LabPage({ subject, lab, task }: { subject: FullSubject; lab: Lab
     const active = lab.tasks.find((item) => String(item.n) === task) ?? null;
     const shown = active ? [active] : lab.tasks;
     const tab = (isActive: boolean) => `chip${isActive ? ' is-active' : ''}`;
+    const stripRef = useRef<HTMLElement>(null);
+    useEffect(() => {
+        const strip = stripRef.current;
+        if (!strip) return;
+        const el = strip.querySelector('.chip.is-active') as HTMLElement | null;
+        if (el) el.scrollIntoView({ inline: 'center', block: 'nearest' });
+    }, [task]);
     return (
         <article className="prose">
             <header className="page-head">
@@ -100,7 +107,7 @@ export function LabPage({ subject, lab, task }: { subject: FullSubject; lab: Lab
                 {`${lab.source} — ${lab.goal}`}
             </div>
 
-            <nav className="chips tabs" aria-label="تاسكات اللاب">
+            <nav className="chips tabs" aria-label="تاسكات اللاب" ref={stripRef}>
                 <Link className={tab(!active)} to={`/${subject.id}/lab/${lab.slug}`}>
                     المقدمة
                 </Link>
