@@ -1173,4 +1173,366 @@ export const dspL02: Lecture = {
     },
 };
 
-export const dspLectures: Lecture[] = [dspL01, dspL02];
+export const dspL03: Lecture = {
+    slug: 'l03',
+    num: '3',
+    titleAr: 'التحويلات المتقطعة: DFT و IDFT',
+    titleEn: 'Discrete Transforms (Part 2)',
+    source: 'محاضرة 3 | DSP — Part 2، د. منال محسن طنطاوي',
+    slideCount: 42,
+    hiddenCount: 0,
+    hiddenList: 'مفيش',
+    visibleCount: 42,
+    minutes: 55,
+    sections: [
+        {
+            id: 'where',
+            label: 'المحاضرة',
+            title: 'المحاضرة — إيه هي، وإيه اللي تدرسه قبلها',
+            blocks: [
+                {
+                    k: 'p',
+                    t: 'دي محاضرة 3 في DSP، الجزء التاني، من د. منال محسن طنطاوي.',
+                },
+                {
+                    k: 'p',
+                    t: 'عنوان الجزء Discrete Transforms: Fourier Series، و Fourier Transform، و DFT، و IDFT، وخصائص DFT، وحساب تكلفتها.',
+                },
+                {
+                    k: 'p',
+                    t: 'السؤال اللي المحاضرة بتجاوب عليه: إزاي أشوف الإشارة من ناحية التردد، مش من ناحية الزمن بس.',
+                },
+                {
+                    k: 'p',
+                    t: 'قبلها لازم تكون الحاجات دي معاك:',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'sinusoid: الشكل `A cos(2 pi F t + theta)`، ومعنى `A` و `F` و `theta`.',
+                        'sampling: إن الإشارة بقت أرقام كل `T` ثانية، وإن `Fs = 1 / T`.',
+                        'relative frequency: إن `f = F / Fs`، ومداها من `-1/2` لـ `1/2`.',
+                        'complex numbers: إن `i * i = -1`، وإن `e^(i x) = cos x + i sin x`.',
+                    ],
+                },
+                {
+                    k: 'note',
+                    title: 'ليه المحاضرة دي مهمة',
+                    t: 'تاسك 3 في العملي هي الـ DFT بالظبط، وكل سطر فيها بيرجع لقانون هنا.',
+                },
+            ],
+        },
+        {
+            id: 'bunud',
+            label: 'البنود',
+            title: 'بنود المحاضرة',
+            blocks: [
+                {
+                    k: 'p',
+                    t: 'البنود دي مواضيع المحاضرة بالترتيب اللي جاي على السلايدات، من غير أي إضافة.',
+                },
+                {
+                    k: 'table',
+                    head: ['البند', 'الموضوع'],
+                    rows: [
+                        ['1', 'Fourier Series: الإشارة الدورية كمجموع sinusoids.'],
+                        ['2', 'الصيغة الأسية للـ Fourier Series، وفيها `d_n`.'],
+                        ['3', 'Formation of signals: تركيب إشارة من كام sinusoid.'],
+                        ['4', 'Fourier Transform للإشارات غير الدورية.'],
+                        ['5', 'تعريف DFT، و `Omega = 2 pi / (N T)`.'],
+                        ['6', 'مسائل DFT: `{1, 0, 0, 1}` و `{0, 1, 2, 3}`.'],
+                        ['7', 'العلاقة بين FT و DFT، وضرب في `T`.'],
+                        ['8', 'خصائص DFT: الدورية، والتماثل حوالين `N / 2`، و `N / 2` هي `Fmax`.'],
+                        ['9', 'IDFT: الرجوع من التردد للزمن.'],
+                        ['10', 'Time domain و Frequency domain، والترددات الواطية والعالية.'],
+                        ['11', 'اختيار الترددات، وإزالة DC component.'],
+                        ['12', 'Computational complexity للـ DFT.'],
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'laws',
+            label: 'القوانين',
+            title: 'القوانين — كل اللي الكود مبني عليه',
+            blocks: [
+                {
+                    k: 'p',
+                    t: 'كل قانون في المحاضرة مجموعة هنا، قبل أي كود.',
+                },
+                {
+                    k: 'p',
+                    t: 'الكود اللي بعد كده مش أكتر من تنفيذ للسطور دي.',
+                },
+                {
+                    k: 'table',
+                    head: ['القانون', 'البند'],
+                    rows: [
+                        ['Fourier series', '1'],
+                        ['exponential series', '2'],
+                        ['DFT', '5'],
+                        ['DFT without T', '5'],
+                        ['IDFT', '9'],
+                        ['FT from DFT', '7'],
+                        ['periodicity', '8'],
+                        ['symmetry', '8'],
+                        ['Fmax', '8'],
+                        ['complexity', '12'],
+                        ['DC removal', '11'],
+                    ],
+                },
+                {
+                    k: 'code',
+                    t: '1)  Fourier series:   f(t) = a0 + sum a_n cos(n w0 t) + sum b_n sin(n w0 t)\n2)  exponential form: f(t) = sum d_n e^(i n w0 t)\n3)  DFT:              X(k) = sum x(n) e^(-i 2 pi k n / N)\n                       Omega = 2 pi / (N T)\n4)  IDFT:             x(n) = (1 / N) sum X(k) e^(i 2 pi k n / N)\n5)  FT from DFT:      F(w) = T * X(k)\n6)  periodicity:      X(k + N) = X(k)\n7)  symmetry:         |X(k)| symmetric about N / 2\n8)  Fmax:             harmonic N / 2   ->  Fmax = Fs / 2\n9)  complexity:       N^2 complex multiplications ,  N (N - 1) complex additions\n10) DC removal time:  x(n) - mean(x)\n    DC removal freq:  X(0) = 0',
+                },
+            ],
+        },
+        {
+            id: 'symbols',
+            label: 'الرموز',
+            title: 'رموز القوانين',
+            blocks: [
+                {
+                    k: 'table',
+                    ltr: true,
+                    head: ['symbol', 'meaning'],
+                    rows: [
+                        ['x(n)', 'sample number n in time'],
+                        ['X(k)', 'DFT value of component number k'],
+                        ['N', 'number of samples in the block'],
+                        ['n', 'sample number, 0 to N - 1'],
+                        ['k', 'component number, 0 to N - 1'],
+                        ['T', 'sampling interval, seconds'],
+                        ['Fs', 'sampling frequency, Hz'],
+                        ['Omega', 'frequency step between components'],
+                        ['d_n', 'complex amplitude of harmonic n'],
+                        ['Fmax', 'highest frequency the block can show'],
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'idea',
+            label: 'الفكرة',
+            title: 'الفكرة في خمس سطور',
+            blocks: [
+                {
+                    k: 'ul',
+                    items: [
+                        'الـ DFT بياخد `N` عينة في الزمن ويرجّع `N` قيمة في التردد.',
+                        'كل قيمة في التردد بترتبط بتردد واحد، و `Omega` هي المسافة بينهم.',
+                        'الـ DFT دوري: `X(k + N) = X(k)`، فمفيش قيمة جديدة بعد `N`.',
+                        'النص الأول لحد `N / 2` هو المفيد، والباقي مرايا ليه.',
+                        'الـ IDFT بيرجّع العينات من التردد، والقسمة على `N` هي اللي بتخلي الرجوع صح.',
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'example',
+            label: 'مثال بالإيد',
+            title: 'مثال بالإيد: مسائل المحاضرة بأرقامها',
+            blocks: [
+                {
+                    k: 'p',
+                    t: 'المسألة الأولى في المحاضرة: `x(n) = {1, 0, 0, 1}`. الحساب بيطلع `X = {2, 1 + j, 0, 1 - j}`.',
+                },
+                {
+                    k: 'code',
+                    t: 'x = [1, 0, 0, 1]\nN = 4\n\nX(0) = 1 + 0 + 0 + 1        = 2\nX(1) = 1 + 0 - 0 - 1*j      = 1 + j\nX(2) = 1 - 0 + 0 - 1        = 0\nX(3) = 1 - 0 + 0 + 1*j      = 1 - j',
+                },
+                {
+                    k: 'p',
+                    t: 'المسألة التانية: `x(n) = {0, 1, 2, 3}`، والجواب في المحاضرة `{6, -2 + 2j, -2, -2 - 2j}`.',
+                },
+                {
+                    k: 'table',
+                    ltr: true,
+                    head: ['k', 'X(k) real', 'X(k) imag', 'amplitude', 'phase (rad)'],
+                    rows: [
+                        ['0', '6', '0', '6', '0'],
+                        ['1', '-2', '2', '2.8284', '2.3562'],
+                        ['2', '-2', '0', '2', '3.1416'],
+                        ['3', '-2', '-2', '2.8284', '-2.3562'],
+                    ],
+                },
+                {
+                    k: 'p',
+                    t: 'الأرقام دي مخرجة من `dft` و `compute_dft` في `signal_framework`، مش محسوبة بالإيد.',
+                },
+                {
+                    k: 'p',
+                    t: 'ولو `T = 125` ميكروثانية، فـ `Fs = 8 kHz`، وكل component بيبقى ليه تردد بالهرتز.',
+                },
+                {
+                    k: 'table',
+                    ltr: true,
+                    head: ['k', 'frequency (Hz)'],
+                    rows: [
+                        ['0', '0'],
+                        ['1', '2000'],
+                        ['2', '4000'],
+                        ['3', '6000'],
+                    ],
+                },
+                {
+                    k: 'p',
+                    t: 'والرجوع بالـ IDFT من `{6, -2 + 2j, -2, -2 - 2j}` بيرجّع `{0, 1, 2, 3}` زي ما هي.',
+                },
+            ],
+        },
+        {
+            id: 'helpers',
+            label: 'فنكشنز الدكتور',
+            title: 'فنكشنز الدكتور اللي في الديك',
+            blocks: [
+                {
+                    k: 'p',
+                    t: 'الديك في العملي مديك التحويل والرجوع جاهزين، وهما نفس قوانين المحاضرة.',
+                },
+                {
+                    k: 'table',
+                    head: ['الفنكشن', 'بتاخد إيه', 'بترجّع إيه'],
+                    rows: [
+                        ['`compute_dft(sig, fs)`', 'كائن `Signal` وتردد العينات', '`FreqData` فيه `freqs` و `amps` و `phases`'],
+                        ['`dft(samples)`', 'قايمة عينات', 'قايمتين: `real` و `imag`'],
+                        ['`idft(amps, phases)`', 'amplitudes و phases', 'قايمتين: `real` و `imag` للعينات'],
+                        ['`normalized_amps(freq)`', '`FreqData`', 'amplitudes مقسومة على أكبر قيمة'],
+                        ['`remove_dc_freq(freq)`', '`FreqData`', '`FreqData` بـ `X(0) = 0`'],
+                        ['`reconstruct_signal(freq)`', '`FreqData`', '`Signal` في الزمن'],
+                    ],
+                },
+                {
+                    k: 'code',
+                    t: 'from signal_framework.signal_file import Signal\nfrom signal_framework.frequency_domain import compute_dft\n\nx = [0, 1, 2, 3]\nsig = Signal("x", list(range(4)), x)\n\nf = compute_dft(sig, 8000)\nf.amps     # [6.0, 2.8284, 2.0, 2.8284]\nf.phases   # [0.0, 2.3562, -3.1416, -2.3562]\nf.freqs    # [0.0, 2000.0, 4000.0, 6000.0]',
+                },
+                {
+                    k: 'p',
+                    t: 'الـ `amps` هي طول القيمة المركبة، و `phases` هي زاويتها، والاتنين بيوصفوا نفس الرقم.',
+                },
+            ],
+        },
+        {
+            id: 'under',
+            label: 'الطبقة اللي تحت',
+            title: 'الطبقة اللي تحت: الكود اللي بيحسب الـ DFT',
+            blocks: [
+                {
+                    k: 'p',
+                    t: 'الدالة اللي فوق مش سحر. السطور دي هي القانون نفسه.',
+                },
+                {
+                    k: 'code',
+                    t: 'cos_table, sin_table = make_tables(n)\n\nfor k in range(n):\n    re = 0\n    im = 0\n    for i in range(n):\n        m = (k * i) % n\n        re += samples[i] * cos_table[m]\n        im -= samples[i] * sin_table[m]\n    real.append(re)\n    imag.append(im)',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        '`make_tables` بتحسب `cos` و `sin` لكل زاوية ممكنة مرة واحدة، بدل ما تحسبها في كل لفة.',
+                        '`m = (k * i) % n` هو الـ modulo، وده اللي بيخلي الزاوية ترجع من الأول بعد دورة كاملة.',
+                        '`re` بيجمع الجزء الحقيقي، يعني `x(n) * cos`.',
+                        '`im` بيجمع الجزء التخيلي بإشارة سالبة، لأن القانون فيه `e^(-i ...)`.',
+                        'اللفتين على `n` هما اللي بيعملوا `N * N` عملية، وده مصدر بند الحساب في المحاضرة.',
+                    ],
+                },
+                {
+                    k: 'note',
+                    title: 'حاجة تفرق في الامتحان',
+                    t: 'الإشارة السالبة في `im` هي أشهر غلطة. لو نسيتها، الـ phase بيطلع بإشارة مقلوبة.',
+                },
+            ],
+        },
+        {
+            id: 'exam',
+            label: 'أسئلة المعيد',
+            title: 'أسئلة المعيد',
+            blocks: [
+                {
+                    k: 'table',
+                    head: ['السؤال', 'الإجابة'],
+                    rows: [
+                        ['إيه اللي بيعمله الـ DFT؟', 'بيحوّل `N` عينة في الزمن لـ `N` قيمة مركبة في التردد.'],
+                        ['ليه `X(k + N) = X(k)`؟', 'لأن الزاوية `2 pi k n / N` بتتكرر كل `N`، فالتحويل دوري.'],
+                        ['إيه معنى إن `N / 2` هي `Fmax`؟', 'لأن أعلى تردد ممكن يظهر هو `Fs / 2`، وهو الـ folding frequency.'],
+                        ['ليه بنرسم لحد `N / 2` بس؟', 'لأن النص التاني مرايا للأول في الإشارة الحقيقية، فمفيش معلومة جديدة.'],
+                        ['إيه الفرق بين FT و DFT؟', '`F(w) = T * X(k)`، يعني DFT هي FT مضروبة في `T`.'],
+                        ['إزاي نشيل DC في التردد؟', 'بنخلي `X(0) = 0`، وفي الزمن بنطرح المتوسط.'],
+                        ['كام عملية في DFT لـ `N` عينة؟', '`N^2` ضرب مركب، و `N (N - 1)` جمع مركب.'],
+                        ['ليه القسمة على `N` في IDFT؟', 'عشان الرجوع يطلع بنفس القيم، من غير ما تبقى مكبّرة `N` مرة.'],
+                    ],
+                },
+            ],
+        },
+    ],
+    review: {
+        summary: [
+            'الـ DFT بياخد `N` عينة ويرجّع `N` قيمة مركبة، والمسافة بين الترددات `Omega = 2 pi / (N T)`.',
+            'التحويل دوري: `X(k + N) = X(k)`، والنص المفيد لحد `N / 2`.',
+            '`N / 2` هي `Fmax`، والترددات اللي بعدها مرايا.',
+            'الـ IDFT بيرجّع العينات، والقسمة على `N` هي اللي بتخلي الرجوع صح.',
+            'تكلفة DFT هي `N^2` ضرب مركب، و `N (N - 1)` جمع مركب.',
+        ],
+        terms: [
+            { en: 'DFT', ar: 'تحويل من الزمن للتردد لعدد عينات ثابت.' },
+            { en: 'IDFT', ar: 'الرجوع من التردد للزمن.' },
+            { en: 'Harmonic', ar: 'التردد رقم `k` في التحويل.' },
+            { en: 'Fmax', ar: 'أعلى تردد ممكن يظهر، وبيساوي `Fs / 2`.' },
+            { en: 'DC component', ar: 'التردد صفر، وقيمته `X(0)`.' },
+        ],
+        equations: [
+            {
+                name: 'DFT',
+                formula: 'X(k) = sum x(n) e^(-i 2 pi k n / N)',
+                symbols: [
+                    { sym: 'N', mean: 'عدد العينات' },
+                    { sym: 'k', mean: 'رقم التردد' },
+                ],
+                when: 'أي تحويل من الزمن للتردد',
+                example: 'x = {0, 1, 2, 3} يعني X = {6, -2+2j, -2, -2-2j}',
+            },
+            {
+                name: 'IDFT',
+                formula: 'x(n) = (1 / N) sum X(k) e^(i 2 pi k n / N)',
+                symbols: [{ sym: 'X(k)', mean: 'قيمة التردد' }],
+                when: 'الرجوع من التردد للزمن',
+                example: 'من {6, -2+2j, -2, -2-2j} بيرجع {0, 1, 2, 3}',
+            },
+            {
+                name: 'Fmax',
+                formula: 'Fmax = Fs / 2',
+                symbols: [{ sym: 'Fs', mean: 'تردد العينات' }],
+                when: 'لما تحدد آخر تردد مفيد في الرسم',
+                example: 'Fs = 8000 يعني Fmax = 4000',
+            },
+        ],
+        questions: [
+            'إيه اللي بيعمله الـ DFT؟',
+            'ليه التحويل دوري؟',
+            'إيه الفرق بين FT و DFT؟',
+            'إزاي تشيل DC في التردد؟',
+            'كام عملية في DFT؟',
+        ],
+        quiz: [
+            {
+                q: 'DFT لـ `{1, 0, 0, 1}` بيطلع إيه عند `k = 2`؟',
+                options: ['2', '1 + j', '0', '1 - j'],
+                correct: 2,
+                why: '`X(2) = 1 - 1 = 0`، لأن الزاوية بتلف نص دورة فالحدين بيتشالوا.',
+            },
+            {
+                q: 'لو `Fs = 8000`، إيه أعلى تردد مفيد في الـ DFT؟',
+                options: ['1000', '2000', '4000', '8000'],
+                correct: 2,
+                why: '`Fmax = Fs / 2 = 4000`، وده الـ harmonic `N / 2`.',
+            },
+            {
+                q: 'كام ضرب مركب في DFT لـ 8 عينات؟',
+                options: ['8', '16', '64', '128'],
+                correct: 2,
+                why: '`N^2 = 64`.',
+            },
+        ],
+    },
+};
+
+export const dspLectures: Lecture[] = [dspL01, dspL02, dspL03];
