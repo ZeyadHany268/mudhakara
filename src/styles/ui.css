@@ -287,9 +287,7 @@
 }
 
 .fix {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    display: block;
     margin: 18px 0 0;
     padding: 12px 16px;
     border-radius: var(--r-md);
@@ -300,7 +298,8 @@
     line-height: 1.85;
 }
 
-.fix span {
+.fix .fix-label {
+    display: block;
     font-size: var(--fs-2xs);
     font-weight: 400;
     color: var(--accent);
@@ -343,13 +342,13 @@
     box-shadow: 0 0 0 3px var(--surface);
 }
 
-.flow-steps b {
+.flow-steps .flow-label {
     display: block;
     font-size: var(--fs-sm);
     font-weight: 600;
 }
 
-.flow-steps span {
+.flow-steps .flow-detail {
     display: block;
     font-size: var(--fs-xs);
     color: var(--ink-3);
@@ -661,7 +660,7 @@
     color: var(--accent);
 }
 
-.steps b {
+.steps .step-label {
     display: block;
     font-size: 0.98rem;
     font-weight: 600;
@@ -669,7 +668,7 @@
     line-height: 1.6;
 }
 
-.steps span {
+.steps .step-detail {
     display: block;
     font-size: var(--fs-sm);
     color: var(--ink-3);
@@ -820,7 +819,7 @@ body {
     line-height: 1.85;
 }
 
-.fix span {
+.fix .fix-label {
     display: block;
     margin-bottom: 2px;
     font-size: 10.5px;

@@ -124,7 +124,7 @@ export function LabPage({ subject, lab }: { subject: FullSubject; lab: Lab }) {
                     ))}
                     {t.fix ? (
                         <p className="fix">
-                            <span>الجملة اللي تثبّت الفكرة</span>
+                            <span className="fix-label">الجملة اللي تثبّت الفكرة</span>
                             {rich(t.fix)}
                         </p>
                     ) : null}

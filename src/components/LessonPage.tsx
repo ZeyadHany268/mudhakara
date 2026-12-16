@@ -12,8 +12,8 @@ function Flow({ block }: { block: FlowBlock }) {
             <ol className="flow-steps">
                 {block.steps.map((step, i) => (
                     <li key={i}>
-                        <b>{rich(step.label)}</b>
-                        {step.detail ? <span>{rich(step.detail)}</span> : null}
+                        <b className="flow-label">{rich(step.label)}</b>
+                        {step.detail ? <span className="flow-detail">{rich(step.detail)}</span> : null}
                     </li>
                 ))}
             </ol>
@@ -82,8 +82,8 @@ function Steps({ block }: { block: StepsBlock }) {
         <ol className="steps">
             {block.items.map((item, i) => (
                 <li key={i}>
-                    <b>{rich(item.label)}</b>
-                    {item.detail ? <span>{rich(item.detail)}</span> : null}
+                    <b className="step-label">{rich(item.label)}</b>
+                    {item.detail ? <span className="step-detail">{rich(item.detail)}</span> : null}
                 </li>
             ))}
         </ol>
@@ -161,7 +161,7 @@ export function LessonPage({
                         <LessonBlock key={bi} block={block} />
                     ))}
                     <p className="fix">
-                        <span>الجملة اللي تثبّت الفكرة</span>
+                        <span className="fix-label">الجملة اللي تثبّت الفكرة</span>
                         {rich(concept.fix)}
                     </p>
                 </section>
