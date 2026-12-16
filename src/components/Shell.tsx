@@ -4,7 +4,7 @@ import { lectureKey, useProgress } from '../progress';
 import { isActive, Link, navigate } from '../router';
 import { allSearchHits, driveFolderUrl, subjects } from '../subjects';
 import { subjectProgress } from '../stats';
-import { useTheme } from '../theme';
+import { THEMES, useTheme } from '../theme';
 
 function IconSearch() {
     return (
@@ -23,19 +23,16 @@ function IconMenu() {
     );
 }
 
-function IconSun() {
-    return (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-            <circle cx="12" cy="12" r="4.2" />
-            <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" strokeLinecap="round" />
-        </svg>
-    );
-}
 
-function IconMoon() {
+
+function IconPalette() {
     return (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z" strokeLinejoin="round" />
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="9" cy="9" r="1.6" fill="currentColor" stroke="none" />
+            <circle cx="15" cy="9" r="1.6" fill="currentColor" stroke="none" />
+            <circle cx="9.5" cy="15" r="1.6" fill="currentColor" stroke="none" />
+            <circle cx="15" cy="15" r="1.6" fill="currentColor" stroke="none" />
         </svg>
     );
 }
@@ -51,9 +48,20 @@ export function Navbar({
     onToggleSidebar: () => void;
     sidebarHidden?: boolean;
 }) {
-    const { resolved, toggle } = useTheme();
+    const { theme, setTheme } = useTheme();
+    const [themeOpen, setThemeOpen] = React.useState(false);
+    const themeRef = React.useRef<HTMLDivElement>(null);
     const [open, setOpen] = React.useState(false);
     const ref = React.useRef<HTMLDivElement>(null);
+
+    React.useEffect(() => {
+        if (!themeOpen) return;
+        const onDown = (event: MouseEvent) => {
+            if (themeRef.current && !themeRef.current.contains(event.target as Node)) setThemeOpen(false);
+        };
+        document.addEventListener('mousedown', onDown);
+        return () => document.removeEventListener('mousedown', onDown);
+    }, [themeOpen]);
 
     React.useEffect(() => {
         if (!open) return;
@@ -129,9 +137,47 @@ export function Navbar({
                 <span>بحث</span>
                 <kbd>⌘K</kbd>
             </button>
-            <button type="button" className="nav-icon" onClick={toggle} aria-label="بدّل الوضع الليلي">
-                {resolved === 'dark' ? <IconSun /> : <IconMoon />}
-            </button>
+            <div className="theme-wrap" ref={themeRef}>
+                <button
+                    type="button"
+                    className="nav-icon theme-btn"
+                    onClick={() => setThemeOpen((v) => !v)}
+                    aria-label="بدّل شكل الموقع"
+                    aria-expanded={themeOpen}
+                >
+                    <span className="theme-dots">
+                        {(THEMES.find((item) => item.id === theme)?.swatch ?? []).map((color) => (
+                            <span key={color} className="theme-dot" style={{ background: color }} />
+                        ))}
+                    </span>
+                </button>
+                {themeOpen ? (
+                    <div className="theme-pop" role="menu">
+                        <p className="theme-pop-title">شكل الموقع</p>
+                        {THEMES.map((item) => (
+                            <button
+                                key={item.id}
+                                type="button"
+                                role="menuitemradio"
+                                aria-checked={item.id === theme}
+                                className="theme-opt"
+                                onClick={() => {
+                                    setTheme(item.id);
+                                    setThemeOpen(false);
+                                }}
+                            >
+                                <span className="theme-dots">
+                                    {item.swatch.map((color) => (
+                                        <span key={color} className="theme-dot" style={{ background: color }} />
+                                    ))}
+                                </span>
+                                <span className="theme-name">{item.label}</span>
+                                {item.id === theme ? <span className="theme-tick">✓</span> : null}
+                            </button>
+                        ))}
+                    </div>
+                ) : null}
+            </div>
         </header>
     );
 }

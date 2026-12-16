@@ -298,7 +298,7 @@ table.data td {
     margin: 20px 0;
     border: 1px solid var(--line);
     border-radius: var(--r-md);
-    background: var(--surface-2);
+    background: var(--code-bg, var(--surface-2));
     overflow: hidden;
 }
 
@@ -310,7 +310,7 @@ table.data td {
     line-height: 1.75;
     direction: ltr;
     text-align: left;
-    color: var(--ink);
+    color: var(--code-ink, var(--ink));
 }
 
 /* ---------- in-page chips ---------- */
