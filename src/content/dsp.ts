@@ -37,15 +37,7 @@ export const dspLab: Lab = {
         },
         {
             k: 'p',
-            t: '`output/` دي النتايج الصح اللي المعيد حاططها. وظيفتها إنك تقارن بيها نتيجتك، ومتحطهاش كمدخلات في البرنامج ومتعدلش فيها. و`results/` دي بتاعتك: البرنامج بيحفظ فيها الإشارات اللي بتحفظها بـ `File > Save Selected Signal`، فتقدر تفتحها وتقارنها باللي في `output/` بإيدك.',
-        },
-        {
-            k: 'p',
             t: 'أي عملية جديدة بتتضاف في تلات ملفات وبترتيب ثابت. المثال هنا عملية Absolute، وهي نفس الطريقة اللي اتعملت بيها كل عمليات المشروع.',
-        },
-        {
-            k: 'code',
-            t: 'def absolute_signal(sig):\n    samples = [abs(x) for x in sig.samples]\n    return Signal(sig.name + " abs",\n                  list(sig.indices), samples,\n                  sig.signal_type,\n                  sig.is_periodic)',
         },
         {
             k: 'note',
@@ -142,6 +134,28 @@ export const dspLab: Lab = {
             k: 'code',
             t: 'Signal1  (0,0) (1,1) (2,2)\nSignal2  (0,1000) (1,1001) (2,1002)\nadd -> (0,1000) (1,1002) (2,1004)',
         },
+                { k: 'stage', t: 'add_signals — القانون، والأبسط، والأسئلة' },
+                {
+                    k: 'p',
+                    t: 'القانون: الجمع عينة بعينة على نفس رقم العينة، مش على نفس الترتيب في القايمة. `totals[idx] += sig.samples[i]` هو القانون نفسه: مجموع القيم اللي بتحمل نفس `idx`. و`indices = sorted(totals.keys())` بيرجّع الأرقام مرتبة، لأن القاموس مش بيحفظ الترتيب.',
+                },
+                {
+                    k: 'p',
+                    t: 'السلايد: الجمع مش موجود في ديك المحاضرة بتاع العملي، اللي فيه FFT والفلترة بس. مصدره بند Addition في الشيت.',
+                },
+                {
+                    k: 'code',
+                    t: 'def add_signals(signals):\n    totals = {}\n    for sig in signals:\n        for idx, v in zip(sig.indices,\n                          sig.samples):\n            totals[idx] = totals.get(idx, 0) + v\n    keys = sorted(totals)\n    return Signal("+".join(s.name for s in signals),\n                  keys, [totals[k] for k in keys])',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'أبسط في السطور: `zip` بدل حلقة على الأرقام، و`dict.get(idx, 0)` بدل `if idx in totals`. من 11 سطر لـ 8.',
+                        'اللي بيتخسر: الشرط `if len(signals) < 2: raise` مش موجود في النسخة المختصرة، ولازم يفضل. والأهم إن `zip` بتخفي إن الأرقام ممكن تبدأ من قيمة سالبة، وده سبب وجود القاموس أصلاً.',
+                        'س: ليه مش `samples[i] + samples[i]`؟ ج: لأن الإشارتين ممكن يبدأوا من أرقام مختلفة، فالجمع بالترتيب بيخلط عينة عند 0 مع عينة عند 1000.',
+                        'س: ليه الناتج مرتب؟ ج: عشان الرسم والمقارنة، والقاموس مش بيحفظ ترتيب الإدخال.',
+                    ],
+                },
         { k: 'stage', t: 'multiply_signal و subtract_signals' },
         {
             k: 'p',
@@ -212,6 +226,28 @@ export const dspLab: Lab = {
             n: 1,
             title: 'Task 1 و 2 · الـ Quantization',
             blocks: [
+                { k: 'stage', t: 'normalize_signal — القانون، والأبسط، والأسئلة' },
+                {
+                    k: 'p',
+                    t: 'القانون: تحويل خطي بيحط أصغر قيمة عند `low` وأكبر قيمة عند `high`: `y = low + (x - mn) * (high - low) / (mx - mn)`. سطر الكود هو نفس المعادلة بالحرف.',
+                },
+                {
+                    k: 'p',
+                    t: 'السلايد: مش في ديك العملي. مصدره بند Normalization في الشيت، والمدى المطلوب بيتحدد من المستخدم: من 0 لـ 1 أو من -1 لـ 1.',
+                },
+                {
+                    k: 'code',
+                    t: 'def normalize_signal(sig, low, high):\n    mn, mx = min(sig.samples), max(sig.samples)\n    span = (mx - mn) or 1\n    return Signal(sig.name + " norm",\n                  list(sig.indices),\n                  [low + (x - mn) * (high - low) / span\n                   for x in sig.samples],\n                  sig.signal_type, sig.is_periodic)',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'أبسط: `min` و`max` في سطر، و list comprehension بدل الحلقة، و`(mx - mn) or 1` بدل `if mx == mn`. من 9 سطور لـ 5.',
+                        'اللي بيتخسر: `(mx - mn) or 1` أذكى وأصعب في القراءة، ولو المدى صفر بيحط كل القيم عند `low` بدل ما يقسم على صفر، ونفس النتيجة اللي في نسختك. الاسم كمان بيخسر المدى اللي في `norm[-1,1]`، وده كان بيفرق لو عندك نسختين من نفس الإشارة.',
+                        'س: لو الإشارة كلها صفر؟ ج: `mx == mn`، فالناتج كله `low`، من غير قسمة على صفر.',
+                        'س: ليه بنطرح `mn` الأول؟ ج: عشان نبدأ من صفر، وبعدين نقسم على المدى فنطلع نسبة بين 0 و 1، وبعدين نمدّها على المدى المطلوب.',
+                    ],
+                },
                 { k: 'stage', t: 'بنود التاسكين' },
                 {
                     k: 'note',
@@ -458,6 +494,29 @@ export const dspLab: Lab = {
             t: 'الزاوية هتطلع أكبر من `2π` وهتخرج عن حدود الجدول، فيطلع `IndexError`. ولو حسبت الزاوية بـ `math.cos` مباشرة بدل الجدول، النتيجة صح بس الوقت بيطول جدًا على الإشارات الطويلة.',
             tone: 'warning',
         },
+                { k: 'stage', t: 'dft — القانون، والأبسط، والأسئلة' },
+                {
+                    k: 'p',
+                    t: 'القانون مكتوب في الكود سطر بسطر: `re += samples[i] * cos_table[m]` و`im -= samples[i] * sin_table[m]`، وفوقهم `m = (k * i) % n`. التلاتة دول هما `X(k) = sum x(i) e^(-j 2π k i / N)` بعد ما الجزء المركب اتفك لـ cos و sin.',
+                },
+                {
+                    k: 'p',
+                    t: 'السلايد: ديك العملي بيغطي الـ FFT في سلايدات 2 و 3 و 4، وبيحط `np.fft.fft` جنب التنفيذ اليدوي مع أرقام السرعة. الـ DFT بالإيد هو اللي بيتطلب في الشيت، والـ fft على السلايد للمقارنة.',
+                },
+                {
+                    k: 'code',
+                    t: 'def dft(samples):\n    n = len(samples)\n    cos_t, sin_t = make_tables(n)\n    re = [sum(samples[i] * cos_t[(k * i) % n]\n              for i in range(n)) for k in range(n)]\n    im = [-sum(samples[i] * sin_t[(k * i) % n]\n               for i in range(n)) for k in range(n)]\n    return re, im',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'أبسط: `sum(... for ...)` جوه comprehension بدل حلقتين وحساب تراكمي. من 14 سطر لـ 6، والقانون بقى مقروء مرة واحدة.',
+                        'اللي بيتخسر: الـ `% n` بقى جوه التعبير فمش باين إنه إعادة تدوير للزاوية، وأصعب إنك تحط `print` جوه الحلقة لو الدكتور طلب تشوف الخطوات. الشكل الأصلي أقرب للقانون المكتوب في المحاضرة.',
+                        'س: ليه `% n`؟ ج: لأن الجداول فيها `n` زاوية بس (من 0 لـ `2π`)، فأي `k*i` أكبر بيتلف لنفس الزاوية.',
+                        'س: ليه `im` سالبة؟ ج: لأن `e^(-jθ) = cos θ - j sin θ`، والجزء التخيلي بياخد إشارة سالب.',
+                        'س: ليه الجداول؟ ج: بدل حساب `cos` و`sin` في كل زوج، بيتحسبوا `n` مرة بس.',
+                    ],
+                },
         { k: 'stage', t: 'بند 1 · compute_dft' },
         {
             k: 'p',
@@ -1485,6 +1544,29 @@ export const dspLab: Lab = {
             t: 'LPF: Hamming و `N = 53`، و `h(0) = 0.4375`. HPF: Blackman و `N = 89` (لأن `5.5/0.0625 = 88` زوجية). BPF: Blackman و `N = 111`، و `h(0) = 0.3`. BSF: Blackman و `N = 111`، و `h(0) = 0.9`. والأربعة لازم يطلعوا كده، مع تماثل المعاملات ومجموع قريب من 1.',
             tone: 'note',
         },
+                { k: 'stage', t: 'design_fir — القانون، والأبسط، والأسئلة' },
+                {
+                    k: 'p',
+                    t: 'القانون: `h(n) = hd(n) · w(n)`، و`N` بيتحسب من عرض الـ window مقسوم على عرض الانتقال المطبَّع `delta = transition / fs`. السطر `size = int(math.ceil(width / delta - 1e-9))` هو القانون ده، و`- 1e-9` بيمنع خطأ التقريب العائم إنه يزوّد `N` واحد.',
+                },
+                {
+                    k: 'p',
+                    t: 'السلايد: الفلترة في سلايدات 6 و 7 من ديك العملي، وفيها `firwin` و`lfilter` على مثال 10 هرتز + 120 هرتز. الـ `firwin` بتعمل نفس اللي `design_fir` بتعمله، بس بتاخد `N` جاهز بدل ما تحسبه.',
+                },
+                {
+                    k: 'code',
+                    t: 'window, width = choose_window(spec["attenuation"])\ndelta = spec["transition"] / spec["fs"]\nsize = int(math.ceil(width / delta - 1e-9))\nsize += size % 2 == 0        # N must be odd\nhalf = spec["transition"] / 2\nf1, f2 = cut_offs(spec, half)  # one dict, four cases',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'أبسط: `size += size % 2 == 0` بدل `if size % 2 == 0: size += 1`، وجدول واحد للفروع الأربعة بدل `if/elif` متسلسل.',
+                        'اللي بيتخسر: `size += size % 2 == 0` بيعتمد على إن `True` بتساوي 1، وده أذكى من إنه أوضح. والفحوص اللي في نسختك (`fs <= 0`، `f1 >= f2`، `f1 <= 0`، `max(f1, f2) >= 0.5`) هي اللي بتمنع فلتر غلط في صمت، ومينفعش تتشال لمجرد تقصير الدالة.',
+                        'س: ليه `N` لازم فردية؟ ج: عشان المعاملات تبقى متماثلة حول نقطة واحدة، وده اللي بيدي linear phase وطول فردي من النوع الأول.',
+                        'س: ليه بنزحزح الـ cutoff بنص الـ transition؟ ج: لأن الـ window بتلوي الحافة وتوسّع الانتقال من الجهتين، فنحط القطع في النص.',
+                        'س: لو خليت `N` زوجية؟ ج: مفيش معامل في المركز، فالتماثل حول `(N-1)/2` بيبقى بين عينتين، والفلتر بيخرج عن النوع الأول.',
+                    ],
+                },
         { k: 'stage', t: 'بند 1 · apply_fir' },
         {
             k: 'p',
