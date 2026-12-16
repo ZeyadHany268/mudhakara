@@ -1992,7 +1992,7 @@ export const dspLab: Lab = {
                 { k: 'stage', t: 'المحاضرة — التاسك دي من فين' },
                 {
                     k: 'p',
-                    t: 'التاسك دي من محاضرة 4 كمان: Discrete Signals & Systems, Convolution & Correlation. correlation في نفس الجزء، والقانون اللي الكود ماشي عليه مكتوب تحت.',
+                    t: 'التاسك دي من محاضرة 4 كمان: Discrete Signals & Systems, Convolution & Correlation. و correlation جزء من نفس المحاضرة، والقانون اللي الكود ماشي عليه مكتوب تحت.',
                 },
                 { k: 'p', t: 'اللي محتاجه قبلها:' },
                 {
