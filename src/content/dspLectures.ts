@@ -1860,4 +1860,286 @@ export const dspL04: Lecture = {
     },
 };
 
-export const dspLectures: Lecture[] = [dspL01, dspL02, dspL03, dspL04];
+export const dspL05: Lecture = {
+    slug: 'l05',
+    num: '5',
+    titleAr: 'تحليل الـ LTI: تفكيك الإشارة والـ convolution sum',
+    titleEn: 'Analysis of LTI Systems and the Convolution Sum (Part 3)',
+    source: 'محاضرة 5 | DSP — 18 سلايد، د. منال محسن طنطاوي',
+    slideCount: 18,
+    hiddenCount: 0,
+    hiddenList: 'مفيش',
+    visibleCount: 18,
+    minutes: 45,
+    sections: [
+        {
+            id: 'where',
+            label: 'المحاضرة',
+            title: 'المحاضرة — إيه هي، وإيه اللي تدرسه قبلها',
+            blocks: [
+                { k: 'p', t: 'دي محاضرة 5 في DSP، الجزء 3، من د. منال محسن طنطاوي. عدد السلايدات 18.' },
+                { k: 'p', t: 'عنوانها Analysis of Discrete Time LTI Systems، وهي اللي بتطلع منها الـ convolution sum.' },
+                { k: 'p', t: 'المحاضرة دي بتجاوب على سؤال واحد: لو عرفت رد الـ system على نبضة واحدة، إزاي أعرف رده على أي إشارة؟' },
+                { k: 'p', t: 'اللي تدرسه قبلها، وكلها من محاضرة 4:' },
+                {
+                    k: 'ul',
+                    items: [
+                        'الـ unit sample `delta(n)` وإنها إشارة قيمتها 1 عند `n = 0` بس.',
+                        'الـ linear system ومبدأ superposition.',
+                        'الـ time invariant system واختبار الإزاحة.',
+                        'الـ relaxed system، يعني system إخراجه صفر لما إدخاله صفر.',
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'bunud',
+            label: 'البنود',
+            title: 'بنود المحاضرة',
+            blocks: [
+                { k: 'p', t: 'عشرة بنود، وهي كلها خطوات ورا بعضها بتوصل لصيغة واحدة:' },
+                {
+                    k: 'ul',
+                    items: [
+                        'طريقة التحليل: نفكك الإدخال لمجموع elementary signals، ونجمع استجابات الـ system لكل واحدة.',
+                        'تفكيك `x(n)` لمجموع unit sample، والأوزان اسمها `ck`.',
+                        'إن ضرب `x(n)` في `delta(n - k)` بيسيب عينة واحدة بس، قيمتها `x(k)`.',
+                        'مثال التفكيك: `-2 delta(n-2) + 2 delta(n-1) + 3 delta(n) + delta(n+1)`.',
+                        'تعريف الـ impulse response: `h(n) = T[delta(n)]`.',
+                        'بناء استجابة الإدخال من استجابات الـ impulses، باستخدام linearity بس.',
+                        'إن الصيغة دي مش محتاجة time invariance، وبإضافتها بتطلع الـ convolution sum.',
+                        'الـ convolution analytically: جمع حدًا بحد وتحديد مدى `n` اللي الإخراج فيه مش صفر.',
+                        'الـ convolution graphically: folding، shifting، multiplication، summation.',
+                        'خواص الـ convolution: commutative، associative، distributive.',
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'laws',
+            label: 'القوانين',
+            title: 'القوانين — كل اللي الكود مبني عليه',
+            blocks: [
+                { k: 'p', t: 'كل قانون مربوط بالبند بتاعه، وكلهم في بلوك واحد قبل أي كود.' },
+                {
+                    k: 'table',
+                    head: ['البند', 'القانون'],
+                    rows: [
+                        ['2', '`x(n) = sum_k x(k) delta(n - k)`'],
+                        ['3', '`x(n) delta(n - k) = x(k) delta(n - k)`'],
+                        ['5', '`h(n) = T[delta(n)]`'],
+                        ['6', '`y(n) = sum_k x(k) h(n, k)` — لأي linear system'],
+                        ['7', '`y(n) = sum_k x(k) h(n - k)` — الـ convolution sum'],
+                        ['8، 10', '`y(n) = x(n) * h(n) = sum_k h(k) x(n - k)`'],
+                        ['10', '`x(n) * h(n) = h(n) * x(n)` — commutative'],
+                        ['10', '`[x * h1] * h2 = x * [h1 * h2]` — associative'],
+                        ['10', '`x * [h1 + h2] = x * h1 + x * h2` — distributive'],
+                        ['8', 'طول الإخراج `= len(x) + len(h) - 1`'],
+                    ],
+                },
+                {
+                    k: 'code',
+                    caption: 'القوانين كلها في مكان واحد',
+                    t: '1   x(n) = sum over k of x(k) delta(n - k)        resolution into impulses\n2   x(n) delta(n - k) = x(k) delta(n - k)          only one sample survives\n3   h(n) = T[delta(n)]                              impulse response\n4   y(n) = sum over k of x(k) h(n, k)                any linear system\n5   y(n) = sum over k of x(k) h(n - k)               convolution sum, LTI\n6   y(n) = x(n) * h(n) = sum over k of h(k) x(n - k)   same thing, other side\n7   x(n) * h(n) = h(n) * x(n)                        commutative\n8   [x * h1] * h2 = x * [h1 * h2]                    associative\n9   x * [h1 + h2] = x * h1 + x * h2                  distributive\n10  len(y) = len(x) + len(h) - 1                     length of the output\n11  first index of y = first index of x + first index of h\n12  folding, shifting, multiplication, summation     the four graphical steps',
+                },
+            ],
+        },
+        {
+            id: 'symbols',
+            label: 'الرموز',
+            title: 'رموز القوانين',
+            blocks: [
+                {
+                    k: 'table',
+                    head: ['الرمز', 'معناه'],
+                    rows: [
+                        ['`n`', 'index الزمن اللي بنحسب عنده الإخراج'],
+                        ['`k`', 'index الجمع، بيلف على كل عينات الإدخال'],
+                        ['`x(k)`', 'العينة رقم `k` من الإدخال'],
+                        ['`delta(n)`', 'unit sample: 1 عند `n = 0` وصفر غير كده'],
+                        ['`h(n)`', 'impulse response، يعني رد الـ system على `delta(n)`'],
+                        ['`h(n - k)`', 'الـ impulse response بعد folding وإزاحة بـ `k`'],
+                        ['`*`', 'رمز الـ convolution'],
+                        ['`y(n)`', 'الإخراج عند الزمن `n`'],
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'idea',
+            label: 'الفكرة',
+            title: 'الفكرة في خمس سطور',
+            blocks: [
+                {
+                    k: 'ul',
+                    items: [
+                        'أي إشارة هي مجموع نبضات، كل نبضة في مكانها ووزنها قيمة العينة.',
+                        'الـ system linear، فرده على المجموع هو مجموع الردود.',
+                        'فلو عرفت رده على نبضة واحدة، عرفت رده على أي إشارة.',
+                        'الـ time invariance بتخلي الرد على النبضة المزاحة هو نفس الرد مزاح.',
+                        'النتيجة صيغة واحدة: اقلب `h`، زحزحها، اضرب، اجمع.',
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'example',
+            label: 'مثال',
+            title: 'مثال بالإيد: مسألتي المحاضرة بأرقامهم',
+            blocks: [
+                { k: 'p', t: 'المحاضرة فيها مسألتين، والاتنين شغلتهم بالـ framework والأرقام تحت هي اللي طلعت.' },
+                { k: 'p', t: 'الأولى، والـ convolution فيها analytically: `x(n) = {1, 1, 1, 1}` و `h(n) = {6, 5, 4, 3, 2, 1}`.' },
+                {
+                    k: 'code',
+                    t: "from signal_file import Signal\nfrom operations import convolve_signals\n\nx = Signal('x', [0, 1, 2, 3], [1, 1, 1, 1])\nh = Signal('h', [0, 1, 2, 3, 4, 5], [6, 5, 4, 3, 2, 1])\n\ny = convolve_signals(x, h)\nprint(y.indices)\nprint(y.samples)",
+                    caption: 'المسألة الأولى',
+                },
+                { k: 'p', t: 'الـ indices: `[0, 1, 2, 3, 4, 5, 6, 7, 8]`. والـ samples: `[6, 11, 15, 18, 14, 10, 6, 3, 1]`.' },
+                { k: 'p', t: 'ودي نفس سطور المحاضرة، كل `y(n)` لوحده:' },
+                {
+                    k: 'table',
+                    ltr: true,
+                    head: ['n', 'الحساب', 'y(n)'],
+                    rows: [
+                        ['0', 'x(0)h(0)', '6'],
+                        ['1', 'x(0)h(1) + x(1)h(0)', '11'],
+                        ['2', 'x(0)h(2) + x(1)h(1) + x(2)h(0)', '15'],
+                        ['3', 'x(0)h(3) + x(1)h(2) + x(2)h(1) + x(3)h(0)', '18'],
+                        ['4', 'x(0)h(4) + x(1)h(3) + x(2)h(2) + x(3)h(1)', '14'],
+                        ['5', 'x(0)h(5) + x(1)h(4) + x(2)h(3) + x(3)h(2)', '10'],
+                        ['6', 'x(1)h(5) + x(2)h(4) + x(3)h(3)', '6'],
+                        ['7', 'x(2)h(5) + x(3)h(4)', '3'],
+                        ['8', 'x(3)h(5)', '1'],
+                        ['9 وأكبر', 'مفيش حدود', '0'],
+                    ],
+                },
+                { k: 'p', t: 'الطول متوافق مع القانون: `4 + 6 - 1 = 9` عينة.' },
+                { k: 'p', t: 'التانية، والـ convolution فيها graphically: `h(n) = {1, 2, 1, -1}` و `x(n) = {1, 2, 3, 1}`.' },
+                {
+                    k: 'code',
+                    t: "h = Signal('h', [-1, 0, 1, 2], [1, 2, 1, -1])\nx = Signal('x', [0, 1, 2, 3], [1, 2, 3, 1])\n\ny = convolve_signals(x, h)\nprint(y.indices)\nprint(y.samples)",
+                    caption: 'المسألة الثانية',
+                },
+                { k: 'p', t: 'الـ indices: `[-1, 0, 1, 2, 3, 4, 5]`. والـ samples: `[1, 4, 8, 8, 3, -2, -1]`.' },
+                {
+                    k: 'ul',
+                    items: [
+                        '`y(-1) = 1`، وهي أول قيمة، لأن أول index في الإدخال 0 وأول index في `h` هو -1.',
+                        '`y(2) = 8` و `y(3) = 3` و `y(4) = -2` و `y(5) = -1`، ودي نفس القيم اللي المحاضرة وصلتلها في الخطوات الجرافيكية.',
+                        'الطول: `4 + 4 - 1 = 7` عينات، وده اللي طلع بالظبط.',
+                    ],
+                },
+                {
+                    k: 'note',
+                    title: 'طريقة الحل في الامتحان',
+                    t: 'في المسألة الجرافيكية، اكتب الأربع خطوات بأسمائهم قبل أي حساب: folding، shifting، multiplication، summation. وبعدين احسب `y` عند القيم اللي الإخراج فيها مش صفر بس، وقول صراحة إنه صفر بره المدى ده.',
+                    tone: 'note',
+                },
+            ],
+        },
+        {
+            id: 'helpers',
+            label: 'الفنكشنز',
+            title: 'فنكشنز الدكتور اللي في الديك',
+            blocks: [
+                { k: 'p', t: 'فنكشن واحد بيعمل الـ convolution كله، وبيشتغل على أي إشارتين indices بتوعهم متتالية.' },
+                {
+                    k: 'table',
+                    head: ['الفنكشن', 'بتاخد', 'بترجع'],
+                    rows: [
+                        ['`convolve_signals(a, b)`', 'إشارتين `Signal`، indices كل واحدة بتبدأ من أي رقم بس بتزيد 1 كل عينة', '`Signal` جديد طوله `len(a) + len(b) - 1`، وأول index فيه مجموع أول indexين'],
+                    ],
+                },
+                {
+                    k: 'code',
+                    caption: 'مثال شغال',
+                    t: "a = Signal('a', [0, 1], [1, 2])\nb = Signal('b', [0, 1, 2], [1, 1, 1])\n\ny = convolve_signals(a, b)\nprint(y.indices, y.samples)   # [0, 1, 2, 3] [1, 3, 3, 2]",
+                },
+            ],
+        },
+        {
+            id: 'under',
+            label: 'الكود',
+            title: 'الطبقة اللي تحت: إزاي الـ convolution بتتحسب',
+            blocks: [
+                { k: 'p', t: 'ده الكود الحقيقي من الديك، وهو نفس القانون مكتوب بحلقتين:' },
+                {
+                    k: 'code',
+                    t: "n1 = a.length()\nn2 = b.length()\nlength = n1 + n2 - 1\n\n# first index of the result = first index of a + first index of b\nstart = a.indices[0] + b.indices[0]\nindices = []\nsamples = []\nfor i in range(length):\n    indices.append(start + i)\n    samples.append(0)\n\n# every sample of a meets every sample of b, and the product goes to position i + j\nfor i in range(n1):\n    for j in range(n2):\n        samples[i + j] += a.samples[i] * b.samples[j]",
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        '`length = n1 + n2 - 1` — ده القانون رقم 10. أقل من كده معناها إن آخر عينة ضاعت.',
+                        '`start = a.indices[0] + b.indices[0]` — ده القانون رقم 11، وهو اللي طلّع `y(-1)` في المسألة التانية.',
+                        'الحلقتين دول الـ summation: كل عينة من `a` بتتقابل مع كل عينة من `b`، والناتج بيتجمع في مكانه `i + j`.',
+                        '`+=` مش `=` — أكتر من حاصل ضرب بيوقع في نفس المكان، والجمع هو اللي بيطلع القيمة الصح.',
+                        'الحلقة اللي فوق بترفض أي إشارة indices بتوعها مش متتالية، لأن القانون كله مبني على إن الخطوة بين العينات 1.',
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'exam',
+            label: 'الامتحان',
+            title: 'أسئلة المعيد',
+            blocks: [
+                {
+                    k: 'table',
+                    head: ['السؤال', 'الإجابة'],
+                    rows: [
+                        ['إيه فكرة تحليل الـ LTI؟', 'تفكيك الإدخال لمجموع نبضات، وجمع ردود الـ system على كل نبضة، اعتمادًا على linearity.'],
+                        ['إيه معنى `h(n)`؟', 'الـ impulse response، يعني رد الـ system على `delta(n)` وحدها.'],
+                        ['إيه الفرق بين الصيغة اللي محتاجة linearity والصيغة اللي محتاجة time invariance كمان؟', '`sum x(k) h(n, k)` بتشتغل لأي linear system. لما الـ system يكون time invariant، `h(n, k)` بتبقى `h(n - k)`، وده الـ convolution sum.'],
+                        ['إيه الأربع خطوات الجرافيكية؟', 'folding لـ `h(k)`، ثم shifting بـ `n`، ثم multiplication مع `x(k)`، ثم summation.'],
+                        ['إزاي تعرف مدى `n` اللي الإخراج فيه مش صفر؟', 'من `len(x) + len(h) - 1`، ومن أول index اللي هو مجموع أول indexين.'],
+                        ['ليه الـ convolution commutative؟', 'لأن تغيير جهة الـ folding بيعطي نفس المجموع: `sum x(k) h(n-k)` تساوي `sum h(k) x(n-k)`.'],
+                        ['إيه فايدة الخاصية الـ associative؟', 'بتخلي توصيل systems ورا بعض في cascade يساوي convolution واحدة لـ `h1 * h2`.'],
+                        ['إيه فايدة الخاصية الـ distributive؟', 'بتخلي توصيل systems على التوازي في parallel يساوي جمع الـ impulse responses.'],
+                        ['الـ convolution محتاجة إيه في الإشارتين عشان الكود يشتغل؟', 'إن الـ indices تزيد 1 كل عينة، وإلا الكود بيرفض.'],
+                    ],
+                },
+            ],
+        },
+    ],
+    review: {
+        summary: [
+            'أي إشارة بتتفكك لمجموع unit samples بأوزان قيم العينات.',
+            'رد الـ LTI على أي إشارة هو convolution بين الإشارة و `h(n)`.',
+            'الصيغة: `y(n) = sum_k x(k) h(n - k)`.',
+            'الجرافيك أربع خطوات: folding، shifting، multiplication، summation.',
+            'الخواص: commutative، associative، distributive، والطول `len(x) + len(h) - 1`.',
+        ],
+        terms: [
+            { en: 'impulse response', ar: 'رد الـ system على `delta(n)`، ورمزه `h(n)`' },
+            { en: 'convolution sum', ar: 'صيغة الإخراج كمجموع حواصل ضرب الإدخال في `h`' },
+            { en: 'folding', ar: 'قلب `h(k)` لـ `h(-k)`' },
+            { en: 'relaxed system', ar: 'system إخراجه صفر لما إدخاله صفر' },
+            { en: 'commutative', ar: 'ترتيب الإشارتين في الـ convolution مش مهم' },
+            { en: 'associative', ar: 'تجميع الـ convolutions في cascade مش مهم' },
+            { en: 'distributive', ar: 'الـ convolution بتتوزع على الجمع في parallel' },
+        ],
+        equations: [
+            { name: 'Resolution into impulses', formula: 'x(n) = sum_k x(k) delta(n - k)', symbols: [{ sym: 'k', mean: 'index الجمع' }], when: 'أول خطوة في التحليل', example: '`-2 delta(n-2) + 2 delta(n-1) + 3 delta(n) + delta(n+1)`' },
+            { name: 'Impulse response', formula: 'h(n) = T[delta(n)]', symbols: [], when: 'لما الـ system يكون relaxed', example: 'رد الـ system على نبضة واحدة' },
+            { name: 'Convolution sum', formula: 'y(n) = sum_k x(k) h(n - k)', symbols: [{ sym: 'h', mean: 'impulse response' }], when: 'الـ system LTI و relaxed', example: '`{1,1,1,1} * {6,5,4,3,2,1} = {6,11,15,18,14,10,6,3,1}`' },
+            { name: 'Length of the output', formula: 'len(y) = len(x) + len(h) - 1', symbols: [], when: 'قبل الحساب، للتأكد من الطول', example: '`4 + 6 - 1 = 9`' },
+            { name: 'First index of the output', formula: 'start_y = start_x + start_h', symbols: [], when: 'لما الإشارات مش بتبدأ من 0', example: '`0 + (-1) = -1`، فأول عينة `y(-1)`' },
+        ],
+        questions: [
+            'إيه الفرق بين الصيغة اللي محتاجة linearity بس والصيغة اللي محتاجة time invariance؟',
+            'إيه الأربع خطوات الجرافيكية بالترتيب؟',
+            'إزاي تحسب طول الإخراج قبل ما تحسبه؟',
+            'إيه فايدة الخاصية الـ associative في الـ cascade؟',
+            'إزاي تحدد أول index في الإخراج؟',
+        ],
+        quiz: [
+            { q: '`x = {1,1,1,1}` و `h = {6,5,4,3,2,1}`، طول الإخراج كام عينة؟', options: ['6', '9', '10', '24'], correct: 1, why: '`4 + 6 - 1 = 9`.' },
+            { q: '`y(2)` في المسألة التانية بتساوي كام؟', options: ['3', '8', '-2', '1'], correct: 1, why: 'المحاضرة والـ framework الاتنين طلعوا `y(2) = 8`.' },
+            { q: 'الـ convolution sum محتاجة أي خاصية زيادة عن الـ linearity؟', options: ['time invariance', 'causality', 'stability', 'memory'], correct: 0, why: 'الـ linearity لوحدها بتدي `h(n, k)`، والـ time invariance بتحولها لـ `h(n - k)`.' },
+            { q: 'أول خطوة في الـ convolution الجرافيكية إيه؟', options: ['shifting', 'folding', 'multiplication', 'summation'], correct: 1, why: 'بنقلب `h(k)` لـ `h(-k)` الأول، وبعدين نزحزح.' },
+        ],
+    },
+};
+
+export const dspLectures: Lecture[] = [dspL01, dspL02, dspL03, dspL04, dspL05];
