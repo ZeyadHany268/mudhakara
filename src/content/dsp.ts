@@ -292,6 +292,7 @@ export const dspLab: Lab = {
                     items: [
                         'كل عينة في signal ليها رقم، والرقم اسمه index.',
                         'قيمة العينة عند رقم معين اسمها x(n).',
+                        'والقيمة دي هي amplitude العينة، يعني قوتها في اللحظة دي.',
                         'العمليات بتتم على القيم، و index هو اللي بيحدد العينة.',
                         'الملف فيه عمود أرقام: كل سطر قيمة عينة واحدة، والترتيب هو index.',
                     ],
@@ -384,6 +385,7 @@ export const dspLab: Lab = {
                         ['min, max', 'smallest and largest sample value'],
                         ['Signal', 'name + indices + samples'],
                         ['index', 'the number written above each sample'],
+                        ['indices', 'the list of those numbers, in order'],
                     ],
                 },
                 { k: 'stage', t: 'الفكرة في خمس سطور' },
@@ -2912,8 +2914,9 @@ export const dspLab: Lab = {
                     k: 'ul',
                     items: [
                         'filter بيتوصف بـ magnitude response: بيعدي أنهي frequencies وبيوقف أنهي.',
-                        'passband: النطاق اللي بيعدي. stopband: النطاق اللي بيوقف.',
-                        'cutoff: frequency اللي بين الاتنين.',
+                        'passband: النطاق اللي بيعدي.',
+                        'stopband: النطاق اللي بيوقف.',
+                        'cutoff: frequency اللي بين الاتنين، يعني الحافة.',
                         'transition band: المسافة بين آخر passband وأول stopband.',
                         'stopband attenuation: قد إيه filter بيقلل stopband، وبيتقاس بـ dB.',
                         'window: دالة بتقص impulse response المثالية عند N عينة.',
