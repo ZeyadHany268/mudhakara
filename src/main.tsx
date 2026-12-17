@@ -6,6 +6,7 @@ import './styles/base.css';
 import './styles/layout.css';
 import './styles/prose.css';
 import './styles/ui.css';
+import './styles/handbook.css';
 
 createRoot(document.getElementById('root')!).render(
     <React.StrictMode>

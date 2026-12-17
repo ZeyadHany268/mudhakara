@@ -4,6 +4,7 @@ import { LecturePage } from './components/LecturePage';
 import { OutlineDocPage, OutlineSubjectPage } from './components/OutlinePage';
 import { LabPage, SheetPage } from './components/SheetPage';
 import { LessonPage, ReviewPage } from './components/LessonPage';
+import { HandbookIndex, HandbookSectionPage } from './components/HandbookPage';
 import { lessonDeck, lessonFor, lessonForDeck } from './lessons';
 import { Navbar, SearchPalette, Sidebar } from './components/Shell';
 import { defaultSubject, subjects } from './subjects';
@@ -55,6 +56,16 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
 
     if (subject.kind === 'full') {
         const [, section, slug, extra] = segments;
+        if (section === 'handbook') {
+            const hb = subject.handbook;
+            if (!hb) return { subject, node: <NotFound /> };
+            if (!slug) return { subject, node: <HandbookIndex subject={subject} handbook={hb} /> };
+            const found = hb.sections.find((item) => item.slug === slug);
+            return {
+                subject,
+                node: found ? <HandbookSectionPage subject={subject} handbook={hb} section={found} /> : <NotFound />,
+            };
+        }
         if (section === 'lectures') return { subject, node: <LecturesIndex subject={subject} /> };
         if (section === 'sheets') return { subject, node: <SheetsIndex subject={subject} /> };
         if (section === 'labs') return { subject, node: <LabsIndex subject={subject} /> };

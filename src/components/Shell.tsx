@@ -250,6 +250,28 @@ export function Sidebar({
                             })}
                         </div>
                         ) : null}
+                        {subject.handbook ? (
+                        <div className="side-group">
+                            <p className="side-label">
+                                <span>{subject.handbook.titleAr}</span>
+                                <i>{subject.handbook.sections.length}</i>
+                            </p>
+                            {subject.handbook.sections.map((section) => {
+                                const to = `/${subject.id}/handbook/${section.slug}`;
+                                return (
+                                    <Link
+                                        key={section.slug}
+                                        to={to}
+                                        className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
+                                        onClick={onClose}
+                                    >
+                                        <span className="side-num">{section.n}</span>
+                                        <span className="side-txt" dir="auto">{section.titleEn || section.title}</span>
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                        ) : null}
                         {subject.sheets.length ? (
                         <div className="side-group">
                             <p className="side-label">

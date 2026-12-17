@@ -1,5 +1,6 @@
 import type { Lecture, Sheet, Lab } from './content/types';
 import type { SearchItem } from './content';
+import type { Handbook } from './content/handbook-types';
 
 export type SlideLine = { n: number; t: string };
 
@@ -31,6 +32,8 @@ export type FullSubject = {
     lectures: Lecture[];
     sheets: Sheet[];
     labs: Lab[];
+    /** The handbook: the seven tasks in the PDF's own order, section for section. */
+    handbook?: Handbook;
     /** Optional file map from the Drive folder, shown under the written content. */
     groups?: SourceGroup[];
     status?: string;
