@@ -16,27 +16,12 @@ function Hero({ revision }: { revision: Revision }) {
                     <button type="button" className="rv-jumpchip" onClick={() => scrollToId('rv-laws')}>
                         <b>01</b> القوانين
                     </button>
-                    <button type="button" className="rv-jumpchip" onClick={() => scrollToId('rv-order')}>
-                        <b>02</b> ترتيب الكتابة
-                    </button>
-                    <button type="button" className="rv-jumpchip" onClick={() => scrollToId('rv-code')}>
-                        <b>03</b> الكود
+                    <button type="button" className="rv-jumpchip" onClick={() => scrollToId('rv-fns')}>
+                        <b>02</b> الفنكشنات
                     </button>
                 </nav>
             </div>
         </header>
-    );
-}
-
-function LayerHead({ n, title, note }: { n: string; title: string; note?: string }) {
-    return (
-        <>
-            <div className="rv-lhead">
-                <span className="rv-lnum">{n}</span>
-                <h2 className="rv-h2">{title}</h2>
-            </div>
-            {note ? <p className="rv-note">{note}</p> : null}
-        </>
     );
 }
 
@@ -56,7 +41,11 @@ export function RevisionPage({ revision }: { subject: FullSubject; revision: Rev
             <Hero revision={revision} />
 
             <section className="rv-layer" id="rv-laws">
-                <LayerHead n="01" title="ملخص القوانين" note={revision.lawsNote} />
+                <div className="rv-lhead">
+                    <span className="rv-lnum">01</span>
+                    <h2 className="rv-h2">ملخص القوانين</h2>
+                </div>
+                <p className="rv-note">{revision.lawsNote}</p>
                 <div className="rv-laws">
                     {revision.laws.map((law, i) => (
                         <div className="rv-law" key={`${law.op}-${i}`}>
@@ -69,60 +58,32 @@ export function RevisionPage({ revision }: { subject: FullSubject; revision: Rev
                 </div>
             </section>
 
-            <section className="rv-layer" id="rv-order">
-                <LayerHead
-                    n="02"
-                    title="ترتيب كتابة الفنكشن"
-                    note="لكل function: بنعمل إيه الأول، وبعدين إيه، وبعدين بنرجع إيه."
-                />
+            <section className="rv-layer" id="rv-fns">
+                <div className="rv-lhead">
+                    <span className="rv-lnum">02</span>
+                    <h2 className="rv-h2">الفنكشنات</h2>
+                </div>
+                <p className="rv-note">
+                    لكل function: الخطوات اللي بتتعمل بيها الأول، وتحتهم كودها زي ما هو في المذكرة.
+                </p>
+
                 {revision.tasks.map((task) => (
                     <div className="rv-task" key={task.slug}>
                         <TaskHead task={task} />
                         {task.functions.map((fn) => (
-                            <div className="rv-fn" id={`rv-steps-${fn.name}`} key={fn.name}>
+                            <div className="rv-fn" id={`rv-fn-${fn.name}`} key={fn.name}>
                                 <div className="rv-fnhead">
                                     <code className="rv-fnname" dir="ltr">
                                         {fn.name}()
                                     </code>
-                                    <button
-                                        type="button"
-                                        className="rv-goto"
-                                        onClick={() => scrollToId(`rv-code-${fn.name}`)}
-                                    >
-                                        الكود ↓
-                                    </button>
                                 </div>
                                 <p className="rv-purpose">{rich(fn.purpose)}</p>
+                                <h3 className="rv-sub">الفنكشن دي بتتعمل إزاي</h3>
                                 <ol className="rv-steps">
                                     {fn.steps.map((step, i) => (
                                         <li key={i}>{rich(step)}</li>
                                     ))}
                                 </ol>
-                            </div>
-                        ))}
-                    </div>
-                ))}
-            </section>
-
-            <section className="rv-layer" id="rv-code">
-                <LayerHead n="03" title="كود الفنكشن" note="نفس الكود اللي في المذكرة، بالمسافات زي ما هو." />
-                {revision.tasks.map((task) => (
-                    <div className="rv-task" key={task.slug}>
-                        <TaskHead task={task} />
-                        {task.functions.map((fn) => (
-                            <div className="rv-fn rv-fn--code" id={`rv-code-${fn.name}`} key={fn.name}>
-                                <div className="rv-fnhead">
-                                    <code className="rv-fnname" dir="ltr">
-                                        {fn.name}()
-                                    </code>
-                                    <button
-                                        type="button"
-                                        className="rv-goto"
-                                        onClick={() => scrollToId(`rv-steps-${fn.name}`)}
-                                    >
-                                        الترتيب ↑
-                                    </button>
-                                </div>
                                 <figure className="hb-code">
                                     <div className="hb-code-bar" aria-hidden="true" />
                                     <pre dir="ltr">{fn.code}</pre>

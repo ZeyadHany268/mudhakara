@@ -474,29 +474,18 @@
    "titleAr": "تصميم فلتر FIR",
    "functions": [
     {
-     "name": "choose_window",
-     "purpose": "اختيار الـ Window المناسبة حسب Stopband Attenuation المطلوبة.",
+     "name": "des_fil",
+     "purpose": "تصميم FIR Filter كامل: تختار الـ Window من الـ attenuation، تحسب عدد المعاملات، تعدّل الـ cutoff حسب نوع الفلتر، وترجع المعاملات.",
      "steps": [
-      "`WINDOWS` list فيها لكل window: الاسم، أقصى attenuation، العرض، واسمها في scipy.",
-      "لوب عليها: أول window يكون `attenuation <= max_att` نرجعه (`name, width, scipy_name`).",
-      "لو عدّى 74 dB → `ValueError`."
-     ],
-     "code": "WINDOWS = [\n    (\"Rectangular\", 21, 0.9, \"boxcar\"),\n    (\"Hanning\", 44, 3.1, \"hann\"),\n    (\"Hamming\", 53, 3.3, \"hamming\"),\n    (\"Blackman\", 74, 5.5, \"blackman\")\n]\n\ndef choose_window(attenuation):\n    for name, max_att, width, scipy_name in WINDOWS:\n        if attenuation <= max_att:\n            return name, width, scipy_name\n\n    raise ValueError(\"Stop band attenuation is too high (maximum is 74 dB)\")"
-    },
-    {
-     "name": "design_fir",
-     "purpose": "تصميم FIR Filter بالكامل بناءً على إعدادات المستخدم.",
-     "steps": [
-      "نقرأ `fs` و `transition` و `type` من الـ `spec`.",
-      "نتأكد إن `fs > 0` و `transition > 0`.",
-      "`window, width, scipy_window = choose_window(spec[\"attenuation\"])`.",
-      "`delta = transition / fs` و `size = math.ceil(width / delta)`، ولو `size` زوجي نزوده 1.",
+      "نبدأ باختيار الـ window من الـ attenuation: ≤ 21 يبقى boxcar و width 0.9، ≤ 44 hann و 3.1، ≤ 53 hamming و 3.3، وأعلى من كده blackman و 5.5.",
+      "`size = math.ceil(width / (transition / fs))` — عدد المعاملات من الـ width والـ normalized transition.",
+      "لو `size` زوجي نزوده 1 عشان Type-I.",
       "`half = transition / 2`.",
-      "حسب النوع: Low pass → `(fc + half) / fs`، High pass → `(fc - half) / fs`، Band pass → `[(f1 - half)/fs, (f2 + half)/fs]`، Band stop → `[(f1 + half)/fs, (f2 - half)/fs]`، ومعاها الـ `pass_zero` المناسب.",
-      "نتأكد إن الـ cutoff منطقي: بين 0 و 0.5، وفي الـ band إن `cutoff[0] < cutoff[1]`.",
-      "`firwin(size, cutoff, window=scipy_window, pass_zero=pass_zero, fs=1.0)` ونرجع `.tolist()`."
+      "حسب النوع: Low pass → `fc + half`، High pass → `fc - half`، Band pass → `[f1 - half, f2 + half]`، Band stop → `[f1 + half, f2 - half]`، ومعاها الـ `pass_zero` المناسب.",
+      "نوع غير معروف → `raise ValueError(\"Unknown filter type\")`.",
+      "`return firwin(size, cutoff, window=window, pass_zero=pass_zero, fs=fs)` — الـ cutoff بالـ Hz فبنبعت `fs`."
      ],
-     "code": "def design_fir(spec):\n    fs = spec[\"fs\"]\n    transition = spec[\"transition\"]\n    kind = spec[\"type\"]\n\n    if fs <= 0 or transition <= 0:\n        raise ValueError(\"Sampling frequency and transition band must be positive\")\n\n    window, width, scipy_window = choose_window(spec[\"attenuation\"])\n\n    delta = transition / fs\n    size = math.ceil(width / delta)\n\n    if size % 2 == 0:\n        size += 1\n\n    half = transition / 2\n\n    if kind == \"Low pass\":\n        cutoff = (spec[\"fc\"] + half) / fs\n        pass_zero = \"lowpass\"\n\n    elif kind == \"High pass\":\n        cutoff = (spec[\"fc\"] - half) / fs\n        pass_zero = \"highpass\"\n\n    elif kind == \"Band pass\":\n        cutoff = [\n            (spec[\"f1\"] - half) / fs,\n            (spec[\"f2\"] + half) / fs\n        ]\n        pass_zero = \"bandpass\"\n\n    elif kind == \"Band stop\":\n        cutoff = [\n            (spec[\"f1\"] + half) / fs,\n            (spec[\"f2\"] - half) / fs\n        ]\n        pass_zero = \"bandstop\"\n\n    else:\n        raise ValueError(\"Unknown filter type\")\n\n    if isinstance(cutoff, list):\n        if cutoff[0] <= 0 or cutoff[0] >= cutoff[1] or cutoff[1] >= 0.5:\n            raise ValueError(\"Invalid band cutoff frequencies\")\n    elif cutoff <= 0 or cutoff >= 0.5:\n        raise ValueError(\"Cutoff frequency must be between 0 and Fs/2\")\n\n    coefficients = firwin(\n        size,\n        cutoff,\n        window=scipy_window,\n        pass_zero=pass_zero,\n        fs=1.0\n    )\n\n    return coefficients.tolist()"
+     "code": "def des_fil(fs , transition , attenuation , filter_type , fc = None , f1 = None , f2 = None):\n    if attenuation <= 21 :\n        window = \"boxcar\"\n        width = 0.9\n    elif attenuation <= 44:\n        window = \"hann\"\n        width = 3.1\n    elif attenuation <= 53:\n        window = \"hamming\"\n        width = 3.3\n    else:\n        window = \"blackman\"\n        width = 5.5\n\n    size = math.ceil(width / (transition / fs))\n\n    if size % 2 == 0:\n        size += 1\n\n    half = transition / 2\n\n    if filter_type == \"Low pass\":\n        cutoff = fc + half\n        pass_zero = \"lowpass\"\n    elif filter_type == \"High pass\":\n        cutoff = fc - half\n        pass_zero = \"highpass\"\n    elif filter_type == \"Band pass\":\n        cutoff = [f1 - half , f2 + half]\n        pass_zero = \"bandpass\"\n    elif filter_type == \"Band stop\":\n        cutoff = [f1 + half , f2 - half]\n        pass_zero = \"bandstop\"\n    else:\n        raise ValueError(\"Unknown filter type\")\n\n    return firwin(size , cutoff , window = window , pass_zero = pass_zero , fs = fs)"
     },
     {
      "name": "apply_fir",
