@@ -68,6 +68,10 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
                 node: found ? <HandbookSectionPage subject={subject} handbook={hb} section={found} /> : <NotFound />,
             };
         }
+        if (section === 'labs-guide') {
+            const lab = subject.labsDoc;
+            return { subject, node: lab ? <OsModulesPage subject={subject} modules={lab} /> : <NotFound /> };
+        }
         if (section === 'modules') {
             const osm = subject.modules;
             return { subject, node: osm ? <OsModulesPage subject={subject} modules={osm} /> : <NotFound /> };

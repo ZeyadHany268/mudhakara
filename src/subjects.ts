@@ -4,6 +4,7 @@ import { dspLectures } from './content/dspLectures';
 import { handbook } from './content/handbook';
 import { revision } from './content/revision';
 import { osModules } from './content/osModules';
+import { osLabs as osLabsDoc } from './content/osLabs';
 import type { SearchItem } from './content';
 import { otherSubjects } from './data/other-subjects';
 import type { FullSubject, OutlineSubject, OutlineSubjectBase, SearchHit, Subject } from './site-types';
@@ -22,6 +23,7 @@ export const osSubject: FullSubject = {
     labs: osLabs,
     searchIndex: buildSearchIndex('/os', osLectures, osSheets, osLabs),
     modules: osModules,
+    labsDoc: osLabsDoc,
 };
 
 function outlineIndex(subject: OutlineSubjectBase): SearchItem[] {

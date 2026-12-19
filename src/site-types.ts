@@ -38,6 +38,7 @@ export type FullSubject = {
     handbook?: Handbook;
     revision?: Revision;
     modules?: OsModules;
+    labsDoc?: OsModules;
     /** Optional file map from the Drive folder, shown under the written content. */
     groups?: SourceGroup[];
     status?: string;

@@ -140,6 +140,20 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
             <p className="lead">{subject.intro}</p>
             <Continue subject={subject} />
 
+            {subject.labsDoc ? (
+                <>
+                    <h2>شرح اللابات</h2>
+                    <div className="list">
+                        <Link className="list-row" to={`/${subject.id}/labs-guide`}>
+                            <span className="list-num">★</span>
+                            <span className="list-name">{subject.labsDoc.titleAr}</span>
+                            <span className="list-detail">{`${subject.labsDoc.modules.length} أقسام`}</span>
+                            <span className="list-value">افتح ←</span>
+                        </Link>
+                    </div>
+                </>
+            ) : null}
+
             {subject.modules ? (
                 <>
                     <h2>شرح الجروب موديولز</h2>
