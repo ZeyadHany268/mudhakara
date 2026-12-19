@@ -250,6 +250,28 @@ export function Sidebar({
                             })}
                         </div>
                         ) : null}
+                        {subject.modules ? (
+                        <div className="side-group">
+                            <p className="side-label">
+                                <span>شرح الجروب موديولز</span>
+                                <i>{subject.modules.modules.length}</i>
+                            </p>
+                            {subject.modules.modules.map((group, gi) => {
+                                const to = `/${subject.id}/modules`;
+                                return (
+                                    <Link
+                                        key={group.slug}
+                                        to={to}
+                                        className={`side-link${gi === 0 && isActive(path, to, true) ? ' is-active' : ''}`}
+                                        onClick={onClose}
+                                    >
+                                        <span className="side-num">{String(gi + 1).padStart(2, '0')}</span>
+                                        <span className="side-txt" dir="auto">{group.title.replace(/^Module\s+\d+:\s*/, '')}</span>
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                        ) : null}
                         {subject.revision ? (
                         <div className="side-group">
                             <p className="side-label">

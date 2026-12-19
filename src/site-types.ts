@@ -2,6 +2,7 @@ import type { Lecture, Sheet, Lab } from './content/types';
 import type { SearchItem } from './content';
 import type { Handbook } from './content/handbook-types';
 import type { Revision } from './content/revision-types';
+import type { OsModules } from './content/osModules-types';
 
 export type SlideLine = { n: number; t: string };
 
@@ -36,6 +37,7 @@ export type FullSubject = {
     /** The handbook: the seven tasks in the PDF's own order, section for section. */
     handbook?: Handbook;
     revision?: Revision;
+    modules?: OsModules;
     /** Optional file map from the Drive folder, shown under the written content. */
     groups?: SourceGroup[];
     status?: string;

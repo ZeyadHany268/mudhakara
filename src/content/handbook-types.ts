@@ -15,6 +15,8 @@ export type HbBlock =
     | { k: 'quiz'; items: { n: string; q: string; opts: string[]; ok: number; ans: string; exp: string }[] }
     | { k: 'flow'; rows: { title: string; chips: string[]; note: string }[] }
     | { k: 'grid'; cards: { num: string; title: string; body: string }[] }
+    | { k: 'formula'; t: string }
+    | { k: 'cards'; title: string; items: { label: string; title: string; body: string }[] }
     | { k: 'rule' };
 
 export type HbSection = {

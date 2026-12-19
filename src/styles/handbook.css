@@ -746,3 +746,109 @@
         font-size: var(--fs-xs);
     }
 }
+
+/* ---------- titled card list (the OS explanation's layout boxes) ---------- */
+.hb-cards {
+    margin: var(--s-4) 0;
+    padding: var(--s-4);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+}
+
+.hb-cards-title {
+    display: block;
+    font-size: var(--fs-sm);
+    color: var(--ink);
+    margin-bottom: 10px;
+}
+
+.hb-card {
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .02);
+}
+
+.hb-card:last-child {
+    margin-bottom: 0;
+}
+
+.hb-card-label {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--fs-2xs);
+    color: #b9c4ff;
+    background: rgba(109, 77, 250, .18);
+    border-radius: 999px;
+    padding: 2px 8px;
+    margin-bottom: 6px;
+}
+
+.hb-card-title {
+    display: block;
+    font-size: var(--fs-sm);
+    color: var(--ink);
+    margin-bottom: 4px;
+}
+
+.hb-card-body {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+    line-height: var(--lh-body);
+}
+
+/* ---------- the OS explanation's module groups ---------- */
+.osm-group {
+    margin-top: var(--s-7);
+    scroll-margin-top: 80px;
+}
+
+.osm-ghead {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: var(--s-4);
+    border-bottom: 1px solid var(--line);
+}
+
+.osm-gnum {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    background: linear-gradient(120deg, #6d4dfa, #12b5d8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.osm-gtitle {
+    font-family: 'Noto Kufi Arabic', var(--font-ar);
+    font-size: var(--fs-xl);
+    font-weight: 800;
+    margin: 0;
+    color: var(--ink);
+}
+
+.osm-sec .hb-h2 {
+    margin-top: var(--s-6);
+}
+
+/* ---------- a formula written as plain text ---------- */
+.hb-formula {
+    margin: var(--s-4) 0;
+    padding: 12px 16px;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--r-md);
+    background:
+        radial-gradient(110% 160% at 0% 0%, rgba(34, 211, 238, .10), transparent 55%),
+        linear-gradient(140deg, rgba(124, 92, 255, .10), rgba(124, 92, 255, .03) 60%, rgba(34, 211, 238, .06));
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    color: var(--ink);
+    overflow-x: auto;
+}

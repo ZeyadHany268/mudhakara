@@ -1,0 +1,64 @@
+import React from 'react';
+import type { OsModules } from '../content/osModules-types';
+import type { FullSubject } from '../site-types';
+import { rich } from './Blocks';
+import { HbBlockView } from './HandbookPage';
+import { scrollToId } from '../router';
+
+function shortLabel(title: string) {
+    return title
+        .replace(/^Module\s+\d+:\s*/, '')
+        .replace(/^أولاً:\s*/, '')
+        .replace(/^مراجعة.*$/, 'المراجعة');
+}
+
+export function OsModulesPage({ modules }: { subject: FullSubject; modules: OsModules }) {
+    return (
+        <article className="hb">
+            <header className="hb-hero">
+                <span className="hb-ghost">OS</span>
+                <div className="hb-hero-body">
+                    <div className="hb-kicker">{modules.titleEn}</div>
+                    <h1 className="hb-title">{modules.titleAr}</h1>
+                    <p className="hb-source">{modules.intro}</p>
+                    <nav className="rv-jump" aria-label="أقسام الشرح">
+                        {modules.modules.map((m, i) => (
+                            <button
+                                key={m.slug}
+                                type="button"
+                                className="rv-jumpchip"
+                                onClick={() => scrollToId(`osm-${m.slug}`)}
+                            >
+                                <b>{String(i + 1).padStart(2, '0')}</b> {shortLabel(m.title)}
+                            </button>
+                        ))}
+                    </nav>
+                </div>
+            </header>
+
+            {modules.modules.map((m, i) => (
+                <section className="osm-group" id={`osm-${m.slug}`} key={m.slug}>
+                    <div className="osm-ghead">
+                        <span className="osm-gnum">{String(i + 1).padStart(2, '0')}</span>
+                        <h2 className="osm-gtitle">{m.title}</h2>
+                    </div>
+
+                    {m.blocks.map((b, j) => (
+                        <HbBlockView key={`b${j}`} block={b} />
+                    ))}
+
+                    {m.sections.map((s, j) => (
+                        <div className="osm-sec" key={`s${j}`}>
+                            <h2 className="hb-h2">{rich(s.title)}</h2>
+                            {s.blocks.map((b, k) => (
+                                <HbBlockView key={`k${k}`} block={b} />
+                            ))}
+                        </div>
+                    ))}
+                </section>
+            ))}
+
+            <p className="footer-note">{modules.sourceNote}</p>
+        </article>
+    );
+}

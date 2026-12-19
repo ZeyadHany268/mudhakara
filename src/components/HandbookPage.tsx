@@ -216,6 +216,25 @@ export function HbBlockView({ block }: { block: HbBlock }) {
                     ))}
                 </div>
             );
+        case 'formula':
+            return (
+                <div className="hb-formula" dir="ltr">
+                    {block.t}
+                </div>
+            );
+        case 'cards':
+            return (
+                <div className="hb-cards">
+                    {block.title ? <b className="hb-cards-title" dir="auto">{rich(block.title)}</b> : null}
+                    {block.items.map((item, i) => (
+                        <div className="hb-card" key={i}>
+                            {item.label ? <span className="hb-card-label" dir="auto">{item.label}</span> : null}
+                            {item.title ? <b className="hb-card-title" dir="auto">{rich(item.title)}</b> : null}
+                            {item.body ? <p className="hb-card-body" dir="auto">{rich(item.body)}</p> : null}
+                        </div>
+                    ))}
+                </div>
+            );
         case 'rule':
             return <hr className="hb-rule" />;
         default:
