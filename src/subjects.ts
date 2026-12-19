@@ -2,6 +2,7 @@ import { buildSearchIndex, labs as osLabs, lectures as osLectures, sheets as osS
 import { dspLab } from './content/dsp';
 import { dspLectures } from './content/dspLectures';
 import { handbook } from './content/handbook';
+import { revision } from './content/revision';
 import type { SearchItem } from './content';
 import { otherSubjects } from './data/other-subjects';
 import type { FullSubject, OutlineSubject, OutlineSubjectBase, SearchHit, Subject } from './site-types';
@@ -63,6 +64,7 @@ export const dspSubject: FullSubject = {
     sheets: [],
     labs: [dspLab],
     handbook,
+    revision,
     groups: dspBase?.groups,
     status: dspBase?.status,
     searchIndex: [

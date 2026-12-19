@@ -250,6 +250,22 @@ export function Sidebar({
                             })}
                         </div>
                         ) : null}
+                        {subject.revision ? (
+                        <div className="side-group">
+                            <p className="side-label">
+                                <span>المراجعة السريعة</span>
+                                <i>قبل الامتحان</i>
+                            </p>
+                            <Link
+                                to={`/${subject.id}/revision`}
+                                className={`side-link${isActive(path, `/${subject.id}/revision`, true) ? ' is-active' : ''}`}
+                                onClick={onClose}
+                            >
+                                <span className="side-num">★</span>
+                                <span className="side-txt" dir="auto">كل القوانين والفنكشنات</span>
+                            </Link>
+                        </div>
+                        ) : null}
                         {subject.handbook ? (
                         <div className="side-group">
                             <p className="side-label">

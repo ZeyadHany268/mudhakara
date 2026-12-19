@@ -5,6 +5,7 @@ import { OutlineDocPage, OutlineSubjectPage } from './components/OutlinePage';
 import { LabPage, SheetPage } from './components/SheetPage';
 import { LessonPage, ReviewPage } from './components/LessonPage';
 import { HandbookIndex, HandbookSectionPage } from './components/HandbookPage';
+import { RevisionPage } from './components/RevisionPage';
 import { lessonDeck, lessonFor, lessonForDeck } from './lessons';
 import { Navbar, SearchPalette, Sidebar } from './components/Shell';
 import { defaultSubject, subjects } from './subjects';
@@ -65,6 +66,10 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
                 subject,
                 node: found ? <HandbookSectionPage subject={subject} handbook={hb} section={found} /> : <NotFound />,
             };
+        }
+        if (section === 'revision') {
+            const rev = subject.revision;
+            return { subject, node: rev ? <RevisionPage subject={subject} revision={rev} /> : <NotFound /> };
         }
         if (section === 'lectures') return { subject, node: <LecturesIndex subject={subject} /> };
         if (section === 'sheets') return { subject, node: <SheetsIndex subject={subject} /> };

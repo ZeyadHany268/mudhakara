@@ -140,6 +140,28 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
             <p className="lead">{subject.intro}</p>
             <Continue subject={subject} />
 
+            {subject.revision ? (
+                <>
+                    <h2>المراجعة السريعة</h2>
+                    <div className="list">
+                        <Link className="list-row" to={`/${subject.id}/revision`}>
+                            <span className="list-num">★</span>
+                            <span className="list-name">المراجعة السريعة قبل الامتحان</span>
+                            <span className="list-detail">قوانين + ترتيب الفنكشن + الكود</span>
+                            <span className="list-value">افتح ←</span>
+                        </Link>
+                        {subject.handbook ? (
+                            <Link className="list-row" to={`/${subject.id}/handbook`}>
+                                <span className="list-num">م</span>
+                                <span className="list-name">{subject.handbook.titleAr}</span>
+                                <span className="list-detail">{`${subject.handbook.sections.length} قسم`}</span>
+                                <span className="list-value">افتح ←</span>
+                            </Link>
+                        ) : null}
+                    </div>
+                </>
+            ) : null}
+
             {subject.lectures.length ? <h2>المحاضرات</h2> : null}
             <div className="list">
                 {subject.lectures.map((lecture) => {
