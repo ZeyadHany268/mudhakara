@@ -78,6 +78,23 @@ export function RevisionPage({ revision }: { subject: FullSubject; revision: Rev
                                     </code>
                                 </div>
                                 <p className="rv-purpose">{rich(fn.purpose)}</p>
+                                {fn.laws.length ? (
+                                    <div className="rv-flaw">
+                                        <span className="rv-flawlabel">القانون</span>
+                                        {fn.laws.map((law, i) => (
+                                            <div className="rv-flawrow" key={`${law.op}-${i}`}>
+                                                <span className="rv-flawop" dir="auto">
+                                                    {law.op}
+                                                </span>
+                                                <span
+                                                    className="rv-lawf"
+                                                    dir="ltr"
+                                                    dangerouslySetInnerHTML={{ __html: law.html }}
+                                                />
+                                            </div>
+                                        ))}
+                                    </div>
+                                ) : null}
                                 <h3 className="rv-sub">الفنكشن دي بتتعمل إزاي</h3>
                                 <ol className="rv-steps">
                                     {fn.steps.map((step, i) => (

@@ -4,6 +4,8 @@ export interface RevFunction {
     name: string;
     /** one line: what the function does */
     purpose: string;
+    /** the law or laws of this function, from the laws summary */
+    laws: RevLaw[];
     /** the order to write it in, step by step */
     steps: string[];
     /** his code, verbatim from the handbook source */
