@@ -68,3 +68,19 @@ export const saadLabsToc: ModulesToc = {
         { slug: "review", title: "مراجعة نهائية للـ Labs الأربعة" },
     ],
 };
+
+export const networkLabsToc: ModulesToc = {
+    titleAr: "شرح لابات الشبكات — من Lab 1 لـ Lab 9",
+    modules: [
+        { slug: "overview", title: "نظرة عامة على لابات الشبكات" },
+        { slug: "lab1", title: "Lab 1 – Building Basic IP Networks with eNSP" },
+        { slug: "lab2", title: "Lab 2 – VLSM & Subnetting" },
+        { slug: "lab3", title: "Lab 3 – Basic Configuration & Connectivity" },
+        { slug: "lab4", title: "Lab 4 – Transport Layer Protocols & Telnet" },
+        { slug: "lab5", title: "Lab 5 – ARP & Establishing a Switched Network" },
+        { slug: "lab6", title: "Lab 6 – IP Routing & Static Routes" },
+        { slug: "lab7", title: "Lab 7 – Link State Routing with OSPF" },
+        { slug: "lab8", title: "Lab 8 – FTP & DHCP" },
+        { slug: "lab9", title: "Lab 9 – Basic Configuration, Routing & OSPF" },
+    ],
+};

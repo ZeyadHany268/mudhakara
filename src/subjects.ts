@@ -1,7 +1,7 @@
 import { buildSearchIndex, labs as osLabs, lectures as osLectures, sheets as osSheets } from './content';
 import { dspLab } from './content/dsp';
 import { dspLectures } from './content/dspLectures';
-import { handbookToc, osLabsToc, osModulesToc, saadLabsToc } from './content/docToc';
+import { handbookToc, networkLabsToc, osLabsToc, osModulesToc, saadLabsToc } from './content/docToc';
 import type { SearchItem } from './content';
 import type { Handbook } from './content/handbook-types';
 import { otherSubjects } from './data/other-subjects';
@@ -14,6 +14,7 @@ const loadRevision = () => import('./content/revision').then((module) => module.
 const loadOsModules = () => import('./content/osModules').then((module) => module.osModules);
 const loadOsLabs = () => import('./content/osLabs').then((module) => module.osLabs);
 const loadSaadLabs = () => import('./content/saadLabs').then((module) => module.saadLabs);
+const loadNetworkLabs = () => import('./content/networkLabs').then((module) => module.networkLabs);
 
 export const osSubject: FullSubject = {
     kind: 'full',
@@ -138,12 +139,24 @@ export const saadSubject: OutlineSubject = {
     searchIndex: () => (saadBase ? outlineIndex(saadBase) : []),
 };
 
+const networkBase = otherSubjects.find((subject) => subject.id === 'network');
+
+export const networkSubject: OutlineSubject = {
+    ...(networkBase as OutlineSubjectBase),
+    intro:
+        'شبكات الحاسب: المحاضرات التسعة واللابات التسعة. لابات 1 لـ 9 مشروحة بالكامل على ترتيب سلايدات الدكتور، وتحتها خريطة كل محاضرة وكل لاب من الملف نفسه.',
+    status: 'لابات 1 لـ 9 مشروحة (eNSP، VLSM، Routing، OSPF، FTP و DHCP). المحاضرات لسه بترتيب سلايداتها كلينكات.',
+    labsDoc: { toc: networkLabsToc, load: loadNetworkLabs },
+    searchIndex: () => (networkBase ? outlineIndex(networkBase) : []),
+};
+
 export const subjects: Subject[] = [
     osSubject,
     dspSubject,
     saadSubject,
+    networkSubject,
     ...otherSubjects
-        .filter((subject) => subject.id !== 'dsp' && subject.id !== 'saad')
+        .filter((subject) => subject.id !== 'dsp' && subject.id !== 'saad' && subject.id !== 'network')
         .map((subject) => ({ ...subject, searchIndex: () => outlineIndex(subject) })),
 ];
 
@@ -162,12 +175,13 @@ export function loadDocHits(): Promise<SearchHit[]> {
             const subject = subjects.find((item) => item.id === subjectId);
             return items.map((item) => ({ ...item, subjectId, subjectName: subject?.name ?? subjectId }));
         };
-        docHitsPromise = Promise.all([loadHandbook(), loadOsModules(), loadOsLabs(), loadSaadLabs()]).then(
-            ([hb, osMods, osLabsData, saadData]) => [
+        docHitsPromise = Promise.all([loadHandbook(), loadOsModules(), loadOsLabs(), loadSaadLabs(), loadNetworkLabs()]).then(
+            ([hb, osMods, osLabsData, saadData, networkData]) => [
                 ...tag(handbookItems('/dsp', hb), 'dsp'),
                 ...tag(modulesItems('/os', '/modules', osMods.modules, 'وحدات OS'), 'os'),
                 ...tag(modulesItems('/os', '/labs-guide', osLabsData.modules, 'شرح اللابات'), 'os'),
                 ...tag(modulesItems('/saad', '/labs-guide', saadData.modules, 'شرح اللابات'), 'saad'),
+                ...tag(modulesItems('/network', '/labs-guide', networkData.modules, 'شرح اللابات'), 'network'),
             ],
         );
     }
