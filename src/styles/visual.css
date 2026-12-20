@@ -1,0 +1,398 @@
+/* Visual direction pass: aurora backdrop, glass surfaces, gradient ink.
+   Loaded last so it layers over the base tokens without rewriting them. */
+
+html[data-theme='a'] {
+    --bg: #070a16;
+    --surface: #0f1424;
+    --surface-2: #161d33;
+    --surface-3: #1e2745;
+    --ink: #f2f5ff;
+    --ink-2: #b6c0dd;
+    --ink-3: #828dae;
+    --line: #273153;
+    --line-soft: #1c2440;
+    --accent: #8b5cf6;
+    --accent-2: #22d3ee;
+    --accent-3: #f472b6;
+    --glass: rgba(14, 18, 34, 0.58);
+    --glass-line: rgba(148, 163, 255, 0.22);
+    --grad-brand: linear-gradient(115deg, #8b5cf6 0%, #22d3ee 58%, #f472b6 100%);
+    --grad-line: linear-gradient(90deg, rgba(139, 92, 246, 0.95), rgba(34, 211, 238, 0.6), rgba(244, 114, 182, 0.25), transparent);
+}
+
+/* the signature element: an aurora that stays put while the page scrolls */
+body {
+    background-color: var(--bg) !important;
+    background-image:
+        radial-gradient(52vw 52vw at 8% -4%, rgba(139, 92, 246, 0.42), transparent 62%),
+        radial-gradient(44vw 44vw at 96% 2%, rgba(34, 211, 238, 0.30), transparent 60%),
+        radial-gradient(58vw 58vw at 78% 88%, rgba(244, 114, 182, 0.20), transparent 66%),
+        radial-gradient(46vw 46vw at 18% 84%, rgba(56, 189, 248, 0.18), transparent 64%),
+        radial-gradient(70vw 50vw at 50% 18%, rgba(99, 102, 241, 0.20), transparent 70%) !important;
+    background-attachment: fixed !important;
+    background-repeat: no-repeat !important;
+}
+
+.nav {
+    position: relative;
+    background: rgba(8, 11, 22, 0.72) !important;
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border-bottom: 1px solid var(--glass-line) !important;
+}
+
+.nav::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--grad-line);
+    opacity: 0.7;
+}
+
+.brand-mark {
+    background: var(--grad-brand) !important;
+    color: #0a0d18 !important;
+    box-shadow: 0 10px 26px -12px rgba(139, 92, 246, 0.95);
+}
+
+.side {
+    background: var(--glass) !important;
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    border-inline-end: 1px solid var(--glass-line) !important;
+}
+
+/* the title keeps its own colour and gains a gradient rule under it */
+.page-head h1 {
+    color: var(--ink) !important;
+    letter-spacing: -0.012em;
+    text-shadow: 0 18px 40px rgba(7, 10, 22, 0.6);
+}
+
+.page-head h1::after {
+    content: '';
+    display: block;
+    width: 64px;
+    height: 3px;
+    margin-top: 12px;
+    border-radius: 3px;
+    background: var(--grad-brand);
+}
+
+/* cards: glass with a gradient hairline */
+.list,
+.continue,
+.card-grid > * {
+    background:
+        linear-gradient(var(--glass), var(--glass)) padding-box,
+        linear-gradient(135deg, rgba(139, 92, 246, 0.65), rgba(34, 211, 238, 0.34), rgba(255, 255, 255, 0.05)) border-box !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--r-lg) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.list-row:hover {
+    background: rgba(34, 40, 68, 0.62) !important;
+}
+
+.continue {
+    box-shadow: 0 28px 64px -38px rgba(139, 92, 246, 0.9);
+}
+
+/* section headings get a gradient spine, which doubles as the reading anchor */
+.section h2,
+.hb-section h2 {
+    position: relative;
+    padding-inline-start: 16px;
+}
+
+.section h2::before,
+.hb-section h2::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.12em;
+    bottom: 0.12em;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--grad-brand);
+    opacity: 0.92;
+}
+
+/* code blocks read as code: darker than the page, with a gradient hairline on top */
+.code-block {
+    position: relative;
+    background: #05070f !important;
+    border: 1px solid rgba(139, 92, 246, 0.26) !important;
+    box-shadow: 0 30px 70px -46px rgba(0, 0, 0, 0.95);
+}
+
+.code-block::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: var(--grad-line);
+}
+
+.btn {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.26), rgba(34, 211, 238, 0.16)) !important;
+    border: 1px solid rgba(139, 92, 246, 0.5) !important;
+    color: var(--ink) !important;
+}
+
+.btn:hover {
+    border-color: rgba(139, 92, 246, 0.9) !important;
+}
+
+.keyline,
+.recap {
+    background:
+        linear-gradient(rgba(20, 26, 46, 0.74), rgba(20, 26, 46, 0.74)) padding-box,
+        linear-gradient(120deg, rgba(34, 211, 238, 0.65), rgba(139, 92, 246, 0.4)) border-box !important;
+    border: 1px solid transparent !important;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid rgba(34, 211, 238, 0.9);
+    outline-offset: 2px;
+}
+
+/* glass reads as glass when the surface is a little see-through and catches a top highlight */
+.list,
+.continue,
+.card-grid > * {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        0 30px 70px -50px rgba(0, 0, 0, 0.9) !important;
+}
+
+.list-row {
+    border-top: 1px solid rgba(148, 163, 255, 0.10) !important;
+}
+
+.list-row:first-child {
+    border-top: 0 !important;
+}
+
+/* the page head gets a soft glass panel so the title sits on something */
+.page-head {
+    padding: 18px 18px 16px;
+    border-radius: var(--r-lg);
+    background:
+        linear-gradient(160deg, rgba(26, 32, 58, 0.72), rgba(12, 16, 30, 0.42)) padding-box,
+        linear-gradient(140deg, rgba(139, 92, 246, 0.45), rgba(34, 211, 238, 0.18), transparent 70%) border-box;
+    border: 1px solid transparent;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* sticky section rail: one control that says where you are and gets you anywhere */
+.rail {
+    position: fixed;
+    inset-inline-end: 14px;
+    bottom: 18px;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: min(88vw, 360px);
+}
+
+.rail-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(rgba(16, 21, 38, 0.86), rgba(16, 21, 38, 0.86)) padding-box,
+        linear-gradient(120deg, rgba(139, 92, 246, 0.8), rgba(34, 211, 238, 0.5)) border-box;
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--fs-xs);
+    cursor: pointer;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 44px -28px rgba(0, 0, 0, 0.95);
+}
+
+.rail-pill b {
+    font-weight: 600;
+    max-width: 44vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rail-label {
+    color: var(--accent-2);
+    font-weight: 600;
+}
+
+.rail-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--grad-brand);
+    box-shadow: 0 0 12px rgba(139, 92, 246, 0.9);
+}
+
+.rail-list {
+    width: min(86vw, 340px);
+    max-height: 56vh;
+    overflow-y: auto;
+    padding: 8px;
+    border-radius: var(--r-lg);
+    border: 1px solid rgba(148, 163, 255, 0.22);
+    background: rgba(11, 15, 28, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.95);
+}
+
+.rail-item {
+    display: block;
+    width: 100%;
+    text-align: start;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: var(--fs-xs);
+    cursor: pointer;
+}
+
+.rail-item span {
+    display: block;
+    color: var(--accent-2);
+    font-size: var(--fs-2xs);
+}
+
+.rail-item b {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: var(--fs-sm);
+}
+
+.rail-item:hover,
+.rail-item.is-current {
+    background: rgba(139, 92, 246, 0.16);
+}
+
+@media (min-width: 1081px) {
+    .rail {
+        inset-inline-end: 24px;
+        bottom: 24px;
+    }
+}
+
+/* ---- type scale: bigger, denser, more confident ---- */
+:root {
+    --fs-base: 1.02rem;
+    --fs-md: 0.98rem;
+    --fs-lg: 1.16rem;
+    --fs-xl: 1.42rem;
+    --fs-2xl: clamp(1.6rem, 1.25rem + 1.3vw, 2.05rem);
+    --fs-3xl: clamp(2.05rem, 1.5rem + 2.1vw, 2.85rem);
+    --lh-body: 2.02;
+}
+
+.page-head h1 {
+    font-size: var(--fs-3xl);
+    font-weight: 800;
+    line-height: 1.24;
+}
+
+.section h2,
+.hb-section h2 {
+    font-size: var(--fs-2xl);
+    font-weight: 750;
+    line-height: 1.32;
+}
+
+/* ---- the aurora moves, visibly, and costs only a transform ---- */
+body::after {
+    content: '';
+    position: fixed;
+    inset: -30vh -20vw;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(38vw 38vw at 30% 30%, rgba(139, 92, 246, 0.34), transparent 60%),
+        radial-gradient(34vw 34vw at 72% 62%, rgba(34, 211, 238, 0.24), transparent 60%),
+        radial-gradient(30vw 30vw at 52% 88%, rgba(244, 114, 182, 0.20), transparent 62%);
+    animation: aurora-drift 26s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes aurora-drift {
+    0% { transform: translate3d(-4%, -3%, 0) scale(1); }
+    50% { transform: translate3d(5%, 4%, 0) scale(1.08); }
+    100% { transform: translate3d(-2%, 6%, 0) scale(1.03); }
+}
+
+/* a sheen that crosses the hero once on load, then rests */
+.page-head::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.10) 46%, transparent 60%);
+    background-size: 260% 100%;
+    animation: hero-sheen 2.6s var(--ease) 0.2s 1 both;
+}
+
+.page-head {
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes hero-sheen {
+    from { background-position: 140% 0; }
+    to { background-position: -60% 0; }
+}
+
+/* the signature mark: a gradient bar that grows under the title */
+.page-head h1::after {
+    width: 0;
+    animation: rule-grow 0.7s var(--ease) 0.25s forwards;
+}
+
+@keyframes rule-grow {
+    to { width: 96px; }
+}
+
+/* cards lift, and the lift is meant to be seen */
+.list-row,
+.card-grid > * {
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s var(--ease);
+}
+
+.list-row:hover,
+.card-grid > *:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 44px -30px rgba(139, 92, 246, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::after,
+    .page-head::after,
+    .page-head h1::after {
+        animation: none !important;
+    }
+    .page-head h1::after {
+        width: 96px;
+    }
+}

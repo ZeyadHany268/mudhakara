@@ -7,6 +7,68 @@ import { SectionRecap } from '../components/SectionRecap';
 import { countDone, lectureKey, sectionKey, setLast, useProgress } from '../progress';
 import { Link, navigate, scrollToId } from '../router';
 
+
+/** Sticky section rail: where you are in a long lecture, and a way back to any section. */
+function SectionRail({ sections }: { sections: { id: string; label: string; title: string }[] }) {
+    const [current, setCurrent] = React.useState(sections[0]?.id ?? '');
+    const [open, setOpen] = React.useState(false);
+
+    React.useEffect(() => {
+        const pane = document.querySelector('.main') as HTMLElement | null;
+        const target: HTMLElement | Window = pane ?? window;
+        const onScroll = () => {
+            let active = sections[0]?.id ?? '';
+            sections.forEach((section) => {
+                const el = document.getElementById(`s-${section.id}`);
+                if (!el) return;
+                const top = el.getBoundingClientRect().top;
+                if (top < 160) active = section.id;
+            });
+            setCurrent(active);
+        };
+        target.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        return () => target.removeEventListener('scroll', onScroll);
+    }, [sections]);
+
+    const active = sections.find((section) => section.id === current) ?? sections[0];
+    if (!active) return null;
+
+    return (
+        <div className={`rail${open ? ' is-open' : ''}`}>
+            {open ? (
+                <div className="rail-list" role="menu">
+                    {sections.map((section) => (
+                        <button
+                            key={section.id}
+                            type="button"
+                            role="menuitem"
+                            className={`rail-item${section.id === active.id ? ' is-current' : ''}`}
+                            onClick={() => {
+                                scrollToId(`s-${section.id}`);
+                                setOpen(false);
+                            }}
+                        >
+                            <span>{section.label}</span>
+                            <b>{section.title}</b>
+                        </button>
+                    ))}
+                </div>
+            ) : null}
+            <button
+                type="button"
+                className="rail-pill"
+                aria-expanded={open}
+                onClick={() => setOpen((value) => !value)}
+            >
+                <span className="rail-dot" />
+                <span className="rail-label">{active.label}</span>
+                <b>{active.title}</b>
+            </button>
+        </div>
+    );
+}
+
 export function LecturePage({
     subject,
     lecture,
@@ -224,6 +286,8 @@ export function LecturePage({
                     </Link>
                 )}
             </nav>
+
+            <SectionRail sections={lecture.sections.map((section) => ({ id: section.id, label: section.label, title: section.title }))} />
         </article>
     );
 }
