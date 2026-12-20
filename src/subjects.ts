@@ -174,7 +174,7 @@ export const reportSubject: FullSubject = {
     lectures: [rwL01, rwL02, rwL03, rwL04, rwL05],
     sheets: [],
     labs: [],
-    status: 'المحاضرات العشرة كلها مشروحة ومحللة. الجاي: شيتات المادة.',
+    status: 'المحاضرات العشرة كلها مشروحة ومحللة ومنشورة.',
     searchIndex: () => buildSearchIndex('/report', [rwL01, rwL02, rwL03, rwL04, rwL05], [], []),
 };
 
@@ -190,7 +190,7 @@ export const databaseSubject: FullSubject = {
     lectures: [dbL01, dbL02, dbL03, dbL04, dbL05, dbL06, dbL07, dbL08, dbL09, dbL10],
     sheets: [],
     labs: [],
-    status: 'المحاضرات العشرة كلها مشروحة ومحللة. الجاي: شيتات المادة.',
+    status: 'المحاضرات العشرة كلها مشروحة ومحللة ومنشورة.',
     searchIndex: () => buildSearchIndex('/database', [dbL01, dbL02, dbL03, dbL04, dbL05, dbL06, dbL07, dbL08, dbL09, dbL10], [], []),
 };
 
