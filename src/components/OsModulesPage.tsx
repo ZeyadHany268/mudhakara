@@ -1,6 +1,5 @@
 import React from 'react';
 import type { OsModules } from '../content/osModules-types';
-import type { FullSubject } from '../site-types';
 import { rich } from './Blocks';
 import { HbBlockView } from './HandbookPage';
 import { scrollToId } from '../router';
@@ -12,11 +11,16 @@ function shortLabel(title: string) {
         .replace(/^مراجعة.*$/, 'المراجعة');
 }
 
-export function OsModulesPage({ modules }: { subject: FullSubject; modules: OsModules }) {
+/** "OS — LABS EXPLAINED" → "OS" */
+function ghost(titleEn: string) {
+    return titleEn.split(/[—-]/)[0].trim().slice(0, 8);
+}
+
+export function OsModulesPage({ modules }: { modules: OsModules }) {
     return (
         <article className="hb">
             <header className="hb-hero">
-                <span className="hb-ghost">OS</span>
+                <span className="hb-ghost">{ghost(modules.titleEn)}</span>
                 <div className="hb-hero-body">
                     <div className="hb-kicker">{modules.titleEn}</div>
                     <h1 className="hb-title">{modules.titleAr}</h1>

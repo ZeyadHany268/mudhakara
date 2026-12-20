@@ -70,11 +70,11 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
         }
         if (section === 'labs-guide') {
             const lab = subject.labsDoc;
-            return { subject, node: lab ? <OsModulesPage subject={subject} modules={lab} /> : <NotFound /> };
+            return { subject, node: lab ? <OsModulesPage modules={lab} /> : <NotFound /> };
         }
         if (section === 'modules') {
             const osm = subject.modules;
-            return { subject, node: osm ? <OsModulesPage subject={subject} modules={osm} /> : <NotFound /> };
+            return { subject, node: osm ? <OsModulesPage modules={osm} /> : <NotFound /> };
         }
         if (section === 'revision') {
             const rev = subject.revision;
@@ -140,6 +140,10 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
     }
 
     const [, section, value, extra] = segments;
+    if (section === 'labs-guide') {
+        const labsDoc = subject.labsDoc;
+        return { subject, node: labsDoc ? <OsModulesPage modules={labsDoc} /> : <NotFound /> };
+    }
     if (section === 'lesson' && value) {
         const lesson = lessonFor(subject.id, value);
         if (!lesson) return { subject, node: <NotFound /> };

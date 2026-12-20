@@ -446,7 +446,30 @@ export function Sidebar({
                         ))}
                     </>
                 ) : (
-                    subject.groups.map((group) => (
+                    <>
+                        {subject.labsDoc ? (
+                        <div className="side-group">
+                            <p className="side-label">
+                                <span>شرح اللابات</span>
+                                <i>{subject.labsDoc.modules.length}</i>
+                            </p>
+                            {subject.labsDoc.modules.map((group, gi) => {
+                                const to = `/${subject.id}/labs-guide`;
+                                return (
+                                    <Link
+                                        key={group.slug}
+                                        to={to}
+                                        className={`side-link${gi === 0 && isActive(path, to, true) ? ' is-active' : ''}`}
+                                        onClick={onClose}
+                                    >
+                                        <span className="side-num">{String(gi + 1).padStart(2, '0')}</span>
+                                        <span className="side-txt" dir="auto">{group.title}</span>
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                        ) : null}
+                    {subject.groups.map((group) => (
                         <div className="side-group" key={group.key}>
                             <p className="side-label">
                                 <span>{group.label}</span>
@@ -468,7 +491,8 @@ export function Sidebar({
                                 );
                             })}
                         </div>
-                    ))
+                    ))}
+                    </>
                 )}
 
                 <div className="side-group">

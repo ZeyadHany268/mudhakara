@@ -59,6 +59,18 @@ export function OutlineSubjectPage({ subject }: { subject: OutlineSubject }) {
 
             {honest(subject.status)}
 
+            {subject.labsDoc ? (
+                <div className="lesson-callout">
+                    <div>
+                        <b>{subject.labsDoc.titleAr}</b>
+                        <span>{`${subject.labsDoc.modules.length} أقسام — شرح كل لاب بأقسامه وترتيبه من سلايدات الدكتور.`}</span>
+                    </div>
+                    <Link className="btn btn--accent" to={`/${subject.id}/labs-guide`}>
+                        افتح شرح اللابات
+                    </Link>
+                </div>
+            ) : null}
+
             {subject.groups.map((group) => (
                 <section key={group.key} className="section">
                     <h2>{group.label}</h2>

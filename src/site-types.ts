@@ -58,6 +58,8 @@ export type OutlineSubject = {
     sourceNote: string;
     status: string;
     groups: SourceGroup[];
+    /** Written lab explanations, shown at /<subject>/labs-guide. */
+    labsDoc?: OsModules;
     searchIndex: SearchItem[];
     driveFolder?: string;
 };

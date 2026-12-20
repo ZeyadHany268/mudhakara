@@ -5,6 +5,7 @@ import { handbook } from './content/handbook';
 import { revision } from './content/revision';
 import { osModules } from './content/osModules';
 import { osLabs as osLabsDoc } from './content/osLabs';
+import { saadLabs } from './content/saadLabs';
 import type { SearchItem } from './content';
 import { otherSubjects } from './data/other-subjects';
 import type { FullSubject, OutlineSubject, OutlineSubjectBase, SearchHit, Subject } from './site-types';
@@ -77,11 +78,40 @@ export const dspSubject: FullSubject = {
     ],
 };
 
+const saadBase = otherSubjects.find((subject) => subject.id === 'saad');
+
+function saadLabItems(): SearchItem[] {
+    const path = '/saad/labs-guide';
+    return saadLabs.modules.flatMap((module) => [
+        {
+            title: module.title,
+            path,
+            kind: 'شرح اللابات',
+            meta: 'SAAD',
+            hay: [module.title, module.sections.map((section) => section.title).join(' ')].join(' '),
+        },
+        ...module.sections.map((section) => ({
+            title: section.title,
+            path,
+            kind: 'شرح اللابات',
+            meta: module.title,
+            hay: [module.title, section.title].join(' '),
+        })),
+    ]);
+}
+
+export const saadSubject: OutlineSubject = {
+    ...(saadBase as OutlineSubjectBase),
+    labsDoc: saadLabs,
+    searchIndex: [...(saadBase ? outlineIndex(saadBase) : []), ...saadLabItems()],
+};
+
 export const subjects: Subject[] = [
     osSubject,
     dspSubject,
+    saadSubject,
     ...otherSubjects
-        .filter((subject) => subject.id !== 'dsp')
+        .filter((subject) => subject.id !== 'dsp' && subject.id !== 'saad')
         .map((subject) => ({ ...subject, searchIndex: outlineIndex(subject) })),
 ];
 
