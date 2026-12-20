@@ -13,6 +13,7 @@ import { dbL06 } from './content/databaseL06';
 import { dbL07 } from './content/databaseL07';
 import { dbL08 } from './content/databaseL08';
 import { dbL09 } from './content/databaseL09';
+import { dbL10 } from './content/databaseL10';
 import type { SearchItem } from './content';
 import type { Handbook } from './content/handbook-types';
 import { otherSubjects } from './data/other-subjects';
@@ -173,7 +174,7 @@ export const reportSubject: FullSubject = {
     lectures: [rwL01, rwL02, rwL03, rwL04, rwL05],
     sheets: [],
     labs: [],
-    status: 'محاضرات 1 لـ 9 مشروحين بالكامل. باقي محاضرة 10.',
+    status: 'المحاضرات العشرة كلها مشروحة ومحللة. الجاي: شيتات المادة.',
     searchIndex: () => buildSearchIndex('/report', [rwL01, rwL02, rwL03, rwL04, rwL05], [], []),
 };
 
@@ -186,11 +187,11 @@ export const databaseSubject: FullSubject = {
         'Database من أول محاضرة: المصطلحات (Database و DBMS و Schema و State)، ووظايف الـ DBMS، وخصايصه، ومستخدميه، ومزاياه، ونماذج البيانات، ولغات DDL و DML، والمعماريات. الشرح سلايد بسلايد على ملف الدكتور، والمصطلح الإنجليزي زي ما هو مع تفسيره بالعربي.',
     sourceNote: 'فولدر Lectures في Database Management System من درايفك',
     driveFolder: '1-F7yMxiItWgwWyzyr_7F5kONJB6-a9mQ',
-    lectures: [dbL01, dbL02, dbL03, dbL04, dbL05, dbL06, dbL07, dbL08, dbL09],
+    lectures: [dbL01, dbL02, dbL03, dbL04, dbL05, dbL06, dbL07, dbL08, dbL09, dbL10],
     sheets: [],
     labs: [],
-    status: 'محاضرات 1 لـ 9 مشروحين بالكامل. باقي محاضرة 10.',
-    searchIndex: () => buildSearchIndex('/database', [dbL01, dbL02, dbL03, dbL04, dbL05, dbL06, dbL07, dbL08, dbL09], [], []),
+    status: 'المحاضرات العشرة كلها مشروحة ومحللة. الجاي: شيتات المادة.',
+    searchIndex: () => buildSearchIndex('/database', [dbL01, dbL02, dbL03, dbL04, dbL05, dbL06, dbL07, dbL08, dbL09, dbL10], [], []),
 };
 
 export const subjects: Subject[] = [
