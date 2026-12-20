@@ -1,8 +1,8 @@
 {
- "titleAr": "شرح لابات SAAD — من Lab 1 لـ Lab 5",
+ "titleAr": "شرح لابات SAAD — من Lab 1 لـ Lab 9",
  "titleEn": "SAAD — LABS EXPLAINED",
- "intro": "شرح لابات تحليل وتصميم النظم على ترتيب المنهج: كل لاب لوحده بأقسامه وترتيبه، من الـ Version Control والـ Branching لحد الـ Collaboration و CI/CD.",
- "sourceNote": "المحتوى من شرح ChatGPT على حسابك، منظم على ترتيب سلايدات الدكتور. لابات 6 لـ 10 هتتضاف هنا لما تيجي.",
+ "intro": "شرح لابات تحليل وتصميم النظم على ترتيب المنهج: كل لاب لوحده بأقسامه وترتيبه، من الـ Version Control والـ Branching لحد Jira والـ Refactoring.",
+ "sourceNote": "المحتوى من شرح ChatGPT على حسابك، منظم على ترتيب سلايدات الدكتور. لابات 1 لـ 9، ولاب 10 هيتضاف هنا لما تيجي.",
  "modules": [
   {
    "slug": "overview",
@@ -40,6 +40,26 @@
        "label": "Lab 5",
        "title": "**CI/CD with GitHub Actions**",
        "body": "Production · deployment · CI/CD · workflow · YAML · runners · pull request checks"
+      },
+      {
+       "label": "Lab 6",
+       "title": "**Trello**",
+       "body": "Boards · Lists · Cards · Labels · Checklists · User stories · Automation"
+      },
+      {
+       "label": "Lab 7",
+       "title": "**Introduction to Jira**",
+       "body": "Jira vs Trello · Projects · Epics · Issues · Status · Workflow · Backlog · Sprints · GitHub integration"
+      },
+      {
+       "label": "Lab 8",
+       "title": "**Working on Jira**",
+       "body": "Kanban · Shop App case study · Epics · Backlog · Workflow · Sprint · Story points · Versions · Reports"
+      },
+      {
+       "label": "Lab 9",
+       "title": "**Refactoring**",
+       "body": "Clean code · Technical debt · SOLID · Refactoring types · CodeRefactoring tasks · Unit testing"
       }
      ]
     }
@@ -11554,6 +11574,6268 @@
         "اشرح مثال عملي لـ GitHub Actions",
         "وضح الفرق بين CI وCD بأنظمة GitHub Actions",
         "أرشد لإنشاء Job يعتمد على آخر بنظام GitHub Actions"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "lab6",
+   "title": "Lab 6 – Trello",
+   "blocks": [],
+   "sections": [
+    {
+     "title": "1. What is Trello?",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "**Trello** هو أداة لإدارة وتنظيم المشاريع والمهام، بتساعد الفريق إنه يعرف:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "إيه المهام المطلوبة؟",
+        "مين المسؤول عن كل مهمة؟",
+        "كل مهمة وصلت لفين؟",
+        "إيه اللي خلص وإيه اللي لسه شغال؟"
+       ]
+      },
+      {
+       "k": "p",
+       "t": "الفكرة الأساسية إن Trello بيستخدم نظام بصري مكون من 3 عناصر:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "Board",
+        "List",
+        "Card"
+       ]
+      },
+      {
+       "k": "p",
+       "t": "خلينا نفهمهم بمثال."
+      },
+      {
+       "k": "p",
+       "t": "افترض إن عندك فريق بيعمل E-commerce Website."
+      },
+      {
+       "k": "h3",
+       "t": "Board"
+      },
+      {
+       "k": "p",
+       "t": "الـ Board هي المشروع بالكامل."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا:"
+      },
+      {
+       "k": "p",
+       "t": "`Shop App Project`"
+      },
+      {
+       "k": "p",
+       "t": "يعني كل الشغل الخاص بمشروع Shop App هيكون موجود داخل الـ Board دي."
+      },
+      {
+       "k": "h3",
+       "t": "List"
+      },
+      {
+       "k": "p",
+       "t": "الـ List عبارة عن مرحلة أو قسم داخل المشروع."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "To Do",
+        "In Progress",
+        "Testing",
+        "Done"
+       ]
+      },
+      {
+       "k": "p",
+       "t": "كل List بتحتوي على مجموعة Cards."
+      },
+      {
+       "k": "h3",
+       "t": "Card"
+      },
+      {
+       "k": "p",
+       "t": "الـ Card هي مهمة واحدة داخل المشروع."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Create Login Page",
+        "Design Home Page",
+        "Connect Products API",
+        "Fix Login Bug"
+       ]
+      },
+      {
+       "k": "p",
+       "t": "**خلي بالك من الفرق:**"
+      },
+      {
+       "k": "table",
+       "head": [
+        "العنصر",
+        "معناه"
+       ],
+       "rows": [
+        [
+         "Board",
+         "المشروع"
+        ],
+        [
+         "List",
+         "مرحلة أو قسم"
+        ],
+        [
+         "Card",
+         "مهمة"
+        ]
+       ],
+       "ltr": false
+      },
+      {
+       "k": "p",
+       "t": "مثال مهم: لو عندك Board اسمها Shop App، وجواها List اسمها Frontend، وجواها Card اسمها Create Navbar، يبقى أنت بتقسم المشروع إلى أقسام، وكل قسم يحتوي على مهام."
+      }
+     ]
+    },
+    {
+     "title": "2. Benefits of Trello",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "ليه نستخدم Trello؟"
+      },
+      {
+       "k": "p",
+       "t": "**1. Simple Visual Organization**"
+      },
+      {
+       "k": "p",
+       "t": "بيخليك تشوف المشروع كله بطريقة واضحة بدل ما تستخدم ملفات Excel أو رسائل متفرقة."
+      },
+      {
+       "k": "p",
+       "t": "**2. Flexibility**"
+      },
+      {
+       "k": "p",
+       "t": "ممكن تستخدمه في أي نوع مشروع، مش شرط Software Development."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "تنظيم مذاكرة.",
+        "تنظيم فريق برمجة.",
+        "تخطيط محتوى.",
+        "تنظيم Events."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "**3. Collaboration-Friendly**"
+      },
+      {
+       "k": "p",
+       "t": "أكثر من شخص يقدر يشتغل على نفس الـ Board ويتابع التغييرات."
+      },
+      {
+       "k": "p",
+       "t": "**4. Transparency & Accountability**"
+      },
+      {
+       "k": "p",
+       "t": "كل عضو يقدر يعرف مين مسؤول عن كل Task."
+      },
+      {
+       "k": "p",
+       "t": "**5. Accessible Anywhere**"
+      },
+      {
+       "k": "p",
+       "t": "تقدر تستخدمه من Web أو Desktop أو Mobile."
+      }
+     ]
+    },
+    {
+     "title": "3. Installing Trello",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "تقدر تدخل على:"
+      },
+      {
+       "k": "p",
+       "t": "تعمل Account، وبعدها تبدأ تستخدم Workspace وBoards."
+      }
+     ]
+    },
+    {
+     "title": "4. Create First Board",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Workspace هو المكان اللي بيجمع الـ Boards الخاصة بفريق أو مؤسسة."
+      },
+      {
+       "k": "p",
+       "t": "علشان تعمل Board:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "افتح الـ Workspace.",
+        "اضغط Create.",
+        "اختار Create Board.",
+        "اكتب اسم الـ Board.",
+        "اختار Visibility."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "Board Visibility"
+      },
+      {
+       "k": "p",
+       "t": "دي بتحدد مين يقدر يشوف الـ Board."
+      },
+      {
+       "k": "ul",
+       "items": [
+        "**Private:** الأشخاص المضافين فقط يقدروا يشوفوها.",
+        "**Workspace:** أعضاء الـ Workspace يقدروا يشوفوها.",
+        "**Public:** أي شخص يقدر يشوفها."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "خلي بالك: الـ Visibility خاصة بإمكانية رؤية الـ Board، مش معناها إن كل الناس عندها صلاحية التعديل."
+      }
+     ]
+    },
+    {
+     "title": "5. Create Board Sections (Lists)",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "بعد ما تعمل Board، محتاج تعمل Lists."
+      },
+      {
+       "k": "p",
+       "t": "في المثال بتاعنا هنقسم الفريق إلى:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Front-End",
+        "Back-End",
+        "Testing"
+       ]
+      },
+      {
+       "k": "p",
+       "t": "ليه بنعمل كده؟"
+      },
+      {
+       "k": "p",
+       "t": "علشان كل قسم يكون مسؤول عن مجموعة مهام معينة."
+      },
+      {
+       "k": "p",
+       "t": "ممكن كمان تستخدم تقسيم مختلف حسب حالة المهمة:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "To Do",
+        "In Progress",
+        "Review",
+        "Done"
+       ]
+      },
+      {
+       "k": "p",
+       "t": "الاتنين صح، والاختيار حسب طريقة إدارة المشروع."
+      }
+     ]
+    },
+    {
+     "title": "6. Add Tasks to Trello",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "كل Task بتتحط في Card."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا داخل Front-End List نضيف:"
+      },
+      {
+       "k": "p",
+       "t": "`Create Login Page`"
+      },
+      {
+       "k": "p",
+       "t": "لما تضغط Add a Card، بتكتب اسم المهمة."
+      },
+      {
+       "k": "p",
+       "t": "لكن الـ Card مش مجرد اسم؛ تقدر تفتحها وتضيف تفاصيل أكتر."
+      }
+     ]
+    },
+    {
+     "title": "7. Additional Features for Tasks",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "دي من أهم أجزاء اللاب؛ لأن كل Card ممكن يكون فيها تفاصيل تساعد الفريق على تنفيذ المهمة."
+      },
+      {
+       "k": "h3",
+       "t": "A. Labels"
+      },
+      {
+       "k": "p",
+       "t": "الـ Label عبارة عن تصنيف بصري للمهمة."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا:"
+      },
+      {
+       "k": "table",
+       "head": [
+        "اللون",
+        "الاستخدام المقترح"
+       ],
+       "rows": [
+        [
+         "Red",
+         "High Priority"
+        ],
+        [
+         "Blue",
+         "Frontend"
+        ],
+        [
+         "Green",
+         "Completed"
+        ],
+        [
+         "Yellow",
+         "Bug"
+        ]
+       ],
+       "ltr": true
+      },
+      {
+       "k": "p",
+       "t": "تقدر تضيف أكثر من Label للـ Card."
+      },
+      {
+       "k": "p",
+       "t": "**مهم:** الألوان مش ليها معنى ثابت إجباري في Trello، أنت والفريق بتحددوا معناها."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "Card اسمها `Fix Login Bug`"
+      },
+      {
+       "k": "p",
+       "t": "ممكن تضيف لها:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Bug",
+        "High Priority",
+        "Backend"
+       ]
+      },
+      {
+       "k": "p",
+       "t": "الـ Labels بتساعدك تعرف نوع المهمة وأهميتها بسرعة."
+      },
+      {
+       "k": "h3",
+       "t": "B. Dates (Due Date)"
+      },
+      {
+       "k": "p",
+       "t": "الـ Due Date هو الموعد النهائي المطلوب إن المهمة تخلص قبله."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "`Create Login Page`"
+      },
+      {
+       "k": "p",
+       "t": "Due Date: December 25."
+      },
+      {
+       "k": "p",
+       "t": "تقدر تتابع هل المهمة اتنفذت قبل الموعد ولا اتأخرت."
+      },
+      {
+       "k": "h3",
+       "t": "C. Checklist"
+      },
+      {
+       "k": "p",
+       "t": "الـ Checklist عبارة عن مجموعة خطوات صغيرة داخل Task واحدة."
+      },
+      {
+       "k": "p",
+       "t": "افترض إن عندك Card اسمها:"
+      },
+      {
+       "k": "p",
+       "t": "`Publish Blog Post`"
+      },
+      {
+       "k": "p",
+       "t": "بدل ما تعتبرها خطوة واحدة، تقسمها إلى:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Write Article",
+        "Add Images",
+        "Review Content",
+        "Schedule Post",
+        "Share on Social Media"
+       ]
+      },
+      {
+       "k": "p",
+       "t": "كل ما تنتهي من خطوة تعمل Check عليها."
+      },
+      {
+       "k": "p",
+       "t": "الفرق بين Card وChecklist Item:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Card: مهمة أساسية.",
+        "Checklist Item: خطوة فرعية داخل المهمة."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "D. Assign Task to Member"
+      },
+      {
+       "k": "p",
+       "t": "الـ Assignee هو الشخص المسؤول عن تنفيذ المهمة."
+      },
+      {
+       "k": "p",
+       "t": "الخطوات:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "افتح الـ Board.",
+        "افتح الـ Card.",
+        "اختار Members.",
+        "حدد الشخص المسؤول."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "`Create Login Page`"
+      },
+      {
+       "k": "p",
+       "t": "Assigned to: Zeyad."
+      },
+      {
+       "k": "p",
+       "t": "كده الفريق عارف مين المسؤول عن تنفيذ المهمة."
+      },
+      {
+       "k": "h3",
+       "t": "E. Attachments"
+      },
+      {
+       "k": "p",
+       "t": "تقدر تضيف ملفات أو صور أو Links داخل الـ Card."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "في Card اسمها `Create Home Page` ممكن ترفق:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "UI Design.",
+        "Requirements PDF.",
+        "API Documentation.",
+        "Reference Website."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "الميزة إن كل المعلومات الخاصة بالمهمة موجودة في مكان واحد."
+      }
+     ]
+    },
+    {
+     "title": "8. Tracking Task Activity Log",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Activity Log عبارة عن سجل بالتغييرات اللي حصلت على المهمة."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا عندك Card اسمها Task 1."
+      },
+      {
+       "k": "p",
+       "t": "حد من الفريق:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "أنشأ المهمة.",
+        "غيّر الـ Description.",
+        "أضاف Member.",
+        "غيّر الـ Due Date.",
+        "نقل المهمة إلى Done."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "كل الأحداث دي بتظهر في Activity."
+      },
+      {
+       "k": "p",
+       "t": "**ليه ده مهم؟**"
+      },
+      {
+       "k": "p",
+       "t": "علشان تعرف مين عمل إيه وإمتى، وتقدر تراجع تاريخ المهمة لو حصلت مشكلة."
+      }
+     ]
+    },
+    {
+     "title": "9. User Story in Trello",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ User Story هي طريقة لكتابة Requirement من وجهة نظر المستخدم."
+      },
+      {
+       "k": "p",
+       "t": "الصيغة المشهورة:"
+      },
+      {
+       "k": "p",
+       "t": "**As a** [type of user]"
+      },
+      {
+       "k": "p",
+       "t": "**I want** [some functionality]"
+      },
+      {
+       "k": "p",
+       "t": "**So that** [some benefit]"
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "As a customer,"
+      },
+      {
+       "k": "p",
+       "t": "I want to login using my email and password,"
+      },
+      {
+       "k": "p",
+       "t": "So that I can access my account."
+      },
+      {
+       "k": "p",
+       "t": "يعني:"
+      },
+      {
+       "k": "p",
+       "t": "بصفتي عميل، عايز أسجل الدخول باستخدام الإيميل والباسورد، علشان أقدر أوصل لحسابي."
+      },
+      {
+       "k": "p",
+       "t": "في Trello ممكن تمثل الـ User Story باستخدام Card، وتحط جواها:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Description.",
+        "Checklist.",
+        "Labels.",
+        "Attachments.",
+        "Assignee."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "مهم تفهم إن الـ User Story مش مجرد Task عادية؛ هي بتوصف وظيفة محتاجها المستخدم والسبب اللي محتاجها عشانه."
+      }
+     ]
+    },
+    {
+     "title": "10. Trello Automation",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "دي آخر وأهم فكرة في Lab 6."
+      },
+      {
+       "k": "p",
+       "t": "الـ Automation معناها إنك تخلي Trello ينفذ Actions بشكل تلقائي لما يحصل Trigger معين."
+      },
+      {
+       "k": "p",
+       "t": "أي Automation Rule بتتكون أساسًا من:"
+      },
+      {
+       "k": "p",
+       "t": "**Trigger**"
+      },
+      {
+       "k": "p",
+       "t": "الحدث اللي هيبدأ الـ Automation."
+      },
+      {
+       "k": "p",
+       "t": "**Action**"
+      },
+      {
+       "k": "p",
+       "t": "الحاجة اللي Trello هينفذها تلقائيًا."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "عايز لما Card تتعلم Complete تتحرك تلقائيًا إلى Done."
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Trigger: Card is marked as complete.",
+        "Action: Move card to Done."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "بدل ما الشخص يعلّم المهمة Complete وبعدها ينقلها يدويًا، Trello يعمل الاتنين تلقائيًا."
+      },
+      {
+       "k": "h3",
+       "t": "خطوات إنشاء Automation Rule"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "افتح الـ Board.",
+        "اضغط Automation.",
+        "اختار Rules.",
+        "اضغط Create Automation.",
+        "اختار Trigger.",
+        "اختار Action.",
+        "اضغط Save."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "Hands-on Task"
+      },
+      {
+       "k": "p",
+       "t": "المطلوب في السلايد:"
+      },
+      {
+       "k": "p",
+       "t": "Automatically assign a card and set a due date when it moves to Testing."
+      },
+      {
+       "k": "p",
+       "t": "هنفهمها:"
+      },
+      {
+       "k": "p",
+       "t": "**Trigger:**"
+      },
+      {
+       "k": "p",
+       "t": "Card is added to Testing List."
+      },
+      {
+       "k": "p",
+       "t": "**Action 1:**"
+      },
+      {
+       "k": "p",
+       "t": "Assign card to a specific member."
+      },
+      {
+       "k": "p",
+       "t": "**Action 2:**"
+      },
+      {
+       "k": "p",
+       "t": "Set due date to 3 days from now."
+      },
+      {
+       "k": "p",
+       "t": "يعني بمجرد ما المهمة تدخل Testing:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "تتسند تلقائيًا للـ Tester.",
+        "يتحدد لها Due Date بعد 3 أيام."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "**ملخص Lab 6**"
+      },
+      {
+       "k": "p",
+       "t": "لازم تكون فاهم الفرق بين Board وList وCard، وإزاي تضيف Labels وChecklist وAttachments وMembers، وتفهم Activity Log وUser Story وAutomation، خصوصًا Trigger وAction."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "lab7",
+   "title": "Lab 7 – Introduction to Jira",
+   "blocks": [],
+   "sections": [
+    {
+     "title": "1. What is Jira?",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "**Jira** هي أداة لإدارة المشاريع، خصوصًا Software Development Projects، وبتساعد فرق البرمجة على:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Planning.",
+        "Tracking Tasks.",
+        "Tracking Bugs.",
+        "Managing Sprints.",
+        "Managing Releases.",
+        "Reporting."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "Jira بتستخدم بشكل أساسي مع Agile Methodologies، خصوصًا:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Scrum.",
+        "Kanban."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "ليه Jira مهمة؟"
+      },
+      {
+       "k": "p",
+       "t": "افترض إنك Tech Lead في شركة بتعمل Shop App."
+      },
+      {
+       "k": "p",
+       "t": "عندك:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "3 Developers.",
+        "Tester.",
+        "DevOps Engineer."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "محتاج تعرف كل شخص بيشتغل على إيه، والمهام خلصت ولا لأ، وإيه الـ Bugs الموجودة، وهل الفريق هيلحق يخلص الـ Sprint؟"
+      },
+      {
+       "k": "p",
+       "t": "Jira بتجمع المعلومات دي في مكان واحد."
+      }
+     ]
+    },
+    {
+     "title": "2. Where Does Jira Come From?",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "Jira واحدة من منتجات شركة Atlassian."
+      },
+      {
+       "k": "p",
+       "t": "الشركة عندها منتجات مختلفة بتساعد الفرق على التعاون وإدارة العمل."
+      },
+      {
+       "k": "p",
+       "t": "من أشهرها:"
+      },
+      {
+       "k": "h3",
+       "t": "Jira Work Management"
+      },
+      {
+       "k": "p",
+       "t": "مناسب لإدارة الأعمال والفرق غير التقنية."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Marketing.",
+        "HR.",
+        "Finance."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "Trello"
+      },
+      {
+       "k": "p",
+       "t": "أداة لإدارة المهام باستخدام Boards وLists وCards."
+      },
+      {
+       "k": "h3",
+       "t": "Jira Software"
+      },
+      {
+       "k": "p",
+       "t": "مناسب أكثر لفرق Software Development، وفيه إدارة Issues وScrum وKanban وReports."
+      }
+     ]
+    },
+    {
+     "title": "3. Jira vs Trello",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "دي مقارنة مهمة جدًا."
+      },
+      {
+       "k": "table",
+       "head": [
+        "Feature",
+        "Jira",
+        "Trello"
+       ],
+       "rows": [
+        [
+         "Main Purpose",
+         "Agile Project Management",
+         "Task Management"
+        ],
+        [
+         "Complexity",
+         "Complex Projects",
+         "Simple Projects"
+        ],
+        [
+         "Scrum",
+         "Built-in",
+         "Basic support"
+        ],
+        [
+         "Kanban",
+         "Built-in",
+         "Visual Boards"
+        ],
+        [
+         "Reporting",
+         "Advanced",
+         "Basic"
+        ],
+        [
+         "Issue Tracking",
+         "Advanced",
+         "Simple Cards"
+        ],
+        [
+         "Scalability",
+         "Large Teams",
+         "Small/Medium Teams"
+        ]
+       ],
+       "ltr": true
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "لو عندك مشروع بسيط عايز توزع فيه المهام بين 3 أشخاص، Trello ممكن يكون كافي."
+      },
+      {
+       "k": "p",
+       "t": "لكن لو عندك Software Project كبير فيه:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Epics.",
+        "Stories.",
+        "Bugs.",
+        "Sprints.",
+        "Releases.",
+        "Reports."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "Jira هتكون أنسب."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "4. Jira Concepts",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "ده أهم جزء نظري في اللاب، ركز معايا لأن المصطلحات دي هتستخدمها في Lab 8."
+      },
+      {
+       "k": "h3",
+       "t": "A. What is a Project?"
+      },
+      {
+       "k": "p",
+       "t": "الـ Project هو المكان اللي بتجمع فيه كل الـ Issues المتعلقة بمشروع معين."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "Project Name: Shop App"
+      },
+      {
+       "k": "p",
+       "t": "Project Key: SHOP"
+      },
+      {
+       "k": "p",
+       "t": "كل Issue جوه المشروع بيكون ليها Key مميز."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا:"
+      },
+      {
+       "k": "p",
+       "t": "`SHOP-15`"
+      },
+      {
+       "k": "p",
+       "t": "الـ Key بيتكون من:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Project Key: SHOP",
+        "Issue Number: 15"
+       ]
+      },
+      {
+       "k": "p",
+       "t": "يعني لو شفت `SHOP-15` تعرف إن الـ Issue رقم 15 في مشروع SHOP."
+      },
+      {
+       "k": "h3",
+       "t": "B. Project Types"
+      },
+      {
+       "k": "p",
+       "t": "في Jira فيه نوعين أساسيين:"
+      },
+      {
+       "k": "p",
+       "t": "**1. Team-managed Project**"
+      },
+      {
+       "k": "p",
+       "t": "الفريق نفسه بيقدر ينشئ ويدير إعدادات المشروع والـ Workflow بطريقة مرنة."
+      },
+      {
+       "k": "p",
+       "t": "مناسب للفرق الصغيرة اللي عايزة تتحكم في إعداداتها."
+      },
+      {
+       "k": "p",
+       "t": "**2. Company-managed Project**"
+      },
+      {
+       "k": "p",
+       "t": "بيكون تحت إدارة Jira Administrators، وفيه إعدادات وWorkflows أكثر تنظيمًا وتوحيدًا."
+      },
+      {
+       "k": "p",
+       "t": "مناسب للمؤسسات الكبيرة اللي محتاجة توحيد طريقة العمل بين فرق متعددة."
+      },
+      {
+       "k": "p",
+       "t": "**الفرق الأساسي**"
+      },
+      {
+       "k": "p",
+       "t": "Team-managed = الفريق مسؤول عن إعداد مشروعه."
+      },
+      {
+       "k": "p",
+       "t": "Company-managed = الإدارة مسؤولة عن الإعدادات المشتركة للمشاريع."
+      },
+      {
+       "k": "h3",
+       "t": "C. What is an Epic?"
+      },
+      {
+       "k": "p",
+       "t": "الـ Epic عبارة عن مجموعة كبيرة من الشغل بتمثل Feature كبيرة أو Deliverable مهم في المشروع."
+      },
+      {
+       "k": "p",
+       "t": "مثال في Shop App:"
+      },
+      {
+       "k": "p",
+       "t": "عندك 3 Features أساسية:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "User Signup.",
+        "Order Creation.",
+        "AI Product Recommendation."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "ممكن تعمل لكل Feature Epic."
+      },
+      {
+       "k": "p",
+       "t": "الـ Epic بيتقسم إلى Issues أصغر."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "Epic: User Signup"
+      },
+      {
+       "k": "p",
+       "t": "جواه:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Create Registration Page.",
+        "Implement Signup API.",
+        "Validate User Input.",
+        "Store User Data."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "الهدف إنك تقسّم Feature كبيرة لمهام قابلة للتنفيذ."
+      },
+      {
+       "k": "h3",
+       "t": "D. What is an Issue?"
+      },
+      {
+       "k": "p",
+       "t": "الـ Issue هي وحدة عمل واحدة محتاجة تتنفذ أو تتعالج داخل المشروع."
+      },
+      {
+       "k": "p",
+       "t": "ممكن تكون:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Story.",
+        "Task.",
+        "Bug.",
+        "Sub-task.",
+        "Epic."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "Issue Types"
+      },
+      {
+       "k": "p",
+       "t": "**1. Story**"
+      },
+      {
+       "k": "p",
+       "t": "بتمثل وظيفة محتاجها المستخدم."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "As a user, I want to login with my email and password so that I can access my account."
+      },
+      {
+       "k": "p",
+       "t": "**2. Task**"
+      },
+      {
+       "k": "p",
+       "t": "مهمة عامة مطلوبة للمشروع، ومش لازم تكون وظيفة مباشرة للمستخدم."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "Set up the database for user authentication."
+      },
+      {
+       "k": "p",
+       "t": "**3. Bug**"
+      },
+      {
+       "k": "p",
+       "t": "مشكلة أو خطأ في النظام."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "Login button does not respond when clicked."
+      },
+      {
+       "k": "p",
+       "t": "**4. Sub-task**"
+      },
+      {
+       "k": "p",
+       "t": "مهمة صغيرة تابعة لمهمة أكبر."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "Story: Create Login Page."
+      },
+      {
+       "k": "p",
+       "t": "Sub-tasks:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Design Login Form.",
+        "Add Validation.",
+        "Connect Login API."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "**5. Epic**"
+      },
+      {
+       "k": "p",
+       "t": "Feature كبيرة بتتضمن مجموعة Issues."
+      },
+      {
+       "k": "p",
+       "t": "ملاحظة مهمة: الـ Epic في Jira يعتبر Issue Type، لكنه مختلف في مستواه واستخدامه عن Story وTask العاديين."
+      },
+      {
+       "k": "h3",
+       "t": "مقارنة مهمة"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Type",
+        "Purpose"
+       ],
+       "rows": [
+        [
+         "Epic",
+         "Feature كبيرة"
+        ],
+        [
+         "Story",
+         "وظيفة من وجهة نظر المستخدم"
+        ],
+        [
+         "Task",
+         "شغل مطلوب"
+        ],
+        [
+         "Bug",
+         "مشكلة في النظام"
+        ],
+        [
+         "Sub-task",
+         "جزء من Issue أكبر"
+        ]
+       ],
+       "ltr": false
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "5. Priority Levels",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Priority بتحدد أهمية الـ Issue ومدى استعجال تنفيذها."
+      },
+      {
+       "k": "p",
+       "t": "Jira بتوفر مستويات مثل:"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Priority",
+        "المعنى",
+        "مثال"
+       ],
+       "rows": [
+        [
+         "Highest",
+         "حرجة جدًا",
+         "Login System Down"
+        ],
+        [
+         "High",
+         "مهمة وعاجلة",
+         "Payment Failure"
+        ],
+        [
+         "Medium",
+         "أهمية متوسطة",
+         "Dashboard UI Issue"
+        ],
+        [
+         "Low",
+         "قليلة الأهمية",
+         "Button Color"
+        ],
+        [
+         "Lowest",
+         "أقل استعجالًا",
+         "Documentation Update"
+        ]
+       ],
+       "ltr": false
+      },
+      {
+       "k": "p",
+       "t": "خلي بالك من الفرق:"
+      },
+      {
+       "k": "p",
+       "t": "**Priority مش هي Status.**"
+      },
+      {
+       "k": "p",
+       "t": "Priority = المهمة مهمة قد إيه؟"
+      },
+      {
+       "k": "p",
+       "t": "Status = المهمة وصلت لفين؟"
+      },
+      {
+       "k": "p",
+       "t": "ممكن يكون عندك Bug حالتها To Do وأولويتها Highest."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "6. Issue Status",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Status بتحدد المرحلة الحالية للمهمة."
+      },
+      {
+       "k": "p",
+       "t": "أهم الحالات:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "**To Do:** المهمة اتعملت لكن لسه محدش بدأ فيها.",
+        "**In Progress:** فيه حد شغال عليها.",
+        "**In Review:** الشغل خلص ومستني مراجعة.",
+        "**Done:** المهمة انتهت.",
+        "**Blocked:** فيه مشكلة مانعة استمرار الشغل.",
+        "**Reopened:** مهمة كانت خلصت لكن ظهرت مشكلة واحتاجت تتفتح تاني."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "Resolution Field"
+      },
+      {
+       "k": "p",
+       "t": "دي مختلفة عن Status."
+      },
+      {
+       "k": "p",
+       "t": "الـ Resolution بتسجل النتيجة النهائية للمشكلة بعد حلها أو إغلاقها."
+      },
+      {
+       "k": "p",
+       "t": "خصوصًا في Bugs، ممكن تكون:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Fixed.",
+        "Duplicate.",
+        "Won't Do.",
+        "Incomplete."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "Bug Status = Done."
+      },
+      {
+       "k": "p",
+       "t": "Resolution = Fixed."
+      },
+      {
+       "k": "p",
+       "t": "يعني المشكلة اتقفلت لأنها اتصلحت."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "7. Issue Fields",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "كل Issue فيها مجموعة معلومات بتوصفها."
+      },
+      {
+       "k": "p",
+       "t": "هنقسمها لمجموعات علشان تحفظها بسهولة."
+      },
+      {
+       "k": "h3",
+       "t": "Basic Information"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Field",
+        "وظيفته"
+       ],
+       "rows": [
+        [
+         "Project",
+         "المشروع التابع له"
+        ],
+        [
+         "Key",
+         "رقم تعريف الـ Issue"
+        ],
+        [
+         "Summary",
+         "عنوان مختصر"
+        ],
+        [
+         "Type",
+         "Story أو Bug أو Task"
+        ],
+        [
+         "Status",
+         "الحالة الحالية"
+        ],
+        [
+         "Priority",
+         "درجة الأهمية"
+        ],
+        [
+         "Description",
+         "تفاصيل المهمة"
+        ]
+       ],
+       "ltr": false
+      },
+      {
+       "k": "h3",
+       "t": "Planning Information"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Field",
+        "وظيفته"
+       ],
+       "rows": [
+        [
+         "Affects Version",
+         "النسخة اللي ظهر فيها الخطأ"
+        ],
+        [
+         "Fix Version",
+         "النسخة اللي هيتم فيها إصلاح أو تسليم المهمة"
+        ],
+        [
+         "Epic",
+         "الـ Epic المرتبط بالمهمة"
+        ],
+        [
+         "Due Date",
+         "الموعد النهائي"
+        ],
+        [
+         "Estimate",
+         "الوقت المتوقع للعمل"
+        ],
+        [
+         "Remaining",
+         "الوقت المتبقي المتوقع"
+        ],
+        [
+         "Logged",
+         "الوقت اللي تم تسجيله بالفعل"
+        ]
+       ],
+       "ltr": false
+      },
+      {
+       "k": "h3",
+       "t": "People Information"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Field",
+        "وظيفته"
+       ],
+       "rows": [
+        [
+         "Assignee",
+         "المسؤول عن تنفيذ المهمة"
+        ],
+        [
+         "Reporter",
+         "الشخص اللي أنشأ أو أبلغ عن المشكلة"
+        ],
+        [
+         "Watchers",
+         "الأشخاص المتابعون للـ Issue"
+        ],
+        [
+         "Votes",
+         "عدد الأصوات المؤيدة لأهمية الـ Issue"
+        ]
+       ],
+       "ltr": false
+      },
+      {
+       "k": "h3",
+       "t": "Other Information"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Labels: تصنيفات مرتبطة بالمهمة.",
+        "Links: روابط مع Issues أخرى.",
+        "Created: تاريخ إنشاء المهمة.",
+        "Updated: آخر تاريخ تعديل.",
+        "Resolved: تاريخ حل المشكلة."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "**الفرق بين Assignee وReporter مهم:**"
+      },
+      {
+       "k": "p",
+       "t": "Reporter = الشخص اللي بلّغ عن المشكلة."
+      },
+      {
+       "k": "p",
+       "t": "Assignee = الشخص المسؤول عن حلها."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "8. What is a Board?",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Board هي واجهة بصرية بتعرض الـ Issues حسب الـ Status."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "table",
+       "head": [
+        "To Do",
+        "In Progress",
+        "Done"
+       ],
+       "rows": [
+        [
+         "Create Login",
+         "Design Navbar",
+         "Create Header"
+        ],
+        [
+         "Add Products",
+         "Connect API",
+         "Setup Project"
+        ]
+       ],
+       "ltr": true
+      },
+      {
+       "k": "p",
+       "t": "الـ Board مش هي المشروع نفسه؛ هي طريقة لعرض ومتابعة الشغل."
+      }
+     ]
+    },
+    {
+     "title": "9. What is a Workflow?",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Workflow هو المسار اللي الـ Issue بتمشي فيه من بداية إنشائها لحد ما تخلص."
+      },
+      {
+       "k": "p",
+       "t": "مثال بسيط:"
+      },
+      {
+       "k": "p",
+       "t": "ممكن تعمل Workflow أكثر تفصيلًا:"
+      },
+      {
+       "k": "p",
+       "t": "To Do → In Progress → Code Review → Testing → Done."
+      },
+      {
+       "k": "p",
+       "t": "وممكن يكون فيه Workflow مختلف للـ Bugs."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "Open → In Progress → Testing → Resolved → Closed."
+      },
+      {
+       "k": "p",
+       "t": "**الفرق بين Board وWorkflow:**"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Workflow: القواعد والمراحل اللي المهمة بتتحرك خلالها.",
+        "Board: طريقة عرض المراحل والمهام بصريًا."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "10. What is a Backlog?",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Backlog هو قائمة بكل الشغل المطلوب في المشروع ولسه متنفذش."
+      },
+      {
+       "k": "p",
+       "t": "ممكن يحتوي على:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Stories.",
+        "Tasks.",
+        "Bugs.",
+        "Epics."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "فكر فيه على إنه قائمة المهام المستقبلية."
+      },
+      {
+       "k": "p",
+       "t": "مش معنى وجود Issue في Backlog إنها بتتنفذ حاليًا."
+      }
+     ]
+    },
+    {
+     "title": "11. What is a Sprint?",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Sprint عبارة عن فترة زمنية محددة بيشتغل فيها الفريق على مجموعة Issues مختارة من الـ Backlog."
+      },
+      {
+       "k": "p",
+       "t": "غالبًا بتكون من أسبوع إلى أربعة أسابيع."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "Sprint 1: من 1 يناير إلى 14 يناير."
+      },
+      {
+       "k": "p",
+       "t": "المهام المختارة:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Create Login.",
+        "Create Signup.",
+        "Implement Validation."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "الفريق بيحاول يخلص المهام المختارة خلال الفترة المحددة."
+      }
+     ]
+    },
+    {
+     "title": "12. What is a Version?",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Version أو Release هي نسخة من المشروع بتجمع مجموعة Features أو Fixes تم تجهيزها للإصدار."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "V1.0: Basic Signup and Login.",
+        "V1.1: Product Recommendations.",
+        "V2.0: New Payment System."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "ممكن الـ Version تضم Issues من أكثر من Sprint."
+      },
+      {
+       "k": "p",
+       "t": "**Sprint = فترة عمل.**"
+      },
+      {
+       "k": "p",
+       "t": "**Version = إصدار من المنتج.**"
+      },
+      {
+       "k": "p",
+       "t": "دي نقطة مهمة جدًا."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "13. Jira Integrations",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "Jira ممكن تتصل بأدوات خارجية علشان تجمع الشغل كله مع بعض."
+      },
+      {
+       "k": "p",
+       "t": "من أشهرها:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "GitHub.",
+        "GitLab.",
+        "Bitbucket."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "Jira + GitHub"
+      },
+      {
+       "k": "p",
+       "t": "الفكرة إنك تربط الكود اللي بتكتبه بالـ Issues الموجودة في Jira."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا:"
+      },
+      {
+       "k": "p",
+       "t": "عندك Issue:"
+      },
+      {
+       "k": "p",
+       "t": "`SHOP-15`"
+      },
+      {
+       "k": "p",
+       "t": "اسمها:"
+      },
+      {
+       "k": "p",
+       "t": "`Create Login API`"
+      },
+      {
+       "k": "p",
+       "t": "تعمل Branch في GitHub باسم:"
+      },
+      {
+       "k": "p",
+       "t": "`SHOP-15-create-login-api`"
+      },
+      {
+       "k": "p",
+       "t": "وتشتغل عليه، وبعدها تعمل Commit وPush وPull Request."
+      },
+      {
+       "k": "p",
+       "t": "Jira تقدر تعرض ارتباطات التطوير داخل الـ Issue."
+      },
+      {
+       "k": "h3",
+       "t": "خطوات الربط"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "افتح Jira.",
+        "ادخل Apps.",
+        "ابحث عن GitHub for Jira.",
+        "نفّذ خطوات التثبيت والربط.",
+        "اختار Connect GitHub Organization.",
+        "اعمل Authorization.",
+        "اختار Repositories المطلوبة."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "GitHub Workflow"
+      },
+      {
+       "k": "code",
+       "t": "git clone REPOSITORY_URL\n\ngit checkout -b SHOP-15-create-login-api\n\n# Make code changes\n\ngit add .\ngit commit -m \"SHOP-15 Create login API\"\n\ngit push -u origin SHOP-15-create-login-api"
+      },
+      {
+       "k": "p",
+       "t": "بعدها تعمل Pull Request."
+      },
+      {
+       "k": "p",
+       "t": "علشان Jira تتعرف على الـ Issue، لازم يكون رقمها أو Key موجود في اسم الـ Branch أو Commit أو بيانات الـ PR بطريقة مدعومة من التكامل."
+      }
+     ]
+    },
+    {
+     "title": "14. Create Jira Account",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "ادخل:"
+      },
+      {
+       "k": "p",
+       "t": "تقدر تسجل باستخدام Google Account أو Email."
+      },
+      {
+       "k": "p",
+       "t": "بعد التسجيل هتقدر تعمل Project."
+      }
+     ]
+    },
+    {
+     "title": "15. Create Jira Project",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "في اللاب المطلوب إنشاء:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Project Type: Team-managed.",
+        "Template: Scrum.",
+        "Project Name: Shop App."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "ليه Scrum؟"
+      },
+      {
+       "k": "p",
+       "t": "لأن المشروع Software Development Project، وفيه Features ومهام ممكن تتوزع على Sprints."
+      }
+     ]
+    },
+    {
+     "title": "16. Add Multiple Users",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "المطلوب إضافة أعضاء للفريق."
+      },
+      {
+       "k": "p",
+       "t": "في اللاب فيه طريقة استخدام Alias للبريد الإلكتروني:"
+      },
+      {
+       "k": "p",
+       "t": "لو بريدك:"
+      },
+      {
+       "k": "p",
+       "t": "`zeyad@gmail.com`"
+      },
+      {
+       "k": "p",
+       "t": "ممكن تستخدم صيغة:"
+      },
+      {
+       "k": "p",
+       "t": "`zeyad+developer@gmail.com`"
+      },
+      {
+       "k": "p",
+       "t": "أو:"
+      },
+      {
+       "k": "p",
+       "t": "`zeyad+tester@gmail.com`"
+      },
+      {
+       "k": "p",
+       "t": "بعض خدمات البريد مثل Gmail بتوصل الرسائل لنفس البريد الأساسي مع الاحتفاظ بالـ Alias."
+      },
+      {
+       "k": "p",
+       "t": "لكن قبول الدعوات وإنشاء الحسابات بيخضع لسياسات Atlassian والبريد المستخدم، ومش مضمون إن كل نظام يقبل نفس الطريقة."
+      },
+      {
+       "k": "p",
+       "t": "المطلوب من اللاب إضافة 3 أعضاء:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Developer.",
+        "Tester.",
+        "DevOps."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "بعد إضافة المستخدمين تقدر تعمل Assign للـ Issues ليهم."
+      }
+     ]
+    },
+    {
+     "title": "Hands-on Lab 7",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "المطلوب بالكامل:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "Create Jira Account.",
+        "Create Team-managed Scrum Project.",
+        "Name it Shop App.",
+        "Add 3 Users.",
+        "Integrate with GitHub."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "**ملخص Lab 7**"
+      },
+      {
+       "k": "p",
+       "t": "ركز على Project, Epic, Issue, Story, Task, Bug, Sub-task, Priority, Status, Resolution, Board, Workflow, Backlog, Sprint, Version، والفرق بين Jira وTrello، وطريقة ربط Jira بـ GitHub."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "lab8",
+   "title": "Lab 8 – Working on Jira",
+   "blocks": [
+    {
+     "k": "p",
+     "t": "ده اللاب اللي بيطبق أغلب المفاهيم اللي اتعلمناها في Lab 7 على مشروع حقيقي اسمه **Shop App**."
+    },
+    {
+     "k": "p",
+     "t": "هنشتغل هنا كأننا فريق Software Development حقيقي، وعندنا مشروع مطلوب ننفذه وننظمه باستخدام Jira."
+    }
+   ],
+   "sections": [
+    {
+     "title": "1. Kanban Projects",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "قبل ما نبدأ التطبيق، لازم نفهم الفرق بين Scrum وKanban."
+      },
+      {
+       "k": "h3",
+       "t": "What is Kanban?"
+      },
+      {
+       "k": "p",
+       "t": "Kanban هي طريقة لإدارة العمل بتعتمد على استمرار انتقال المهام بين مراحل الـ Workflow."
+      },
+      {
+       "k": "p",
+       "t": "يعني مفيش Sprint لازم الفريق يلتزم بإنه يخلصه خلال أسبوعين مثلًا."
+      },
+      {
+       "k": "p",
+       "t": "المهام بتدخل النظام، والفريق يسحب المهمة الجديدة لما يكون عنده Capacity يشتغل عليها."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "فريق IT Support عنده طلبات دعم فني بتوصله طول اليوم."
+      },
+      {
+       "k": "ul",
+       "items": [
+        "مستخدم عنده مشكلة في Login.",
+        "مستخدم عنده مشكلة في Payment.",
+        "مستخدم مش عارف يفتح حسابه."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "المشاكل دي مش هتستنى بداية Sprint جديد؛ الفريق بيتعامل معاها باستمرار."
+      },
+      {
+       "k": "h3",
+       "t": "Scrum vs Kanban"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Aspect",
+        "Scrum",
+        "Kanban"
+       ],
+       "rows": [
+        [
+         "Work Approach",
+         "Time-boxed Sprints",
+         "Continuous Flow"
+        ],
+        [
+         "Sprint Cycles",
+         "موجودة",
+         "مش موجودة"
+        ],
+        [
+         "Planning",
+         "قبل كل Sprint",
+         "مستمر حسب الحاجة"
+        ],
+        [
+         "Task Assignment",
+         "اختيار مهام للـ Sprint",
+         "الفريق يسحب المهام"
+        ],
+        [
+         "WIP Limits",
+         "اختيارية",
+         "مهمة جدًا"
+        ],
+        [
+         "Best For",
+         "تطوير Features مخططة",
+         "Support & Maintenance"
+        ]
+       ],
+       "ltr": false
+      },
+      {
+       "k": "h3",
+       "t": "What is WIP?"
+      },
+      {
+       "k": "p",
+       "t": "WIP اختصار لـ Work In Progress."
+      },
+      {
+       "k": "p",
+       "t": "يعني عدد المهام اللي الفريق شغال عليها حاليًا."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "لو حددنا WIP Limit = 3، يبقى الفريق مينفعش يبدأ أكتر من 3 Tasks في نفس الوقت في المرحلة المحددة."
+      },
+      {
+       "k": "p",
+       "t": "ليه؟"
+      },
+      {
+       "k": "p",
+       "t": "علشان لو كل شخص بدأ 5 مهام في نفس الوقت، غالبًا المهام كلها هتتأخر ومش هيكون فيه تركيز."
+      },
+      {
+       "k": "p",
+       "t": "**الخلاصة:**"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Scrum: بنخطط مجموعة شغل لفترة زمنية محددة.",
+        "Kanban: بننظم تدفق الشغل بشكل مستمر."
+       ]
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "2. Shop App Case Study",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "المشروع اللي هنشتغل عليه اسمه Shop App."
+      },
+      {
+       "k": "p",
+       "t": "هو Startup بيعمل E-commerce Application، وعايز يستخدم AI لتحسين تجربة التسوق."
+      },
+      {
+       "k": "p",
+       "t": "المطلوب منه في البداية MVP."
+      },
+      {
+       "k": "h3",
+       "t": "What is MVP?"
+      },
+      {
+       "k": "p",
+       "t": "MVP اختصار لـ Minimum Viable Product."
+      },
+      {
+       "k": "p",
+       "t": "يعني أبسط نسخة من المنتج فيها الوظائف الأساسية اللي تسمح لنا نختبر الفكرة في السوق."
+      },
+      {
+       "k": "p",
+       "t": "مش مطلوب نعمل كل Feature ممكنة من أول إصدار."
+      },
+      {
+       "k": "p",
+       "t": "المشروع في اللاب عنده 3 Features أساسية:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "User Signup.",
+        "Order Creation.",
+        "AI Product Recommendation."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "نفهم كل Feature"
+      },
+      {
+       "k": "p",
+       "t": "**User Signup**"
+      },
+      {
+       "k": "p",
+       "t": "المستخدم يقدر يعمل حساب جديد."
+      },
+      {
+       "k": "p",
+       "t": "**Order Creation**"
+      },
+      {
+       "k": "p",
+       "t": "المستخدم يقدر ينشئ Order ويشتري المنتجات."
+      },
+      {
+       "k": "p",
+       "t": "**AI Product Recommendation**"
+      },
+      {
+       "k": "p",
+       "t": "النظام يقترح منتجات للمستخدم بناءً على اهتماماته أو سلوكه."
+      },
+      {
+       "k": "p",
+       "t": "إحنا كـ Tech Lead مسؤولين عن تنظيم شغل الفريق، وتوزيع المهام، ومتابعة التنفيذ باستخدام Jira."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "3. Project Work Plan",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Work Plan هو ترتيب الخطوات اللي هنمشي عليها علشان ننفذ المشروع."
+      },
+      {
+       "k": "p",
+       "t": "السلايد محدد 8 خطوات:"
+      },
+      {
+       "k": "p",
+       "t": "- **Create Project**"
+      },
+      {
+       "k": "p",
+       "t": "إنشاء مشروع Shop App."
+      },
+      {
+       "k": "p",
+       "t": "- **Create Epics**"
+      },
+      {
+       "k": "p",
+       "t": "إنشاء Epic لكل Feature أساسية."
+      },
+      {
+       "k": "p",
+       "t": "- **Populate Backlog**"
+      },
+      {
+       "k": "p",
+       "t": "إضافة جميع المهام المطلوبة للمشروع."
+      },
+      {
+       "k": "p",
+       "t": "- **Complete Issue Details**"
+      },
+      {
+       "k": "p",
+       "t": "إضافة Description وAcceptance Criteria وغيرها."
+      },
+      {
+       "k": "p",
+       "t": "- **Customize Workflow**"
+      },
+      {
+       "k": "p",
+       "t": "تعديل مراحل انتقال المهام حسب احتياجات المشروع."
+      },
+      {
+       "k": "p",
+       "t": "- **Prepare Sprint**"
+      },
+      {
+       "k": "p",
+       "t": "اختيار المهام وتوزيعها على أعضاء الفريق وإضافة Story Points."
+      },
+      {
+       "k": "p",
+       "t": "- **Create Versions**"
+      },
+      {
+       "k": "p",
+       "t": "إنشاء إصدارات المشروع وربط المهام بها."
+      },
+      {
+       "k": "p",
+       "t": "- **Start Sprint**"
+      },
+      {
+       "k": "p",
+       "t": "بدء التنفيذ ومتابعة التقدم من خلال Sprint Board."
+      },
+      {
+       "k": "p",
+       "t": "دلوقتي هنطبق كل خطوة بالتفصيل."
+      }
+     ]
+    },
+    {
+     "title": "4. Create Epics",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "هنعمل 3 Epics للمشروع."
+      },
+      {
+       "k": "table",
+       "head": [
+        "Epic Name",
+        "Description"
+       ],
+       "rows": [
+        [
+         "User Signup",
+         "كل ما يتعلق بتسجيل المستخدم"
+        ],
+        [
+         "Order Creation",
+         "كل ما يتعلق بإنشاء الطلبات"
+        ],
+        [
+         "AI Recommendation",
+         "كل ما يتعلق بترشيح المنتجات"
+        ]
+       ],
+       "ltr": false
+      },
+      {
+       "k": "p",
+       "t": "ليه بنعمل Epics؟"
+      },
+      {
+       "k": "p",
+       "t": "علشان ننظم المهام حسب الـ Features الأساسية."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا كل الشغل الخاص بتسجيل المستخدم يبقى تابع لـ User Signup Epic."
+      }
+     ]
+    },
+    {
+     "title": "5. Populate Backlog with Issues",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "دي خطوة مهمة جدًا."
+      },
+      {
+       "k": "p",
+       "t": "بعد ما عملنا Epics، محتاجين نضيف Issues في الـ Backlog."
+      },
+      {
+       "k": "p",
+       "t": "خلينا نبني مثال كامل لمشروع Shop App."
+      },
+      {
+       "k": "h3",
+       "t": "Epic 1: User Signup"
+      },
+      {
+       "k": "p",
+       "t": "ممكن نضيف الـ Issues دي:"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Issue",
+        "Type"
+       ],
+       "rows": [
+        [
+         "Create Signup Page",
+         "Story"
+        ],
+        [
+         "Implement Signup API",
+         "Task"
+        ],
+        [
+         "Validate User Email",
+         "Task"
+        ],
+        [
+         "Store User Data",
+         "Task"
+        ],
+        [
+         "Fix Signup Validation",
+         "Bug"
+        ]
+       ],
+       "ltr": true
+      },
+      {
+       "k": "h3",
+       "t": "Epic 2: Order Creation"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Issue",
+        "Type"
+       ],
+       "rows": [
+        [
+         "Create Order Page",
+         "Story"
+        ],
+        [
+         "Add Products to Cart",
+         "Story"
+        ],
+        [
+         "Implement Order API",
+         "Task"
+        ],
+        [
+         "Calculate Order Total",
+         "Task"
+        ],
+        [
+         "Fix Order Calculation",
+         "Bug"
+        ]
+       ],
+       "ltr": true
+      },
+      {
+       "k": "h3",
+       "t": "Epic 3: AI Recommendation"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Issue",
+        "Type"
+       ],
+       "rows": [
+        [
+         "Display Recommended Products",
+         "Story"
+        ],
+        [
+         "Collect User Preferences",
+         "Task"
+        ],
+        [
+         "Implement Recommendation API",
+         "Task"
+        ],
+        [
+         "Connect AI Service",
+         "Task"
+        ]
+       ],
+       "ltr": true
+      },
+      {
+       "k": "p",
+       "t": "بعد إنشاء الـ Issues بنربط كل واحدة بالـ Epic المناسب."
+      },
+      {
+       "k": "p",
+       "t": "في Jira ممكن تستخدم زر `+ Epic` من الـ Backlog أو تحدد الـ Epic من بيانات الـ Issue."
+      },
+      {
+       "k": "p",
+       "t": "**مهم:** الـ Epic مش هو الـ Backlog."
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Epic: بيجمع مجموعة Issues مرتبطة بـ Feature كبيرة.",
+        "Backlog: بيجمع الشغل اللي لسه مطلوب تنفيذه في المشروع."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "6. Update Issues",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "بعد إنشاء الـ Issues، مش كفاية نحط اسم المهمة بس."
+      },
+      {
+       "k": "p",
+       "t": "لازم نضيف معلومات تخلي Developer يقدر يبدأ تنفيذها من غير ما يكون محتاج يسأل عن كل تفصيلة."
+      },
+      {
+       "k": "p",
+       "t": "أهم الحقول:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Summary.",
+        "Description.",
+        "Objective.",
+        "Design.",
+        "Acceptance Criteria.",
+        "Priority.",
+        "Assignee."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "User Story Format"
+      },
+      {
+       "k": "p",
+       "t": "خلينا ناخد مثال:"
+      },
+      {
+       "k": "p",
+       "t": "`Create Signup Page`"
+      },
+      {
+       "k": "p",
+       "t": "نكتب الـ Story بالشكل ده:"
+      },
+      {
+       "k": "p",
+       "t": "**User Story**"
+      },
+      {
+       "k": "p",
+       "t": "As a new customer,"
+      },
+      {
+       "k": "p",
+       "t": "I want to create an account using my email and password,"
+      },
+      {
+       "k": "p",
+       "t": "So that I can access the shopping application."
+      },
+      {
+       "k": "h3",
+       "t": "Objective"
+      },
+      {
+       "k": "p",
+       "t": "الهدف من الـ Feature."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "Allow new customers to register and create an account."
+      },
+      {
+       "k": "h3",
+       "t": "Design"
+      },
+      {
+       "k": "p",
+       "t": "هنا بنضيف التصميم أو رابط الـ UI Design اللي الـ Developer هيعتمد عليه."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا Figma Design."
+      },
+      {
+       "k": "h3",
+       "t": "Acceptance Criteria"
+      },
+      {
+       "k": "p",
+       "t": "دي من أهم النقاط في اللاب."
+      },
+      {
+       "k": "p",
+       "t": "الـ Acceptance Criteria هي الشروط اللي لازم تتحقق علشان نقول إن الـ Feature اتنفذت بشكل صحيح."
+      },
+      {
+       "k": "p",
+       "t": "يعني بنحدد إزاي هنختبر الـ Feature ونقرر إذا كانت مقبولة ولا لأ."
+      },
+      {
+       "k": "p",
+       "t": "مثال على Signup:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "The user can enter a valid email.",
+        "The user can enter a password.",
+        "The system rejects invalid email formats.",
+        "The system prevents registering an already registered email.",
+        "The user receives a confirmation after successful registration."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "كل نقطة من دول المفروض نقدر نختبرها ونتأكد هل اتحققت ولا لأ."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا:"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Criterion",
+        "Result"
+       ],
+       "rows": [
+        [
+         "Valid email accepted",
+         "Yes / No"
+        ],
+        [
+         "Invalid email rejected",
+         "Yes / No"
+        ],
+        [
+         "Duplicate email rejected",
+         "Yes / No"
+        ],
+        [
+         "Password required",
+         "Yes / No"
+        ]
+       ],
+       "ltr": true
+      },
+      {
+       "k": "p",
+       "t": "ليه Acceptance Criteria مهمة؟"
+      },
+      {
+       "k": "p",
+       "t": "علشان بتحدد للـ Developer المطلوب بالضبط، وبتحدد للـ Tester إيه اللي لازم يختبره."
+      },
+      {
+       "k": "h3",
+       "t": "الفرق بين Description وAcceptance Criteria"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Description: بتشرح المهمة وهدفها وتفاصيلها.",
+        "Acceptance Criteria: بتحدد الشروط اللي لازم تتحقق علشان نقبل تنفيذ المهمة."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "Description: Implement login functionality."
+      },
+      {
+       "k": "p",
+       "t": "Acceptance Criteria:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "User can login with valid credentials.",
+        "Invalid credentials are rejected.",
+        "Empty fields are not accepted."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "7. Prioritize Issues",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "بعد ما أضفنا كل الـ Issues، محتاجين نحدد أولوياتها."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا:"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Issue",
+        "Priority"
+       ],
+       "rows": [
+        [
+         "Fix Signup Security Bug",
+         "Highest"
+        ],
+        [
+         "Implement Signup API",
+         "High"
+        ],
+        [
+         "Create Signup Page",
+         "High"
+        ],
+        [
+         "Update Button Design",
+         "Low"
+        ]
+       ],
+       "ltr": true
+      },
+      {
+       "k": "p",
+       "t": "ليه؟"
+      },
+      {
+       "k": "p",
+       "t": "علشان الفريق يعرف يبدأ بإيه، وإيه المشاكل اللي لازم تتعالج الأول."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "8. Customize Workflow",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "ده من أهم الأجزاء العملية في Lab 8."
+      },
+      {
+       "k": "p",
+       "t": "في Lab 7 عرفنا إن الـ Workflow هو المراحل اللي الـ Issue بتتحرك بينها."
+      },
+      {
+       "k": "p",
+       "t": "دلوقتي هنعدل الـ Workflow علشان يناسب مشروعنا."
+      },
+      {
+       "k": "h3",
+       "t": "المشكلة في Default Workflow"
+      },
+      {
+       "k": "p",
+       "t": "الـ Default Workflow غالبًا بيكون:"
+      },
+      {
+       "k": "p",
+       "t": "To Do → In Progress → Done."
+      },
+      {
+       "k": "p",
+       "t": "لكن في مشروع Software Development حقيقي، ده مش كفاية."
+      },
+      {
+       "k": "p",
+       "t": "لأننا محتاجين مراحل خاصة بالاختبار والمراجعة والنشر."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا:"
+      },
+      {
+       "k": "p",
+       "t": "To Do → In Progress → Ready for Testing → In Testing → Ready for Deployment → In Deployment → Done."
+      },
+      {
+       "k": "h3",
+       "t": "ليه نحتاج مراحل إضافية؟"
+      },
+      {
+       "k": "p",
+       "t": "افترض إن Developer خلص Feature."
+      },
+      {
+       "k": "p",
+       "t": "هل معنى كده إنها جاهزة للمستخدم؟"
+      },
+      {
+       "k": "p",
+       "t": "لأ."
+      },
+      {
+       "k": "p",
+       "t": "لازم تدخل Testing، والـ Tester يتأكد إنها شغالة."
+      },
+      {
+       "k": "p",
+       "t": "لو نجحت، تنتقل لمرحلة Deployment."
+      },
+      {
+       "k": "p",
+       "t": "ولو فشلت، ممكن ترجع للـ Developer."
+      },
+      {
+       "k": "h3",
+       "t": "Bug Workflow vs Story Workflow"
+      },
+      {
+       "k": "p",
+       "t": "السلايد بيعرض Workflow مختلف للـ Stories والـ Bugs."
+      },
+      {
+       "k": "p",
+       "t": "الفكرة إن الـ Bug ليه دورة معالجة مختلفة عن الـ Story."
+      },
+      {
+       "k": "p",
+       "t": "مثال مقترح للـ Bug:"
+      },
+      {
+       "k": "p",
+       "t": "**Bug Workflow**"
+      },
+      {
+       "k": "p",
+       "t": "لو الاختبار فشل، الـ Bug ممكن ترجع لـ In Progress."
+      },
+      {
+       "k": "p",
+       "t": "أما الـ Story فممكن يكون عندها Workflow فيه مراحل إضافية زي UAT وDeployment."
+      },
+      {
+       "k": "h3",
+       "t": "خطوات Customize Workflow"
+      },
+      {
+       "k": "p",
+       "t": "**الخطوة الأولى: فتح Workflow Editor**"
+      },
+      {
+       "k": "p",
+       "t": "ادخل على إعدادات المشروع أو إعدادات الـ Workflow حسب نوع المشروع وصلاحياتك."
+      },
+      {
+       "k": "p",
+       "t": "**الخطوة الثانية: Add Statuses**"
+      },
+      {
+       "k": "p",
+       "t": "هنضيف الحالات الجديدة."
+      },
+      {
+       "k": "p",
+       "t": "السلايد بيطلب إضافة:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Ready for Testing.",
+        "In Testing."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "لكن ركز في نقطة مهمة:"
+      },
+      {
+       "k": "p",
+       "t": "Jira بتصنف الـ Status حسب نوعها، مش حسب اسمها فقط."
+      },
+      {
+       "k": "h3",
+       "t": "Status Categories"
+      },
+      {
+       "k": "p",
+       "t": "في Jira فيه 3 تصنيفات أساسية:"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Category",
+        "الاستخدام"
+       ],
+       "rows": [
+        [
+         "To Do",
+         "شغل لسه مبدأش"
+        ],
+        [
+         "In Progress",
+         "شغل جاري"
+        ],
+        [
+         "Done",
+         "شغل انتهى"
+        ]
+       ],
+       "ltr": false
+      },
+      {
+       "k": "p",
+       "t": "علشان كده في اللاب:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Ready for Testing → To Do Category.",
+        "In Testing → In Progress Category."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "ليه Ready for Testing تعتبر To Do؟"
+      },
+      {
+       "k": "p",
+       "t": "لأنها لسه مرحلة انتظار بدء الاختبار، مش معناها إن الاختبار بدأ بالفعل."
+      },
+      {
+       "k": "p",
+       "t": "وليه In Testing تعتبر In Progress؟"
+      },
+      {
+       "k": "p",
+       "t": "لأن فيه شخص شغال حاليًا على اختبار المهمة."
+      },
+      {
+       "k": "p",
+       "t": "**ملاحظة:** التصنيف مش هو اسم الـ Status. ممكن يكون عندك أكثر من Status بنفس التصنيف."
+      },
+      {
+       "k": "h3",
+       "t": "الخطوة الثالثة: Name and Arrange Statuses"
+      },
+      {
+       "k": "p",
+       "t": "بعد ما تضيف الحالات، اكتب اسم كل Status وحطها في مكانها المناسب في ترتيب الـ Workflow."
+      },
+      {
+       "k": "h3",
+       "t": "الخطوة الرابعة: Update Workflow"
+      },
+      {
+       "k": "p",
+       "t": "السلايد بينبه إنك تضغط Update Workflow بعد التعديلات المهمة، علشان تحفظ التقدم وما تضطرش تعيد الشغل."
+      },
+      {
+       "k": "p",
+       "t": "وقبل الحفظ تأكد إن التغييرات هتطبق على Issue Types المطلوبة فقط."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا لو أنت بتعدل Bug Workflow، متختارش Story لو مش عايز تطبق عليها نفس التعديلات."
+      },
+      {
+       "k": "h3",
+       "t": "الخطوة الخامسة: Assign Statuses to Columns"
+      },
+      {
+       "k": "p",
+       "t": "دي نقطة مهمة جدًا."
+      },
+      {
+       "k": "p",
+       "t": "الـ Workflow بيحدد Statuses."
+      },
+      {
+       "k": "p",
+       "t": "والـ Board بيعرض Columns."
+      },
+      {
+       "k": "p",
+       "t": "لازم نربط كل Status بالـ Column المناسبة."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Board Column",
+        "Status"
+       ],
+       "rows": [
+        [
+         "To Do",
+         "To Do"
+        ],
+        [
+         "In Progress",
+         "In Progress"
+        ],
+        [
+         "Ready for Testing",
+         "Ready for Testing"
+        ],
+        [
+         "Testing",
+         "In Testing"
+        ],
+        [
+         "Done",
+         "Done"
+        ]
+       ],
+       "ltr": true
+      },
+      {
+       "k": "p",
+       "t": "ممكن أكثر من Status يتحطوا في نفس Column حسب تصميم الـ Board."
+      },
+      {
+       "k": "h3",
+       "t": "الخطوة السادسة: Create Transitions"
+      },
+      {
+       "k": "p",
+       "t": "الـ Transition هو الانتقال من Status إلى Status أخرى."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "In Progress → Ready for Testing."
+      },
+      {
+       "k": "p",
+       "t": "معناه إن المهمة بعد ما Developer يخلصها، يقدر يحولها إلى Ready for Testing."
+      },
+      {
+       "k": "p",
+       "t": "السلايد بيطلب إننا نعمل Transitions يدويًا عن طريق توصيل الحالات ببعض."
+      },
+      {
+       "k": "p",
+       "t": "**ليه ده مهم؟**"
+      },
+      {
+       "k": "p",
+       "t": "في الـ Default Workflow ممكن تلاقي انتقالات واسعة تسمح للمهمة تتحرك من أي Status إلى أي Status."
+      },
+      {
+       "k": "p",
+       "t": "وده ممكن يكون غير مناسب."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "To Do → Done مباشرة."
+      },
+      {
+       "k": "p",
+       "t": "هل منطقي إن مهمة تتحول إلى Done من غير ما حد يشتغل عليها أو يختبرها؟"
+      },
+      {
+       "k": "p",
+       "t": "في مشروعنا مش بالضرورة."
+      },
+      {
+       "k": "p",
+       "t": "علشان كده بنحدد الانتقالات المسموحة فقط."
+      },
+      {
+       "k": "h3",
+       "t": "الخطوة السابعة: Align Columns"
+      },
+      {
+       "k": "p",
+       "t": "من إعدادات الـ Board:"
+      },
+      {
+       "k": "p",
+       "t": "Space Settings → Board → Columns & Statuses."
+      },
+      {
+       "k": "p",
+       "t": "تأكد إن الـ Columns مرتبة بنفس ترتيب الـ Workflow."
+      },
+      {
+       "k": "h3",
+       "t": "الخطوة الثامنة: Story Workflow"
+      },
+      {
+       "k": "p",
+       "t": "السلايد بيطلب تكرار الخطوات للـ Story Workflow."
+      },
+      {
+       "k": "p",
+       "t": "ونضيف الحالات:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Ready for Testing.",
+        "In Testing.",
+        "Ready for UAT.",
+        "In UAT.",
+        "Ready for Deployment.",
+        "In Deployment."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "تصنيف الحالات:"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Status",
+        "Category"
+       ],
+       "rows": [
+        [
+         "Ready for Testing",
+         "To Do"
+        ],
+        [
+         "In Testing",
+         "In Progress"
+        ],
+        [
+         "Ready for UAT",
+         "To Do"
+        ],
+        [
+         "In UAT",
+         "In Progress"
+        ],
+        [
+         "Ready for Deployment",
+         "To Do"
+        ],
+        [
+         "In Deployment",
+         "In Progress"
+        ]
+       ],
+       "ltr": true
+      },
+      {
+       "k": "p",
+       "t": "وبعدها نضيف Columns ونربط كل Status بالـ Column المناسبة، ونظبط Transitions."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "9. Sprint Setup",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "دلوقتي وصلنا لمرحلة اختيار المهام اللي هنشتغل عليها."
+      },
+      {
+       "k": "p",
+       "t": "افتكر:"
+      },
+      {
+       "k": "p",
+       "t": "الـ Backlog فيه كل المهام المستقبلية."
+      },
+      {
+       "k": "p",
+       "t": "الـ Sprint بيحتوي على مجموعة المهام اللي الفريق اختار يشتغل عليها خلال فترة محددة."
+      },
+      {
+       "k": "h3",
+       "t": "Step 1: Set Sprint Dates"
+      },
+      {
+       "k": "p",
+       "t": "هنعمل Sprint جديد ونحدد:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Sprint Name.",
+        "Start Date.",
+        "End Date.",
+        "Sprint Goal."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "Sprint 1 – User Registration."
+      },
+      {
+       "k": "p",
+       "t": "من 1 يناير إلى 14 يناير."
+      },
+      {
+       "k": "p",
+       "t": "Sprint Goal:"
+      },
+      {
+       "k": "p",
+       "t": "Implement basic user registration functionality."
+      },
+      {
+       "k": "h3",
+       "t": "Step 2: Move Issues to Sprint"
+      },
+      {
+       "k": "p",
+       "t": "من الـ Backlog اختار المهام المطلوبة واسحبها إلى Sprint."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Create Signup Page.",
+        "Implement Signup API.",
+        "Validate User Email.",
+        "Store User Data."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "مش لازم تنقل كل الـ Backlog إلى Sprint واحد."
+      },
+      {
+       "k": "p",
+       "t": "اختار المهام اللي الفريق يقدر يخلصها فعلًا خلال الفترة."
+      },
+      {
+       "k": "h3",
+       "t": "Step 3: Assign Team Members"
+      },
+      {
+       "k": "p",
+       "t": "كل Issue لازم يتحدد لها Assignee."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Issue",
+        "Assignee"
+       ],
+       "rows": [
+        [
+         "Create Signup Page",
+         "Developer"
+        ],
+        [
+         "Implement Signup API",
+         "Developer"
+        ],
+        [
+         "Validate User Email",
+         "Tester"
+        ],
+        [
+         "Store User Data",
+         "Developer"
+        ]
+       ],
+       "ltr": true
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "10. Story Points",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "Story Points هي وحدة تقديرية بتستخدمها الفرق لتحديد حجم أو صعوبة المهمة."
+      },
+      {
+       "k": "p",
+       "t": "مش بتقيس الوقت بشكل مباشر."
+      },
+      {
+       "k": "p",
+       "t": "هي بتعبر عن مجموعة عوامل:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Complexity.",
+        "Effort.",
+        "Risk.",
+        "Uncertainty."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "مثال"
+      },
+      {
+       "k": "p",
+       "t": "عندك مهمتين:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "Add Login Button.",
+        "Implement Payment Gateway."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "هل الاتنين نفس الصعوبة؟"
+      },
+      {
+       "k": "p",
+       "t": "طبعًا لأ."
+      },
+      {
+       "k": "p",
+       "t": "ممكن ندي:"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Task",
+        "Story Points"
+       ],
+       "rows": [
+        [
+         "Add Login Button",
+         "1"
+        ],
+        [
+         "Create Signup Form",
+         "3"
+        ],
+        [
+         "Implement Signup API",
+         "5"
+        ],
+        [
+         "Implement Payment Gateway",
+         "13"
+        ]
+       ],
+       "ltr": true
+      },
+      {
+       "k": "h3",
+       "t": "ليه بنستخدم Fibonacci Sequence؟"
+      },
+      {
+       "k": "p",
+       "t": "في اللاب بنستخدم أرقام معدلة من Fibonacci:"
+      },
+      {
+       "k": "p",
+       "t": "{#each [1,2,3,5,8,13] as n}"
+      },
+      {
+       "k": "p",
+       "t": "{n}"
+      },
+      {
+       "k": "p",
+       "t": "{/each}"
+      },
+      {
+       "k": "p",
+       "t": "1, 2, 3, 5, 8, 13"
+      },
+      {
+       "k": "p",
+       "t": "الفكرة إن كل ما المهمة تكبر، بيزيد عدم اليقين في تقدير حجمها."
+      },
+      {
+       "k": "p",
+       "t": "فبدل ما تحتار هل المهمة 6 ولا 7 ولا 8، تختار بين 5 و8."
+      },
+      {
+       "k": "h3",
+       "t": "نقطة مهمة جدًا"
+      },
+      {
+       "k": "p",
+       "t": "Story Points مش معناها ساعات."
+      },
+      {
+       "k": "p",
+       "t": "يعني:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "5 Story Points مش معناها 5 ساعات.",
+        "8 Story Points مش معناها 8 أيام."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "والفريق لازم يشارك في تقدير النقاط بدل ما الـ Tech Lead يحددها لوحده."
+      }
+     ]
+    },
+    {
+     "title": "11. Versions",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Version بتساعدنا نحدد المهام التابعة لكل إصدار."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Version",
+        "Features"
+       ],
+       "rows": [
+        [
+         "V1",
+         "User Signup"
+        ],
+        [
+         "V2",
+         "Order Creation"
+        ],
+        [
+         "V3",
+         "AI Recommendation"
+        ]
+       ],
+       "ltr": true
+      },
+      {
+       "k": "p",
+       "t": "في Jira تقدر تعمل Version من Releases."
+      },
+      {
+       "k": "p",
+       "t": "وبعد إنشائها، تربط الـ Issues بيها باستخدام Fix Version/s."
+      },
+      {
+       "k": "p",
+       "t": "**Fix Version** معناها الإصدار اللي متوقع أو مقرر إن المهمة تتضمن فيه الإصلاح أو التنفيذ."
+      }
+     ]
+    },
+    {
+     "title": "12. Start Sprint",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "بعد ما جهزنا الـ Sprint:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "حدد Sprint Dates.",
+        "أضف Issues.",
+        "وزع المهام.",
+        "أضف Story Points.",
+        "اكتب Sprint Goal.",
+        "اضغط Start Sprint."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "بعد بدء الـ Sprint، الفريق بيتابع انتقال المهام على الـ Board."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Developer يبدأ المهمة → In Progress.",
+        "Developer يخلص → Ready for Testing.",
+        "Tester يبدأ → In Testing.",
+        "Tester ينجح في الاختبار → Ready for Deployment.",
+        "Deployment ينجح → Done."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "13. Completing the Sprint",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "لما مدة الـ Sprint تنتهي، أو الفريق يقرر إنهاءها:"
+      },
+      {
+       "k": "p",
+       "t": "لازم نراجع كل الـ Issues."
+      },
+      {
+       "k": "p",
+       "t": "هنلاقي نوعين:"
+      },
+      {
+       "k": "p",
+       "t": "**1. Done Issues**"
+      },
+      {
+       "k": "p",
+       "t": "المهام اللي خلصت."
+      },
+      {
+       "k": "p",
+       "t": "**2. Incomplete Issues**"
+      },
+      {
+       "k": "p",
+       "t": "المهام اللي لسه مخلصتش."
+      },
+      {
+       "k": "p",
+       "t": "في حالة إنهاء الـ Sprint:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "المهام المكتملة بتفضل مكتملة.",
+        "المهام غير المكتملة ممكن ترجع للـ Backlog أو تنتقل إلى Sprint تالية."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "خلي بالك: إنهاء الـ Sprint مش معناه إن كل المهام بقت Done."
+      }
+     ]
+    },
+    {
+     "title": "14. Releases",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Release هي إصدار فعلي من المشروع بنجهزه للتسليم أو النشر."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "`V1 – Shop App MVP`"
+      },
+      {
+       "k": "p",
+       "t": "بعد ما تخلص المهام المطلوبة:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "افتح Releases.",
+        "اختار Version V1.",
+        "حدد Start Date.",
+        "حدد Release Date.",
+        "اربط الـ Issues المكتملة بالـ Version عن طريق Fix Version.",
+        "اضغط Release.",
+        "راجع Release Notes."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "الفرق بين Version وRelease"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Version: تعريف الإصدار داخل Jira.",
+        "Release: عملية إصدار النسخة وإعلان إنها اتنشرت أو اتسلمت."
+       ]
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "15. Reporting in Jira",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "آخر جزء في اللاب هو Reports."
+      },
+      {
+       "k": "p",
+       "t": "الـ Reports بتساعدنا نعرف حالة المشروع والفريق."
+      },
+      {
+       "k": "p",
+       "t": "فيه 3 تقارير أساسية في السلايد."
+      },
+      {
+       "k": "h3",
+       "t": "A. Burndown Chart"
+      },
+      {
+       "k": "p",
+       "t": "الـ Burndown Chart بيعرض كمية الشغل المتبقية خلال فترة الـ Sprint."
+      },
+      {
+       "k": "p",
+       "t": "يعني بنبدأ بكمية شغل معينة، ومع تقدم الأيام المفروض الكمية المتبقية تقل."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا:"
+      },
+      {
+       "k": "p",
+       "t": "في بداية Sprint عندنا 40 Story Points."
+      },
+      {
+       "k": "p",
+       "t": "بعد 3 أيام خلصنا 10 نقاط."
+      },
+      {
+       "k": "p",
+       "t": "يبقى المتبقي 30 نقطة."
+      },
+      {
+       "k": "p",
+       "t": "الـ Chart بيقارن التقدم الفعلي بالـ Ideal Burndown Line."
+      },
+      {
+       "k": "p",
+       "t": "**بنستخدمه علشان نعرف:**"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "هل الفريق بيتقدم بالمعدل المتوقع؟",
+        "هل فيه تأخير؟",
+        "هل فيه احتمال إن الفريق مش هيلحق يخلص الـ Sprint؟"
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "B. Velocity Report"
+      },
+      {
+       "k": "p",
+       "t": "الـ Velocity بتقيس حجم الشغل اللي الفريق أنجزه في كل Sprint."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Sprint",
+        "Completed Story Points"
+       ],
+       "rows": [
+        [
+         "Sprint 1",
+         "20"
+        ],
+        [
+         "Sprint 2",
+         "25"
+        ],
+        [
+         "Sprint 3",
+         "22"
+        ]
+       ],
+       "ltr": true
+      },
+      {
+       "k": "p",
+       "t": "متوسط الإنجاز:"
+      },
+      {
+       "k": "p",
+       "t": "\\[ \\frac{20+25+22}{3}=22.33 \\]"
+      },
+      {
+       "k": "p",
+       "t": "يعني الفريق بيكمل حوالي 22 Story Points في الـ Sprint في المتوسط."
+      },
+      {
+       "k": "p",
+       "t": "وده بيساعدنا نخطط للـ Sprints القادمة بصورة أفضل."
+      },
+      {
+       "k": "h3",
+       "t": "C. Cumulative Flow Diagram"
+      },
+      {
+       "k": "p",
+       "t": "ده Chart بيعرض عدد المهام الموجودة في كل Status مع مرور الوقت."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "To Do.",
+        "In Progress.",
+        "Testing.",
+        "Done."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "لو لاحظنا إن عدد المهام في Testing بيزيد باستمرار ومش بتخرج منها، ممكن يكون عندنا Bottleneck في مرحلة الاختبار."
+      },
+      {
+       "k": "h3",
+       "t": "الفرق بين التقارير"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Report",
+        "بيجاوب على سؤال إيه؟"
+       ],
+       "rows": [
+        [
+         "Burndown",
+         "فاضل قد إيه من شغل الـ Sprint؟"
+        ],
+        [
+         "Velocity",
+         "الفريق بينجز قد إيه في كل Sprint؟"
+        ],
+        [
+         "Cumulative Flow",
+         "الشغل متراكم في أنهي مرحلة؟"
+        ]
+       ],
+       "ltr": false
+      }
+     ]
+    },
+    {
+     "title": "16. Hands-on Lab 8",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "السلايد محدد المطلوب العملي:"
+      },
+      {
+       "k": "p",
+       "t": "**Part 1 – Backlog**"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Add Stories and Tasks.",
+        "Create Epics.",
+        "Update two Stories.",
+        "Add User Story Format.",
+        "Add Objective.",
+        "Add Acceptance Criteria."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "**Part 2 – Workflow**"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Customize Bug Workflow.",
+        "Add Statuses.",
+        "Configure Transitions.",
+        "Configure Columns."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "**Part 3 – Sprint**"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Create Sprint.",
+        "Add Issues.",
+        "Assign Members.",
+        "Add Story Points.",
+        "Start Sprint.",
+        "Track Issues."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "**Part 4 – Release**"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Create Version V1.",
+        "Add Start and Release Dates.",
+        "Assign completed Issues using Fix Versions.",
+        "Complete Sprint.",
+        "Move incomplete Issues to next Sprint.",
+        "Release V1.",
+        "Generate Release Notes."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "**ملخص Lab 8**"
+      },
+      {
+       "k": "p",
+       "t": "ركز على Scrum vs Kanban، والـ Work Plan، وإنشاء Epics وBacklog Issues، وAcceptance Criteria، وتعديل Workflow وTransitions، وStory Points، وVersions وReleases، وأخيرًا أنواع الـ Reports."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "lab9",
+   "title": "Lab 9 – Refactoring",
+   "blocks": [
+    {
+     "k": "p",
+     "t": "ده آخر لاب، وموضوعه مختلف عن اللابات السابقة؛ لأننا هنا مش بنتعلم أداة لإدارة المشروع، لكن بنتعلم إزاي نحسن الكود نفسه ونخليه أسهل في القراءة والتعديل والصيانة."
+    },
+    {
+     "k": "p",
+     "t": "هنفهم الأول المفاهيم، وبعدها أنواع Refactoring التسعة، وبعدها نطبق على الأربع Tasks الموجودة في اللاب."
+    }
+   ],
+   "sections": [
+    {
+     "title": "1. What is Clean Code?",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Clean Code هو الكود اللي بيكون واضح وسهل على أي Programmer تاني يفهمه ويعدّل عليه."
+      },
+      {
+       "k": "p",
+       "t": "خصائصه:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "**Readable:** سهل القراءة والفهم.",
+        "**No Duplication:** مفيهوش تكرار غير ضروري.",
+        "**Simple:** مفيهوش تعقيد أو Classes زيادة من غير داعي.",
+        "**Testable:** بيعدي الاختبارات.",
+        "**Maintainable:** سهل الصيانة والتطوير."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "مثال"
+      },
+      {
+       "k": "p",
+       "t": "عندك كود:"
+      },
+      {
+       "k": "code",
+       "t": "int x = 100;\nint y = 50;\nint z = x - y;"
+      },
+      {
+       "k": "p",
+       "t": "الكود صحيح، لكن مش واضح `x` و`y` بيمثلوا إيه."
+      },
+      {
+       "k": "p",
+       "t": "الأفضل:"
+      },
+      {
+       "k": "code",
+       "t": "int totalPrice = 100;\nint discount = 50;\nint finalPrice = totalPrice - discount;"
+      },
+      {
+       "k": "p",
+       "t": "نفس النتيجة بالضبط، لكن الكود بقى أوضح."
+      },
+      {
+       "k": "p",
+       "t": "وده جزء من فكرة Clean Code."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "2. What is Refactoring?",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Refactoring هو عملية إعادة تنظيم وتحسين الكود الموجود بالفعل، علشان يبقى:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "أسهل في القراءة.",
+        "أسهل في التعديل.",
+        "أقل تعقيدًا.",
+        "أقل تكرارًا."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "لكن فيه شرط أساسي جدًا:"
+      },
+      {
+       "k": "p",
+       "t": "Preserve Functionality"
+      },
+      {
+       "k": "p",
+       "t": "**لازم نحافظ على نفس وظيفة البرنامج ونفس السلوك المتوقع منه.**"
+      },
+      {
+       "k": "p",
+       "t": "إحنا بنحسن طريقة كتابة الكود، مش بنغير هو بيعمل إيه."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "قبل Refactoring:"
+      },
+      {
+       "k": "code",
+       "t": "int price = 100;\nint discount = 20;\n\nint result = price - discount;"
+      },
+      {
+       "k": "p",
+       "t": "بعد Refactoring:"
+      },
+      {
+       "k": "code",
+       "t": "int totalPrice = 100;\nint discountAmount = 20;\n\nint finalPrice = totalPrice - discountAmount;"
+      },
+      {
+       "k": "p",
+       "t": "النتيجة لسه 80، لكن الكود بقى أوضح."
+      },
+      {
+       "k": "h3",
+       "t": "Important Characteristics"
+      },
+      {
+       "k": "p",
+       "t": "الـ Refactoring بيكون:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Change of existing code.",
+        "Preserves functionality.",
+        "Continuous process.",
+        "Small incremental steps."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "يعني مش لازم تعيد كتابة المشروع كله مرة واحدة."
+      },
+      {
+       "k": "p",
+       "t": "بتعمل تحسينات صغيرة، وبعد كل تحسين تتأكد إن الكود لسه شغال."
+      }
+     ]
+    },
+    {
+     "title": "3. Why Refactoring?",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "السلايد بيتكلم عن مفهوم مهم اسمه Technical Debt."
+      },
+      {
+       "k": "h3",
+       "t": "What is Technical Debt?"
+      },
+      {
+       "k": "p",
+       "t": "تخيل إنك بتكتب مشروع وعندك Deadline قريب."
+      },
+      {
+       "k": "p",
+       "t": "بدل ما تكتب كود منظم وقابل للصيانة، تختار حل سريع ومعقد علشان تخلص."
+      },
+      {
+       "k": "p",
+       "t": "المشروع يشتغل، لكن الكود يبقى صعب تعديله بعد كده."
+      },
+      {
+       "k": "p",
+       "t": "ده اسمه Technical Debt."
+      },
+      {
+       "k": "p",
+       "t": "يعني أنت وفرت وقت في البداية، لكن ممكن تدفع وقت ومجهود أكبر في المستقبل."
+      },
+      {
+       "k": "h3",
+       "t": "أسباب تراكم Technical Debt"
+      },
+      {
+       "k": "p",
+       "t": "السلايد ذكر مجموعة أسباب:"
+      },
+      {
+       "k": "p",
+       "t": "**1. Business Pressure**"
+      },
+      {
+       "k": "p",
+       "t": "الشركة بتضغط على الفريق علشان يخلص بسرعة، فيتم التضحية بجودة الكود."
+      },
+      {
+       "k": "p",
+       "t": "**2. Lack of Understanding**"
+      },
+      {
+       "k": "p",
+       "t": "المطور مش فاهم عواقب كتابة كود غير منظم."
+      },
+      {
+       "k": "p",
+       "t": "**3. Strict Coupling**"
+      },
+      {
+       "k": "p",
+       "t": "مكونات البرنامج مرتبطة ببعض بشكل قوي، وبالتالي تعديل جزء ممكن يؤثر على أجزاء كثيرة."
+      },
+      {
+       "k": "p",
+       "t": "**4. Lack of Tests**"
+      },
+      {
+       "k": "p",
+       "t": "مفيش اختبارات كفاية، وبالتالي المطور بيخاف يعدل الكود."
+      },
+      {
+       "k": "p",
+       "t": "**5. Lack of Documentation**"
+      },
+      {
+       "k": "p",
+       "t": "مفيش توثيق يوضح طريقة عمل النظام."
+      },
+      {
+       "k": "p",
+       "t": "**6. Lack of Interaction**"
+      },
+      {
+       "k": "p",
+       "t": "ضعف التواصل بين أعضاء الفريق."
+      },
+      {
+       "k": "p",
+       "t": "**7. Long-term Simultaneous Development**"
+      },
+      {
+       "k": "p",
+       "t": "أكثر من فريق بيشتغل على Branches مختلفة لفترة طويلة، وبيحصل تضارب وتراكم تغييرات."
+      },
+      {
+       "k": "p",
+       "t": "**8. Delayed Refactoring**"
+      },
+      {
+       "k": "p",
+       "t": "تأجيل تحسين الكود باستمرار."
+      },
+      {
+       "k": "p",
+       "t": "**9. Lack of Compliance Monitoring**"
+      },
+      {
+       "k": "p",
+       "t": "مفيش متابعة لالتزام المطورين بمعايير كتابة الكود."
+      },
+      {
+       "k": "p",
+       "t": "**10. Incompetence**"
+      },
+      {
+       "k": "p",
+       "t": "نقص الخبرة أو المهارات اللازمة لكتابة كود جيد."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "4. When to Refactor?",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "إمتى المفروض نعمل Refactoring؟"
+      },
+      {
+       "k": "h3",
+       "t": "Rule of Three"
+      },
+      {
+       "k": "p",
+       "t": "دي قاعدة مشهورة:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "أول مرة تعمل حاجة: نفذها.",
+        "تاني مرة تعمل حاجة مشابهة: ممكن تكررها.",
+        "تالت مرة: ابدأ فكر في Refactoring."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "ليه؟"
+      },
+      {
+       "k": "p",
+       "t": "لأن تكرار نفس الكود معناه غالبًا إن فيه فرصة لتقليل التكرار وتنظيم التصميم."
+      },
+      {
+       "k": "p",
+       "t": "كمان بنعمل Refactoring في 3 مواقف مهمة:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "When adding a new feature.",
+        "When fixing a bug.",
+        "During code review."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "لو بتضيف Feature جديدة ولاحظت إن الكود القديم صعب التعديل، ممكن تعمل Refactoring الأول علشان تضيف الـ Feature بشكل صحيح."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "5. Refactoring Goals",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "أهداف الـ Refactoring هي:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "تحسين Readability.",
+        "تقليل Code Duplication.",
+        "تقليل Complexity.",
+        "تحسين Maintainability.",
+        "تسهيل Testing.",
+        "تحسين Code Structure.",
+        "تسهيل إضافة Features جديدة."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "افتكر إن الهدف مش تقليل عدد سطور الكود وخلاص."
+      },
+      {
+       "k": "p",
+       "t": "ممكن كود يبقى أطول بعد Refactoring لكنه أوضح وأسهل في الصيانة."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "6. SOLID Principles",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "دي من أهم أجزاء Lab 9."
+      },
+      {
+       "k": "p",
+       "t": "SOLID عبارة عن خمس مبادئ لتصميم Software بطريقة تخليه قابل للتطوير والصيانة."
+      },
+      {
+       "k": "p",
+       "t": "كل حرف بيمثل مبدأ."
+      }
+     ]
+    },
+    {
+     "title": "S – Single Responsibility Principle (SRP)",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "كل Class يكون مسؤول عن وظيفة أساسية واحدة."
+      },
+      {
+       "k": "p",
+       "t": "يعني Class متبقاش مسؤولة عن حاجات مختلفة ملهاش علاقة ببعض."
+      },
+      {
+       "k": "h3",
+       "t": "مثال غلط"
+      },
+      {
+       "k": "code",
+       "t": "public class User\n{\n    public void SaveUser()\n    {\n        // Save user to database\n    }\n\n    public void SendEmail()\n    {\n        // Send email\n    }\n\n    public void GenerateReport()\n    {\n        // Generate report\n    }\n}"
+      },
+      {
+       "k": "p",
+       "t": "المشكلة إن User Class مسؤولة عن 3 حاجات:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "حفظ المستخدم.",
+        "إرسال Email.",
+        "إنشاء Report."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "الأفضل نفصل المسؤوليات:"
+      },
+      {
+       "k": "code",
+       "t": "public class UserRepository\n{\n    public void SaveUser()\n    {\n        // Save user\n    }\n}\n\npublic class EmailService\n{\n    public void SendEmail()\n    {\n        // Send email\n    }\n}\n\npublic class ReportService\n{\n    public void GenerateReport()\n    {\n        // Generate report\n    }\n}"
+      },
+      {
+       "k": "p",
+       "t": "كده كل Class بقت ليها مسؤولية واضحة."
+      },
+      {
+       "k": "p",
+       "t": "**SRP = One Class, One Responsibility.**"
+      }
+     ]
+    },
+    {
+     "title": "O – Open/Closed Principle (OCP)",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Software Components لازم تكون:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Open for Extension.",
+        "Closed for Modification."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "يعني تقدر تضيف وظائف جديدة من غير ما تضطر تغير الكود القديم باستمرار."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "عندك نظام دفع وبتستخدم Payment Method."
+      },
+      {
+       "k": "p",
+       "t": "بدل ما كل ما تضيف طريقة دفع جديدة تعدل نفس الـ Class، استخدم Interface:"
+      },
+      {
+       "k": "code",
+       "t": "public interface IPayment\n{\n    void Pay();\n}"
+      },
+      {
+       "k": "p",
+       "t": "وبعدها:"
+      },
+      {
+       "k": "code",
+       "t": "public class CreditCard : IPayment\n{\n    public void Pay()\n    {\n        Console.WriteLine(\"Credit Card Payment\");\n    }\n}\n\npublic class PayPal : IPayment\n{\n    public void Pay()\n    {\n        Console.WriteLine(\"PayPal Payment\");\n    }\n}"
+      },
+      {
+       "k": "p",
+       "t": "دلوقتي تقدر تضيف Payment Methods جديدة من غير تعديل الـ Interface أو الأنظمة اللي بتتعامل معاه."
+      },
+      {
+       "k": "p",
+       "t": "**OCP = Extend without modifying existing code unnecessarily.**"
+      }
+     ]
+    },
+    {
+     "title": "L – Liskov Substitution Principle (LSP)",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "أي Object من Subclass لازم يقدر يحل محل Object من Parent Class من غير ما يكسر سلوك البرنامج."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "عندك:"
+      },
+      {
+       "k": "code",
+       "t": "public class Bird\n{\n    public virtual void Fly()\n    {\n        Console.WriteLine(\"Flying\");\n    }\n}"
+      },
+      {
+       "k": "p",
+       "t": "وعندك:"
+      },
+      {
+       "k": "code",
+       "t": "public class Eagle : Bird\n{\n}"
+      },
+      {
+       "k": "p",
+       "t": "ده منطقي؛ لأن Eagle يقدر يطير."
+      },
+      {
+       "k": "p",
+       "t": "لكن لو عملنا:"
+      },
+      {
+       "k": "code",
+       "t": "public class Penguin : Bird\n{\n    public override void Fly()\n    {\n        throw new Exception(\"Penguins cannot fly\");\n    }\n}"
+      },
+      {
+       "k": "p",
+       "t": "هنا عندنا مشكلة في التصميم."
+      },
+      {
+       "k": "p",
+       "t": "لأن Penguin ورث من Bird، لكن مش قادر ينفذ السلوك المتوقع منه."
+      },
+      {
+       "k": "p",
+       "t": "الأفضل نعيد تصميم الـ Classes ونفصل الطيور القادرة على الطيران باستخدام Interface مناسبة."
+      },
+      {
+       "k": "p",
+       "t": "**LSP = Subclasses must be usable wherever their base class is expected without breaking correctness.**"
+      }
+     ]
+    },
+    {
+     "title": "I – Interface Segregation Principle (ISP)",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "ممنوع نجبر Class إنها تنفذ Methods مش محتاجاها."
+      },
+      {
+       "k": "p",
+       "t": "مثال غلط:"
+      },
+      {
+       "k": "code",
+       "t": "public interface IWorker\n{\n    void Work();\n    void Eat();\n}"
+      },
+      {
+       "k": "p",
+       "t": "لو عندك Robot بيشتغل لكنه مش بياكل، هيضطر ينفذ Eat بدون داعٍ."
+      },
+      {
+       "k": "p",
+       "t": "الأفضل نقسم الـ Interface:"
+      },
+      {
+       "k": "code",
+       "t": "public interface IWork\n{\n    void Work();\n}\n\npublic interface IEat\n{\n    void Eat();\n}"
+      },
+      {
+       "k": "p",
+       "t": "كده كل Class تستخدم الـ Interface اللي محتاجاها فقط."
+      },
+      {
+       "k": "p",
+       "t": "**ISP = Small, focused interfaces.**"
+      }
+     ]
+    },
+    {
+     "title": "D – Dependency Inversion Principle (DIP)",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ High-level Modules مينفعش تعتمد بشكل مباشر على Low-level Modules."
+      },
+      {
+       "k": "p",
+       "t": "الاتنين يعتمدوا على Abstractions."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "بدل ما User Class تعتمد مباشرة على EmailService:"
+      },
+      {
+       "k": "code",
+       "t": "public class User\n{\n    private EmailService email = new EmailService();\n}"
+      },
+      {
+       "k": "p",
+       "t": "نخليها تعتمد على Interface:"
+      },
+      {
+       "k": "code",
+       "t": "public interface INotification\n{\n    void Send();\n}"
+      },
+      {
+       "k": "p",
+       "t": "وبعدين:"
+      },
+      {
+       "k": "code",
+       "t": "public class User\n{\n    private INotification notification;\n\n    public User(INotification service)\n    {\n        notification = service;\n    }\n}"
+      },
+      {
+       "k": "p",
+       "t": "كده User مش مهتمة إذا كانت Notification هتتبعت عن طريق Email أو SMS أو Push Notification."
+      },
+      {
+       "k": "p",
+       "t": "هي بتتعامل مع Abstraction."
+      },
+      {
+       "k": "p",
+       "t": "**DIP = Depend on abstractions, not concrete implementations.**"
+      },
+      {
+       "k": "h3",
+       "t": "ملخص SOLID"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Principle",
+        "الفكرة الأساسية"
+       ],
+       "rows": [
+        [
+         "S – SRP",
+         "مسؤولية واحدة"
+        ],
+        [
+         "O – OCP",
+         "مفتوح للإضافة ومغلق للتعديل"
+        ],
+        [
+         "L – LSP",
+         "الـ Subclass تحل محل Parent بدون كسر النظام"
+        ],
+        [
+         "I – ISP",
+         "Interfaces صغيرة ومخصصة"
+        ],
+        [
+         "D – DIP",
+         "الاعتماد على Abstractions"
+        ]
+       ],
+       "ltr": false
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "7. Refactoring Types",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "ده الجزء اللي لازم تفهم فيه كل Technique، لأن الـ Hands-on في اللاب مبني عليهم."
+      },
+      {
+       "k": "p",
+       "t": "عندنا 9 أنواع:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "Introduce Explaining Variable.",
+        "Split Temporary Variable.",
+        "Replace With Constant.",
+        "Replace Conditional With Guard Clause.",
+        "Introduce Parameter Object.",
+        "Extract Method.",
+        "Extract Interface.",
+        "Extract Class.",
+        "Extract Super Class."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "1. Introduce Explaining Variable",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الفكرة إنك لو عندك Expression معقدة، بدل ما تكتبها مباشرة، تخزنها في Variable باسم يشرح معناها."
+      },
+      {
+       "k": "h3",
+       "t": "Before"
+      },
+      {
+       "k": "code",
+       "t": "if (price * quantity > 1000)\n{\n    Console.WriteLine(\"Discount\");\n}"
+      },
+      {
+       "k": "p",
+       "t": "ممكن أي حد يسأل: الرقم 1000 معناه إيه؟"
+      },
+      {
+       "k": "h3",
+       "t": "After"
+      },
+      {
+       "k": "code",
+       "t": "int totalPrice = price * quantity;\n\nif (totalPrice > 1000)\n{\n    Console.WriteLine(\"Discount\");\n}"
+      },
+      {
+       "k": "p",
+       "t": "كده بقى واضح إننا بنحسب إجمالي السعر."
+      },
+      {
+       "k": "p",
+       "t": "**إمتى تستخدمها؟**"
+      },
+      {
+       "k": "p",
+       "t": "لما يكون عندك Expression معقدة أو محتاجة تفسير."
+      }
+     ]
+    },
+    {
+     "title": "2. Split Temporary Variable",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "لو عندك Temporary Variable واحدة بتستخدمها لأكثر من غرض، افصلها لمتغيرات مستقلة."
+      },
+      {
+       "k": "h3",
+       "t": "Before"
+      },
+      {
+       "k": "code",
+       "t": "double temp = 100;\n\ntemp = temp * 0.14;\n\ntemp = temp + 50;"
+      },
+      {
+       "k": "p",
+       "t": "هنا `temp` بتستخدم في:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "تخزين السعر الأساسي.",
+        "تخزين قيمة الضريبة.",
+        "تخزين السعر بعد إضافة مبلغ."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "ده بيخلي فهم الكود أصعب."
+      },
+      {
+       "k": "h3",
+       "t": "After"
+      },
+      {
+       "k": "code",
+       "t": "double price = 100;\n\ndouble tax = price * 0.14;\n\ndouble finalPrice = price + tax + 50;"
+      },
+      {
+       "k": "p",
+       "t": "كل Variable بقت ليها معنى واحد."
+      },
+      {
+       "k": "p",
+       "t": "**Split Temporary Variable = Variable واحدة لغرض واحد.**"
+      }
+     ]
+    },
+    {
+     "title": "3. Replace With Constant",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "لو عندك Magic Numbers أو قيم ثابتة متكررة، استبدلها بـ Named Constants."
+      },
+      {
+       "k": "h3",
+       "t": "Before"
+      },
+      {
+       "k": "code",
+       "t": "if (attempts >= 3)\n{\n    Console.WriteLine(\"Account Locked\");\n}"
+      },
+      {
+       "k": "p",
+       "t": "الرقم 3 مش واضح معناه إيه."
+      },
+      {
+       "k": "h3",
+       "t": "After"
+      },
+      {
+       "k": "code",
+       "t": "private const int MAX_ATTEMPTS = 3;\n\nif (attempts >= MAX_ATTEMPTS)\n{\n    Console.WriteLine(\"Account Locked\");\n}"
+      },
+      {
+       "k": "p",
+       "t": "دلوقتي واضح إن 3 بتمثل الحد الأقصى للمحاولات."
+      },
+      {
+       "k": "p",
+       "t": "**Replace With Constant = Replace Magic Numbers with Named Constants.**"
+      }
+     ]
+    },
+    {
+     "title": "4. Replace Conditional With Guard Clause",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "دي Technique مهمة جدًا."
+      },
+      {
+       "k": "p",
+       "t": "بدل ما تستخدم If كبيرة متداخلة، ابدأ بمعالجة الحالات اللي تمنع استمرار التنفيذ، واخرج منها بدري."
+      },
+      {
+       "k": "h3",
+       "t": "Before"
+      },
+      {
+       "k": "code",
+       "t": "public void ProcessOrder(bool isLoggedIn, bool hasStock)\n{\n    if (isLoggedIn)\n    {\n        if (hasStock)\n        {\n            Console.WriteLine(\"Order Processed\");\n        }\n        else\n        {\n            Console.WriteLine(\"No Stock\");\n        }\n    }\n    else\n    {\n        Console.WriteLine(\"Login Required\");\n    }\n}"
+      },
+      {
+       "k": "p",
+       "t": "فيه Nested Ifs كتير."
+      },
+      {
+       "k": "h3",
+       "t": "After"
+      },
+      {
+       "k": "code",
+       "t": "public void ProcessOrder(bool isLoggedIn, bool hasStock)\n{\n    if (!isLoggedIn)\n    {\n        Console.WriteLine(\"Login Required\");\n        return;\n    }\n\n    if (!hasStock)\n    {\n        Console.WriteLine(\"No Stock\");\n        return;\n    }\n\n    Console.WriteLine(\"Order Processed\");\n}"
+      },
+      {
+       "k": "p",
+       "t": "الفرق إننا بنعالج الحالات غير الطبيعية الأول، ونخرج باستخدام `return`."
+      },
+      {
+       "k": "p",
+       "t": "كده الكود بقى أوضح وأقل تعقيدًا."
+      },
+      {
+       "k": "p",
+       "t": "**Guard Clause = Handle exceptional or invalid conditions early and return.**"
+      }
+     ]
+    },
+    {
+     "title": "5. Introduce Parameter Object",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "لو عندك Method بتستقبل Parameters كتير مرتبطة ببعض، ممكن تجمعهم في Object واحد."
+      },
+      {
+       "k": "h3",
+       "t": "Before"
+      },
+      {
+       "k": "code",
+       "t": "public void CreateStudent(\n    string name,\n    int age,\n    string address,\n    string phone)\n{\n    // Create student\n}"
+      },
+      {
+       "k": "p",
+       "t": "كل البيانات دي مرتبطة بالطالب."
+      },
+      {
+       "k": "h3",
+       "t": "After"
+      },
+      {
+       "k": "p",
+       "t": "نعمل Class:"
+      },
+      {
+       "k": "code",
+       "t": "public class StudentInfo\n{\n    public string Name { get; set; }\n    public int Age { get; set; }\n    public string Address { get; set; }\n    public string Phone { get; set; }\n}"
+      },
+      {
+       "k": "p",
+       "t": "ونعدل Method:"
+      },
+      {
+       "k": "code",
+       "t": "public void CreateStudent(StudentInfo student)\n{\n    // Create student\n}"
+      },
+      {
+       "k": "p",
+       "t": "بدل 4 Parameters بقى عندنا Parameter واحد."
+      },
+      {
+       "k": "p",
+       "t": "**Introduce Parameter Object = Group related parameters into one object.**"
+      }
+     ]
+    },
+    {
+     "title": "6. Extract Method",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "لو عندك جزء من الكود بيعمل وظيفة محددة، طلعه في Method مستقلة."
+      },
+      {
+       "k": "h3",
+       "t": "Before"
+      },
+      {
+       "k": "code",
+       "t": "public void PrintStudent()\n{\n    string name = \"Zeyad\";\n    int age = 21;\n\n    Console.WriteLine(\"Student Information\");\n    Console.WriteLine(name);\n    Console.WriteLine(age);\n}"
+      },
+      {
+       "k": "h3",
+       "t": "After"
+      },
+      {
+       "k": "code",
+       "t": "public void PrintStudent()\n{\n    string name = \"Zeyad\";\n    int age = 21;\n\n    PrintStudentInfo(name, age);\n}\n\npublic void PrintStudentInfo(string name, int age)\n{\n    Console.WriteLine(\"Student Information\");\n    Console.WriteLine(name);\n    Console.WriteLine(age);\n}"
+      },
+      {
+       "k": "p",
+       "t": "كده بقينا نقدر نستخدم `PrintStudentInfo` في أماكن مختلفة."
+      },
+      {
+       "k": "p",
+       "t": "وفي نفس الوقت الـ Main Method بقت أبسط."
+      },
+      {
+       "k": "h3",
+       "t": "مثال اللاب"
+      },
+      {
+       "k": "p",
+       "t": "في Lab 9 فيه مثال خاص باستخراج خطوات مشتركة لحساب الكلمات المشتركة بين نصين:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "Get list of words for firstText.",
+        "Get list of words for secondText.",
+        "Get common words in the two strings."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "بدل ما نكتب كل العمليات داخل Method واحدة كبيرة، نفصل كل عملية في Method باسم واضح."
+      }
+     ]
+    },
+    {
+     "title": "7. Extract Interface",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "لو عندك Classes مختلفة بتعمل نفس النوع من الوظائف، ممكن تستخرج Interface مشتركة بينهم."
+      },
+      {
+       "k": "h3",
+       "t": "Before"
+      },
+      {
+       "k": "p",
+       "t": "عندك 3 Classes:"
+      },
+      {
+       "k": "code",
+       "t": "public class EmailService\n{\n    public void SendNotification()\n    {\n        Console.WriteLine(\"Sending Email\");\n    }\n}\n\npublic class SmsService\n{\n    public void SendNotification()\n    {\n        Console.WriteLine(\"Sending SMS\");\n    }\n}\n\npublic class PushNotificationService\n{\n    public void SendNotification()\n    {\n        Console.WriteLine(\"Sending Push\");\n    }\n}"
+      },
+      {
+       "k": "p",
+       "t": "كل Class فيها نفس الـ Method، لكن بتنفيذ مختلف."
+      },
+      {
+       "k": "h3",
+       "t": "After"
+      },
+      {
+       "k": "p",
+       "t": "نعمل Interface:"
+      },
+      {
+       "k": "code",
+       "t": "public interface INotificationService\n{\n    void SendNotification(string userId, string message);\n}"
+      },
+      {
+       "k": "p",
+       "t": "وبعدها:"
+      },
+      {
+       "k": "code",
+       "t": "public class EmailService : INotificationService\n{\n    public void SendNotification(string userId, string message)\n    {\n        Console.WriteLine(\"Sending Email\");\n    }\n}"
+      },
+      {
+       "k": "code",
+       "t": "public class SmsService : INotificationService\n{\n    public void SendNotification(string userId, string message)\n    {\n        Console.WriteLine(\"Sending SMS\");\n    }\n}"
+      },
+      {
+       "k": "code",
+       "t": "public class PushNotificationService : INotificationService\n{\n    public void SendNotification(string userId, string message)\n    {\n        Console.WriteLine(\"Sending Push\");\n    }\n}"
+      },
+      {
+       "k": "p",
+       "t": "دلوقتي كل الخدمات بتلتزم بنفس الـ Contract."
+      },
+      {
+       "k": "p",
+       "t": "**Extract Interface = Create a common contract for different Classes.**"
+      }
+     ]
+    },
+    {
+     "title": "8. Extract Class",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "لو Class واحدة مسؤولة عن وظائف مختلفة، افصل كل مسؤولية في Class مستقلة."
+      },
+      {
+       "k": "h3",
+       "t": "Before"
+      },
+      {
+       "k": "p",
+       "t": "تخيل Class اسمها Employee:"
+      },
+      {
+       "k": "code",
+       "t": "public class Employee\n{\n    public string Name { get; set; }\n\n    public void CalculateSalary()\n    {\n        // Salary calculation\n    }\n\n    public void SendEmail()\n    {\n        // Send email\n    }\n\n    public void SaveToDatabase()\n    {\n        // Save employee\n    }\n}"
+      },
+      {
+       "k": "p",
+       "t": "المشكلة إن Class مسؤولة عن:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "بيانات الموظف.",
+        "حساب الراتب.",
+        "إرسال البريد.",
+        "حفظ البيانات."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "After"
+      },
+      {
+       "k": "code",
+       "t": "public class Employee\n{\n    public string Name { get; set; }\n}"
+      },
+      {
+       "k": "code",
+       "t": "public class SalaryCalculator\n{\n    public void CalculateSalary()\n    {\n        // Salary calculation\n    }\n}"
+      },
+      {
+       "k": "code",
+       "t": "public class EmailService\n{\n    public void SendEmail()\n    {\n        // Send email\n    }\n}"
+      },
+      {
+       "k": "p",
+       "t": "كده فصلنا المسؤوليات."
+      },
+      {
+       "k": "p",
+       "t": "**Extract Class = Move related responsibilities into a new Class.**"
+      }
+     ]
+    },
+    {
+     "title": "9. Extract Super Class",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "لو عندك Classes مختلفة فيها Properties أو Methods مشتركة، استخرج الجزء المشترك في Parent Class."
+      },
+      {
+       "k": "h3",
+       "t": "Before"
+      },
+      {
+       "k": "code",
+       "t": "public class Car\n{\n    public string Brand { get; set; }\n    public void Start()\n    {\n        Console.WriteLine(\"Starting\");\n    }\n}\n\npublic class Bike\n{\n    public string Brand { get; set; }\n    public void Start()\n    {\n        Console.WriteLine(\"Starting\");\n    }\n}"
+      },
+      {
+       "k": "p",
+       "t": "فيه تكرار واضح."
+      },
+      {
+       "k": "h3",
+       "t": "After"
+      },
+      {
+       "k": "p",
+       "t": "نعمل Parent Class:"
+      },
+      {
+       "k": "code",
+       "t": "public class Vehicle\n{\n    public string Brand { get; set; }\n\n    public void Start()\n    {\n        Console.WriteLine(\"Starting\");\n    }\n}"
+      },
+      {
+       "k": "p",
+       "t": "وبعدين:"
+      },
+      {
+       "k": "code",
+       "t": "public class Car : Vehicle\n{\n}"
+      },
+      {
+       "k": "code",
+       "t": "public class Bike : Vehicle\n{\n}"
+      },
+      {
+       "k": "p",
+       "t": "دلوقتي Car وBike ورثوا الخصائص المشتركة."
+      },
+      {
+       "k": "p",
+       "t": "**Extract Super Class = Move common members into a parent class.**"
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "8. Hands-on – CodeRefactoring Project",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "دلوقتي ننتقل لأهم جزء عملي في اللاب."
+      },
+      {
+       "k": "p",
+       "t": "السلايد بيطلب منك تشتغل على Repository:"
+      },
+      {
+       "k": "p",
+       "t": "وفيه كمان ملفات المشروع والـ Solutions الموجودة ضمن ملفات اللاب."
+      }
+     ]
+    },
+    {
+     "title": "1. Open the Project",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "بعد Clone للـ Repository:"
+      },
+      {
+       "k": "code",
+       "t": "git clone https://github.com/EngMohamedRaafat/CodeRefactoring.git"
+      },
+      {
+       "k": "p",
+       "t": "ادخل على Folder المشروع."
+      },
+      {
+       "k": "p",
+       "t": "افتح:"
+      },
+      {
+       "k": "p",
+       "t": "`CodeRefactoring.sln`"
+      },
+      {
+       "k": "p",
+       "t": "هيظهر عندك مشروعين أساسيين:"
+      },
+      {
+       "k": "p",
+       "t": "**Solution Explorer**"
+      },
+      {
+       "k": "p",
+       "t": "**CodeRefactoring**"
+      },
+      {
+       "k": "p",
+       "t": "Practice – يحتوي على Tasks اللي هتعدلها."
+      },
+      {
+       "k": "p",
+       "t": "**CodeRefactoring.nUnitTest**"
+      },
+      {
+       "k": "p",
+       "t": "يحتوي على Unit Tests، ومش مطلوب تعدل فيه."
+      },
+      {
+       "k": "p",
+       "t": "كل Task موجودة في ملف C# منفصل."
+      }
+     ]
+    },
+    {
+     "title": "2. What is Unit Testing?",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Unit Testing هو اختبار جزء صغير من البرنامج للتأكد إنه بيعمل الوظيفة المطلوبة."
+      },
+      {
+       "k": "p",
+       "t": "مثال:"
+      },
+      {
+       "k": "p",
+       "t": "عندك Method:"
+      },
+      {
+       "k": "code",
+       "t": "public int Add(int a, int b)\n{\n    return a + b;\n}"
+      },
+      {
+       "k": "p",
+       "t": "ممكن تعمل Test:"
+      },
+      {
+       "k": "code",
+       "t": "Assert.AreEqual(5, Add(2, 3));"
+      },
+      {
+       "k": "p",
+       "t": "الـ Test بيأكد إن ناتج جمع 2 و3 يساوي 5."
+      },
+      {
+       "k": "h3",
+       "t": "ليه بنحتاج Unit Tests في Refactoring؟"
+      },
+      {
+       "k": "p",
+       "t": "افتكر إننا بنغير شكل الكود، لكن مش عايزين نغير وظيفته."
+      },
+      {
+       "k": "p",
+       "t": "إذن لازم نتأكد إن كل حاجة لسه بتشتغل زي الأول."
+      },
+      {
+       "k": "p",
+       "t": "عشان كده في اللاب:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "نشغل Tests قبل التعديل.",
+        "نعمل Refactoring.",
+        "نشغل Tests مرة تانية.",
+        "نتأكد إن النتائج زي المتوقع."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "السلايد بيطلب فتح Test Explorer."
+      },
+      {
+       "k": "p",
+       "t": "تقدر تشغل Test معينة باستخدام Right Click ثم Run."
+      },
+      {
+       "k": "p",
+       "t": "أو تشغل كل الاختبارات باستخدام Run All Tests in View."
+      },
+      {
+       "k": "p",
+       "t": "**ملاحظة:** السلايد بيذكر إن اختبارات Task 4 فيها أخطاء قبل الإصلاح، فمش شرط كل الاختبارات تعدي في البداية."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "9. Task 1 – Login System",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "المطلوب نظام Login بسيط يسمح بثلاث محاولات فقط."
+      },
+      {
+       "k": "p",
+       "t": "لو المستخدم كتب Password غلط، المحاولات المتبقية بتقل."
+      },
+      {
+       "k": "p",
+       "t": "لو استنفد المحاولات، الحساب يتقفل."
+      },
+      {
+       "k": "h3",
+       "t": "المطلوب في Task 1"
+      },
+      {
+       "k": "p",
+       "t": "السلايد بيطلب تطبيق:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "Introduce Explaining Variable.",
+        "Replace With Constant.",
+        "Replace Conditional With Guard Clause."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "نفهم المطلوب بمثال"
+      },
+      {
+       "k": "p",
+       "t": "عندك Maximum Attempts = 3."
+      },
+      {
+       "k": "table",
+       "head": [
+        "Attempt",
+        "Result"
+       ],
+       "rows": [
+        [
+         "1",
+         "Wrong Password – 2 Remaining"
+        ],
+        [
+         "2",
+         "Wrong Password – 1 Remaining"
+        ],
+        [
+         "3",
+         "Wrong Password – Account Locked"
+        ]
+       ],
+       "ltr": true
+      },
+      {
+       "k": "h3",
+       "t": "أولًا: Replace With Constant"
+      },
+      {
+       "k": "p",
+       "t": "بدل ما نكتب 3 في كل مكان:"
+      },
+      {
+       "k": "code",
+       "t": "private const int MaximumAttempts = 3;"
+      },
+      {
+       "k": "p",
+       "t": "كده الرقم بقى واضح المعنى."
+      },
+      {
+       "k": "h3",
+       "t": "ثانيًا: Introduce Explaining Variable"
+      },
+      {
+       "k": "p",
+       "t": "بدل ما نكتب:"
+      },
+      {
+       "k": "code",
+       "t": "Console.WriteLine(MaximumAttempts - CurrentAttempt);"
+      },
+      {
+       "k": "p",
+       "t": "نعمل:"
+      },
+      {
+       "k": "code",
+       "t": "int remainingAttempts = MaximumAttempts - CurrentAttempt;"
+      },
+      {
+       "k": "p",
+       "t": "وبعدين نستخدمه."
+      },
+      {
+       "k": "h3",
+       "t": "ثالثًا: Guard Clause"
+      },
+      {
+       "k": "p",
+       "t": "لو الحساب Locked، مش محتاجين نكمل باقي عملية Login."
+      },
+      {
+       "k": "code",
+       "t": "if (IsLockedOut)\n{\n    return false;\n}"
+      },
+      {
+       "k": "p",
+       "t": "كده خرجنا بدري."
+      },
+      {
+       "k": "p",
+       "t": "الـ Solution الموجودة في ملف Refactoring Solutions بتطبق الثلاث Techniques دول."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "10. Task 2 – Notification Services",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "المطلوب عندك 3 Notification Services:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "EmailService.",
+        "SmsService.",
+        "PushNotificationService."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "كل واحدة مسؤولة عن إرسال Notification بطريقة مختلفة."
+      },
+      {
+       "k": "p",
+       "t": "المطلوب الأساسي:"
+      },
+      {
+       "k": "p",
+       "t": "**Extract Interface.**"
+      },
+      {
+       "k": "h3",
+       "t": "المشكلة"
+      },
+      {
+       "k": "p",
+       "t": "كل Class فيها Method لإرسال Notification."
+      },
+      {
+       "k": "p",
+       "t": "لكن مفيش Contract مشترك ينظم طريقة التعامل مع الخدمات دي."
+      },
+      {
+       "k": "h3",
+       "t": "الحل"
+      },
+      {
+       "k": "p",
+       "t": "نعمل Interface:"
+      },
+      {
+       "k": "code",
+       "t": "public interface INotificationService\n{\n    void SendNotification(string userId, string message);\n}"
+      },
+      {
+       "k": "p",
+       "t": "وبعدها كل Class تعمل Implement للـ Interface."
+      },
+      {
+       "k": "code",
+       "t": "public class EmailService : INotificationService\n{\n    public void SendNotification(string userId, string message)\n    {\n        Console.WriteLine(\"Sending Email\");\n    }\n}"
+      },
+      {
+       "k": "code",
+       "t": "public class SmsService : INotificationService\n{\n    public void SendNotification(string userId, string message)\n    {\n        Console.WriteLine(\"Sending SMS\");\n    }\n}"
+      },
+      {
+       "k": "code",
+       "t": "public class PushNotificationService : INotificationService\n{\n    public void SendNotification(string userId, string message)\n    {\n        Console.WriteLine(\"Sending Push\");\n    }\n}"
+      },
+      {
+       "k": "h3",
+       "t": "طيب إيه فايدة الـ Interface هنا؟"
+      },
+      {
+       "k": "p",
+       "t": "تخيل عندك User Class عايز تبعت Notification."
+      },
+      {
+       "k": "p",
+       "t": "بدل ما تعتمد على EmailService تحديدًا، تخليها تعتمد على INotificationService."
+      },
+      {
+       "k": "code",
+       "t": "public class User\n{\n    private readonly INotificationService notificationService;\n\n    public User(\n        string userId,\n        INotificationService notificationService)\n    {\n        this.notificationService = notificationService;\n    }\n\n    public void Notify(string message)\n    {\n        notificationService.SendNotification(\n            userId,\n            message\n        );\n    }\n}"
+      },
+      {
+       "k": "p",
+       "t": "كده تقدر تمرر EmailService أو SmsService أو PushNotificationService."
+      },
+      {
+       "k": "p",
+       "t": "وده بيطبق فكرة البرمجة باستخدام Abstractions."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "11. Task 3 – Book Management",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "المطلوب نظامين:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "Online Bookstore.",
+        "Library."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "في البداية عندنا Class اسمها Book بتتعامل مع كل حاجة تخص الكتاب."
+      },
+      {
+       "k": "p",
+       "t": "لكن فيه مشكلة إن كل نظام عنده مسؤوليات مختلفة."
+      },
+      {
+       "k": "h3",
+       "t": "Bookstore"
+      },
+      {
+       "k": "p",
+       "t": "محتاج:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Title.",
+        "Author.",
+        "Price.",
+        "Quantity.",
+        "SellBook.",
+        "RestockBook."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "Library"
+      },
+      {
+       "k": "p",
+       "t": "محتاج:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Title.",
+        "Author.",
+        "Year.",
+        "IsAvailable.",
+        "BorrowBook.",
+        "ReturnBook."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "المشكلة"
+      },
+      {
+       "k": "p",
+       "t": "فيه بيانات مشتركة بين النظامين، وفيه وظائف مختلفة."
+      },
+      {
+       "k": "p",
+       "t": "السلايد بيطلب تطبيق:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "Extract Class.",
+        "Extract Super Class.",
+        "Extract Method."
+       ]
+      },
+      {
+       "k": "h3",
+       "t": "أولًا: Extract Super Class"
+      },
+      {
+       "k": "p",
+       "t": "نحدد البيانات والوظائف المشتركة."
+      },
+      {
+       "k": "p",
+       "t": "مثلًا:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Title.",
+        "Author.",
+        "DisplayBookInfo."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "ونحطهم في Class أساسية اسمها Book."
+      },
+      {
+       "k": "code",
+       "t": "public class Book\n{\n    public string Title { get; set; }\n\n    public string Author { get; set; }\n\n    public void DisplayBookInfo()\n    {\n        Console.WriteLine($\"Title: {Title}\");\n        Console.WriteLine($\"Author: {Author}\");\n    }\n}"
+      },
+      {
+       "k": "h3",
+       "t": "ثانيًا: إنشاء BookStoreItemManager"
+      },
+      {
+       "k": "code",
+       "t": "public class BookStoreItemManager : Book\n{\n    public decimal Price { get; set; }\n\n    public int Quantity { get; set; }\n\n    public void SellBook(int quantity)\n    {\n        if (quantity <= Quantity)\n        {\n            Quantity -= quantity;\n        }\n    }\n\n    public void RestockBook(int quantity)\n    {\n        Quantity += quantity;\n    }\n}"
+      },
+      {
+       "k": "p",
+       "t": "لاحظ إن BookStoreItemManager ورثت من Book."
+      },
+      {
+       "k": "p",
+       "t": "فبقت عندها Title وAuthor وDisplayBookInfo من غير ما نكرر الكود."
+      },
+      {
+       "k": "h3",
+       "t": "ثالثًا: إنشاء LibraryItemManager"
+      },
+      {
+       "k": "code",
+       "t": "public class LibraryItemManager : Book\n{\n    public bool IsAvailable { get; set; }\n\n    public int Year { get; set; }\n\n    public void BorrowBook()\n    {\n        if (IsAvailable)\n        {\n            IsAvailable = false;\n        }\n    }\n\n    public void ReturnBook()\n    {\n        if (!IsAvailable)\n        {\n            IsAvailable = true;\n        }\n    }\n}"
+      },
+      {
+       "k": "p",
+       "t": "هنا برضه ورثنا البيانات المشتركة."
+      },
+      {
+       "k": "h3",
+       "t": "رابعًا: Extract Method"
+      },
+      {
+       "k": "p",
+       "t": "الـ DisplayBookInfo موجودة في Book، وبنستخدمها في الـ Classes المشتقة مع إضافة المعلومات الخاصة بكل واحدة."
+      },
+      {
+       "k": "code",
+       "t": "public void DisplayBookInfo()\n{\n    base.DisplayBookInfo();\n\n    Console.WriteLine($\"Price: {Price:C}\");\n    Console.WriteLine($\"Quantity: {Quantity}\");\n}"
+      },
+      {
+       "k": "p",
+       "t": "وفي Library:"
+      },
+      {
+       "k": "code",
+       "t": "public void DisplayBookInfo()\n{\n    base.DisplayBookInfo();\n\n    Console.WriteLine($\"Year: {Year}\");\n    Console.WriteLine($\"Availability: {IsAvailable}\");\n}"
+      },
+      {
+       "k": "p",
+       "t": "**فكرة Task 3:**"
+      },
+      {
+       "k": "p",
+       "t": "بدل ما نكرر بيانات الكتاب في النظامين، عملنا Parent Class مشتركة، وفصلنا الوظائف الخاصة بكل نظام."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "12. Task 4 – Fibonacci",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "دي مختلفة شوية عن أول 3 Tasks."
+      },
+      {
+       "k": "p",
+       "t": "هنا عندك برنامج Fibonacci فيه أخطاء منطقية، والمطلوب تصلحها وتتأكد إن Tests بتعدي."
+      },
+      {
+       "k": "h3",
+       "t": "What is Fibonacci Sequence?"
+      },
+      {
+       "k": "p",
+       "t": "هي سلسلة أرقام كل رقم فيها بيساوي مجموع الرقمين اللي قبله."
+      },
+      {
+       "k": "p",
+       "t": "السلسلة:"
+      },
+      {
+       "k": "p",
+       "t": "\\[ 1,\\ 1,\\ 2,\\ 3,\\ 5,\\ 8,\\ 13,\\ 21,\\ldots \\]"
+      },
+      {
+       "k": "p",
+       "t": "القانون:"
+      },
+      {
+       "k": "p",
+       "t": "\\[ F(n)=F(n-1)+F(n-2) \\]"
+      },
+      {
+       "k": "p",
+       "t": "والقيم الأساسية:"
+      },
+      {
+       "k": "p",
+       "t": "\\[ F(1)=1,\\quad F(2)=1 \\]"
+      },
+      {
+       "k": "h3",
+       "t": "نفهم الكود الصحيح"
+      },
+      {
+       "k": "code",
+       "t": "public static int Fibonacci(int n)\n{\n    if (n <= 0)\n    {\n        throw new ArgumentException(\n            \"Input must be a positive integer.\"\n        );\n    }\n\n    if (n <= 2)\n    {\n        return 1;\n    }\n\n    int prev = 1;\n    int current = 1;\n\n    for (int i = 3; i <= n; i++)\n    {\n        int next = prev + current;\n\n        prev = current;\n        current = next;\n    }\n\n    return current;\n}"
+      },
+      {
+       "k": "h3",
+       "t": "أول شرط"
+      },
+      {
+       "k": "code",
+       "t": "if (n <= 0)\n{\n    throw new ArgumentException(...);\n}"
+      },
+      {
+       "k": "p",
+       "t": "ليه؟"
+      },
+      {
+       "k": "p",
+       "t": "لأن الدالة هنا بتتعامل مع أرقام موجبة فقط."
+      },
+      {
+       "k": "p",
+       "t": "فلو المستخدم أدخل 0 أو رقم سالب، نرفض المدخل."
+      },
+      {
+       "k": "h3",
+       "t": "تاني شرط"
+      },
+      {
+       "k": "code",
+       "t": "if (n <= 2)\n{\n    return 1;\n}"
+      },
+      {
+       "k": "p",
+       "t": "لأن:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "Fibonacci(1) = 1.",
+        "Fibonacci(2) = 1."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "فمش محتاجين ندخل Loop."
+      },
+      {
+       "k": "h3",
+       "t": "Initial Values"
+      },
+      {
+       "k": "code",
+       "t": "int prev = 1;\nint current = 1;"
+      },
+      {
+       "k": "p",
+       "t": "دول أول رقمين في السلسلة."
+      },
+      {
+       "k": "h3",
+       "t": "Loop"
+      },
+      {
+       "k": "code",
+       "t": "for (int i = 3; i <= n; i++)"
+      },
+      {
+       "k": "p",
+       "t": "ليه بنبدأ من 3؟"
+      },
+      {
+       "k": "p",
+       "t": "لأن أول رقمين موجودين بالفعل في المتغيرات."
+      },
+      {
+       "k": "h3",
+       "t": "Calculate Next"
+      },
+      {
+       "k": "code",
+       "t": "int next = prev + current;"
+      },
+      {
+       "k": "p",
+       "t": "بنحسب الرقم الجديد بجمع الرقمين السابقين."
+      },
+      {
+       "k": "h3",
+       "t": "Update Variables"
+      },
+      {
+       "k": "code",
+       "t": "prev = current;\ncurrent = next;"
+      },
+      {
+       "k": "p",
+       "t": "بنحرك القيم خطوة للأمام."
+      },
+      {
+       "k": "h3",
+       "t": "Example: Fibonacci(6)"
+      },
+      {
+       "k": "table",
+       "head": [
+        "Iteration",
+        "prev",
+        "current",
+        "next"
+       ],
+       "rows": [
+        [
+         "Initial",
+         "1",
+         "1",
+         "-"
+        ],
+        [
+         "3",
+         "1",
+         "2",
+         "2"
+        ],
+        [
+         "4",
+         "2",
+         "3",
+         "3"
+        ],
+        [
+         "5",
+         "3",
+         "5",
+         "5"
+        ],
+        [
+         "6",
+         "5",
+         "8",
+         "8"
+        ]
+       ],
+       "ltr": true
+      },
+      {
+       "k": "p",
+       "t": "الناتج:"
+      },
+      {
+       "k": "p",
+       "t": "\\[ F(6)=8 \\]"
+      },
+      {
+       "k": "h3",
+       "t": "أهم الأخطاء اللي بتدور عليها"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "عدم التعامل مع 0 والأرقام السالبة.",
+        "بداية الـ Loop من رقم غلط.",
+        "إرجاع Variable غلط."
+       ]
+      },
+      {
+       "k": "p",
+       "t": "خلي بالك: Task 4 مش مجرد Refactoring؛ فيها إصلاح Logical Errors كمان."
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "13. Git Workflow في Lab 9",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "آخر جزء في اللاب بيربط Refactoring بالـ Git."
+      },
+      {
+       "k": "p",
+       "t": "المطلوب إن كل Task تشتغل عليها في Branch منفصل."
+      },
+      {
+       "k": "h3",
+       "t": "Task 1"
+      },
+      {
+       "k": "p",
+       "t": "اعمل Branch:"
+      },
+      {
+       "k": "code",
+       "t": "git checkout master\n\ngit checkout -b task1-cr"
+      },
+      {
+       "k": "p",
+       "t": "اشتغل على Task1.cs."
+      },
+      {
+       "k": "p",
+       "t": "بعد ما تخلص:"
+      },
+      {
+       "k": "code",
+       "t": "git add .\ngit commit -m \"Refactor Task 1\""
+      },
+      {
+       "k": "p",
+       "t": "وبعدين Merge:"
+      },
+      {
+       "k": "code",
+       "t": "git checkout master\n\ngit merge task1-cr"
+      },
+      {
+       "k": "h3",
+       "t": "Task 2"
+      },
+      {
+       "k": "code",
+       "t": "git checkout -b task2-cr"
+      },
+      {
+       "k": "p",
+       "t": "بعد التعديل والاختبارات:"
+      },
+      {
+       "k": "code",
+       "t": "git add .\ngit commit -m \"Refactor Task 2\"\n\ngit checkout master\n\ngit merge task2-cr"
+      },
+      {
+       "k": "h3",
+       "t": "Task 3"
+      },
+      {
+       "k": "code",
+       "t": "git checkout -b task3-cr"
+      },
+      {
+       "k": "p",
+       "t": "وبعد التنفيذ:"
+      },
+      {
+       "k": "code",
+       "t": "git add .\ngit commit -m \"Refactor Task 3\"\n\ngit checkout master\n\ngit merge task3-cr"
+      },
+      {
+       "k": "h3",
+       "t": "Task 4"
+      },
+      {
+       "k": "code",
+       "t": "git checkout -b task4-fix"
+      },
+      {
+       "k": "p",
+       "t": "بعد إصلاح Fibonacci:"
+      },
+      {
+       "k": "code",
+       "t": "git add .\ngit commit -m \"Fix Task 4\"\n\ngit checkout master\n\ngit merge task4-fix"
+      },
+      {
+       "k": "h3",
+       "t": "Push to GitHub"
+      },
+      {
+       "k": "p",
+       "t": "بعد الانتهاء من كل المهام:"
+      },
+      {
+       "k": "ol",
+       "items": [
+        "اعمل Repository جديد على GitHub.",
+        "اربطه بالمشروع المحلي.",
+        "ارفع Master Branch."
+       ]
+      },
+      {
+       "k": "code",
+       "t": "git remote add origin REPOSITORY_URL\n\ngit push -u origin master"
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "review",
+   "title": "مراجعة نهائية للـ Labs الأربعة",
+   "blocks": [
+    {
+     "k": "p",
+     "t": "دي أهم الفروقات والمعلومات اللي محتاج تكون فاهمها كويس قبل الامتحان."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Lab 6 – Trello",
+     "blocks": [
+      {
+       "k": "table",
+       "head": [
+        "Concept",
+        "المطلوب فهمه"
+       ],
+       "rows": [
+        [
+         "Board",
+         "المشروع"
+        ],
+        [
+         "List",
+         "قسم أو مرحلة"
+        ],
+        [
+         "Card",
+         "المهمة"
+        ],
+        [
+         "Label",
+         "تصنيف المهمة"
+        ],
+        [
+         "Checklist",
+         "خطوات فرعية"
+        ],
+        [
+         "Attachment",
+         "ملفات وروابط"
+        ],
+        [
+         "Assignee",
+         "المسؤول عن المهمة"
+        ],
+        [
+         "Activity Log",
+         "سجل التغييرات"
+        ],
+        [
+         "User Story",
+         "Requirement من منظور المستخدم"
+        ],
+        [
+         "Automation",
+         "تنفيذ تلقائي"
+        ],
+        [
+         "Trigger",
+         "الحدث الذي يبدأ التنفيذ"
+        ],
+        [
+         "Action",
+         "العملية التي تتم تلقائيًا"
+        ]
+       ],
+       "ltr": false
+      }
+     ]
+    },
+    {
+     "title": "Lab 7 – Introduction to Jira",
+     "blocks": [
+      {
+       "k": "table",
+       "head": [
+        "Concept",
+        "المطلوب فهمه"
+       ],
+       "rows": [
+        [
+         "Project",
+         "مجموعة Issues"
+        ],
+        [
+         "Project Key",
+         "بادئة تعريف المشروع"
+        ],
+        [
+         "Epic",
+         "Feature كبيرة"
+        ],
+        [
+         "Story",
+         "وظيفة للمستخدم"
+        ],
+        [
+         "Task",
+         "مهمة عامة"
+        ],
+        [
+         "Bug",
+         "خطأ"
+        ],
+        [
+         "Sub-task",
+         "مهمة فرعية"
+        ],
+        [
+         "Priority",
+         "الأهمية"
+        ],
+        [
+         "Status",
+         "الحالة الحالية"
+        ],
+        [
+         "Resolution",
+         "نتيجة حل المشكلة"
+        ],
+        [
+         "Board",
+         "عرض المهام بصريًا"
+        ],
+        [
+         "Workflow",
+         "مسار انتقال المهام"
+        ],
+        [
+         "Backlog",
+         "المهام المستقبلية"
+        ],
+        [
+         "Sprint",
+         "فترة عمل محددة"
+        ],
+        [
+         "Version",
+         "إصدار"
+        ],
+        [
+         "GitHub Integration",
+         "ربط الكود بالـ Issues"
+        ]
+       ],
+       "ltr": false
+      }
+     ]
+    },
+    {
+     "title": "Lab 8 – Working on Jira",
+     "blocks": [
+      {
+       "k": "table",
+       "head": [
+        "Concept",
+        "المطلوب فهمه"
+       ],
+       "rows": [
+        [
+         "Scrum",
+         "العمل باستخدام Sprints"
+        ],
+        [
+         "Kanban",
+         "Continuous Flow"
+        ],
+        [
+         "MVP",
+         "أبسط نسخة قابلة للاختبار"
+        ],
+        [
+         "Acceptance Criteria",
+         "شروط قبول الـ Feature"
+        ],
+        [
+         "WIP",
+         "المهام الجاري العمل عليها"
+        ],
+        [
+         "Transition",
+         "الانتقال بين Statuses"
+        ],
+        [
+         "Story Points",
+         "تقدير حجم العمل"
+        ],
+        [
+         "Fix Version",
+         "الإصدار المستهدف للمهمة"
+        ],
+        [
+         "Burndown",
+         "الشغل المتبقي"
+        ],
+        [
+         "Velocity",
+         "الإنجاز في كل Sprint"
+        ],
+        [
+         "Cumulative Flow",
+         "توزيع المهام على المراحل"
+        ]
+       ],
+       "ltr": false
+      }
+     ]
+    },
+    {
+     "title": "Lab 9 – Refactoring",
+     "blocks": [
+      {
+       "k": "table",
+       "head": [
+        "Concept",
+        "المطلوب فهمه"
+       ],
+       "rows": [
+        [
+         "Clean Code",
+         "كود واضح ومنظم"
+        ],
+        [
+         "Refactoring",
+         "تحسين الكود مع الحفاظ على وظيفته"
+        ],
+        [
+         "Technical Debt",
+         "تكلفة الحلول البرمجية غير الجيدة"
+        ],
+        [
+         "SOLID",
+         "خمس مبادئ للتصميم"
+        ],
+        [
+         "Explaining Variable",
+         "Variable توضح Expression"
+        ],
+        [
+         "Split Temporary Variable",
+         "فصل استخدامات Variable"
+        ],
+        [
+         "Replace With Constant",
+         "استبدال Magic Numbers"
+        ],
+        [
+         "Guard Clause",
+         "الخروج المبكر من الحالات غير المناسبة"
+        ],
+        [
+         "Parameter Object",
+         "تجميع Parameters في Object"
+        ],
+        [
+         "Extract Method",
+         "فصل جزء من الكود في Method"
+        ],
+        [
+         "Extract Interface",
+         "إنشاء Contract مشترك"
+        ],
+        [
+         "Extract Class",
+         "فصل المسؤوليات"
+        ],
+        [
+         "Extract Super Class",
+         "استخراج Parent Class مشتركة"
+        ],
+        [
+         "Unit Testing",
+         "التأكد من صحة السلوك"
+        ],
+        [
+         "Git Branching",
+         "فصل شغل كل Task"
+        ]
+       ],
+       "ltr": false
+      },
+      {
+       "k": "rule"
+      }
+     ]
+    },
+    {
+     "title": "اختبر نفسك بعد شرح الأربع لابات",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "جهزتلك اختبار مراجعة تفاعلي على المفاهيم الأساسية. حاول تجاوب من غير ما ترجع للشرح، وبعدها شوف نتيجتك."
+      },
+      {
+       "k": "p",
+       "t": "{@body const questions = [ {q:\"In Trello, what represents a single task?\",o:[\"Board\",\"List\",\"Card\",\"Workspace\"],a:2,e:\"الـ Card هي المهمة الواحدة، والـ List قسم والـ Board المشروع.\"}, {q:\"What are the two main parts of Trello Automation?\",o:[\"Board and List\",\"Trigger and Action\",\"Label and Card\",\"Member and Date\"],a:1,e:\"Trigger هو الحدث، وAction هي العملية اللي بتحصل بسببه.\"}, {q:\"Which Jira issue type represents a user requirement?\",o:[\"Bug\",\"Task\",\"Story\",\"Sub-task\"],a:2,e:\"Story بتوصف وظيفة من وجهة نظر المستخدم.\"}, {q:\"What does SHOP-15 represent?\",o:[\"Sprint 15\",\"Project SHOP, Issue 15\",\"Version 15\",\"Epic 15\"],a:1,e:\"SHOP هو Project Key و15 رقم الـ Issue.\"}, {q:\"What is the difference between Status and Priority?\",o:[\"No difference\",\"Status is importance, Priority is progress\",\"Status is progress, Priority is importance\",\"Both indicate time\"],a:2,e:\"Status بتوضح المهمة وصلت لفين، وPriority بتوضح أهميتها.\"}, {q:\"Which methodology uses fixed-length Sprints?\",o:[\"Kanban\",\"Scrum\",\"Waterfall only\",\"Trello\"],a:1,e:\"Scrum بيعتمد على Sprints محددة المدة.\"}, {q:\"What does Acceptance Criteria define?\",o:[\"Developer salary\",\"Conditions for accepting a feature\",\"Project name\",\"Sprint duration\"],a:1,e:\"هي الشروط القابلة للاختبار اللي لازم تتحقق لقبول الـ Feature.\"}, {q:\"What does a Burndown Chart show?\",o:[\"Completed releases\",\"Remaining work over time\",\"Team salaries\",\"Number of developers\"],a:1,e:\"بيوضح كمية الشغل المتبقية خلال الـ Sprint.\"}, {q:\"Which SOLID principle says a class should have one responsibility?\",o:[\"OCP\",\"LSP\",\"SRP\",\"DIP\"],a:2,e:\"Single Responsibility Principle.\"}, {q:\"Which technique replaces Magic Numbers with named values?\",o:[\"Extract Class\",\"Replace With Constant\",\"Extract Method\",\"Guard Clause\"],a:1,e:\"Replace With Constant بيخلي الرقم الثابت واضح المعنى.\"}, {q:\"Which refactoring technique extracts shared behavior into a parent class?\",o:[\"Extract Interface\",\"Extract Method\",\"Extract Super Class\",\"Split Temporary Variable\"],a:2,e:\"Extract Super Class بتجمع العناصر المشتركة في Parent Class.\"}, {q:\"What must remain unchanged during refactoring?\",o:[\"Variable names\",\"Code structure\",\"Program functionality\",\"Number of methods\"],a:2,e:\"الهدف تحسين الكود مع الحفاظ على وظيفته وسلوكه.\"} ]} {@body const [answers,setAnswers] = DIL.useState({})} {@body const [submitted,setSubmitted] = DIL.useState(false)} {@body const score = questions.filter((q,i)=>answers[i]===String(q.a)).length}"
+      },
+      {
+       "k": "p",
+       "t": "**اختبار Labs 6–9**"
+      },
+      {
+       "k": "p",
+       "t": "{#each questions as q,i}"
+      },
+      {
+       "k": "p",
+       "t": "**{i+1}. {q.q}**"
+      },
+      {
+       "k": "p",
+       "t": "{#if submitted}"
+      },
+      {
+       "k": "p",
+       "t": "{#if answers[i]===String(q.a)}"
+      },
+      {
+       "k": "p",
+       "t": "Correct"
+      },
+      {
+       "k": "p",
+       "t": "{:else}"
+      },
+      {
+       "k": "p",
+       "t": "Incorrect – Correct answer: {q.o[q.a]}"
+      },
+      {
+       "k": "p",
+       "t": "{/if}"
+      },
+      {
+       "k": "p",
+       "t": "{q.e}"
+      },
+      {
+       "k": "p",
+       "t": "{/if}"
+      },
+      {
+       "k": "p",
+       "t": "{#if i!==questions.length-1}"
+      },
+      {
+       "k": "p",
+       "t": "{/if} {/each} {#if submitted}"
+      },
+      {
+       "k": "p",
+       "t": "=9?\"success\":\"default\"} tabularNums>{score} / {questions.length}"
+      },
+      {
+       "k": "p",
+       "t": "**{score>=10?\"ممتاز جدًا!\":score>=7?\"شغل كويس، راجع الأخطاء.\":\"محتاج مراجعة تاني.\"}**"
+      },
+      {
+       "k": "p",
+       "t": "{:else}"
+      },
+      {
+       "k": "p",
+       "t": "{/if}"
+      },
+      {
+       "k": "p",
+       "t": "**نصيحتي في المذاكرة:** متحفظش أسماء الـ Refactoring Techniques بس؛ لازم لما تشوف كود تعرف تحدد المشكلة وأنهي Technique مناسبة ليها. وفي Jira لازم تقدر تشرح العلاقة بين Epic وStory وBacklog وSprint وVersion، لأن دول أساس Lab 7 و8."
+      },
+      {
+       "k": "p",
+       "t": "كده غطينا محتوى Labs 6 و7 و8 و9، بما فيه الـ Hands-on والـ Concepts والأمثلة البرمجية."
+      },
+      {
+       "k": "rule"
+      },
+      {
+       "k": "p",
+       "t": "If you want, I can:"
+      },
+      {
+       "k": "ul",
+       "items": [
+        "اشرح Lab 6 تفصيلياً",
+        "تابع شرح Lab 7 مفصل",
+        "اشرح مقارنة Jira وTrello وأهم الميزات"
        ]
       }
      ]

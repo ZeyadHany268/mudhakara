@@ -103,8 +103,8 @@ function saadLabItems(): SearchItem[] {
 export const saadSubject: OutlineSubject = {
     ...(saadBase as OutlineSubjectBase),
     intro:
-        'SAAD: عشر محاضرات وعشر لابات (Git، Scrum، Requirements، Refactoring) وامتحانات ميدتيرم. لابات 1 لـ 5 مشروحة بالكامل على ترتيب سلايدات الدكتور، وتحتها خريطة المحاضرات واللابات والامتحانات.',
-    status: 'لابات 1 لـ 5 مشروحة (Version Control، Branching & Merging، Conflicts/Rebase/Stash، Collaboration، CI/CD). باقي المحاضرات والامتحانات بترتيب سلايداتها كلينكات لحد ما تشرح.',
+        'SAAD: عشر محاضرات وعشر لابات (Git، Jira، Trello، Scrum، Refactoring) وامتحانات ميدتيرم. لابات 1 لـ 9 مشروحة بالكامل على ترتيب سلايدات الدكتور، وتحتها خريطة المحاضرات واللابات والامتحانات.',
+    status: 'لابات 1 لـ 9 مشروحة (Git من الأول لـ CI/CD، Trello، Jira، Working on Jira، Refactoring). لاب 10 لسه، وباقي المحاضرات والامتحانات بترتيب سلايداتها كلينكات.',
     labsDoc: saadLabs,
     searchIndex: [...(saadBase ? outlineIndex(saadBase) : []), ...saadLabItems()],
 };
