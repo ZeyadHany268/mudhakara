@@ -4,6 +4,7 @@ import { dspLectures } from './content/dspLectures';
 import { handbookToc, networkLabsToc, osLabsToc, osModulesToc, saadLabsToc } from './content/docToc';
 import { rwL01, rwL02, rwL03, rwL04 } from './content/reportLectures';
 import { rwL05 } from './content/reportL05';
+import { dbL01 } from './content/databaseLectures';
 import type { SearchItem } from './content';
 import type { Handbook } from './content/handbook-types';
 import { otherSubjects } from './data/other-subjects';
@@ -168,8 +169,25 @@ export const reportSubject: FullSubject = {
     searchIndex: () => buildSearchIndex('/report', [rwL01, rwL02, rwL03, rwL04, rwL05], [], []),
 };
 
+export const databaseSubject: FullSubject = {
+    kind: 'full',
+    id: 'database',
+    name: 'قواعد البيانات',
+    nameEn: 'Database Management Systems',
+    intro:
+        'Database من أول محاضرة: المصطلحات (Database و DBMS و Schema و State)، ووظايف الـ DBMS، وخصايصه، ومستخدميه، ومزاياه، ونماذج البيانات، ولغات DDL و DML، والمعماريات. الشرح سلايد بسلايد على ملف الدكتور، والمصطلح الإنجليزي زي ما هو مع تفسيره بالعربي.',
+    sourceNote: 'فولدر Lectures في Database Management System من درايفك',
+    driveFolder: '1-F7yMxiItWgwWyzyr_7F5kONJB6-a9mQ',
+    lectures: [dbL01],
+    sheets: [],
+    labs: [],
+    status: 'محاضرة 1 مشروحة بالكامل (51 سلايد). باقي المحاضرات بتتنزل واحدة واحدة.',
+    searchIndex: () => buildSearchIndex('/database', [dbL01], [], []),
+};
+
 export const subjects: Subject[] = [
     reportSubject,
+    databaseSubject,
     osSubject,
     dspSubject,
     saadSubject,
