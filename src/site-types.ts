@@ -42,7 +42,8 @@ export type FullSubject = {
     /** Optional file map from the Drive folder, shown under the written content. */
     groups?: SourceGroup[];
     status?: string;
-    searchIndex: SearchItem[];
+    /** Built on first search, not at page load: the index is large. */
+    searchIndex: () => SearchItem[];
     driveFolder?: string;
 };
 
@@ -60,7 +61,8 @@ export type OutlineSubject = {
     groups: SourceGroup[];
     /** Written lab explanations, shown at /<subject>/labs-guide. */
     labsDoc?: OsModules;
-    searchIndex: SearchItem[];
+    /** Built on first search, not at page load: the index is large. */
+    searchIndex: () => SearchItem[];
     driveFolder?: string;
 };
 

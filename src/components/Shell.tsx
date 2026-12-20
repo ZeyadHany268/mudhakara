@@ -1,8 +1,8 @@
 import React from 'react';
 import type { Subject } from '../site-types';
 import { lectureKey, useProgress } from '../progress';
-import { isActive, Link, navigate } from '../router';
-import { allSearchHits, driveFolderUrl, subjects } from '../subjects';
+import { isActive, Link, navigate, navigateTo } from '../router';
+import { driveFolderUrl, searchHits, subjects } from '../subjects';
 import { subjectProgress } from '../stats';
 import { THEMES, useTheme } from '../theme';
 import { useInstallPrompt } from '../pwa';
@@ -154,6 +154,15 @@ export function Navbar({
                 <IconSearch />
                 <span>بحث</span>
                 <kbd>⌘K</kbd>
+            </button>
+            <button
+                type="button"
+                className="nav-search nav-print"
+                onClick={() => window.print()}
+                aria-label="طباعة الصفحة أو حفظها PDF"
+                title="طباعة / PDF"
+            >
+                <span>PDF</span>
             </button>
             <div className="theme-wrap" ref={themeRef}>
                 <button
@@ -523,10 +532,12 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
     const inputRef = React.useRef<HTMLInputElement>(null);
 
     const hits = React.useMemo(() => {
+        if (!open) return [];
+        const all = searchHits();
         const text = query.trim().toLowerCase();
-        if (!text) return allSearchHits.slice(0, 8);
+        if (!text) return all.slice(0, 8);
         const words = text.split(/\s+/).filter(Boolean);
-        return allSearchHits
+        return all
             .map((hit) => {
                 const hay = `${hit.hay} ${hit.title} ${hit.meta}`.toLowerCase();
                 let score = 0;
@@ -540,7 +551,7 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
             .sort((a, b) => b.score - a.score)
             .slice(0, 30)
             .map((row) => row.hit);
-    }, [query]);
+    }, [query, open]);
 
     React.useEffect(() => {
         if (!open) return;
@@ -559,7 +570,7 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
     const go = (index: number) => {
         const hit = hits[index];
         if (!hit) return;
-        navigate(hit.path);
+        navigateTo(hit.path, hit.anchor);
         onClose();
     };
 

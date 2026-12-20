@@ -25,6 +25,25 @@ export function navigate(to: string) {
     window.location.hash = to;
 }
 
+let pendingAnchor: string | null = null;
+
+/** Navigate, then scroll to an element id on the page that just rendered. */
+export function navigateTo(to: string, anchor?: string | null) {
+    if (currentPath() === to) {
+        if (anchor) scrollToId(anchor);
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+    }
+    pendingAnchor = anchor ?? null;
+    window.location.hash = to;
+}
+
+export function takePendingAnchor(): string | null {
+    const anchor = pendingAnchor;
+    pendingAnchor = null;
+    return anchor;
+}
+
 export function Link({
     to,
     children,

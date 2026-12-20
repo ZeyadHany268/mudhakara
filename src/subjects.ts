@@ -7,6 +7,7 @@ import { osModules } from './content/osModules';
 import { osLabs as osLabsDoc } from './content/osLabs';
 import { saadLabs } from './content/saadLabs';
 import type { SearchItem } from './content';
+import type { Handbook } from './content/handbook-types';
 import { otherSubjects } from './data/other-subjects';
 import type { FullSubject, OutlineSubject, OutlineSubjectBase, SearchHit, Subject } from './site-types';
 
@@ -22,7 +23,11 @@ export const osSubject: FullSubject = {
     lectures: osLectures,
     sheets: osSheets,
     labs: osLabs,
-    searchIndex: buildSearchIndex('/os', osLectures, osSheets, osLabs),
+    searchIndex: () => [
+        ...buildSearchIndex('/os', osLectures, osSheets, osLabs),
+        ...modulesItems('/os', '/modules', osModules.modules, 'وحدات OS'),
+        ...modulesItems('/os', '/labs-guide', osLabsDoc.modules, 'شرح اللابات'),
+    ],
     modules: osModules,
     labsDoc: osLabsDoc,
 };
@@ -54,6 +59,46 @@ function outlineIndex(subject: OutlineSubjectBase): SearchItem[] {
     return items;
 }
 
+function handbookItems(base: string, hb: Handbook): SearchItem[] {
+    return hb.sections.map((section) => {
+        const text: string[] = [section.title, section.titleEn];
+        section.blocks.forEach((block) => {
+            if ('t' in block && typeof block.t === 'string') text.push(block.t);
+            if ('items' in block && Array.isArray(block.items)) {
+                block.items.forEach((item) => {
+                    if (typeof item === 'string') text.push(item);
+                    else if (item && typeof item === 'object') {
+                        if ('label' in item && typeof item.label === 'string') text.push(item.label);
+                        if ('body' in item && Array.isArray(item.body)) text.push(...item.body.filter((line) => typeof line === 'string'));
+                        if ('q' in item && typeof item.q === 'string') text.push(item.q);
+                        if ('title' in item && typeof item.title === 'string') text.push(item.title);
+                    }
+                });
+            }
+        });
+        return {
+            title: section.title,
+            path: `${base}/handbook/${section.slug}`,
+            kind: 'المذكرة',
+            meta: `قسم ${section.n}`,
+            hay: text.join(' '),
+        };
+    });
+}
+
+function modulesItems(base: string, path: string, modules: { title: string; sections: { title: string }[] }[], kind: string): SearchItem[] {
+    return modules.flatMap((module) => [
+        { title: module.title, path: `${base}${path}`, kind, meta: 'شرح الكود', hay: module.title },
+        ...module.sections.map((section) => ({
+            title: section.title,
+            path: `${base}${path}`,
+            kind,
+            meta: module.title,
+            hay: `${module.title} ${section.title}`,
+        })),
+    ]);
+}
+
 const dspBase = otherSubjects.find((subject) => subject.id === 'dsp');
 
 export const dspSubject: FullSubject = {
@@ -72,8 +117,9 @@ export const dspSubject: FullSubject = {
     revision,
     groups: dspBase?.groups,
     status: dspBase?.status,
-    searchIndex: [
+    searchIndex: () => [
         ...buildSearchIndex('/dsp', dspLectures, [], [dspLab]),
+        ...handbookItems('/dsp', handbook),
         ...(dspBase ? outlineIndex(dspBase) : []),
     ],
 };
@@ -106,7 +152,7 @@ export const saadSubject: OutlineSubject = {
         'SAAD: عشر محاضرات وعشر لابات (Git، Jira، Trello، Scrum، Refactoring) وامتحانات ميدتيرم. لابات 1 لـ 9 مشروحة بالكامل على ترتيب سلايدات الدكتور، وتحتها خريطة المحاضرات واللابات والامتحانات.',
     status: 'لابات 1 لـ 9 مشروحة (Git من الأول لـ CI/CD، Trello، Jira، Working on Jira، Refactoring). لاب 10 لسه، وباقي المحاضرات والامتحانات بترتيب سلايداتها كلينكات.',
     labsDoc: saadLabs,
-    searchIndex: [...(saadBase ? outlineIndex(saadBase) : []), ...saadLabItems()],
+    searchIndex: () => [...(saadBase ? outlineIndex(saadBase) : []), ...saadLabItems()],
 };
 
 export const subjects: Subject[] = [
@@ -115,7 +161,7 @@ export const subjects: Subject[] = [
     saadSubject,
     ...otherSubjects
         .filter((subject) => subject.id !== 'dsp' && subject.id !== 'saad')
-        .map((subject) => ({ ...subject, searchIndex: outlineIndex(subject) })),
+        .map((subject) => ({ ...subject, searchIndex: () => outlineIndex(subject) })),
 ];
 
 export const defaultSubject: Subject = osSubject;
@@ -124,9 +170,20 @@ export function subjectById(id: string): Subject {
     return subjects.find((subject) => subject.id === id) ?? defaultSubject;
 }
 
-export const allSearchHits: SearchHit[] = subjects.flatMap((subject) =>
-    subject.searchIndex.map((item) => ({ ...item, subjectId: subject.id, subjectName: subject.name })),
-);
+let hitsCache: SearchHit[] | null = null;
+
+/**
+ * Every searchable item across every subject. Built on first use: the index is
+ * large, and most page loads never open the search box.
+ */
+export function searchHits(): SearchHit[] {
+    if (!hitsCache) {
+        hitsCache = subjects.flatMap((subject) =>
+            subject.searchIndex().map((item) => ({ ...item, subjectId: subject.id, subjectName: subject.name })),
+        );
+    }
+    return hitsCache;
+}
 
 export function subjectSize(subject: Subject): string {
     if (subject.kind === 'full') {

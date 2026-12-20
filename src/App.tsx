@@ -11,7 +11,7 @@ import { lessonDeck, lessonFor, lessonForDeck } from './lessons';
 import { Navbar, SearchPalette, Sidebar } from './components/Shell';
 import { defaultSubject, subjects } from './subjects';
 import type { Subject } from './site-types';
-import { scrollPaneTop, usePath } from './router';
+import { scrollPaneTop, scrollToId, takePendingAnchor, usePath } from './router';
 
 const SIDE_KEY = 'mudhakara.sidebar';
 
@@ -203,15 +203,31 @@ export function App() {
     const { subject, node } = renderRoute(path);
 
     React.useEffect(() => {
-        scrollPaneTop();
         setSidebarOpen(false);
+        const anchor = takePendingAnchor();
+        if (anchor) {
+            const timer = window.setTimeout(() => scrollToId(anchor), 80);
+            return () => window.clearTimeout(timer);
+        }
+        scrollPaneTop();
     }, [path]);
 
     React.useEffect(() => {
+        const isTyping = (target: EventTarget | null) => {
+            const el = target as HTMLElement | null;
+            if (!el) return false;
+            return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable;
+        };
         const onKey = (event: KeyboardEvent) => {
             if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
                 event.preventDefault();
                 setSearchOpen((value) => !value);
+                return;
+            }
+            if (event.metaKey || event.ctrlKey || event.altKey) return;
+            if (event.key === '/' && !isTyping(event.target)) {
+                event.preventDefault();
+                setSearchOpen(true);
             }
         };
         window.addEventListener('keydown', onKey);

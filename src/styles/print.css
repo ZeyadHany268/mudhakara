@@ -1,0 +1,170 @@
+/* Print / save-as-PDF: the page as paper. The text turns dark on white, and the
+   code blocks keep their own dark background with their light text. */
+@media print {
+    @page {
+        margin: 13mm 11mm;
+    }
+
+    html[data-theme],
+    html[data-theme='a'],
+    html[data-theme='b'],
+    html[data-theme='c'] {
+        color-scheme: light;
+        --bg: #ffffff;
+        --bg-glow: transparent;
+        --surface: #ffffff;
+        --surface-2: #f6f6f8;
+        --surface-3: #ececf1;
+        --paper: #ffffff;
+        --ink: #111318;
+        --ink-2: #3a3f4b;
+        --ink-3: #5b6070;
+        --line: #d5d7de;
+        --line-soft: #e6e7ec;
+        --accent: #4338ca;
+        --accent-2: #0e7490;
+        --accent-ink: #ffffff;
+        --accent-soft: #eeebff;
+        --accent-line: #c9c2f5;
+        --warn: #8a5a00;
+        --warn-soft: #fff6e0;
+        --danger: #9f1239;
+        --example: #0e7490;
+        --example-soft: #e6f6fa;
+        --example-line: #a9d8e6;
+        --nav-bg: #ffffff;
+        --shadow-1: none;
+        --shadow-2: none;
+        --h1: #2a1f7a;
+        --h2: #0e5f73;
+        --h3: #3f6212;
+        --h4: #8a5a00;
+        --h5: #9f1239;
+        /* the code blocks keep their dark pair, so they still read as code on paper */
+        --code-bg: #12151f;
+        --code-ink: #e9eeff;
+    }
+
+    html,
+    body,
+    #root {
+        height: auto !important;
+        overflow: visible !important;
+        background: #fff !important;
+        color: var(--ink) !important;
+        font-size: 10.5pt;
+    }
+
+    .nav,
+    .side,
+    .backdrop,
+    .search-modal,
+    .chips,
+    .pager,
+    .recap-foot,
+    .progress-card,
+    .nav-install,
+    .btn,
+    .to-top,
+    .nav-print,
+    .side-scrim {
+        display: none !important;
+    }
+
+    .layout {
+        display: block !important;
+        height: auto !important;
+        min-height: 0 !important;
+    }
+
+    .main {
+        overflow: visible !important;
+        height: auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+    }
+
+    .page {
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #fff !important;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    .code-block,
+    .code-block pre,
+    pre {
+        background: var(--code-bg) !important;
+        color: var(--code-ink) !important;
+        border: 1px solid #232838 !important;
+        border-radius: 6px !important;
+    }
+
+    .code-block pre,
+    pre {
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        font-size: 8.6pt !important;
+        line-height: 1.45 !important;
+    }
+
+    .code-block figcaption {
+        color: var(--ink-2) !important;
+    }
+
+    code,
+    .inline-code {
+        background: #f1f1f5 !important;
+        color: #12151f !important;
+        border: 1px solid #dcdce4 !important;
+        border-radius: 4px !important;
+    }
+
+    .callout,
+    .recap,
+    .keyline,
+    .stop {
+        border: 1px solid #cfcfd6 !important;
+        background: #fafafc !important;
+        color: var(--ink) !important;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        color: var(--ink) !important;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    table {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    tr,
+    li {
+        break-inside: avoid;
+    }
+
+    a {
+        color: var(--ink) !important;
+        text-decoration: none !important;
+    }
+
+    .page-head .sub,
+    .page-meta,
+    .sec-label,
+    .crumb {
+        color: var(--ink-2) !important;
+    }
+}

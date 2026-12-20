@@ -5,7 +5,7 @@ import { BlockList } from '../components/Blocks';
 import { Quiz } from '../components/Quiz';
 import { SectionRecap } from '../components/SectionRecap';
 import { countDone, lectureKey, sectionKey, setLast, useProgress } from '../progress';
-import { Link, scrollToId } from '../router';
+import { Link, navigate, scrollToId } from '../router';
 
 export function LecturePage({
     subject,
@@ -28,6 +28,19 @@ export function LecturePage({
     React.useEffect(() => {
         setLast({ path, title: `محاضرة ${lecture.num} — ${lecture.titleAr}`, sub: subject.name, at: Date.now() });
     }, [path, lecture.num, lecture.titleAr, subject.name]);
+
+    // n / p flip to the next and previous lecture, so a whole subject can be read without the mouse.
+    React.useEffect(() => {
+        const onKey = (event: KeyboardEvent) => {
+            if (event.metaKey || event.ctrlKey || event.altKey) return;
+            const target = event.target as HTMLElement | null;
+            if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
+            if (event.key === 'n' && next) navigate(`/${subject.id}/lecture/${next.slug}`);
+            if (event.key === 'p' && prev) navigate(`/${subject.id}/lecture/${prev.slug}`);
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [next, prev, subject.id]);
 
     return (
         <article className="prose">
@@ -189,7 +202,9 @@ export function LecturePage({
             <nav className="pager">
                 {prev ? (
                     <Link className="pager-link" to={`/${subject.id}/lecture/${prev.slug}`}>
-                        <span>السابق</span>
+                        <span>
+                            السابق <kbd>p</kbd>
+                        </span>
                         <b>{`محاضرة ${prev.num} — ${prev.titleAr}`}</b>
                     </Link>
                 ) : (
@@ -197,7 +212,9 @@ export function LecturePage({
                 )}
                 {next ? (
                     <Link className="pager-link is-next" to={`/${subject.id}/lecture/${next.slug}`}>
-                        <span>التالي</span>
+                        <span>
+                            التالي <kbd>n</kbd>
+                        </span>
                         <b>{`محاضرة ${next.num} — ${next.titleAr}`}</b>
                     </Link>
                 ) : (

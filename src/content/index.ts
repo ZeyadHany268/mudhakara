@@ -18,7 +18,7 @@ export const lectures: Lecture[] = [L01, L02, L03, L04, L05, L06, L07, L08, L09,
 export const sheets: Sheet[] = [...sheetsA, ...sheetsB, ...sheetsC];
 export const labs: Lab[] = labsAll;
 
-export type SearchItem = { title: string; path: string; kind: string; meta: string; hay: string };
+export type SearchItem = { title: string; path: string; kind: string; meta: string; hay: string; anchor?: string };
 
 function lectureItems(base: string, lecture: Lecture): SearchItem[] {
     const path = `${base}/lecture/${lecture.slug}`;
@@ -38,6 +38,7 @@ function lectureItems(base: string, lecture: Lecture): SearchItem[] {
             path,
             kind,
             meta: `${lecture.titleAr} · ${section.label}`,
+            anchor: `s-${section.id}`,
             hay: [section.title, section.label, ...section.blocks.map((b) => ('t' in b ? b.t : ''))].join(' '),
         });
         section.stops?.forEach((stop) => {
@@ -46,6 +47,7 @@ function lectureItems(base: string, lecture: Lecture): SearchItem[] {
                 path,
                 kind,
                 meta: `${lecture.titleAr} · سلايد ${stop.slides}`,
+                anchor: `s-${section.id}`,
                 hay: [stop.title, ...stop.blocks.flatMap((b) => ('t' in b ? [b.t] : 'items' in b ? b.items.map((i) => (typeof i === 'string' ? i : `${i.en} ${i.ar}`)) : []))].join(' '),
             });
         });
@@ -56,6 +58,7 @@ function lectureItems(base: string, lecture: Lecture): SearchItem[] {
             path,
             kind,
             meta: `${lecture.titleAr} · مصطلح`,
+            anchor: 'review',
             hay: `${term.en} ${term.ar}`,
         });
     });
