@@ -8,6 +8,7 @@ import { dbL01 } from './content/databaseLectures';
 import { dbL02 } from './content/databaseL02';
 import { dbL03 } from './content/databaseL03';
 import { dbL04 } from './content/databaseL04';
+import { dbL05 } from './content/databaseL05';
 import type { SearchItem } from './content';
 import type { Handbook } from './content/handbook-types';
 import { otherSubjects } from './data/other-subjects';
@@ -181,11 +182,11 @@ export const databaseSubject: FullSubject = {
         'Database من أول محاضرة: المصطلحات (Database و DBMS و Schema و State)، ووظايف الـ DBMS، وخصايصه، ومستخدميه، ومزاياه، ونماذج البيانات، ولغات DDL و DML، والمعماريات. الشرح سلايد بسلايد على ملف الدكتور، والمصطلح الإنجليزي زي ما هو مع تفسيره بالعربي.',
     sourceNote: 'فولدر Lectures في Database Management System من درايفك',
     driveFolder: '1-F7yMxiItWgwWyzyr_7F5kONJB6-a9mQ',
-    lectures: [dbL01, dbL02, dbL03, dbL04],
+    lectures: [dbL01, dbL02, dbL03, dbL04, dbL05],
     sheets: [],
     labs: [],
-    status: 'محاضرات 1 لـ 4 مشروحين بالكامل. باقي المحاضرات بتتنزل واحدة واحدة.',
-    searchIndex: () => buildSearchIndex('/database', [dbL01, dbL02, dbL03, dbL04], [], []),
+    status: 'محاضرات 1 لـ 5 مشروحين بالكامل. باقي المحاضرات بتتنزل واحدة واحدة.',
+    searchIndex: () => buildSearchIndex('/database', [dbL01, dbL02, dbL03, dbL04, dbL05], [], []),
 };
 
 export const subjects: Subject[] = [
