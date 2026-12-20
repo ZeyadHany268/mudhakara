@@ -3,6 +3,7 @@ import { dspLab } from './content/dsp';
 import { dspLectures } from './content/dspLectures';
 import { handbookToc, networkLabsToc, osLabsToc, osModulesToc, saadLabsToc } from './content/docToc';
 import { rwL01, rwL02, rwL03, rwL04 } from './content/reportLectures';
+import { rwL05 } from './content/reportL05';
 import type { SearchItem } from './content';
 import type { Handbook } from './content/handbook-types';
 import { otherSubjects } from './data/other-subjects';
@@ -160,11 +161,11 @@ export const reportSubject: FullSubject = {
         'Report Writing مع د. سالي سعد: كل محاضرة مشروحة سلايد بسلايد على ترتيب ملف الدكتور، بالمصطلح الإنجليزي زي ما هو في السلايد ومعاه تفسيره بالعربي. المحاضرات اللي نزلت: 1 المهارات الشخصية والكتابة التقنية، واللي جاي ورا بعضه.',
     sourceNote: "فولدر Studs_Report Writing 25-26 من درايفك",
     driveFolder: '1AcCE_W4VPnU_PqjuXoD2Yplxv_jvJ7Hd',
-    lectures: [rwL01, rwL02, rwL03, rwL04],
+    lectures: [rwL01, rwL02, rwL03, rwL04, rwL05],
     sheets: [],
     labs: [],
-    status: 'محاضرات 1 لـ 4 مشروحين بالكامل. باقي المحاضرات بتتنزل واحدة واحدة.',
-    searchIndex: () => buildSearchIndex('/report', [rwL01, rwL02, rwL03, rwL04], [], []),
+    status: 'محاضرات 1 لـ 5 مشروحين بالكامل. باقي المحاضرات بتتنزل واحدة واحدة.',
+    searchIndex: () => buildSearchIndex('/report', [rwL01, rwL02, rwL03, rwL04, rwL05], [], []),
 };
 
 export const subjects: Subject[] = [
