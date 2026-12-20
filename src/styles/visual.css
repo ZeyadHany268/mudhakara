@@ -396,3 +396,50 @@ body::after {
         width: 96px;
     }
 }
+
+/* ---- "اسأل": hand this section to ChatGPT with the text already in the box ---- */
+.sec-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin: 10px 0 4px;
+}
+
+.ask-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px 6px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(rgba(18, 24, 44, 0.9), rgba(18, 24, 44, 0.9)) padding-box,
+        linear-gradient(120deg, rgba(34, 211, 238, 0.9), rgba(139, 92, 246, 0.85)) border-box;
+    color: var(--ink) !important;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+
+.ask-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 34px -22px rgba(34, 211, 238, 0.95);
+}
+
+.ask-glyph {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--grad-brand);
+    color: #0a0d18;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.rail-actions {
+    display: flex;
+    justify-content: flex-end;
+}

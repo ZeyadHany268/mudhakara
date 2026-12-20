@@ -1,6 +1,7 @@
 import type { Lecture, Sheet, Lab } from './content/types';
 import type { SearchItem } from './content';
 import type { Handbook } from './content/handbook-types';
+import type { HandbookToc, ModulesToc } from './content/docToc';
 import type { Revision } from './content/revision-types';
 import type { OsModules } from './content/osModules-types';
 
@@ -34,11 +35,14 @@ export type FullSubject = {
     lectures: Lecture[];
     sheets: Sheet[];
     labs: Lab[];
-    /** The handbook: the seven tasks in the PDF's own order, section for section. */
-    handbook?: Handbook;
-    revision?: Revision;
-    modules?: OsModules;
-    labsDoc?: OsModules;
+    /**
+     * The big documents are fetched on demand: `toc` is the small table of contents the
+     * sidebar and the home cards need, `load` fetches the document itself.
+     */
+    handbook?: { toc: HandbookToc; load: () => Promise<Handbook> };
+    revision?: { load: () => Promise<Revision> };
+    modules?: { toc: ModulesToc; load: () => Promise<OsModules> };
+    labsDoc?: { toc: ModulesToc; load: () => Promise<OsModules> };
     /** Optional file map from the Drive folder, shown under the written content. */
     groups?: SourceGroup[];
     status?: string;
@@ -60,7 +64,7 @@ export type OutlineSubject = {
     status: string;
     groups: SourceGroup[];
     /** Written lab explanations, shown at /<subject>/labs-guide. */
-    labsDoc?: OsModules;
+    labsDoc?: { toc: ModulesToc; load: () => Promise<OsModules> };
     /** Built on first search, not at page load: the index is large. */
     searchIndex: () => SearchItem[];
     driveFolder?: string;

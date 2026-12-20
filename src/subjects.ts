@@ -1,15 +1,19 @@
 import { buildSearchIndex, labs as osLabs, lectures as osLectures, sheets as osSheets } from './content';
 import { dspLab } from './content/dsp';
 import { dspLectures } from './content/dspLectures';
-import { handbook } from './content/handbook';
-import { revision } from './content/revision';
-import { osModules } from './content/osModules';
-import { osLabs as osLabsDoc } from './content/osLabs';
-import { saadLabs } from './content/saadLabs';
+import { handbookToc, osLabsToc, osModulesToc, saadLabsToc } from './content/docToc';
 import type { SearchItem } from './content';
 import type { Handbook } from './content/handbook-types';
 import { otherSubjects } from './data/other-subjects';
 import type { FullSubject, OutlineSubject, OutlineSubjectBase, SearchHit, Subject } from './site-types';
+
+
+/* The documents themselves are fetched only when their page is opened. */
+const loadHandbook = () => import('./content/handbook').then((module) => module.handbook);
+const loadRevision = () => import('./content/revision').then((module) => module.revision);
+const loadOsModules = () => import('./content/osModules').then((module) => module.osModules);
+const loadOsLabs = () => import('./content/osLabs').then((module) => module.osLabs);
+const loadSaadLabs = () => import('./content/saadLabs').then((module) => module.saadLabs);
 
 export const osSubject: FullSubject = {
     kind: 'full',
@@ -25,11 +29,10 @@ export const osSubject: FullSubject = {
     labs: osLabs,
     searchIndex: () => [
         ...buildSearchIndex('/os', osLectures, osSheets, osLabs),
-        ...modulesItems('/os', '/modules', osModules.modules, 'وحدات OS'),
-        ...modulesItems('/os', '/labs-guide', osLabsDoc.modules, 'شرح اللابات'),
+
     ],
-    modules: osModules,
-    labsDoc: osLabsDoc,
+    modules: { toc: osModulesToc, load: loadOsModules },
+    labsDoc: { toc: osLabsToc, load: loadOsLabs },
 };
 
 function outlineIndex(subject: OutlineSubjectBase): SearchItem[] {
@@ -113,46 +116,26 @@ export const dspSubject: FullSubject = {
     lectures: dspLectures,
     sheets: [],
     labs: [dspLab],
-    handbook,
-    revision,
+    handbook: { toc: handbookToc, load: loadHandbook },
+    revision: { load: loadRevision },
     groups: dspBase?.groups,
     status: dspBase?.status,
     searchIndex: () => [
         ...buildSearchIndex('/dsp', dspLectures, [], [dspLab]),
-        ...handbookItems('/dsp', handbook),
+
         ...(dspBase ? outlineIndex(dspBase) : []),
     ],
 };
 
 const saadBase = otherSubjects.find((subject) => subject.id === 'saad');
 
-function saadLabItems(): SearchItem[] {
-    const path = '/saad/labs-guide';
-    return saadLabs.modules.flatMap((module) => [
-        {
-            title: module.title,
-            path,
-            kind: 'شرح اللابات',
-            meta: 'SAAD',
-            hay: [module.title, module.sections.map((section) => section.title).join(' ')].join(' '),
-        },
-        ...module.sections.map((section) => ({
-            title: section.title,
-            path,
-            kind: 'شرح اللابات',
-            meta: module.title,
-            hay: [module.title, section.title].join(' '),
-        })),
-    ]);
-}
-
 export const saadSubject: OutlineSubject = {
     ...(saadBase as OutlineSubjectBase),
     intro:
         'SAAD: عشر محاضرات وعشر لابات (Git، Jira، Trello، Scrum، Refactoring) وامتحانات ميدتيرم. لابات 1 لـ 9 مشروحة بالكامل على ترتيب سلايدات الدكتور، وتحتها خريطة المحاضرات واللابات والامتحانات.',
     status: 'لابات 1 لـ 9 مشروحة (Git من الأول لـ CI/CD، Trello، Jira، Working on Jira، Refactoring). لاب 10 لسه، وباقي المحاضرات والامتحانات بترتيب سلايداتها كلينكات.',
-    labsDoc: saadLabs,
-    searchIndex: () => [...(saadBase ? outlineIndex(saadBase) : []), ...saadLabItems()],
+    labsDoc: { toc: saadLabsToc, load: loadSaadLabs },
+    searchIndex: () => (saadBase ? outlineIndex(saadBase) : []),
 };
 
 export const subjects: Subject[] = [
@@ -165,6 +148,31 @@ export const subjects: Subject[] = [
 ];
 
 export const defaultSubject: Subject = osSubject;
+
+
+let docHitsPromise: Promise<SearchHit[]> | null = null;
+
+/**
+ * The searchable text inside the big documents. Fetched the first time search opens,
+ * so a normal page load never pays for the handbook or the lab write-ups.
+ */
+export function loadDocHits(): Promise<SearchHit[]> {
+    if (!docHitsPromise) {
+        const tag = (items: SearchItem[], subjectId: string): SearchHit[] => {
+            const subject = subjects.find((item) => item.id === subjectId);
+            return items.map((item) => ({ ...item, subjectId, subjectName: subject?.name ?? subjectId }));
+        };
+        docHitsPromise = Promise.all([loadHandbook(), loadOsModules(), loadOsLabs(), loadSaadLabs()]).then(
+            ([hb, osMods, osLabsData, saadData]) => [
+                ...tag(handbookItems('/dsp', hb), 'dsp'),
+                ...tag(modulesItems('/os', '/modules', osMods.modules, 'وحدات OS'), 'os'),
+                ...tag(modulesItems('/os', '/labs-guide', osLabsData.modules, 'شرح اللابات'), 'os'),
+                ...tag(modulesItems('/saad', '/labs-guide', saadData.modules, 'شرح اللابات'), 'saad'),
+            ],
+        );
+    }
+    return docHitsPromise;
+}
 
 export function subjectById(id: string): Subject {
     return subjects.find((subject) => subject.id === id) ?? defaultSubject;

@@ -3,6 +3,7 @@ import type { OsModules } from '../content/osModules-types';
 import { rich } from './Blocks';
 import { HbBlockView } from './HandbookPage';
 import { scrollToId } from '../router';
+import { AskButton, blocksText } from './AskButton';
 
 function shortLabel(title: string) {
     return title
@@ -45,6 +46,7 @@ export function OsModulesPage({ modules }: { modules: OsModules }) {
                     <div className="osm-ghead">
                         <span className="osm-gnum">{String(i + 1).padStart(2, '0')}</span>
                         <h2 className="osm-gtitle">{m.title}</h2>
+                        <AskButton title={m.title} text={blocksText([m.blocks, m.sections])} />
                     </div>
 
                     {m.blocks.map((b, j) => (

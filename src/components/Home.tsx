@@ -146,8 +146,8 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                     <div className="list">
                         <Link className="list-row" to={`/${subject.id}/labs-guide`}>
                             <span className="list-num">★</span>
-                            <span className="list-name">{subject.labsDoc.titleAr}</span>
-                            <span className="list-detail">{`${subject.labsDoc.modules.length} أقسام`}</span>
+                            <span className="list-name">{subject.labsDoc.toc.titleAr}</span>
+                            <span className="list-detail">{`${subject.labsDoc.toc.modules.length} أقسام`}</span>
                             <span className="list-value">افتح ←</span>
                         </Link>
                     </div>
@@ -160,8 +160,8 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                     <div className="list">
                         <Link className="list-row" to={`/${subject.id}/modules`}>
                             <span className="list-num">★</span>
-                            <span className="list-name">{subject.modules.titleAr}</span>
-                            <span className="list-detail">{`${subject.modules.modules.length} أقسام`}</span>
+                            <span className="list-name">{subject.modules.toc.titleAr}</span>
+                            <span className="list-detail">{`${subject.modules.toc.modules.length} أقسام`}</span>
                             <span className="list-value">افتح ←</span>
                         </Link>
                     </div>
@@ -181,8 +181,8 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                         {subject.handbook ? (
                             <Link className="list-row" to={`/${subject.id}/handbook`}>
                                 <span className="list-num">م</span>
-                                <span className="list-name">{subject.handbook.titleAr}</span>
-                                <span className="list-detail">{`${subject.handbook.sections.length} قسم`}</span>
+                                <span className="list-name">{subject.handbook.toc.titleAr}</span>
+                                <span className="list-detail">{`${subject.handbook.toc.sections.length} قسم`}</span>
                                 <span className="list-value">افتح ←</span>
                             </Link>
                         ) : null}

@@ -2,7 +2,7 @@ import React from 'react';
 import type { Subject } from '../site-types';
 import { lectureKey, useProgress } from '../progress';
 import { isActive, Link, navigate, navigateTo } from '../router';
-import { driveFolderUrl, searchHits, subjects } from '../subjects';
+import { driveFolderUrl, loadDocHits, searchHits, subjects } from '../subjects';
 import { subjectProgress } from '../stats';
 import { THEMES, useTheme } from '../theme';
 import { useInstallPrompt } from '../pwa';
@@ -281,9 +281,9 @@ export function Sidebar({
                         <div className="side-group">
                             <p className="side-label">
                                 <span>شرح اللابات</span>
-                                <i>{subject.labsDoc.modules.length}</i>
+                                <i>{subject.labsDoc.toc.modules.length}</i>
                             </p>
-                            {subject.labsDoc.modules.map((group, gi) => {
+                            {subject.labsDoc.toc.modules.map((group, gi) => {
                                 const to = `/${subject.id}/labs-guide`;
                                 return (
                                     <Link
@@ -303,9 +303,9 @@ export function Sidebar({
                         <div className="side-group">
                             <p className="side-label">
                                 <span>شرح الجروب موديولز</span>
-                                <i>{subject.modules.modules.length}</i>
+                                <i>{subject.modules.toc.modules.length}</i>
                             </p>
-                            {subject.modules.modules.map((group, gi) => {
+                            {subject.modules.toc.modules.map((group, gi) => {
                                 const to = `/${subject.id}/modules`;
                                 return (
                                     <Link
@@ -340,10 +340,10 @@ export function Sidebar({
                         {subject.handbook ? (
                         <div className="side-group">
                             <p className="side-label">
-                                <span>{subject.handbook.titleAr}</span>
-                                <i>{subject.handbook.sections.length}</i>
+                                <span>{subject.handbook.toc.titleAr}</span>
+                                <i>{subject.handbook.toc.sections.length}</i>
                             </p>
-                            {subject.handbook.sections.map((section) => {
+                            {subject.handbook.toc.sections.map((section) => {
                                 const to = `/${subject.id}/handbook/${section.slug}`;
                                 return (
                                     <Link
@@ -460,9 +460,9 @@ export function Sidebar({
                         <div className="side-group">
                             <p className="side-label">
                                 <span>شرح اللابات</span>
-                                <i>{subject.labsDoc.modules.length}</i>
+                                <i>{subject.labsDoc.toc.modules.length}</i>
                             </p>
-                            {subject.labsDoc.modules.map((group, gi) => {
+                            {subject.labsDoc.toc.modules.map((group, gi) => {
                                 const to = `/${subject.id}/labs-guide`;
                                 return (
                                     <Link
@@ -531,9 +531,24 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
     const [active, setActive] = React.useState(0);
     const inputRef = React.useRef<HTMLInputElement>(null);
 
+    // the documents' own text arrives after the palette opens; the rest of the index is instant
+    const [docHits, setDocHits] = React.useState<Awaited<ReturnType<typeof loadDocHits>>>([]);
+    React.useEffect(() => {
+        if (!open) return;
+        let alive = true;
+        loadDocHits()
+            .then((items) => {
+                if (alive) setDocHits(items);
+            })
+            .catch(() => undefined);
+        return () => {
+            alive = false;
+        };
+    }, [open]);
+
     const hits = React.useMemo(() => {
         if (!open) return [];
-        const all = searchHits();
+        const all = [...searchHits(), ...docHits];
         const text = query.trim().toLowerCase();
         if (!text) return all.slice(0, 8);
         const words = text.split(/\s+/).filter(Boolean);
@@ -551,7 +566,7 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
             .sort((a, b) => b.score - a.score)
             .slice(0, 30)
             .map((row) => row.hit);
-    }, [query, open]);
+    }, [query, open, docHits]);
 
     React.useEffect(() => {
         if (!open) return;

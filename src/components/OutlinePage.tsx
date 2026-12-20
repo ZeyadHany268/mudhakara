@@ -62,8 +62,8 @@ export function OutlineSubjectPage({ subject }: { subject: OutlineSubject }) {
             {subject.labsDoc ? (
                 <div className="lesson-callout">
                     <div>
-                        <b>{subject.labsDoc.titleAr}</b>
-                        <span>{`${subject.labsDoc.modules.length} أقسام — شرح كل لاب بأقسامه وترتيبه من سلايدات الدكتور.`}</span>
+                        <b>{subject.labsDoc.toc.titleAr}</b>
+                        <span>{`${subject.labsDoc.toc.modules.length} أقسام — شرح كل لاب بأقسامه وترتيبه من سلايدات الدكتور.`}</span>
                     </div>
                     <Link className="btn btn--accent" to={`/${subject.id}/labs-guide`}>
                         افتح شرح اللابات

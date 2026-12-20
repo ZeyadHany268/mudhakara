@@ -6,6 +6,7 @@ import { LessonBlock } from './LessonPage';
 import { rich } from './Blocks';
 import { Prose } from './Prose';
 import { Link, scrollToId } from '../router';
+import { AskButton, blocksText } from './AskButton';
 
 export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: Sheet }) {
     return (
@@ -86,6 +87,9 @@ export function LabPage({ subject, lab, task }: { subject: FullSubject; lab: Lab
                 </div>
                 <h1>{lab.titleAr}</h1>
                 <p className="sub">{lab.titleEn}</p>
+                <div className="sec-actions">
+                    <AskButton title={lab.titleAr} text={blocksText([lab.introBlocks, lab.goal])} label="اسأل عن اللاب" />
+                </div>
                 <div className="page-meta">
                     <span>{lab.language}</span>
                     <span>

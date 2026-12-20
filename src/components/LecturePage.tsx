@@ -3,13 +3,14 @@ import type { Lecture } from '../content/types';
 import type { FullSubject } from '../site-types';
 import { BlockList } from '../components/Blocks';
 import { Quiz } from '../components/Quiz';
+import { AskButton, blocksText } from './AskButton';
 import { SectionRecap } from '../components/SectionRecap';
 import { countDone, lectureKey, sectionKey, setLast, useProgress } from '../progress';
 import { Link, navigate, scrollToId } from '../router';
 
 
 /** Sticky section rail: where you are in a long lecture, and a way back to any section. */
-function SectionRail({ sections }: { sections: { id: string; label: string; title: string }[] }) {
+function SectionRail({ sections }: { sections: { id: string; label: string; title: string; text: string }[] }) {
     const [current, setCurrent] = React.useState(sections[0]?.id ?? '');
     const [open, setOpen] = React.useState(false);
 
@@ -55,6 +56,9 @@ function SectionRail({ sections }: { sections: { id: string; label: string; titl
                     ))}
                 </div>
             ) : null}
+            <div className="rail-actions">
+                <AskButton title={active.title} text={active.text} />
+            </div>
             <button
                 type="button"
                 className="rail-pill"
@@ -179,6 +183,9 @@ export function LecturePage({
                     <section id={`s-${section.id}`} className="section" key={section.id}>
                         <p className="sec-label">{section.label}</p>
                         <h2>{section.title}</h2>
+                        <div className="sec-actions">
+                            <AskButton title={section.title} text={blocksText(section.blocks)} />
+                        </div>
                         <BlockList blocks={section.blocks} />
                         {section.stops?.map((stop, sti) => (
                             <div className="stop" key={sti}>
@@ -287,7 +294,14 @@ export function LecturePage({
                 )}
             </nav>
 
-            <SectionRail sections={lecture.sections.map((section) => ({ id: section.id, label: section.label, title: section.title }))} />
+            <SectionRail
+                sections={lecture.sections.map((section) => ({
+                    id: section.id,
+                    label: section.label,
+                    title: section.title,
+                    text: blocksText(section.blocks),
+                }))}
+            />
         </article>
     );
 }

@@ -3,6 +3,7 @@ import type { Revision, RevTask } from '../content/revision-types';
 import type { FullSubject } from '../site-types';
 import { rich } from './Blocks';
 import { scrollToId } from '../router';
+import { AskButton } from './AskButton';
 
 function Hero({ revision }: { revision: Revision }) {
     return (
@@ -12,6 +13,9 @@ function Hero({ revision }: { revision: Revision }) {
                 <div className="hb-kicker">{revision.titleEn}</div>
                 <h1 className="hb-title">{revision.titleAr}</h1>
                 <p className="hb-source">{revision.intro}</p>
+                <div className="sec-actions">
+                    <AskButton title={revision.titleAr} text={revision.intro} label="اسأل عن المراجعة" />
+                </div>
                 <nav className="rv-jump" aria-label="أقسام المراجعة">
                     <button type="button" className="rv-jumpchip" onClick={() => scrollToId('rv-laws')}>
                         <b>01</b> القوانين

@@ -3,6 +3,7 @@ import type { Handbook, HbBlock, HbSection } from '../content/handbook-types';
 import type { FullSubject } from '../site-types';
 import { rich } from './Blocks';
 import { Link, scrollToId } from '../router';
+import { AskButton, blocksText } from './AskButton';
 
 /** The seven task chips that sit in every hero, with the current section lit. */
 function Chips({ active }: { active: number }) {
@@ -27,6 +28,9 @@ function Hero({ section, index }: { section: HbSection; index: number }) {
                     {rich(section.titleEn || section.title)}
                 </h1>
                 {section.source ? <p className="hb-source">{rich(section.source)}</p> : null}
+                <div className="sec-actions">
+                    <AskButton title={section.title} text={blocksText(section.blocks)} />
+                </div>
                 <Chips active={index} />
             </div>
         </header>

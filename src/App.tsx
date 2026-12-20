@@ -34,6 +34,35 @@ function SearchPage() {
     );
 }
 
+
+/** Loads one of the big documents on demand and shows a small waiting state until it lands. */
+function AsyncDoc<T>({ load, children }: { load: () => Promise<T>; children: (doc: T) => React.ReactNode }) {
+    const [doc, setDoc] = React.useState<T | null>(null);
+    React.useEffect(() => {
+        let alive = true;
+        setDoc(null);
+        load()
+            .then((value) => {
+                if (alive) setDoc(value);
+            })
+            .catch(() => undefined);
+        return () => {
+            alive = false;
+        };
+    }, [load]);
+    if (!doc) {
+        return (
+            <article className="prose">
+                <header className="page-head">
+                    <h1>لحظة</h1>
+                    <p className="sub">بيحمّل الصفحة…</p>
+                </header>
+            </article>
+        );
+    }
+    return <>{children(doc)}</>;
+}
+
 function renderRoute(path: string): { subject: Subject; node: React.ReactNode } {
     const segments = path.split('/').filter(Boolean);
     if (segments.length === 0) {
@@ -61,24 +90,39 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
         if (section === 'handbook') {
             const hb = subject.handbook;
             if (!hb) return { subject, node: <NotFound /> };
-            if (!slug) return { subject, node: <HandbookIndex subject={subject} handbook={hb} /> };
-            const found = hb.sections.find((item) => item.slug === slug);
             return {
                 subject,
-                node: found ? <HandbookSectionPage subject={subject} handbook={hb} section={found} /> : <NotFound />,
+                node: (
+                    <AsyncDoc load={hb.load}>
+                        {(doc) => {
+                            if (!slug) return <HandbookIndex subject={subject} handbook={doc} />;
+                            const found = doc.sections.find((item) => item.slug === slug);
+                            return found ? <HandbookSectionPage subject={subject} handbook={doc} section={found} /> : <NotFound />;
+                        }}
+                    </AsyncDoc>
+                ),
             };
         }
         if (section === 'labs-guide') {
             const lab = subject.labsDoc;
-            return { subject, node: lab ? <OsModulesPage modules={lab} /> : <NotFound /> };
+            return {
+                subject,
+                node: lab ? <AsyncDoc load={lab.load}>{(doc) => <OsModulesPage modules={doc} />}</AsyncDoc> : <NotFound />,
+            };
         }
         if (section === 'modules') {
             const osm = subject.modules;
-            return { subject, node: osm ? <OsModulesPage modules={osm} /> : <NotFound /> };
+            return {
+                subject,
+                node: osm ? <AsyncDoc load={osm.load}>{(doc) => <OsModulesPage modules={doc} />}</AsyncDoc> : <NotFound />,
+            };
         }
         if (section === 'revision') {
             const rev = subject.revision;
-            return { subject, node: rev ? <RevisionPage subject={subject} revision={rev} /> : <NotFound /> };
+            return {
+                subject,
+                node: rev ? <AsyncDoc load={rev.load}>{(doc) => <RevisionPage subject={subject} revision={doc} />}</AsyncDoc> : <NotFound />,
+            };
         }
         if (section === 'lectures') return { subject, node: <LecturesIndex subject={subject} /> };
         if (section === 'sheets') return { subject, node: <SheetsIndex subject={subject} /> };
@@ -142,7 +186,10 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
     const [, section, value, extra] = segments;
     if (section === 'labs-guide') {
         const labsDoc = subject.labsDoc;
-        return { subject, node: labsDoc ? <OsModulesPage modules={labsDoc} /> : <NotFound /> };
+        return {
+            subject,
+            node: labsDoc ? <AsyncDoc load={labsDoc.load}>{(doc) => <OsModulesPage modules={doc} />}</AsyncDoc> : <NotFound />,
+        };
     }
     if (section === 'lesson' && value) {
         const lesson = lessonFor(subject.id, value);
