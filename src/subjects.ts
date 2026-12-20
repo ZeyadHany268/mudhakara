@@ -14,6 +14,7 @@ import { dbL07 } from './content/databaseL07';
 import { dbL08 } from './content/databaseL08';
 import { dbL09 } from './content/databaseL09';
 import { dbL10 } from './content/databaseL10';
+import { nwL01 } from './content/networkLectures';
 import type { SearchItem } from './content';
 import type { Handbook } from './content/handbook-types';
 import { otherSubjects } from './data/other-subjects';
@@ -153,13 +154,20 @@ export const saadSubject: OutlineSubject = {
 
 const networkBase = otherSubjects.find((subject) => subject.id === 'network');
 
-export const networkSubject: OutlineSubject = {
+export const networkSubject: FullSubject = {
     ...(networkBase as OutlineSubjectBase),
+    kind: 'full',
     intro:
-        'شبكات الحاسب: المحاضرات التسعة واللابات التسعة. لابات 1 لـ 9 مشروحة بالكامل على ترتيب سلايدات الدكتور، وتحتها خريطة كل محاضرة وكل لاب من الملف نفسه.',
-    status: 'لابات 1 لـ 9 مشروحة (eNSP، VLSM، Routing، OSPF، FTP و DHCP). المحاضرات لسه بترتيب سلايداتها كلينكات.',
+        'شبكات الحاسب مع د. دينا فوزي على كتاب Kurose و Ross: كل محاضرة مشروحة سلايد بسلايد بالمصطلح الإنجليزي زي ما هو ومعاه تفسيره بالعربي، وتحتها خريطة كل محاضرة وكل لاب من الملف نفسه، واللابات 1 لـ 9 مشروحة بالكامل.',
+    lectures: [nwL01],
+    sheets: [],
+    labs: [],
+    status: 'محاضرة 1 مشروحة ومحللة ومنشورة. باقي المحاضرات بتتنزل واحدة واحدة، واللابات 1 لـ 9 مشروحة (eNSP، VLSM، Routing، OSPF، FTP و DHCP).',
     labsDoc: { toc: networkLabsToc, load: loadNetworkLabs },
-    searchIndex: () => (networkBase ? outlineIndex(networkBase) : []),
+    searchIndex: () => [
+        ...buildSearchIndex('/network', [nwL01], [], []),
+        ...(networkBase ? outlineIndex(networkBase) : []),
+    ],
 };
 
 export const reportSubject: FullSubject = {
