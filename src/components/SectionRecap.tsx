@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Block, Section } from '../content/types';
 import { scrollToId } from '../router';
+import { rich } from './Blocks';
 
 type Recap = {
     key: string | null;
@@ -60,11 +61,11 @@ export function SectionRecap({
     return (
         <div className="recap">
             <p className="recap-h">تثبيت الجزء</p>
-            {recap.key ? <p className="recap-key">{recap.key}</p> : null}
+            {recap.key ? <p className="recap-key">{rich(recap.key)}</p> : null}
             {recap.points.length ? (
                 <ul className="recap-points">
                     {recap.points.map((point, i) => (
-                        <li key={i}>{point}</li>
+                        <li key={i}>{rich(point)}</li>
                     ))}
                 </ul>
             ) : null}
@@ -79,11 +80,11 @@ export function SectionRecap({
                 </div>
             ) : null}
             <div className="check">
-                <p className="check-q">{`سؤال تحقق: ${recap.q}`}</p>
+                <p className="check-q">{rich(`سؤال تحقق: ${recap.q}`)}</p>
                 <button type="button" className="btn" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
                     {open ? 'اخفي الإجابة' : 'شوف الإجابة'}
                 </button>
-                {open ? <p className="check-a">{recap.a}</p> : null}
+                {open ? <p className="check-a">{rich(recap.a)}</p> : null}
             </div>
             <div className="recap-foot">
                 <button type="button" className={`btn${done ? ' is-done' : ''}`} onClick={onToggle}>

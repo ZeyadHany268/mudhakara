@@ -2425,4 +2425,978 @@ export const dspL06: Lecture = {
     },
 };
 
-export const dspLectures: Lecture[] = [dspL01, dspL02, dspL03, dspL04, dspL05, dspL06];
+/**
+ * Lecture 7, Digital Filtering (Designing FIR & IIR Systems). The deck is 32 slides:
+ * magnitude and phase, linear phase as the FIR advantage, the four linear-phase
+ * types, the filter specification, and the window method up to a full worked
+ * example. Every number is the deck's own; the example is the same one the
+ * framework's design_fir reproduces.
+ */
+export const dspL07: Lecture = {
+    slug: 'l07',
+    num: '7',
+    titleAr: 'تصميم الـ FIR: الـ linear phase والـ window method',
+    titleEn: 'Digital Filtering: Designing FIR & IIR Systems (Part 5)',
+    source: 'محاضرة 7 | DSP — 32 سلايد، د. منال محسن طنطاوي',
+    slideCount: 32,
+    hiddenCount: 0,
+    hiddenList: 'مفيش',
+    visibleCount: 32,
+    minutes: 55,
+    sections: [
+        {
+            id: 'where',
+            label: 'المحاضرة',
+            title: 'المحاضرة — إيه هي، وإيه اللي تدرسه قبلها',
+            blocks: [
+                { k: 'p', t: 'دي محاضرة 7 في DSP، الجزء 5، من د. منال محسن طنطاوي. عدد السلايدات 32.' },
+                { k: 'p', t: 'عنوانها Digital Filtering (Designing FIR & IIR Systems)، ودي أول محاضرة في التصميم نفسه: من المواصفات لمعاملات الـ filter.' },
+                { k: 'p', t: 'المحاضرة بتبدأ بالـ magnitude response والـ phase، وتشرح ليه الـ FIR ليه linear phase وتقسمه أربع أنواع، وبعدين تدخل الـ window method خطوة خطوة لحد مثال كامل بالأرقام.' },
+                { k: 'p', t: 'اللي تدرسه قبلها:' },
+                {
+                    k: 'ul',
+                    items: [
+                        '`H(z)` والـ FIR والـ IIR، من محاضرة 6.',
+                        'الـ convolution و `h(n)`، من محاضرة 5.',
+                        'الـ DFT والترددات `k fs / N`، من محاضرة 3.',
+                    ],
+                },
+                {
+                    k: 'note',
+                    title: 'علاقة المحاضرة بالعملي',
+                    t: 'الـ window method اللي في المحاضرة دي هو نفسه الـ Task بتاع الـ filter في الديك (`design_fir`)، والمثال اللي في آخر المحاضرة هو نفس أرقام المشروع.',
+                },
+            ],
+        },
+        {
+            id: 'bunud',
+            label: 'البنود',
+            title: 'بنود المحاضرة',
+            blocks: [
+                { k: 'p', t: 'أربعتاشر بند، بالترتيب اللي جاي بيهم الدكتور:' },
+                {
+                    k: 'ul',
+                    items: [
+                        'الـ frequency response: magnitude و phase، وإن الـ filter بيتوصف بالاتنين مش بالمقدار لوحده.',
+                        'الـ FIR و linear phase: الميزة الأساسية، وإن الـ IIR مش بيضمنها.',
+                        'phase delay و group delay، ومثال الموجة المربعة اللي بيوضح الفرق.',
+                        'أربع أنواع للـ linear phase FIR (Type 1 لحد 4)، وكل نوع يصلح لإيه ومش يصلح لإيه.',
+                        'مواصفات الـ filter: `δp` و `δs` و `fp` و `fs` و `Fs` و `ΔF`، و `As` و `Ap`.',
+                        'معادلة الفرق للـ FIR و `H(z)`.',
+                        'الـ ideal filter و `hd(n)`: استجابة مثالية طولها لا نهائي، فمستحيلة التنفيذ.',
+                        'الجدول التاني: `hd(n)` للـ lowpass و highpass و bandpass و bandstop.',
+                        'القص (truncation) وأثره: ripples وحواف مش حادة.',
+                        'الـ window: ضرب `hd(n)` في `w(n)`، وده convolution في التردد.',
+                        'جدول الـ windows: transition width و passband ripple و stopband attenuation و الدالة.',
+                        'خطوات الـ window method الأربعة.',
+                        'المثال الكامل: 1.5 kHz و 0.5 kHz و 50 dB و `Fs = 8 kHz`.',
+                        'مزايا وعيوب الـ window method.',
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'laws',
+            label: 'القوانين',
+            title: 'القوانين — كل اللي الكود مبني عليه',
+            blocks: [
+                { k: 'p', t: 'كل قانون مربوط بالبند بتاعه، وكلهم في مكان واحد قبل أي كود.' },
+                {
+                    k: 'table',
+                    head: ['البند', 'القانون'],
+                    rows: [
+                        ['3', 'phase delay `= −φ / ω`، و group delay `= −dφ / dω`'],
+                        ['5', '`As = −20 log10 δs`، و `Ap = 20 log10(1 + δp)`'],
+                        ['5', '`Δf = (fs − fp) / Fs`، يعني الـ edge frequencies كسر من `Fs`'],
+                        ['6', '`y(m) = Σ h(n) x(m − n)`، و `H(z) = Σ h(n) z^(−n)`'],
+                        ['7', '`hd(n) = 2 fc sin(n ωc) / (n ωc)` لـ `n ≠ 0`، و `hd(0) = 2 fc`'],
+                        ['10', '`h(n) = hd(n) w(n)`، و `H(w) = HD(w) * W(w)`'],
+                        ['11', 'عرض الـ transition: `0.9/N` rectangular، `3.1/N` Hanning، `3.3/N` Hamming، `5.5/N` Blackman'],
+                        ['12', '`N = width / Δf`'],
+                        ['13', '`fc0 = fc + Δf / 2` للـ lowpass، و `fc − Δf / 2` للـ highpass'],
+                    ],
+                },
+                {
+                    k: 'code',
+                    caption: 'القوانين كلها في مكان واحد',
+                    t: "1   y(m) = sum over n of h(n) x(m - n)                 FIR in the time domain\n2   H(z) = sum over n of h(n) z^(-n)                     FIR in the z domain\n3   phase delay  = -phi / w\n    group delay  = -d phi / d w                          linear phase => both constant\n4   delta p = passband ripple   delta s = stopband deviation\n    fp, fs  = passband and stopband edge frequencies      Fs = sampling frequency\n    delta f = (fs - fp) / Fs                              transition width, a fraction of Fs\n    As = -20 log10(delta s)      Ap = 20 log10(1 + delta p)\n5   hd(0) = 2 fc                hd(n) = 2 fc sin(n wc) / (n wc)     ideal lowpass\n    wc = 2 pi fc                                                       fc as a fraction of Fs\n6   h(n) = hd(n) * w(n)                                   windowing\n    H(w) = HD(w) * W(w)                                   convolution in frequency\n7   N = width / delta f                                   width from the window table\n8   fc0 = fc + delta f / 2   (lowpass)                     shift the edge by half the transition\n    fc0 = fc - delta f / 2   (highpass)",
+                },
+                { k: 'p', t: 'والـ `hd(n)` للأربع أنواع، وده الجدول التاني في المحاضرة، ونفسه اللي في `ideal_value` في الكود:' },
+                {
+                    k: 'table',
+                    head: ['النوع', '`hd(0)`', '`hd(n)` لـ `n ≠ 0`'],
+                    rows: [
+                        ['lowpass', '`2 fc`', '`2 fc sin(n ωc) / (n ωc)`'],
+                        ['highpass', '`1 − 2 fc`', '`−2 fc sin(n ωc) / (n ωc)`'],
+                        ['bandpass', '`2 (f2 − f1)`', '`2 f2 sin(n ω2)/(n ω2) − 2 f1 sin(n ω1)/(n ω1)`'],
+                        ['bandstop', '`1 − 2 (f2 − f1)`', '`2 f1 sin(n ω1)/(n ω1) − 2 f2 sin(n ω2)/(n ω2)`'],
+                    ],
+                    caption: '`f1` و `f2` و `fc` كلهم كسر من `Fs`، و `ω = 2πf`',
+                },
+            ],
+        },
+        {
+            id: 'symbols',
+            label: 'الرموز',
+            title: 'رموز القوانين',
+            blocks: [
+                {
+                    k: 'table',
+                    head: ['الرمز', 'معناه'],
+                    rows: [
+                        ['`δp`', 'أقصى انحراف في الـ passband (passband ripple)'],
+                        ['`δs`', 'أقصى انحراف في الـ stopband'],
+                        ['`fp`', 'حافة الـ passband بالـ Hz'],
+                        ['`fs`', 'حافة الـ stopband بالـ Hz'],
+                        ['`Fs`', 'الـ sampling frequency'],
+                        ['`Δf`', 'عرض الـ transition، مقسوم على `Fs`'],
+                        ['`As`', 'الـ stopband attenuation بالـ dB'],
+                        ['`Ap`', 'الـ passband ripple بالـ dB'],
+                        ['`fc`', 'الـ cutoff frequency'],
+                        ['`hd(n)`', 'الـ impulse response بتاع الـ filter المثالي'],
+                        ['`w(n)`', 'الـ window function'],
+                        ['`N`', 'عدد الـ coefficients'],
+                        ['`ωc`', '`2π fc` بالـ radian'],
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'idea',
+            label: 'الفكرة',
+            title: 'الفكرة في خمس سطور',
+            blocks: [
+                {
+                    k: 'ul',
+                    items: [
+                        'الـ filter بيتوصف بـ magnitude و phase، والـ FIR بيكسب إن الـ phase بتاعه linear: كل الترددات بتتأخر بنفس المقدار فالشكل مايتوهش.',
+                        'الـ ideal filter استجابته مستطيل، و `hd(n)` بتاعه طوله لا نهائي، فمستحيل يتنفذ.',
+                        'القص بياخد `N` عينة من `hd(n)`، وده بيعمل ripples في التردد، والـ window هي اللي بتقللها.',
+                        'الـ window بتوسّع الانتقال، فبنزحزح الحافة بنص العرض عشان الحافة الحقيقية تيجي في مكانها.',
+                        'النتيجة: أربع خطوات ثابتة، window من الـ attenuation، `N` من الـ transition، حافة مزحزحة، وضرب في الـ window.',
+                    ],
+                },
+                { k: 'key', t: 'الـ attenuation بيختار الـ window. الـ transition بيحدد `N`. الاتنين مستقلين، وده اللي بيخلي التصميم خطوات مش تخمين.' },
+            ],
+        },
+        {
+            id: 'example',
+            label: 'مثال',
+            title: 'مثال بالإيد: الـ lowpass بتاع المشروع',
+            blocks: [
+                { k: 'p', t: 'المثال اللي المحاضرة بتحله سلايد 27 لحد 30، وهو نفسه الـ LPF في المشروع:' },
+                {
+                    k: 'ul',
+                    items: [
+                        'حافة الـ passband `fp = 1.5 kHz`.',
+                        'عرض الـ transition `ΔF = 0.5 kHz`.',
+                        'الـ stopband attenuation أكبر من 50 dB.',
+                        'الـ sampling frequency `Fs = 8 kHz`.',
+                    ],
+                },
+                {
+                    k: 'code',
+                    caption: 'الخطوات الأربعة بالأرقام',
+                    t: "1) window:   50 dB  ->  Hamming  (53 dB, width 3.3)\n2) delta f:  0.5 / 8 = 0.0625\n3) N:        3.3 / 0.0625 = 52.8  ->  N = 53   (odd)\n4) fc0:      1.5 + 0.5/2 = 1.75 kHz  ->  1.75 / 8 = 0.21875\n5) w(n):     0.54 + 0.46 cos(2 pi n / 53)      -26 <= n <= 26\n6) hd(n):    2 (0.21875) sin(n wc) / (n wc)     wc = 2 pi (0.21875) = 1.3744\n7) h(n):     hd(n) * w(n)",
+                },
+                { k: 'p', t: 'وأول الـ coefficients، وهي اللي المحاضرة كتبتها:' },
+                {
+                    k: 'table',
+                    ltr: true,
+                    head: ['n', 'w(n)', 'hd(n)', 'h(n)'],
+                    rows: [
+                        ['0', '1', '0.4375', '0.4375'],
+                        ['1', '0.99677', '0.31218', '0.31119'],
+                        ['2', '0.98706', '0.06091', '0.06012'],
+                    ],
+                    caption: 'والـ coefficient الأخير `h(26) = 0.000913`، أي قريب من الصفر عند حافة الـ window',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        '`h(0) = 0.4375` هي `2 fc0` مضروبة في `w(0) = 1`، لأن `hd(0) = 2 × 0.21875`.',
+                        'الـ coefficients متماثلة: `h(−n) = h(n)`، فبتحسب 27 coefficient والباقي بالتماثل، وده اللي بيخلي الشغل نص.',
+                        'مجموع الـ coefficients قريب من الواحد (0.9996)، ومعناه إن الـ filter بيعدّي الـ DC من غير ما يكبّر أو يصغّر.',
+                        'طول الخرج بعد التطبيق `400 + 53 − 1 = 452` عينة، وأول index فيه `−26`.',
+                    ],
+                },
+                {
+                    k: 'note',
+                    title: 'ليه `N` فردية',
+                    t: '`N` الفردية بتدي type 1، ومركز التماثل عند `(N − 1) / 2 = 26`، وده اللي بيخلي الـ phase linear بالظبط. لو `N` طلعت زوجية من القسمة، بتزوّد واحد.',
+                },
+            ],
+        },
+        {
+            id: 'helpers',
+            label: 'الفنكشنز',
+            title: 'فنكشنز الدكتور اللي في الديك',
+            blocks: [
+                { k: 'p', t: 'الـ window method كله موجود في الـ framework، مقسوم على خمس فنكشنز كل واحدة بتعمل خطوة:' },
+                {
+                    k: 'table',
+                    head: ['الفنكشن', 'بتعمل إيه'],
+                    rows: [
+                        ['`read_filter_spec(path)`', 'بتقرا ملف المواصفات وترجّعه قاموس'],
+                        ['`choose_window(attenuation)`', 'بتختار الـ window من الـ attenuation'],
+                        ['`window_value(name, n, size)`', 'بترجع قيمة `w(n)`'],
+                        ['`ideal_value(kind, n, f1, f2)`', 'بترجع `hd(n)` للـ filter المثالي'],
+                        ['`design_fir(spec)`', 'الخطوات الأربعة، وبترجع `Signal` بالـ coefficients'],
+                        ['`apply_fir(sig, coefficients)`', 'بتفلتر إشارة بالـ coefficients'],
+                    ],
+                },
+                { k: 'p', t: 'ومفاتيح الـ `spec` بعد التنضيف: `fs` و `transition` و `attenuation` و `type`، و `fc` للـ lowpass والـ highpass، و `f1` و `f2` للـ band.' },
+                {
+                    k: 'note',
+                    title: 'جدول المحاضرة والكود',
+                    t: 'جدول المحاضرة بيقول عرض الـ Rectangular `0.9/N`، والكود في الـ framework بيستخدم `1.8`. التلاتة التانية (3.1 و 3.3 و 5.5) متطابقة. خد بالك من النقطة دي لو بتصمم rectangular.',
+                    tone: 'warning',
+                },
+            ],
+        },
+        {
+            id: 'under',
+            label: 'الكود',
+            title: 'الطبقة اللي تحت: إزاي `design_fir` بتنفذ خطوات المحاضرة',
+            blocks: [
+                { k: 'p', t: 'الخطوات الأربعة في المحاضرة هي نفسها الأسطر اللي في الكود، بالترتيب:' },
+                {
+                    k: 'code',
+                    t: 'window, width = choose_window(\n    spec["attenuation"])\n\ndelta = spec["transition"] / fs\nsize = int(math.ceil(width / delta - 1e-9))\nif size % 2 == 0:\n    size += 1\n\nhalf = spec["transition"] / 2\nif kind == "Low pass":\n    f1, f2 = (spec["fc"] + half) / fs, 0\n\nlast = (size - 1) // 2\nfor n in range(-last, last + 1):\n    samples.append(\n        ideal_value(kind, n, f1, f2)\n        * window_value(window, n, size))',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        '`choose_window(spec["attenuation"])` هي الخطوة الأولى: الـ attenuation بيختار الـ window، وبيجيب معاها عرض الـ transition.',
+                        '`delta = spec["transition"] / fs` هي `Δf` كسر من `Fs`، ودي اللي بتخلي الحساب كله بلا وحدات.',
+                        '`int(math.ceil(width / delta - 1e-9))` هي `N = width / Δf`. الـ `-1e-9` بيمنع `ceil` إنها تطلّع رقم زيادة لما القسمة تطلع عدد صحيح بالظبط.',
+                        '`if size % 2 == 0: size += 1` بتخلي `N` فردية، وده اللي بيدي type 1 وتماثل حول `(N − 1) / 2`.',
+                        '`half = spec["transition"] / 2` مع `(spec["fc"] + half) / fs` هي `fc0 = fc + Δf/2`، بس بالـ Hz قبل القسمة على `Fs`.',
+                        'الحلقة `range(-last, last + 1)` بتلف على الـ indices من `−26` لـ `26`، وبتضرب `ideal_value` في `window_value`، وده `h(n) = hd(n) w(n)`.',
+                        'مفيش أي تعديل بعد كده: الـ `Signal` اللي بترجع هي الـ coefficients نفسها، والتطبيق على الإشارة شغل `apply_fir` لوحده.',
+                    ],
+                },
+                {
+                    k: 'note',
+                    title: 'الفرق بين المحاضرة والكود',
+                    t: 'المحاضرة بتحل مثال واحد بالإيد لـ lowpass. الكود بيعمل نفس الحساب لأي مواصفات وللأربع أنواع، والفرق كله في `ideal_value` والـ `half` بتاع الحافة.',
+                },
+            ],
+        },
+        {
+            id: 'exam',
+            label: 'الامتحان',
+            title: 'أسئلة المعيد',
+            blocks: [
+                {
+                    k: 'table',
+                    head: ['السؤال', 'الإجابة'],
+                    rows: [
+                        ['إيه أهم ميزة للـ FIR؟', 'linear phase: كل الترددات بتتأخر بنفس المقدار، فشكل الإشارة مايتغيّرش.'],
+                        ['إيه الفرق بين phase delay و group delay؟', 'phase delay `−φ/ω` تأخير كل تردد لوحده، و group delay `−dφ/dω` تأخير مجموعة الترددات. في الـ linear phase الاتنين ثابتين ومتساويين.'],
+                        ['إيه اللي بيحصل لو الـ phase مش linear؟', 'كل تردد بيتأخر بمقدار مختلف، فالموجة المربعة بتطلع مشوّهة زي مثال المحاضرة.'],
+                        ['ليه Type 2 مش يصلح highpass؟', 'عنده zero عند `f = 0.5`، فبيعمل حجب عند أعلى تردد.'],
+                        ['إيه الفرق بين Type 3 و Type 4؟', 'الاتنين فيهم shift 90°، بس Type 3 عنده zeros عند 0 و 0.5 فمش يصلح lowpass ولا highpass، و Type 4 مش يصلح lowpass.'],
+                        ['إيه معنى `As` و `Ap`؟', '`As = −20log10 δs` attenuation الـ stopband، و `Ap = 20log10(1 + δp)` الـ ripple في الـ passband.'],
+                        ['إزاي تختار الـ window؟', 'من الـ attenuation المطلوبة: 21 dB rectangular، 44 Hanning، 53 Hamming، 74 Blackman.'],
+                        ['إزاي تحسب `N`؟', '`N = width / Δf`، و `Δf` كسر من `Fs`، وبتقرّب لفردي.'],
+                        ['ليه بنزحزح الـ cutoff بنص الـ transition؟', 'لأن القص والـ window بيوسّعوا الانتقال من الجهتين، فالحافة الحقيقية تيجي عند `fc` المطلوبة.'],
+                        ['إيه أثر الـ truncation؟', 'ripples في الـ passband والـ stopband، وحواف مش حادة، وده اللي الـ window بتقلله.'],
+                        ['إيه عيوب الـ window method؟', 'مش مرن: الـ passband و stopband ripples متساويين تقريبًا، والحواف مش بتتحدد بدقة، والـ attenuation ثابت لأي `N`.'],
+                        ['ليه بنستخدم التماثل في الحساب؟', 'لأن `h(−n) = h(n)` في type 1، فنحسب النص ونكرر الباقي.'],
+                    ],
+                },
+            ],
+        },
+    ],
+    review: {
+        summary: [
+            'الـ filter بيتوصف بـ magnitude و phase، والـ FIR بيكسب الـ linear phase.',
+            'الـ ideal filter طوله لا نهائي، فالقص بياخد `N` عينة وبيدخل ripples.',
+            'الـ window بتضرب `hd(n)` في `w(n)`، وده convolution في التردد: بيقلل الـ ripples وبيوسّع الانتقال.',
+            'الـ attenuation بيختار الـ window، والـ transition بيحدد `N`، والحافة بتتزحزح بنص الـ transition.',
+            'المثال: 1.5 kHz و 0.5 kHz و 50 dB و 8 kHz ← Hamming، `N = 53`، `fc0 = 0.21875`.',
+        ],
+        terms: [
+            { en: 'magnitude response', ar: 'مقدار الاستجابة عند كل تردد' },
+            { en: 'phase response', ar: 'طور الاستجابة عند كل تردد' },
+            { en: 'linear phase', ar: 'طور خطي في التردد، يعني تأخير ثابت لكل الترددات' },
+            { en: 'phase delay', ar: 'التأخير اللي بيعانيه تردد واحد' },
+            { en: 'group delay', ar: 'التأخير اللي بتعانيه مجموعة الترددات' },
+            { en: 'passband ripple', ar: 'تموّج صغير في نطاق التمرير' },
+            { en: 'stopband attenuation', ar: 'قد المقدار اللي بيتشال في نطاق الحجب، بالـ dB' },
+            { en: 'transition band', ar: 'المسافة بين حافة التمرير وحافة الحجب' },
+            { en: 'ideal impulse response', ar: '`hd(n)` بتاع الاستجابة المثالية، وطوله لا نهائي' },
+            { en: 'truncation', ar: 'قص الـ impulse response لعدد محدود من العينات' },
+            { en: 'window function', ar: 'دالة بتضرب في `hd(n)` لتقليل الـ ripples' },
+            { en: 'window method', ar: 'طريقة تصميم FIR بـ `hd(n)` مضروب في `w(n)`' },
+        ],
+        equations: [
+            { name: 'Phase delay و group delay', formula: 'phase delay = −φ / ω ، group delay = −dφ / dω', symbols: [{ sym: 'φ', mean: 'الطور' }, { sym: 'ω', mean: 'التردد الزاوي' }], when: 'الحكم على الـ phase', example: 'linear phase ← الاتنين ثابتين' },
+            { name: 'Filter specification', formula: 'Δf = (fs − fp) / Fs ، As = −20 log10 δs ، Ap = 20 log10(1 + δp)', symbols: [{ sym: 'δs', mean: 'stopband deviation' }, { sym: 'δp', mean: 'passband ripple' }], when: 'قراءة مواصفات الـ filter', example: '50 dB معناها `δs = 0.00316`' },
+            { name: 'Ideal lowpass', formula: 'hd(n) = 2 fc sin(n ωc) / (n ωc) ، hd(0) = 2 fc', symbols: [{ sym: 'fc', mean: 'الـ cutoff كسر من Fs' }, { sym: 'ωc', mean: '2π fc' }], when: 'أول خطوة في الـ window method', example: '`fc = 0.21875` ← `hd(0) = 0.4375`' },
+            { name: 'Windowing', formula: 'h(n) = hd(n) w(n) ، H(w) = HD(w) * W(w)', symbols: [{ sym: 'w', mean: 'الـ window' }], when: 'تقليل الـ ripples', example: 'Hamming: `0.54 + 0.46 cos(2πn/N)`' },
+            { name: 'Length', formula: 'N = width / Δf', symbols: [{ sym: 'width', mean: 'من جدول الـ windows' }], when: 'تحديد عدد الـ coefficients', example: '`3.3 / 0.0625 = 52.8` ← 53' },
+        ],
+        questions: [
+            'ليه الـ FIR ليه linear phase والـ IIR لأ؟',
+            'إيه اللي بيحدد `N` وإيه اللي بيحدد الـ window؟',
+            'ليه بنزحزح الـ cutoff بنص الـ transition؟',
+            'إيه اللي بيحصل للاستجابة لما تقص `hd(n)`؟',
+            'إيه عيوب الـ window method؟',
+        ],
+        quiz: [
+            { q: '`ΔF = 0.5 kHz` و `Fs = 8 kHz` و Hamming، الـ `N` كام؟', options: ['53', '52', '26', '105'], correct: 0, why: '`Δf = 0.0625` و `N = 3.3 / 0.0625 = 52.8`، وبتقرّب لفردي فتبقى 53.' },
+            { q: 'الـ window بتعمل إيه في التردد؟', options: ['convolution بين `HD(w)` و `W(w)`', 'ضرب بين `HD(w)` و `W(w)`', 'جمع', 'مفيش تأثير'], correct: 0, why: 'الضرب في الزمن هو convolution في التردد، وده اللي بيعمل الانتقال والـ ripples.' },
+            { q: '`fc = 1.5 kHz` و `ΔF = 0.5 kHz`، الـ `fc0` للـ lowpass كام؟', options: ['1.75 kHz', '1.5 kHz', '1.25 kHz', '2 kHz'], correct: 0, why: 'الحافة بتتزحزح لفوق بنص الـ transition: `1.5 + 0.25`.' },
+            { q: 'ميزة الـ FIR الأساسية إيه؟', options: ['linear phase', 'أقل عدد coefficients', 'بيستخدم feedback', 'أسرع دايمًا'], correct: 0, why: 'كل الترددات بتتأخر بنفس المقدار، فالشكل مايتغيّرش.' },
+        ],
+    },
+};
+
+/**
+ * Lecture 8, Z transform & IIR Systems. The deck is 34 slides: why IIR is cheap and
+ * risky, the bilinear z-transform with prewarping, the Butterworth prototype and its
+ * polynomial table, the LP to HP/BP/BS transformations, and the multi-rate tools.
+ * Every number is the deck's own.
+ */
+export const dspL08: Lecture = {
+    slug: 'l08',
+    num: '8',
+    titleAr: 'الـ IIR: من الـ analog filter للـ digital',
+    titleEn: 'Z transform & IIR Systems (Part 5)',
+    source: 'محاضرة 8 | DSP — 34 سلايد، د. منال محسن طنطاوي',
+    slideCount: 34,
+    hiddenCount: 0,
+    hiddenList: 'مفيش',
+    visibleCount: 34,
+    minutes: 55,
+    sections: [
+        {
+            id: 'where',
+            label: 'المحاضرة',
+            title: 'المحاضرة — إيه هي، وإيه اللي تدرسه قبلها',
+            blocks: [
+                { k: 'p', t: 'دي محاضرة 8 في DSP، من د. منال محسن طنطاوي. عدد السلايدات 34.' },
+                { k: 'p', t: 'عنوانها Z transform & IIR Systems. مكتوب على الغلاف Part 5، زي محاضرة 7 بالظبط، فالجزء مش رقم مميز هنا.' },
+                { k: 'p', t: 'المحاضرة بتكمل التصميم: بعد ما محاضرة 7 خلّصت الـ FIR بالـ window method، دي بتعمل الـ IIR بطريقة تانية: تصمم analog filter، وتحوّله لـ digital.' },
+                { k: 'p', t: 'اللي تدرسه قبلها:' },
+                {
+                    k: 'ul',
+                    items: [
+                        '`H(s)` والـ analog filter، من الكورس القديم.',
+                        '`H(z)` والـ poles والاستقرار، من محاضرة 6.',
+                        'الـ difference equation والـ feedback، من محاضرة 6.',
+                        'الـ window method والـ transition band، من محاضرة 7.',
+                    ],
+                },
+                {
+                    k: 'note',
+                    title: 'الـ IIR مش في الديك',
+                    t: 'الـ framework فيه `design_fir` بس. المحاضرة دي نظرية، ومفيش عليها تاسك كود، لكن أسئلتها بتيجي كتير.',
+                },
+            ],
+        },
+        {
+            id: 'bunud',
+            label: 'البنود',
+            title: 'بنود المحاضرة',
+            blocks: [
+                { k: 'p', t: 'تلاتاشر بند، بالترتيب اللي جاي بيهم الدكتور:' },
+                {
+                    k: 'ul',
+                    items: [
+                        'ليه IIR أصلًا: نفس المواصفات بعدد coefficients أقل، لأنه بيستخدم feedback.',
+                        'تمن الـ IIR: ممكن يبقى unstable، والـ phase shift بتاعه مش linear.',
+                        'طريقتين للتحويل من analog لـ digital: bilinear z-transform، و impulse invariant.',
+                        'الـ bilinear z-transform: `s = k (z − 1) / (z + 1)`، و `k` بتساوي 1 أو `2 / T`.',
+                        'إن الـ BZT بيحوّل الـ `jω` axis للـ unit circle، والنص الشمال من الـ s-plane لجوه الـ unit circle.',
+                        'الـ warping: المحور بيتلوى، و `ω0 = k tan(ωT / 2)`.',
+                        'خطوات تصميم الـ BZT الخمسة، والـ prewarping.',
+                        'الـ analog prototypes: Butterworth و Chebyshev I و Chebyshev II و elliptic.',
+                        'الـ Butterworth: شكل المقدار، والـ stopband attenuation، وorder الـ filter.',
+                        'جدول الـ Butterworth polynomials من `n = 1` لـ `n = 8`.',
+                        'تحويلات الـ LP لـ HP و BP و BS.',
+                        'الـ multi-rate: ليه مش بنعمل round-trip للـ analog.',
+                        'الـ decimation بـ `M`، والـ interpolation بـ `L`، والحالة `L / M`.',
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'laws',
+            label: 'القوانين',
+            title: 'القوانين — كل اللي المحاضرة مبنية عليه',
+            blocks: [
+                { k: 'p', t: 'كل قانون مربوط بالبند بتاعه، وكلهم في مكان واحد.' },
+                {
+                    k: 'table',
+                    head: ['البند', 'القانون'],
+                    rows: [
+                        ['4', '`s = k (z − 1) / (z + 1)`، و `k = 1` أو `k = 2 / T`'],
+                        ['6', '`ω0 = k tan(ω T / 2)` — الـ prewarping'],
+                        ['7', '`H(z)` بتطلع من `H(s)` بعد `s → s / ωp0` ثم الـ BZT'],
+                        ['9', '`|H(ω0)|² = 1 / (1 + (ω0 / ωp0)^(2N))`'],
+                        ['9', '`As = −20 log10 δs`'],
+                        ['9', '`N ≥ log10[(1 / δs) − 1] / (2 log10(ωs0 / ωp0))`'],
+                        ['11', 'LP → HP: `s → ωp0 / s`'],
+                        ['11', 'LP → BP: `s → (s² + ω0²) / (W s)`، و `ω0² = ω10 ω20`، و `W = ω20 − ω10`'],
+                        ['11', 'LP → BS: `s → W s / (s² + ω0²)`'],
+                        ['13', 'decimation: `y(m) = w(mM) = Σ h(k) x(mM − k)`'],
+                        ['13', 'interpolation: `y(m) = Σ h(k) w(m − k)` بعد إدخال `L − 1` صفر بين كل عينتين'],
+                    ],
+                },
+                {
+                    k: 'code',
+                    caption: 'القوانين كلها في مكان واحد',
+                    t: "1   s = k (z - 1) / (z + 1)                       bilinear z-transform,  k = 1 or 2/T\n2   w0 = k tan(w T / 2)                            prewarping, the axis bends\n3   s -> s / wp0   then the BZT                    design procedure\n4   |H(w0)|^2 = 1 / (1 + (w0 / wp0)^(2N))           Butterworth magnitude squared\n    As = -20 log10(delta s)                        stopband attenuation\n    N >= log10[(1 / delta s) - 1] / (2 log10(ws0 / wp0))\n5   LP -> LP:  s -> s / wp0\n    LP -> HP:  s -> wp0 / s\n    LP -> BP:  s -> (s^2 + w0^2) / (W s)            w0^2 = w10 * w20,  W = w20 - w10\n    LP -> BS:  s -> W s / (s^2 + w0^2)\n6   decimation by M:     y(m) = w(mM) = sum h(k) x(mM - k)\n7   interpolation by L:  insert L-1 zeros, then y(m) = sum h(k) w(m - k)\n8   non integer rate:    interpolate by L first, then decimate by M",
+                },
+            ],
+        },
+        {
+            id: 'symbols',
+            label: 'الرموز',
+            title: 'رموز القوانين',
+            blocks: [
+                {
+                    k: 'table',
+                    head: ['الرمز', 'معناه'],
+                    rows: [
+                        ['`s`', 'متغير الـ Laplace في الـ analog domain'],
+                        ['`z`', 'متغير الـ z transform في الـ digital domain'],
+                        ['`k`', 'ثابت الـ BZT، وبيتاخد 1 أو `2 / T`'],
+                        ['`T`', 'الـ sampling period، يعني `1 / Fs`'],
+                        ['`ω`', 'التردد الزاوي في الـ analog'],
+                        ['`ω0`', 'التردد بعد الـ prewarping'],
+                        ['`ωp0`', 'حافة الـ passband بعد الـ prewarping'],
+                        ['`ωs0`', 'حافة الـ stopband بعد الـ prewarping'],
+                        ['`δs`', 'أقصى انحراف في الـ stopband'],
+                        ['`N`', 'order الـ filter، يعني درجة المقام'],
+                        ['`W`', 'عرض الـ band في تحويل الـ BP و BS'],
+                        ['`M`', 'معامل الـ decimation'],
+                        ['`L`', 'معامل الـ interpolation'],
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'idea',
+            label: 'الفكرة',
+            title: 'الفكرة في خمس سطور',
+            blocks: [
+                {
+                    k: 'ul',
+                    items: [
+                        'الـ IIR بيرجع جزء من الخرج للداخل، فبيوصل لنفس المواصفات بعدد coefficients أقل من الـ FIR.',
+                        'التمن إن الـ feedback ممكن يخلي الـ system unstable، والـ phase مش linear.',
+                        'عشان تصمم IIR رقمي، بتصمم analog filter معروف، وتحوّله بـ `s = k(z−1)/(z+1)`.',
+                        'الـ BZT بيحوّل الـ `jω` axis للـ unit circle، بس بيلوي المحور، فالـ prewarping بيرجّع الحواف لمكانها.',
+                        'الـ Butterworth هو الـ prototype اللي المحاضرة بتستخدمه، ومنه تطلع HP و BP و BS بتحويل `s`.',
+                    ],
+                },
+                { k: 'key', t: 'الـ FIR بياخد `N` كبير مقابل phase نظيفة. الـ IIR بياخد `N` صغير مقابل احتمال instability و phase مش linear.' },
+            ],
+        },
+        {
+            id: 'example',
+            label: 'مثال',
+            title: 'مثال بالإيد: تلات أمثلة من المحاضرة',
+            blocks: [
+                { k: 'p', t: 'المثال الأول: RC lowpass، بسيط ومحلول بالكامل. `Fs = 150 Hz`، و `fc = 30 Hz`، و `H(s) = 1 / (s + 1)`.' },
+                {
+                    k: 'code',
+                    caption: 'من `H(s)` لـ `H(z)` لـ difference equation',
+                    t: "T   = 1 / 150\nwp  = 2 pi (30) = 188.5\nwp0 = k tan(wp T / 2) = 300 tan(pi / 5) = 217.96\n\nH(s) = 1 / (s + 1)      s -> s / wp0\nH(s) = 217.96 / (s + 217.96)\n\ns = 300 (z - 1) / (z + 1)\nH(z) = 217.96 (z + 1) / (517.96 z - 82.04)\n     = 0.4208 (1 + z^-1) / (1 - 0.1584 z^-1)\n\ny(n) = 0.1584 y(n-1) + 0.4208 [ x(n) + x(n-1) ]",
+                },
+                { k: 'p', t: 'والمثال التاني نفس الـ RC بس highpass، ونفس المقام بالظبط، والفرق في البسط:' },
+                {
+                    k: 'code',
+                    t: "H(z) = 0.5792 (1 - z^-1) / (1 + 0.1584 z^-1)\n\na0 =  0.5792\na1 = -0.5792\nb1 =  0.1584\n\ny(n) = 0.5792 x(n) - 0.5792 x(n-1) - 0.1584 y(n-1)",
+                },
+                { k: 'p', t: 'والتالت bandpass: `Fs = 2000 Hz`، والـ passband من 200 لـ 300 Hz، وorder 2.' },
+                {
+                    k: 'code',
+                    t: "w10 = tan(2 pi (200) / 2000 / 2) = tan(0.1 pi) = 0.3249\nw20 = tan(2 pi (300) / 2000 / 2) = tan(0.15 pi) = 0.5095\n\nw0^2 = 0.3249 * 0.5095 = 0.1655\nW    = 0.5095 - 0.3249 = 0.1846\n\nH(z) = 0.1367 (1 - z^-2) / (1 - 1.2362 z^-1 + 0.7265 z^-2)",
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'في التلاتة، المقام بيتحسب من الـ poles بعد التحويل، والبسط من نوع الـ filter: lowpass فيه `(1 + z^-1)`، highpass فيه `(1 − z^-1)`، bandpass فيه `(1 − z^-2)`.',
+                        'الـ bandpass لازم يكون فيه zeros عند `z = 1` و `z = −1`، يعني عند الـ DC وعند `Fs / 2`، وده اللي بيعمله `(1 − z^-2)`.',
+                        'الـ order بيحدد درجة المقام، فـ order 2 بيدي `z^-2` واحدة في المقام.',
+                    ],
+                },
+                { k: 'p', t: 'وجدول الـ Butterworth polynomials، اللي بتيجي منه الـ `H(s)` اللي بتبدأ بيها:' },
+                {
+                    k: 'table',
+                    ltr: true,
+                    head: ['n', 'عوامل `Bn(s)`'],
+                    rows: [
+                        ['1', '`(s + 1)`'],
+                        ['2', '`s² + 1.4142 s + 1`'],
+                        ['3', '`(s + 1)(s² + s + 1)`'],
+                        ['4', '`(s² + 0.7654 s + 1)(s² + 1.8478 s + 1)`'],
+                        ['5', '`(s + 1)(s² + 0.6180 s + 1)(s² + 1.6180 s + 1)`'],
+                        ['6', '`(s² + 0.5176 s + 1)(s² + 1.4142 s + 1)(s² + 1.9319 s + 1)`'],
+                        ['7', '`(s + 1)(s² + 0.4450 s + 1)(s² + 1.2470 s + 1)(s² + 1.8019 s + 1)`'],
+                        ['8', '`(s² + 0.3902 s + 1)(s² + 1.1111 s + 1)(s² + 1.6629 s + 1)(s² + 1.9616 s + 1)`'],
+                    ],
+                    caption: 'الجدول اللي في المحاضرة، والقاعدة اللي فوقه بتولّده: `Bn(s) = ∏ [s² − 2s cos((2k + n − 1)π / 2n) + 1]`',
+                },
+            ],
+        },
+        {
+            id: 'helpers',
+            label: 'الفنكشنز',
+            title: 'فنكشنز الدكتور اللي في الديك',
+            blocks: [
+                { k: 'p', t: 'الـ framework مفيهوش IIR ولا multi-rate. اللي فيه الـ FIR، وهو اللي بيتقارن بيه:' },
+                {
+                    k: 'table',
+                    head: ['الفنكشن', 'بتاخد', 'بترجع'],
+                    rows: [
+                        ['`design_fir(spec)`', 'قاموس المواصفات', '`Signal` فيها الـ coefficients'],
+                        ['`apply_fir(sig, coefficients)`', 'إشارة، والـ coefficients', 'الإشارة المفلترة'],
+                        ['`convolve_signals(a, b)`', 'إشارتين', 'الـ convolution'],
+                    ],
+                },
+                {
+                    k: 'note',
+                    title: 'الـ IIR على الورق',
+                    t: 'مفيش دالة IIR في الديك، فالتصميم في المحاضرة دي كله على الورق: تحوّل `H(s)`، تحسب الحواف بـ prewarping، وتطلع `H(z)` والمعاملات. لو اتطلب منك تنفّذ، التنفيذ هو difference equation بتاعة feedback.',
+                    tone: 'warning',
+                },
+            ],
+        },
+        {
+            id: 'under',
+            label: 'الكود',
+            title: 'الطبقة اللي تحت: إزاي الـ IIR بيتنفذ',
+            blocks: [
+                { k: 'p', t: 'الـ FIR بيتنفذ بـ convolution، وده كود الدكتور اللي موجود:' },
+                {
+                    k: 'code',
+                    t: 'def apply_fir(sig, coefficients):\n    result = convolve_signals(sig,\n                             coefficients)\n    result.name = sig.name + " filtered"\n    return result',
+                },
+                { k: 'p', t: 'الـ IIR هو نفس الـ convolution بس بزيادة جزء واحد: كل خرج جديد بيتحسب من الخرج القديم كمان.' },
+                {
+                    k: 'code',
+                    caption: 'الشكل اللي بيتنفذ من الـ difference equation',
+                    t: "y(n) = b0 x(n) + b1 x(n-1) - a1 y(n-1)\n\nfor n in range(len(x)):\n    acc = b0 * x[n]\n    if n >= 1:\n        acc += b1 * x[n-1] - a1 * y[n-1]\n    y[n] = acc",
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        '`y[n-1]` هو الـ feedback: الخرج القديم بيتخزن ويتستخدم تاني، وده اللي بيخلي الـ impulse response غير محدودة.',
+                        '`a1` هو pole المقام: لو `|a1| < 1` الخرج بيقرب من الصفر، ولو أكبر من 1 الخرج بيكبر لحد ما ينهار.',
+                        'عشان كده المحاضرة بتقول إن الـ IIR بيوفر coefficients بس بيدفع التمن في الاستقرار.',
+                        'الكود ده مش في الـ framework، هو ترجمة مباشرة للمعادلة اللي في المحاضرة.',
+                    ],
+                },
+                { k: 'p', t: 'والـ multi-rate، وهو الجزء الأخير في المحاضرة:' },
+                {
+                    k: 'ul',
+                    items: [
+                        'ليه مش بنعمل round-trip للـ analog؟ لأن التحويل بيضيف quantization و aliasing، واللي اتحذف مش بيرجع.',
+                        'decimation بـ `M`: anti-aliasing filter الأول، وبعدين بناخد كل عينة رقم `M`.',
+                        'interpolation بـ `L`: بنحط `L − 1` صفر بين كل عينتين، وبعدين anti-imaging filter.',
+                        'لو النسبة `L / M` مش صحيحة، بنعمل الـ interpolation الأول وبعده الـ decimation.',
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'exam',
+            label: 'الامتحان',
+            title: 'أسئلة المعيد',
+            blocks: [
+                {
+                    k: 'table',
+                    head: ['السؤال', 'الإجابة'],
+                    rows: [
+                        ['ليه بنستخدم IIR؟', 'نفس المواصفات بعدد coefficients أقل، لأنه بيستخدم feedback، فبيوفر حساب وذاكرة.'],
+                        ['إيه تمن الـ IIR؟', 'ممكن يبقى unstable، والـ phase shift مش linear، فالشكل بيتشوه.'],
+                        ['إيه قانون الـ bilinear z-transform؟', '`s = k (z − 1) / (z + 1)`، و `k` بتساوي 1 أو `2 / T`.'],
+                        ['إيه اللي بيعمله الـ BZT للمحور؟', 'بيحوّل الـ `jω` axis كلها للـ unit circle، والنص الشمال من الـ s-plane لجوه الـ unit circle.'],
+                        ['إيه الـ warping؟', 'الـ BZT بيلوي محور التردد، فالترددات مش بتتحول بخطية، والعلاقة `ω0 = k tan(ωT / 2)`.'],
+                        ['إيه فايدة الـ prewarping؟', 'بيرجّع الحواف المهمة (`ωp` و `ωs`) لمكانها الصح بعد الـ warping، قبل ما تحوّل.'],
+                        ['إيه خطوات تصميم الـ BZT؟', 'حدد المواصفات، prewarp الحواف، denormalize بـ `s / ωp0`، طبّق الـ BZT، وابني `H(z)`.'],
+                        ['إيه الفرق بين Chebyshev I و II؟', 'Chebyshev I فيها ripple في الـ passband، و II في الـ stopband، والـ Butterworth مسطحة في الاتنين.'],
+                        ['إزاي تحسب order الـ Butterworth؟', 'من `As = −20log10 δs` و `N ≥ log10[(1/δs) − 1] / (2 log10(ωs0/ωp0))`.'],
+                        ['إزاي تحوّل lowpass لـ highpass؟', 'بـ `s → ωp0 / s`.'],
+                        ['إزاي تحوّل lowpass لـ bandpass؟', 'بـ `s → (s² + ω0²) / (W s)`، مع `ω0² = ω10 ω20` و `W = ω20 − ω10`.'],
+                        ['إيه الفرق بين decimation و interpolation؟', 'الـ decimation بيقلل عدد العينات بـ `M` بعد anti-aliasing filter، والـ interpolation بيزيدها بـ `L` بأصفار ثم anti-imaging filter.'],
+                    ],
+                },
+            ],
+        },
+    ],
+    review: {
+        summary: [
+            'الـ IIR بيوفر coefficients لأنه بيستخدم feedback، بس بيبقى معرّض للاستقرار والـ phase المش linear.',
+            'التصميم بيمشي من analog لـ digital بالـ bilinear z-transform: `s = k(z−1)/(z+1)`.',
+            'الـ BZT بيحوّل الـ `jω` axis للـ unit circle بس بيلويها، فالـ prewarping بيرجّع الحواف.',
+            'الـ Butterworth هو الـ prototype: المقدار، والـ order، وجدول الـ polynomials، وتحويلات الـ LP لـ HP و BP و BS.',
+            'الـ multi-rate بيقلل وبيزيد عدد العينات بـ `M` و `L`، وبيفضل عن الـ round-trip للـ analog لأنه مايخسرش معلومة.',
+        ],
+        terms: [
+            { en: 'IIR', ar: 'filter الـ impulse response بتاعه غير محدودة' },
+            { en: 'bilinear z-transform', ar: 'تحويل من `s` لـ `z` بالتعويض `s = k(z−1)/(z+1)`' },
+            { en: 'impulse invariant', ar: 'طريقة تحويل بتحافظ على شكل الـ impulse response' },
+            { en: 'warping', ar: 'لوي محور التردد بسبب الـ BZT' },
+            { en: 'prewarping', ar: 'تعديل الحواف قبل التحويل عشان ترجع مكانها' },
+            { en: 'prototype', ar: 'الـ filter الأصلي اللي بيتحول منه لغيره' },
+            { en: 'Butterworth', ar: 'prototype أملس من غير ripple في الـ passband' },
+            { en: 'Chebyshev', ar: 'prototype فيه ripple في نطاق واحد' },
+            { en: 'elliptic', ar: 'prototype بأضيق transition بس ripple في النطاقين' },
+            { en: 'order', ar: 'درجة الـ filter، وبتحدد حدة الانتقال' },
+            { en: 'decimation', ar: 'تقليل عدد العينات بمعامل `M`' },
+            { en: 'interpolation', ar: 'زيادة عدد العينات بمعامل `L`' },
+        ],
+        equations: [
+            { name: 'Bilinear z-transform', formula: 's = k (z − 1) / (z + 1)', symbols: [{ sym: 'k', mean: '1 أو 2/T' }, { sym: 'T', mean: '1 / Fs' }], when: 'تحويل `H(s)` لـ `H(z)`', example: 'RC lowpass: `H(z) = 0.4208(1 + z^-1)/(1 − 0.1584 z^-1)`' },
+            { name: 'Prewarping', formula: 'ω0 = k tan(ω T / 2)', symbols: [{ sym: 'ω', mean: 'التردد قبل التحويل' }], when: 'تعديل الحواف قبل الـ BZT', example: '`fs = 150` و `fc = 30`: `ωp0 = 300 tan(π/5) = 217.96`' },
+            { name: 'Butterworth magnitude', formula: '|H(ω0)|² = 1 / (1 + (ω0 / ωp0)^(2N))', symbols: [{ sym: 'N', mean: 'order' }], when: 'شكل استجابة الـ prototype', example: 'عند `ω0 = ωp0` المقدار `1/√2` دايمًا' },
+            { name: 'Order', formula: 'N ≥ log10[(1/δs) − 1] / (2 log10(ωs0 / ωp0))', symbols: [{ sym: 'δs', mean: 'stopband deviation' }], when: 'تحديد درجة الـ Butterworth', example: '`As = −20 log10 δs`' },
+            { name: 'LP → BP', formula: 's → (s² + ω0²) / (W s)', symbols: [{ sym: 'W', mean: 'ω20 − ω10' }, { sym: 'ω0²', mean: 'ω10 ω20' }], when: 'تحويل lowpass لـ bandpass', example: '`ω10 = 0.3249`، `ω20 = 0.5095`، `W = 0.1846`' },
+        ],
+        questions: [
+            'ليه الـ IIR بيحتاج coefficients أقل؟',
+            'إيه اللي بيعمله الـ BZT للـ `jω` axis؟',
+            'ليه محتاجين prewarping؟',
+            'إزاي تحسب order الـ Butterworth؟',
+            'إيه الفرق بين decimation و interpolation؟',
+        ],
+        quiz: [
+            { q: 'قانون الـ bilinear z-transform إيه؟', options: ['`s = k(z−1)/(z+1)`', '`s = k(z+1)/(z−1)`', '`z = s + 1`', '`s = k z`'], correct: 0, why: 'ده التعويض اللي بيحوّل النص الشمال من الـ s-plane لجوه الـ unit circle.' },
+            { q: '`Fs = 150 Hz` و `fc = 30 Hz`، الـ `ωp0` كام؟', options: ['217.96', '188.5', '300', '0.7265'], correct: 0, why: '`ωp0 = k tan(ωpT/2) = 300 tan(π/5) = 217.96`.' },
+            { q: 'الـ bandpass بيطلع من الـ lowpass بإيه؟', options: ['`s → (s² + ω0²)/(W s)`', '`s → ωp0/s`', '`s → s/ωp0`', '`s → W s`'], correct: 0, why: 'دي تحويلة الـ LP لـ BP، و `W` عرض الـ band.' },
+            { q: 'الـ decimation بيعمل إيه؟', options: ['anti-aliasing filter ثم بياخد كل عينة رقم M', 'بيحط أصفار بين العينات', 'بيزود عدد العينات', 'بيشيل الـ filter'], correct: 0, why: 'الفلتر الأول بيحمي من الـ aliasing، وبعدين بناخد عينة من كل `M`.' },
+        ],
+    },
+};
+
+/**
+ * Lecture 9, Other Transforms (STFT & DWT). The deck is 48 slides: why the FT is
+ * not enough for a non-stationary signal, the six STFT steps, the Heisenberg
+ * bound, MRA and the CWT, then the DWT filter bank and its inverse. Every formula
+ * and every number here is the deck's own; the one calculated line is marked.
+ */
+export const dspL09: Lecture = {
+    slug: 'l09',
+    num: '9',
+    titleAr: 'التحويلات التانية: الـ STFT والـ DWT',
+    titleEn: 'Other Transforms (STFT & DWT) (Part 6)',
+    source: 'محاضرة 9 | DSP — 48 سلايد، د. منال محسن طنطاوي',
+    slideCount: 48,
+    hiddenCount: 0,
+    hiddenList: 'مفيش',
+    visibleCount: 48,
+    minutes: 50,
+    sections: [
+        {
+            id: 'where',
+            label: 'المحاضرة',
+            title: 'المحاضرة — إيه هي، وإيه اللي تدرسه قبلها',
+            blocks: [
+                { k: 'p', t: 'دي محاضرة 9 في DSP، الجزء 6، من د. منال محسن طنطاوي. عدد السلايدات 48.' },
+                { k: 'p', t: 'عنوانها Other Transforms (STFT & DWT)، وهي آخر محاضرة في المادة، وبعد الـ filters كلها.' },
+                { k: 'p', t: 'المحاضرة بتبدأ بسؤال واحد: الـ FT بيقول إيه الترددات اللي في الإشارة، ومش بيقول أي وقت. والـ STFT والـ DWT هما الإجابة على السؤال الناقص.' },
+                { k: 'p', t: 'اللي تدرسه قبلها:' },
+                {
+                    k: 'ul',
+                    items: [
+                        'الـ DFT والـ frequency bins `k fs / N`، من محاضرة 3.',
+                        'الـ convolution و `h(n)`، من محاضرة 5.',
+                        'الـ FIR والـ IIR، من محاضرة 6 و 7.',
+                        'الـ filter و down-sampling، من محاضرة 8، لأن الـ DWT مبني عليهم.',
+                    ],
+                },
+                {
+                    k: 'note',
+                    title: 'طبيعة المحاضرة',
+                    t: 'الصور فيها كتير، والشرح الحقيقي في السلايدات المكتوبة: خطوات الـ STFT، مبدأ Heisenberg، وقانون الـ CWT والـ DWT. الامتحان فيها بييجي على الخطوات والقوانين والفرق بين التحويلين.',
+                },
+            ],
+        },
+        {
+            id: 'bunud',
+            label: 'البنود',
+            title: 'بنود المحاضرة',
+            blocks: [
+                { k: 'p', t: 'أربعتاشر بند، بالترتيب اللي جاي بيهم الدكتور:' },
+                {
+                    k: 'ul',
+                    items: [
+                        'الـ FT بيقول إيه الترددات، مش إمتى، والـ transform reversible بس مش بيدي المعلومتين مع بعض.',
+                        'stationary و non-stationary، ومثال الـ chirp.',
+                        'فكرة الـ STFT: نافذة قصيرة تتحرك على الإشارة، و FT لكل جزء.',
+                        'خطوات الـ STFT الستة.',
+                        'قانون الـ STFT، وإن الـ window هي اللي بتعمل الـ localization.',
+                        'عرض الـ window: نافذة عريضة = تردد أدق، نافذة ضيقة = زمن أدق.',
+                        'مبدأ Heisenberg: `Δt Δf ≥ 1/4π`.',
+                        'الـ MRA: تحليل بترددات مختلفة بدقات مختلفة.',
+                        'الـ CWT وقانونها، والـ mother wavelet.',
+                        'translation و scale، وإن الـ scale مقلوب التردد.',
+                        'عائلات الـ wavelets: Haar و Daubechies و Biorthogonal.',
+                        'الـ DWT: low-pass و high-pass، و approximations و details، و down-sampling.',
+                        'المستويات و subband coding، وترتيب الـ frequency bands.',
+                        'الـ IDWT: up-sampling ثم filtering، وإعادة بناء من غير فقد.',
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'laws',
+            label: 'القوانين',
+            title: 'القوانين — كل اللي المحاضرة مبنية عليه',
+            blocks: [
+                { k: 'p', t: 'كل قانون مربوط بالبند بتاعه، وكلهم في مكان واحد قبل أي حساب.' },
+                {
+                    k: 'table',
+                    head: ['البند', 'القانون'],
+                    rows: [
+                        ['3', '`STFT(t0, u) = ∫ [ f(t) W(t − t0) ] e^(−j 2π u t) dt`'],
+                        ['6', 'نافذة عريضة ← frequency resolution أحسن، نافذة ضيقة ← time resolution أحسن'],
+                        ['7', '`Δt Δf ≥ 1 / 4π`'],
+                        ['9', '`CWT(τ, s) = (1 / √|s|) ∫ x(t) ψ*((t − τ) / s) dt`'],
+                        ['10', '`scale = 1 / frequency`، يعني scale كبير = تردد واطي'],
+                        ['12', '`A[k] = Σ x[n] h[2k − n]`'],
+                        ['12', '`D[k] = Σ x[n] g[2k − n]`'],
+                        ['12', '`g[L − 1 − n] = (−1)^n h[n]`'],
+                        ['14', 'إعادة البناء: up-sampling بإدخال أصفار، ثم filtering بـ `h` و `g` للـ reconstruction'],
+                    ],
+                },
+                {
+                    k: 'code',
+                    caption: 'القوانين كلها في مكان واحد',
+                    t: "1   FT:      frequency content only, no time information\n2   STFT:    STFT(t0, u) = integral of [ f(t) * W(t - t0) ] * e^(-j 2 pi u t) dt\n3   window:  wide  -> good frequency resolution, poor time resolution\n             narrow -> good time resolution, poor frequency resolution\n4   Heisenberg:  dt * df >= 1 / (4 pi)\n5   MRA:     good time resolution at high frequencies, good frequency resolution at low frequencies\n6   CWT:     CWT(tau, s) = (1 / sqrt(|s|)) * integral of x(t) * psi*((t - tau) / s) dt\n7   scale:   scale = 1 / frequency\n8   DWT low: A[k] = sum over n of x[n] * h[2k - n]        approximations\n9   DWT high:D[k] = sum over n of x[n] * g[2k - n]        details\n10  filters: g[L - 1 - n] = (-1)^n * h[n]\n11  IDWT:    up-sample by 2 (insert zeros), then filter with h and g, then add\n12  bands:   0 .. fs/2  ->  0 .. fs/4 (A1)  +  fs/4 .. fs/2 (D1)\n            0 .. fs/4  ->  0 .. fs/8 (A2)  +  fs/8 .. fs/4 (D2)",
+                },
+            ],
+        },
+        {
+            id: 'symbols',
+            label: 'الرموز',
+            title: 'رموز القوانين',
+            blocks: [
+                {
+                    k: 'table',
+                    head: ['الرمز', 'معناه'],
+                    rows: [
+                        ['`f(t)`', 'الإشارة في الزمن'],
+                        ['`W(t)`', 'الـ window function اللي بتتقطع بيها الإشارة'],
+                        ['`t0`', 'الوقت اللي الـ window واقفة عنده'],
+                        ['`u`', 'التردد في الـ STFT'],
+                        ['`τ`', 'الـ translation، يعني مكان الـ wavelet على الزمن'],
+                        ['`s`', 'الـ scale، ومقلوب التردد'],
+                        ['`ψ(t)`', 'الـ mother wavelet'],
+                        ['`Δt` و `Δf`', 'دقة الزمن ودقة التردد'],
+                        ['`h[n]`', 'الـ low-pass filter في الـ DWT، وبيطلع الـ approximations'],
+                        ['`g[n]`', 'الـ high-pass filter في الـ DWT، وبيطلع الـ details'],
+                        ['`A[k]`', 'الـ approximations، الترددات الواطية بعد الـ low-pass والـ down-sampling'],
+                        ['`D[k]`', 'الـ details، الترددات العالية بعد الـ high-pass والـ down-sampling'],
+                        ['`L`', 'طول الـ filter في علاقة `g` بـ `h`'],
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'idea',
+            label: 'الفكرة',
+            title: 'الفكرة في خمس سطور',
+            blocks: [
+                {
+                    k: 'ul',
+                    items: [
+                        'الـ DFT بيجاوب على سؤال واحد: إيه الترددات اللي في الإشارة. وده سؤال كامل لو الإشارة stationary.',
+                        'الإشارة اللي تردداتها بتتغير بالزمن محتاجة إجابة على سؤال تاني: إمتى. والـ STFT بيعملها بنافذة قصيرة و FT لكل نافذة.',
+                        'الـ STFT عرضه ثابت: نفس دقة الزمن ونفس دقة التردد في كل الترددات، ومفيش طريقة تكسر الـ Heisenberg.',
+                        'الـ wavelet بتحل الموضوع بشكل تاني: عرض النافذة بيتغير مع التردد، فالتردد العالي ياخد دقة زمن والواطي ياخد دقة تردد.',
+                        'الـ DWT هي التنفيذ العملي: filter واطي وعالي ثم down-sampling، ومستويات، وإعادة بناء بالـ up-sampling.',
+                    ],
+                },
+                { k: 'key', t: 'الـ STFT نافذة واحدة لكل الترددات. الـ DWT نافذة بتقصر مع التردد العالي وبتطول مع الواطي.' },
+            ],
+        },
+        {
+            id: 'example',
+            label: 'مثال',
+            title: 'مثال بالإيد: الـ chirp والمستويات',
+            blocks: [
+                { k: 'p', t: 'المثال الأول في المحاضرة إشارة non-stationary، والـ chirp بتاعها أربع فترات، كل فترة بتردد ثابت:' },
+                {
+                    k: 'table',
+                    ltr: true,
+                    head: ['المدة', 'التردد'],
+                    rows: [
+                        ['0 – 300 ms', '100 Hz'],
+                        ['300 – 600 ms', '50 Hz'],
+                        ['600 – 800 ms', '25 Hz'],
+                        ['800 – 1000 ms', '10 Hz'],
+                    ],
+                },
+                { k: 'p', t: 'لو عملت DFT على الثانية كلها، الطيف بيطلع فيه الأربع ترددات، والـ DFT مش بيقول أي جزء من الزمن فيه إيه. المحاضرة بتقول بالحرف إن الـ spectrum بيطلع شبه طيف إشارة تانية خالص، لأن الترددات مش موجودة طول الوقت.' },
+                { k: 'p', t: 'الـ STFT بتحل ده بالتقسيم: كل نافذة بتتاخد لوحدها، والـ FT بتاعها بيبان فيه تردد واحد.' },
+                {
+                    k: 'code',
+                    caption: 'نفس الـ FT، بس على نوافذ',
+                    t: "window 1 :   0 - 300 ms   ->  FT  ->  peak at 100 Hz\nwindow 2 : 300 - 600 ms   ->  FT  ->  peak at  50 Hz\nwindow 3 : 600 - 800 ms   ->  FT  ->  peak at  25 Hz\nwindow 4 : 800 - 1000 ms  ->  FT  ->  peak at  10 Hz",
+                },
+                { k: 'p', t: 'والحساب ده على أرقام المحاضرة، مش نص منها: لو الإشارة اتسمّعت على `fs = 1000 Hz` يبقى فيها 1000 عينة في الثانية، والـ bin الواحد `fs / N = 1000 / 1000 = 1 Hz`. عشان تفرّق بين 100 و 50 Hz محتاج دقة أحسن من 50 Hz، وطول النافذة `T` بيدي دقة تردد حوالي `1 / T`، يعني نافذة 20 ms على الأقل.' },
+                {
+                    k: 'note',
+                    title: 'اللي السلايدات قالته واللي أنا حسبته',
+                    t: 'السلايدات بتقول الاتجاه بس: نافذة عريضة = تردد أدق. رقم الـ 20 ms محسوب من قاعدة `Δf ≈ 1 / T`، وهو استنتاج مش سلايد.',
+                    tone: 'warning',
+                },
+                { k: 'p', t: 'المثال التاني (سلايد 45) إشارة فيها burst قصير، والتحليل بيطلعها على مستويين:' },
+                {
+                    k: 'code',
+                    caption: 'مستويين، والأربع إشارات بيعملوا نفس عدد عينات الأصل',
+                    t: "x[n]  ->  h[n] low pass   ->  down-sample by 2  ->  A1\n      ->  g[n] high pass  ->  down-sample by 2  ->  D1\n\nA1    ->  h[n] low pass   ->  down-sample by 2  ->  A2\n      ->  g[n] high pass  ->  down-sample by 2  ->  D2",
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        'الـ burst القصير بيبان في الـ details (`D1` و `D2`)، والشكل البطيء العام بيبان في الـ approximations.',
+                        'المحاضرة بتقول إن التحليل بيكمل لحد ما الـ detail تبقى عينة واحدة، وفي الواقع بتختار عدد المستويات حسب الإشارة.',
+                        'المستوى التاني بيتعمل على `A1` بس، مش على الإشارة الأصلية، وده اللي بيخلي التحليل شجرة.',
+                    ],
+                },
+            ],
+        },
+        {
+            id: 'helpers',
+            label: 'الفنكشنز',
+            title: 'فنكشنز الدكتور اللي في الديك',
+            blocks: [
+                { k: 'p', t: 'الـ framework مفيهوش STFT ولا wavelet. اللي فيه الحاجتين اللي الاتنين بيتبنوا عليهم:' },
+                {
+                    k: 'table',
+                    head: ['الفنكشن', 'بتاخد', 'بترجع'],
+                    rows: [
+                        ['`compute_dft(sig, fs)`', '`Signal`، والـ sampling frequency', '`FreqData` فيه `freqs` و `amps` و `phases`'],
+                        ['`apply_fir(sig, coefficients)`', 'إشارة، وإشارة المعاملات', '`Signal` جديد، وهو الـ convolution'],
+                        ['`convolve_signals(a, b)`', 'إشارتين', 'الـ convolution بينهم'],
+                    ],
+                },
+                { k: 'p', t: 'الـ STFT ينفع تتعمل باللي موجود: تقطع الإشارة نوافذ، وكل نافذة تبعتها لـ `compute_dft`، والترددات اللي تطلع هي صف في الـ time-frequency.' },
+                {
+                    k: 'note',
+                    title: 'الـ DWT مش في الديك',
+                    t: 'مفيش filter bank ولا wavelet functions في الـ framework، والمحاضرة دي مفيش عليها تاسك كود. الامتحان فيها نظري: الخطوات والقوانين والفرق بين التحويلين.',
+                    tone: 'warning',
+                },
+            ],
+        },
+        {
+            id: 'under',
+            label: 'الكود',
+            title: 'الطبقة اللي تحت: إزاي الاتنين بيتنفذوا',
+            blocks: [
+                { k: 'p', t: 'الـ STFT هي `compute_dft` نفسها، بتتنادى على نافذة بدل الإشارة كلها. وده كود الدكتور:' },
+                {
+                    k: 'code',
+                    t: 'def compute_dft(sig, fs):\n    n = sig.length()\n    real, imag = dft(sig.samples)\n    freqs = []\n    amps = []\n    phases = []\n    for k in range(n):\n        freqs.append(k * fs / n)\n        amps.append(math.sqrt(\n            real[k] ** 2 + imag[k] ** 2))\n        phases.append(\n            math.atan2(imag[k], real[k]))\n    return FreqData(sig.name, freqs,\n                    amps, phases, fs)',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        '`n = sig.length()` هو عدد العينات في النافذة، ومنه بيتحدد الـ bin.',
+                        '`freqs.append(k * fs / n)` هي `k fs / N` بالظبط: الـ index بيتحول لتردد.',
+                        '`math.sqrt(real[k] ** 2 + imag[k] ** 2)` هي `|X[k]|`، و `math.atan2` هي الطور.',
+                        'الـ window بتتضرب في `sig.samples` قبل النداء، وده اللي المحاضرة بتسميه truncation، وكل نافذة بتتحرك بـ hop.',
+                    ],
+                },
+                { k: 'p', t: 'والـ DWT filter bank، القانونين وعلاقة الـ filters ببعض:' },
+                {
+                    k: 'code',
+                    t: 'A[k] = sum over n of x[n] * h[2k - n]\nD[k] = sum over n of x[n] * g[2k - n]\ng[L - 1 - n] = (-1)^n * h[n]',
+                },
+                {
+                    k: 'ul',
+                    items: [
+                        '`2k` هي الـ down-sampling: بناخد كل خرج تاني، فعدد العينات بيبقى النص، والـ filter بيحمي من الـ aliasing قبل الحذف.',
+                        '`g` مش تصميم جديد: `g[L − 1 − n] = (−1)^n h[n]`، يعني الـ high-pass هو الـ low-pass نفسه معكوس وبيتناوب إشارته.',
+                        'إعادة البناء: كل إشارة بتتحط في أصفار بين عيناتها (up-sampling)، وبتتفلتر بـ filter الـ reconstruction، وبعدين بتتجمع، والأصل بيرجع من غير فقد.',
+                    ],
+                },
+                {
+                    k: 'note',
+                    title: 'ليه بنعمل down-sampling',
+                    t: 'لو فلترت بـ `h` و `g` من غير ما تحذف، هيطلع عندك ضعف عينات الأصل، وده تكرار مش معلومة. الـ down-sampling بيرجّع العدد زي ما كان.',
+                },
+            ],
+        },
+        {
+            id: 'exam',
+            label: 'الامتحان',
+            title: 'أسئلة المعيد',
+            blocks: [
+                {
+                    k: 'table',
+                    head: ['السؤال', 'الإجابة'],
+                    rows: [
+                        ['ليه الـ DFT مش كفاية للإشارة غير الـ stationary؟', 'بيقول إيه الترددات ومش بيقول إمتى، والطيف بيطلع زي طيف إشارة تانية خالص.'],
+                        ['إيه فكرة الـ STFT؟', 'نافذة قصيرة تتحرك على الإشارة، و FT لكل نافذة، فالنتيجة ترددات مع أزمنتها.'],
+                        ['اذكر خطوات الـ STFT.', 'نافذة محدودة الطول، حطها عند `t = 0`، قص الإشارة، FT للجزء، حرّك النافذة، وكرر لحد آخر الإشارة.'],
+                        ['إيه أثر عرض النافذة؟', 'عريضة: دقة تردد أحسن ودقة زمن أوحش. ضيقة: العكس.'],
+                        ['إيه معنى `Δt Δf ≥ 1/4π`؟', 'مش ممكن تعرف التردد ووقته بدقة لا نهائية في نفس الوقت، واللى تكسبه في واحدة تخسره في التانية.'],
+                        ['إيه الـ MRA؟', 'تحليل بترددات مختلفة بدقات مختلفة: دقة زمن عالية للترددات العالية، ودقة تردد عالية للواطية.'],
+                        ['إيه الفرق بين translation و scale؟', 'الـ translation مكان الـ wavelet في الزمن، والـ scale مقلوب التردد: scale كبير = تردد واطي.'],
+                        ['ليه الـ DWT مش مجرد CWT متقطعة؟', 'الـ CWT المتقطعة فيها redundancy كبيرة ووقت حساب، والـ DWT بيدي معلومات كافية للتحليل والتركيب بحساب أقل.'],
+                        ['إيه الفرق بين approximations و details؟', 'approximations خرج الـ low-pass، و details خرج الـ high-pass.'],
+                        ['إزاي الـ DWT بيرجع الإشارة الأصلية؟', 'up-sampling بإدخال أصفار، ثم filtering، ثم جمع، من غير فقد.'],
+                        ['ليه بنعمل down-sampling بعد الـ filtering؟', 'عشان الفلترتين يطلعوا ضعف البيانات، والـ down-sampling بيرجّع العدد لحجم الأصل.'],
+                        ['إيه علاقة `g` بـ `h`؟', '`g[L − 1 − n] = (−1)^n h[n]`: الـ high-pass هو الـ low-pass معكوس وبيتناوب إشارته.'],
+                    ],
+                },
+            ],
+        },
+    ],
+    review: {
+        summary: [
+            'الـ FT بيقول إيه الترددات ومش بيقول إمتى، فالإشارة اللي تردداتها بتتغير محتاجة time-frequency representation.',
+            'الـ STFT: نافذة قصيرة تتحرك على الإشارة، و FT لكل نافذة، وعرض النافذة هو اللي بيحدد المقايضة.',
+            'مبدأ Heisenberg بيقول إن المقايضة دي مش اختيار: `Δt Δf ≥ 1/4π`.',
+            'الـ wavelet بتغيّر عرض النافذة مع التردد، والـ CWT بتشتغل بـ translation و scale، والـ scale مقلوب التردد.',
+            'الـ DWT تنفيذها filter bank: low-pass و high-pass ثم down-sampling، والـ IDWT عكسها بالـ up-sampling.',
+        ],
+        terms: [
+            { en: 'stationary signal', ar: 'إشارة محتوى ترددها مش بيتغير بالزمن' },
+            { en: 'non-stationary signal', ar: 'إشارة تردداتها بتتغير بالزمن' },
+            { en: 'chirp', ar: 'إشارة ترددها بيتغير مع الوقت' },
+            { en: 'time-frequency representation', ar: 'تمثيل بيقول الترددات وأزمنتها مع بعض' },
+            { en: 'STFT', ar: 'FT على نوافذ قصيرة من الإشارة' },
+            { en: 'window function', ar: 'دالة محدودة الطول بتتقطع بيها الإشارة' },
+            { en: 'Heisenberg principle', ar: 'مبدأ إن دقة الزمن ودقة التردد مش بيزيدوا مع بعض' },
+            { en: 'MRA', ar: 'تحليل بترددات مختلفة بدقات مختلفة' },
+            { en: 'mother wavelet', ar: 'الدالة الأم اللي منها بتتولد باقي الـ wavelets' },
+            { en: 'scale', ar: 'مقلوب التردد، وبيتحكم في عرض الـ wavelet' },
+            { en: 'approximation', ar: 'خرج الـ low-pass في الـ DWT' },
+            { en: 'detail', ar: 'خرج الـ high-pass في الـ DWT' },
+        ],
+        equations: [
+            { name: 'STFT', formula: "STFT(t0, u) = ∫ [ f(t) W(t − t0) ] e^(−j 2π u t) dt", symbols: [{ sym: 'W', mean: 'الـ window' }, { sym: 't0', mean: 'مركز النافذة' }], when: 'إشارة غير stationary محتاجة ترددات مع أزمنتها', example: 'الـ chirp: كل نافذة بتطلع تردد واحد' },
+            { name: 'Heisenberg', formula: 'Δt Δf ≥ 1 / 4π', symbols: [{ sym: 'Δt', mean: 'دقة الزمن' }, { sym: 'Δf', mean: 'دقة التردد' }], when: 'أي تحليل time-frequency', example: 'نافذة ضيقة بتكسب زمن وتخسر تردد' },
+            { name: 'CWT', formula: 'CWT(τ, s) = (1 / √|s|) ∫ x(t) ψ*((t − τ) / s) dt', symbols: [{ sym: 'τ', mean: 'translation' }, { sym: 's', mean: 'scale' }, { sym: 'ψ', mean: 'mother wavelet' }], when: 'تحليل بمقياس متغير', example: 'scale كبير بيغطي فترة طويلة وتردد واطي' },
+            { name: 'DWT', formula: 'A[k] = Σ x[n] h[2k − n] ، D[k] = Σ x[n] g[2k − n]', symbols: [{ sym: 'h', mean: 'low-pass' }, { sym: 'g', mean: 'high-pass' }], when: 'تحليل إشارة لمستويات', example: 'مستوى أول: `A1` و `D1`، ومستوى تاني من `A1`' },
+            { name: 'High-pass من low-pass', formula: 'g[L − 1 − n] = (−1)^n h[n]', symbols: [{ sym: 'L', mean: 'طول الـ filter' }], when: 'بناء الـ filter bank', example: '`g` مش تصميم جديد، هو `h` معكوس بإشارة متبدلة' },
+        ],
+        questions: [
+            'ليه الـ FT مش بيقول إمتى التردد موجود؟',
+            'إيه اللي بيحدد دقة الزمن ودقة التردد في الـ STFT؟',
+            'إيه الفرق بين الـ STFT والـ DWT في عرض النافذة؟',
+            'إيه معنى الـ scale في الـ CWT؟',
+            'إزاي الـ DWT بيحافظ على عدد العينات؟',
+        ],
+        quiz: [
+            { q: 'إشارة ترددها بيتغير بالزمن، إيه التحويل اللي يقولك الترددات وأزمنتها؟', options: ['STFT', 'DFT', 'z transform', 'IDFT'], correct: 0, why: 'الـ STFT بتحلل نوافذ قصيرة، فبتدي ترددات مع أزمنتها.' },
+            { q: 'نافذة عريضة في الـ STFT بتدي إيه؟', options: ['دقة تردد أحسن ودقة زمن أوحش', 'دقة زمن أحسن ودقة تردد أوحش', 'الاتنين أحسن', 'الاتنين أوحش'], correct: 0, why: 'المحاضرة: wide window = good frequency resolution, poor time resolution.' },
+            { q: 'الـ details في الـ DWT بتطلع من إيه؟', options: ['high-pass ثم down-sampling', 'low-pass ثم down-sampling', 'up-sampling ثم low-pass', 'DFT مباشرة'], correct: 0, why: '`D[k] = Σ x[n] g[2k − n]`، و `g` هو الـ high-pass.' },
+            { q: 'الـ scale الكبير معناه إيه؟', options: ['تردد واطي ونظرة عامة', 'تردد عالي وتفصيل', 'دقة زمن عالية', 'نافذة ضيقة'], correct: 0, why: 'الـ scale مقلوب التردد: كبير = واطي = نظرة عامة، صغير = عالي = تفصيل.' },
+        ],
+    },
+};
+
+export const dspLectures: Lecture[] = [dspL01, dspL02, dspL03, dspL04, dspL05, dspL06, dspL07, dspL08, dspL09];
