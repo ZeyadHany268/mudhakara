@@ -6,6 +6,7 @@ import { rwL01, rwL02, rwL03, rwL04 } from './content/reportLectures';
 import { rwL05 } from './content/reportL05';
 import { rwL06 } from './content/reportL06';
 import { rwL07 } from './content/reportL07';
+import { rwL08 } from './content/reportL08';
 import { dbL01 } from './content/databaseLectures';
 import { dbL02 } from './content/databaseL02';
 import { dbL03 } from './content/databaseL03';
@@ -173,11 +174,11 @@ export const reportSubject: FullSubject = {
         'Report Writing مع د. سالي سعد: كل محاضرة مشروحة سلايد بسلايد على ترتيب ملف الدكتور، بالمصطلح الإنجليزي زي ما هو في السلايد ومعاه تفسيره بالعربي. المحاضرات اللي نزلت: 1 المهارات الشخصية والكتابة التقنية، واللي جاي ورا بعضه.',
     sourceNote: "فولدر Studs_Report Writing 25-26 من درايفك",
     driveFolder: '1AcCE_W4VPnU_PqjuXoD2Yplxv_jvJ7Hd',
-    lectures: [rwL01, rwL02, rwL03, rwL04, rwL05, rwL06, rwL07],
+    lectures: [rwL01, rwL02, rwL03, rwL04, rwL05, rwL06, rwL07, rwL08],
     sheets: [],
     labs: [],
-    status: 'محاضرات 1 لـ 7 مشروحة ومحللة ومنشورة. باقي محاضرة 8 (مستنية الملف).',
-    searchIndex: () => buildSearchIndex('/report', [rwL01, rwL02, rwL03, rwL04, rwL05, rwL06, rwL07], [], []),
+    status: 'المحاضرات الثمانية كلها مشروحة ومحللة ومنشورة.',
+    searchIndex: () => buildSearchIndex('/report', [rwL01, rwL02, rwL03, rwL04, rwL05, rwL06, rwL07, rwL08], [], []),
 };
 
 export const databaseSubject: FullSubject = {
