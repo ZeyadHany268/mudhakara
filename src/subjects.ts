@@ -174,7 +174,7 @@ export const reportSubject: FullSubject = {
     lectures: [rwL01, rwL02, rwL03, rwL04, rwL05],
     sheets: [],
     labs: [],
-    status: 'المحاضرات العشرة كلها مشروحة ومحللة ومنشورة.',
+    status: 'المحاضرات الخمسة كلها مشروحة ومحللة ومنشورة.',
     searchIndex: () => buildSearchIndex('/report', [rwL01, rwL02, rwL03, rwL04, rwL05], [], []),
 };
 
