@@ -12,6 +12,7 @@ import { L10 } from './lectures/L10';
 import { sheets as sheetsA } from './sheets';
 import { sheetsB } from './sheetsB';
 import { sheetsC } from './sheetsC';
+import { S6 } from './sheetsS6';
 import { labs as labsAll } from './labs';
 
 export const lectures: Lecture[] = [L01, L02, L03, L04, L05, L06, L07, L08, L09, L10];
