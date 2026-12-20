@@ -8,9 +8,12 @@ import './styles/prose.css';
 import './styles/ui.css';
 import './styles/handbook.css';
 import './styles/revision.css';
+import { registerServiceWorker } from './pwa';
 
 createRoot(document.getElementById('root')!).render(
     <React.StrictMode>
         <App />
     </React.StrictMode>,
 );
+
+registerServiceWorker();

@@ -5,6 +5,17 @@ import { isActive, Link, navigate } from '../router';
 import { allSearchHits, driveFolderUrl, subjects } from '../subjects';
 import { subjectProgress } from '../stats';
 import { THEMES, useTheme } from '../theme';
+import { useInstallPrompt } from '../pwa';
+
+function IconInstall() {
+    return (
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M12 4v10" strokeLinecap="round" />
+            <path d="m7.5 10 4.5 4.5L16.5 10" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M5 19h14" strokeLinecap="round" />
+        </svg>
+    );
+}
 
 function IconSearch() {
     return (
@@ -49,6 +60,7 @@ export function Navbar({
     sidebarHidden?: boolean;
 }) {
     const { theme, setTheme } = useTheme();
+    const { canInstall, install } = useInstallPrompt();
     const [themeOpen, setThemeOpen] = React.useState(false);
     const themeRef = React.useRef<HTMLDivElement>(null);
     const [open, setOpen] = React.useState(false);
@@ -132,6 +144,12 @@ export function Navbar({
 
             <span className="nav-spacer" />
 
+            {canInstall ? (
+                <button type="button" className="nav-install" onClick={install} aria-label="نزّل مذكرة كتطبيق">
+                    <IconInstall />
+                    <span>نزّله كتطبيق</span>
+                </button>
+            ) : null}
             <button type="button" className="nav-search" onClick={onOpenSearch} aria-label="ابحث في المحتوى">
                 <IconSearch />
                 <span>بحث</span>
