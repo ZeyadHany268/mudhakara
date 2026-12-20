@@ -15,7 +15,7 @@ import { sheetsC } from './sheetsC';
 import { labs as labsAll } from './labs';
 
 export const lectures: Lecture[] = [L01, L02, L03, L04, L05, L06, L07, L08, L09, L10];
-export const sheets: Sheet[] = [...sheetsA, ...sheetsB, ...sheetsC, S6];
+export const sheets: Sheet[] = [...sheetsA, ...sheetsB, ...sheetsC];
 export const labs: Lab[] = labsAll;
 
 export type SearchItem = { title: string; path: string; kind: string; meta: string; hay: string; anchor?: string };
