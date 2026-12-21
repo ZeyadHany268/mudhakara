@@ -1,6 +1,8 @@
 import React from 'react';
-import type { Subject } from '../site-types';
+import type { SourceGroup, Subject } from '../site-types';
+import type { Lab } from '../content/types';
 import { lectureKey, useProgress } from '../progress';
+import { lessonForDeck } from '../lessons';
 import { isActive, Link, navigate, navigateTo } from '../router';
 import { driveFolderUrl, loadDocHits, searchHits, subjects } from '../subjects';
 import { subjectProgress } from '../stats';
@@ -209,6 +211,11 @@ export function Navbar({
     );
 }
 
+/** "lab-3" / "lab3" → "3", so a lab page and its guide section match up. */
+function labNumber(slug: string): string | null {
+    const match = /lab-?(\d+)/i.exec(slug);
+    return match ? String(Number(match[1])) : null;
+}
 export function Sidebar({
     subject,
     path,
@@ -224,6 +231,35 @@ export function Sidebar({
     const progress = subjectProgress(subject, marks);
     const pct = progress.total ? Math.round((progress.done / progress.total) * 100) : 0;
     const others = subjects.filter((item) => item.id !== subject.id);
+    /* One entry per lab: the lab page when the subject has one, its guide section otherwise. */
+    const labPages: Lab[] = subject.kind === 'full' ? subject.labs : [];
+    const guideModules = subject.labsDoc ? subject.labsDoc.toc.modules : [];
+    const pageByNumber = new Map<string, Lab>();
+    const guideByNumber = new Map<string, { slug: string; title: string }>();
+    labPages.forEach((lab) => {
+        const n = labNumber(lab.slug);
+        if (n) pageByNumber.set(n, lab);
+    });
+    guideModules.forEach((module) => {
+        const n = labNumber(module.slug);
+        if (n) guideByNumber.set(n, module);
+    });
+    const labNumbers = Array.from(new Set([...pageByNumber.keys(), ...guideByNumber.keys()])).sort((a, b) => Number(a) - Number(b));
+    const lectureNumbers = new Set(
+        (subject.kind === 'full' ? subject.lectures : []).map((lecture) => String(Number(lecture.num))),
+    );
+    const guideExtras = guideModules.filter((module) => !labNumber(module.slug));
+    const labCount = labNumbers.length + guideExtras.length;
+    /* One entry per page: a lab page beats its guide section, a written lecture beats its deck file. */
+    const visibleGroupItems = (group: SourceGroup) =>
+        group.items.filter((item) => {
+            const n = group.key === 'labs' ? labNumber(item.id) : null;
+            if (n && guideByNumber.has(n)) return false;
+            const deck = /^deck-(\d+)$/.exec(item.id);
+            if (deck && lectureNumbers.has(String(Number(deck[1])))) return false;
+            /* an outline subject has no lecture list, so its deck entry is the way in */
+            return subject.kind !== 'full' || !lessonForDeck(subject.id, item.id);
+        });
 
     return (
         <aside className="side" data-open={open ? 'true' : 'false'} aria-label={`تصفح ${subject.name}`}>
@@ -277,58 +313,20 @@ export function Sidebar({
                             })}
                         </div>
                         ) : null}
-                        {subject.labsDoc ? (
-                        <div className="side-group">
-                            <p className="side-label">
-                                <span>شرح اللابات</span>
-                                <i>{subject.labsDoc.toc.modules.length}</i>
-                            </p>
-                            {subject.id === 'saad' ? (
-                                <Link
-                                    to={`/${subject.id}/cheatsheet`}
-                                    className={`side-link${isActive(path, `/${subject.id}/cheatsheet`, true) ? ' is-active' : ''}`}
-                                    onClick={onClose}
-                                >
-                                    <span className="side-num">★</span>
-                                    <span className="side-txt" dir="auto">شيت أوامر Git</span>
-                                </Link>
-                            ) : null}
-                            {subject.labsDoc.toc.modules.map((group, gi) => {
-                                const to = `/${subject.id}/labs-guide/${group.slug}`;
-                                return (
-                                    <Link
-                                        key={group.slug}
-                                        to={to}
-                                        className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
-                                        onClick={onClose}
-                                    >
-                                        <span className="side-num">{String(gi + 1).padStart(2, '0')}</span>
-                                        <span className="side-txt" dir="auto">{group.title}</span>
-                                    </Link>
-                                );
-                            })}
-                        </div>
-                        ) : null}
                         {subject.modules ? (
                         <div className="side-group">
                             <p className="side-label">
                                 <span>شرح الجروب موديولز</span>
                                 <i>{subject.modules.toc.modules.length}</i>
                             </p>
-                            {subject.modules.toc.modules.map((group, gi) => {
-                                const to = `/${subject.id}/modules`;
-                                return (
-                                    <Link
-                                        key={group.slug}
-                                        to={to}
-                                        className={`side-link${gi === 0 && isActive(path, to, true) ? ' is-active' : ''}`}
-                                        onClick={onClose}
-                                    >
-                                        <span className="side-num">{String(gi + 1).padStart(2, '0')}</span>
-                                        <span className="side-txt" dir="auto">{group.title.replace(/^Module\s+\d+:\s*/, '')}</span>
-                                    </Link>
-                                );
-                            })}
+                            <Link
+                                to={`/${subject.id}/modules`}
+                                className={`side-link${isActive(path, `/${subject.id}/modules`, true) ? ' is-active' : ''}`}
+                                onClick={onClose}
+                            >
+                                <span className="side-num">★</span>
+                                <span className="side-txt" dir="auto">{subject.modules.toc.titleAr}</span>
+                            </Link>
                         </div>
                         ) : null}
                         {subject.revision ? (
@@ -391,24 +389,41 @@ export function Sidebar({
                             })}
                         </div>
                         ) : null}
-                        {subject.labs.length ? (
+                        {labCount ? (
                         <div className="side-group">
                             <p className="side-label">
                                 <span>اللابات</span>
-                                <i>{subject.labs.length}</i>
+                                <i>{labCount}</i>
                             </p>
-                            {subject.labs.map((lab) => {
-                                const to = `/${subject.id}/lab/${lab.slug}`;
+                            {guideExtras.map((module, i) => {
+                                const to = `/${subject.id}/labs-guide/${module.slug}`;
+                                return (
+                                    <Link
+                                        key={module.slug}
+                                        to={to}
+                                        className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
+                                        onClick={onClose}
+                                    >
+                                        <span className="side-num">{String(i + 1).padStart(2, '0')}</span>
+                                        <span className="side-txt" dir="auto">{module.title}</span>
+                                    </Link>
+                                );
+                            })}
+                            {labNumbers.map((n) => {
+                                const lab = pageByNumber.get(n);
+                                const guide = guideByNumber.get(n);
+                                const to = lab ? `/${subject.id}/lab/${lab.slug}` : `/${subject.id}/labs-guide/${guide!.slug}`;
+                                const guideTo = guide ? `/${subject.id}/labs-guide/${guide.slug}` : null;
                                 const inside = isActive(path, to);
                                 return (
-                                    <React.Fragment key={lab.slug}>
+                                    <React.Fragment key={n}>
                                         <Link
                                             to={to}
                                             className={`side-link${inside ? ' is-active' : ''}`}
                                             onClick={onClose}
                                         >
-                                            <span className="side-num">{lab.num}</span>
-                                            <span className="side-txt">{lab.titleAr}</span>
+                                            <span className="side-num">{lab ? lab.num : n}</span>
+                                            <span className="side-txt">{lab ? lab.titleAr : guide!.title}</span>
                                         </Link>
                                         {inside ? (
                                             <div className="side-sub">
@@ -419,20 +434,31 @@ export function Sidebar({
                                                 >
                                                     <span className="side-txt">المقدمة</span>
                                                 </Link>
-                                                {lab.tasks.map((task) => {
-                                                    const taskTo = `${to}/${task.n}`;
-                                                    return (
-                                                        <Link
-                                                            key={task.n}
-                                                            to={taskTo}
-                                                            className={`side-link${isActive(path, taskTo, true) ? ' is-active' : ''}`}
-                                                            onClick={onClose}
-                                                        >
-                                                            <span className="side-num">{task.n}</span>
-                                                            <span className="side-txt">{`تاسك ${task.n}`}</span>
-                                                        </Link>
-                                                    );
-                                                })}
+                                                {lab
+                                                    ? lab.tasks.map((task) => {
+                                                          const taskTo = `${to}/${task.n}`;
+                                                          return (
+                                                              <Link
+                                                                  key={task.n}
+                                                                  to={taskTo}
+                                                                  className={`side-link${isActive(path, taskTo, true) ? ' is-active' : ''}`}
+                                                                  onClick={onClose}
+                                                              >
+                                                                  <span className="side-num">{task.n}</span>
+                                                                  <span className="side-txt">{`تاسك ${task.n}`}</span>
+                                                              </Link>
+                                                          );
+                                                      })
+                                                    : null}
+                                                {guideTo ? (
+                                                    <Link
+                                                        to={guideTo}
+                                                        className={`side-link${isActive(path, guideTo, true) ? ' is-active' : ''}`}
+                                                        onClick={onClose}
+                                                    >
+                                                        <span className="side-txt" dir="auto">شرح اللاب في دليل اللابات</span>
+                                                    </Link>
+                                                ) : null}
                                             </div>
                                         ) : null}
                                     </React.Fragment>
@@ -440,29 +466,33 @@ export function Sidebar({
                             })}
                         </div>
                         ) : null}
-                        {subject.groups?.map((group) => (
-                            <div className="side-group" key={group.key}>
-                                <p className="side-label">
-                                    <span>{group.label}</span>
-                                    <i>{group.items.length}</i>
-                                </p>
-                                {group.items.map((item) => {
-                                    const to = `/${subject.id}/doc/${item.id}`;
-                                    const done = Boolean(marks[`deck:${subject.id}/${item.id}`]);
-                                    return (
-                                        <Link
-                                            key={item.id}
-                                            to={to}
-                                            className={`side-link${isActive(path, to, true) ? ' is-active' : ''}${done ? ' is-done' : ''}`}
-                                            onClick={onClose}
-                                        >
-                                            <span className="side-txt">{item.title}</span>
-                                            <span className="side-tick">✓</span>
-                                        </Link>
-                                    );
-                                })}
-                            </div>
-                        ))}
+                        {subject.groups?.map((group) => {
+                            const items = visibleGroupItems(group);
+                            if (!items.length) return null;
+                            return (
+                                <div className="side-group" key={group.key}>
+                                    <p className="side-label">
+                                        <span>{group.label}</span>
+                                        <i>{items.length}</i>
+                                    </p>
+                                    {items.map((item) => {
+                                        const to = `/${subject.id}/doc/${item.id}`;
+                                        const done = Boolean(marks[`deck:${subject.id}/${item.id}`]);
+                                        return (
+                                            <Link
+                                                key={item.id}
+                                                to={to}
+                                                className={`side-link${isActive(path, to, true) ? ' is-active' : ''}${done ? ' is-done' : ''}`}
+                                                onClick={onClose}
+                                            >
+                                                <span className="side-txt">{item.title}</span>
+                                                <span className="side-tick">✓</span>
+                                            </Link>
+                                        );
+                                    })}
+                                </div>
+                            );
+                        })}
                     </>
                 ) : (
                     <>
@@ -498,29 +528,33 @@ export function Sidebar({
                             })}
                         </div>
                         ) : null}
-                    {subject.groups.map((group) => (
-                        <div className="side-group" key={group.key}>
-                            <p className="side-label">
-                                <span>{group.label}</span>
-                                <i>{group.items.length}</i>
-                            </p>
-                            {group.items.map((item) => {
-                                const to = `/${subject.id}/doc/${item.id}`;
-                                const done = Boolean(marks[`deck:${subject.id}/${item.id}`]);
-                                return (
-                                    <Link
-                                        key={item.id}
-                                        to={to}
-                                        className={`side-link${isActive(path, to, true) ? ' is-active' : ''}${done ? ' is-done' : ''}`}
-                                        onClick={onClose}
-                                    >
-                                        <span className="side-txt">{item.title}</span>
-                                        <span className="side-tick">✓</span>
-                                    </Link>
-                                );
-                            })}
-                        </div>
-                    ))}
+                    {subject.groups.map((group) => {
+                        const items = visibleGroupItems(group);
+                        if (!items.length) return null;
+                        return (
+                            <div className="side-group" key={group.key}>
+                                <p className="side-label">
+                                    <span>{group.label}</span>
+                                    <i>{items.length}</i>
+                                </p>
+                                {items.map((item) => {
+                                    const to = `/${subject.id}/doc/${item.id}`;
+                                    const done = Boolean(marks[`deck:${subject.id}/${item.id}`]);
+                                    return (
+                                        <Link
+                                            key={item.id}
+                                            to={to}
+                                            className={`side-link${isActive(path, to, true) ? ' is-active' : ''}${done ? ' is-done' : ''}`}
+                                            onClick={onClose}
+                                        >
+                                            <span className="side-txt">{item.title}</span>
+                                            <span className="side-tick">✓</span>
+                                        </Link>
+                                    );
+                                })}
+                            </div>
+                        );
+                    })}
                     </>
                 )}
 
