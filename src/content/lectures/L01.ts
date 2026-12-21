@@ -7,9 +7,9 @@ export const L01: Lecture = {
     titleEn: 'Intro + OS Overview (CH.02)',
     source: 'ملف 1.2 CH02 OS Overview من فولدر [OS27] L01 في الدرايف',
     slideCount: 84,
-    hiddenCount: 24,
+    hiddenCount: 31,
     hiddenList: '17-20 و 58-84',
-    visibleCount: 60,
+    visibleCount: 53,
     minutes: 45,
     sections: [
         {

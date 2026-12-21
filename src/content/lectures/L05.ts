@@ -7,9 +7,9 @@ export const L05: Lecture = {
     titleEn: 'Virtual Memory III: OS Role',
     source: 'ملف 05 Virtual Memory [OS Role] [ANN] من فولدر [OS27] L05 في الدرايف',
     slideCount: 75,
-    hiddenCount: 13,
+    hiddenCount: 12,
     hiddenList: '6 و 42-45 و 63-69',
-    visibleCount: 62,
+    visibleCount: 63,
     minutes: 65,
     sections: [
         {
@@ -81,7 +81,7 @@ export const L05: Lecture = {
             blocks: [
                 {
                     k: 'p',
-                    t: 'المخفي هنا 13 سلايد (6 و42-45 و63-69)، وقسم Windows Memory Manager مكتوب عليه self-study، فمش مشروح في المحاضرة نفسها.',
+                    t: 'المخفي هنا 12 سلايد (6 و42-45 و63-69)، وقسم Windows Memory Manager مكتوب عليه self-study، فمش مشروح في المحاضرة نفسها.',
                 },
             ],
             stops: [

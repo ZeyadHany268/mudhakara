@@ -7,9 +7,9 @@ export const L04: Lecture = {
     titleEn: 'Virtual Memory II: H/W Role II',
     source: 'ملف 04 Virtual Memory [HW Role II] [ANN1] من فولدر [OS27] L04 في الدرايف',
     slideCount: 96,
-    hiddenCount: 23,
+    hiddenCount: 24,
     hiddenList: '13 و 67-76 و 80-92',
-    visibleCount: 73,
+    visibleCount: 72,
     minutes: 65,
     sections: [
         {
@@ -79,7 +79,7 @@ export const L04: Lecture = {
             blocks: [
                 {
                     k: 'p',
-                    t: 'السلايدات المخفية هنا 23 سلايد، وأغلبها من 80 لـ 92 (قسم Intel MMU وقسم زيادة عن الجداول في الرام)، فالأجزاء دي مش مشروحة هنا زي ما المحاضرة نفسها مخفيتها.',
+                    t: 'السلايدات المخفية هنا 24 سلايد، وأغلبها من 80 لـ 92 (قسم Intel MMU وقسم زيادة عن الجداول في الرام)، فالأجزاء دي مش مشروحة هنا زي ما المحاضرة نفسها مخفيتها.',
                 },
             ],
             stops: [
