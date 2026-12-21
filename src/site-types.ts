@@ -52,7 +52,14 @@ export type FullSubject = {
 };
 
 /** What a doc page needs from its subject, so both kinds can render one. */
-export type GroupedSubject = { id: string; name: string; sourceNote: string; groups: SourceGroup[] };
+export type GroupedSubject = {
+    id: string;
+    name: string;
+    sourceNote: string;
+    groups: SourceGroup[];
+    /** The written lab explanations, so a lab's file page can point at its explanation. */
+    labsDoc?: { toc: ModulesToc };
+};
 
 export type OutlineSubject = {
     kind: 'outline';

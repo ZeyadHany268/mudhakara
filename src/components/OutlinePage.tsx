@@ -5,6 +5,7 @@ import { deckKey, useProgress } from '../progress';
 import { Link } from '../router';
 import { driveUrl } from '../subjects';
 import { lessonForDeck } from '../lessons';
+import { arCount } from '../stats';
 
 function honest(text: string) {
     return (
@@ -63,7 +64,7 @@ export function OutlineSubjectPage({ subject }: { subject: OutlineSubject }) {
                 <div className="lesson-callout">
                     <div>
                         <b>{subject.labsDoc.toc.titleAr}</b>
-                        <span>{`${subject.labsDoc.toc.modules.length} أقسام — شرح كل لاب بأقسامه وترتيبه من سلايدات الدكتور.`}</span>
+                        <span>{`${subject.labsDoc.toc.modules.length} ${arCount(subject.labsDoc.toc.modules.length, 'قسم', 'أقسام')} — شرح كل لاب بأقسامه وترتيبه من سلايدات الدكتور.`}</span>
                     </div>
                     <Link className="btn btn--accent" to={`/${subject.id}/labs-guide`}>
                         افتح شرح اللابات
@@ -113,6 +114,8 @@ export function OutlineDocPage({
     const key = deckKey(subject.id, item.id);
     const read = Boolean(marks[key]);
     const group = subject.groups.find((g) => g.items.some((i) => i.id === item.id));
+    const labSlug = group?.key === 'labs' ? item.id.replace(/[^a-z0-9]/gi, '') : null;
+    const labModule = labSlug ? subject.labsDoc?.toc.modules.find((m) => m.slug === labSlug) : undefined;
 
     return (
         <article className="prose">
@@ -138,10 +141,20 @@ export function OutlineDocPage({
                 <div className="lesson-callout">
                     <div>
                         <b>المحاضرة دي مشروحة بالكامل</b>
-                        <span>{`${lesson.concepts.length} مفاهيم، من الفكرة والسبب لحد الأمثلة والحسابات، ومعاها ورقة مراجعة.`}</span>
+                        <span>{`${lesson.concepts.length} ${arCount(lesson.concepts.length, 'مفهوم', 'مفاهيم')}، من الفكرة والسبب لحد الأمثلة والحسابات، ومعاها ورقة مراجعة.`}</span>
                     </div>
                     <Link className="btn btn--accent" to={`/${subject.id}/lesson/${lesson.slug}`}>
                         افتح الشرح
+                    </Link>
+                </div>
+            ) : labModule ? (
+                <div className="lesson-callout">
+                    <div>
+                        <b>اللاب ده مشروح بالكامل</b>
+                        <span>الشرح في قسم شرح اللابات، بأقسامه وترتيبه من سلايدات الدكتور. واللي تحت خريطة سلايدات ملف اللاب نفسه.</span>
+                    </div>
+                    <Link className="btn btn--accent" to={`/${subject.id}/labs-guide/${labModule.slug}`}>
+                        افتح شرح اللاب
                     </Link>
                 </div>
             ) : (

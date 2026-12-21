@@ -21,6 +21,7 @@ import type { SearchItem } from './content';
 import type { Handbook } from './content/handbook-types';
 import { otherSubjects } from './data/other-subjects';
 import type { FullSubject, OutlineSubject, OutlineSubjectBase, SearchHit, Subject } from './site-types';
+import { arCount } from './stats';
 
 
 /* The documents themselves are fetched only when their page is opened. */
@@ -127,7 +128,7 @@ export const dspSubject: FullSubject = {
     nameEn: dspBase?.nameEn ?? 'Digital Signal Processing',
     intro:
         'العملي بتاع DSP مبني على الـ framework اللي التاسكات بتشتغل عليه: كل تاسك بدالته الحقيقية، بتاخد إيه وبترجع إيه، مثال بالأرقام من الكود نفسه، والتست اللي بيثبت إنه صح، وتحتها خريطة ملفات المادة على الدرايف.',
-    sourceNote: 'signal_framework.zip — التاسكات من 3 لـ 7، وخريطة فولدر المادة من درايفك',
+    sourceNote: 'signal_framework.zip — التاسكات من 1 لـ 7، وخريطة فولدر المادة من درايفك',
     driveFolder: dspBase?.driveFolder,
     lectures: dspLectures,
     sheets: [],
@@ -135,7 +136,7 @@ export const dspSubject: FullSubject = {
     handbook: { toc: handbookToc, load: loadHandbook },
     revision: { load: loadRevision },
     groups: dspBase?.groups,
-    status: dspBase?.status,
+    status: 'المحاضرات التسعة مشروحة، ومعاها مذكرة العملي (16 قسم)، والمراجعة السريعة، وصفحة العملي بالتاسكات من 1 لـ 7. المحاضرات والعروض كلها مرتبة فوق، وتحتها خريطة ملفات المادة على الدرايف.',
     searchIndex: () => [
         ...buildSearchIndex('/dsp', dspLectures, [], [dspLab]),
 
@@ -259,14 +260,26 @@ export function searchHits(): SearchHit[] {
 export function subjectSize(subject: Subject): string {
     if (subject.kind === 'full') {
         return [
-            subject.lectures.length ? `${subject.lectures.length} محاضرة` : '',
-            subject.sheets.length ? `${subject.sheets.length} شيت` : '',
-            subject.labs.length ? `${subject.labs.length} لاب` : '',
+            subject.lectures.length ? `${subject.lectures.length} ${arCount(subject.lectures.length, 'محاضرة', 'محاضرات')}` : '',
+            subject.sheets.length ? `${subject.sheets.length} ${arCount(subject.sheets.length, 'شيت', 'شيتات')}` : '',
+            subject.labs.length ? `${subject.labs.length} ${arCount(subject.labs.length, 'لاب', 'لابات')}` : '',
         ]
             .filter(Boolean)
             .join(' · ');
     }
-    const parts = subject.groups.map((group) => `${group.items.length} ${group.label}`);
+    const counter: Record<string, [string, string]> = {
+        'المحاضرات': ['محاضرة', 'محاضرات'],
+        'اللابات': ['لاب', 'لابات'],
+        'السكاشن': ['سكشن', 'سكاشن'],
+        'الكويزات': ['كويز', 'كويزات'],
+        'امتحانات': ['امتحان', 'امتحانات'],
+        'امتحانات وميدتيرم': ['امتحان', 'امتحانات'],
+        'ملحقات': ['ملف', 'ملفات'],
+    };
+    const parts = subject.groups.map((group) => {
+        const [one, few] = counter[group.label] ?? [group.label, group.label];
+        return `${group.items.length} ${arCount(group.items.length, one, few)}`;
+    });
     return parts.join(' · ');
 }
 

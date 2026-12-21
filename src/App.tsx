@@ -180,7 +180,13 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
             return { subject, node: lab ? <LabPage subject={subject} lab={lab} task={task} /> : <NotFound /> };
         }
         if (subject.groups?.length) {
-            const grouped = { id: subject.id, name: subject.name, sourceNote: subject.sourceNote, groups: subject.groups };
+            const grouped = {
+                id: subject.id,
+                name: subject.name,
+                sourceNote: subject.sourceNote,
+                groups: subject.groups,
+                labsDoc: subject.labsDoc,
+            };
             if (section === 'g' && slug) return { subject, node: <GroupIndex subject={grouped} groupKey={slug} /> };
             if (section === 'doc' && slug) {
                 for (const group of subject.groups) {

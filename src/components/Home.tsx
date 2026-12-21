@@ -3,8 +3,7 @@ import type { FullSubject, GroupedSubject, Subject } from '../site-types';
 import { useProgress } from '../progress';
 import { Link } from '../router';
 import { subjectById, subjects, subjectSize } from '../subjects';
-import { lectureProgress, subjectProgress, totalSlides } from '../stats';
-
+import { arCount, lectureProgress, subjectProgress, totalSlides } from '../stats';
 function Continue({ subject }: { subject?: Subject }) {
     const { last } = useProgress();
     if (!last) return null;
@@ -63,8 +62,10 @@ export function Home() {
                                 {progress.total
                                     ? `${pct}% من المحتوى متعلّم`
                                     : subject.kind === 'full'
-                                      ? 'العملي مكتوب بالكامل'
-                                      : 'لسه محتاج شرح'}
+                                      ? 'الشرح مكتوب بالكامل'
+                                      : subject.labsDoc
+                                        ? 'شرح اللابات مكتوب'
+                                        : 'لسه محتاج شرح'}
                             </span>
                         </Link>
                     );
@@ -73,13 +74,17 @@ export function Home() {
 
             <h2>الوضع بصراحة</h2>
             <p>
-                مادة <b>نظام التشغيل</b> مكتوبة بالكامل: كل محاضرة مشروحة جزء جزء، مع الشيتات محلولة واللابات خطوة خطوة، وحزمة مراجعة وكويز
-                في آخر كل محاضرة.
+                <b>نظام التشغيل</b> مكتوب بالكامل: 10 محاضرات جزء جزء، و7 شيتات محلولة، و8 لابات خطوة خطوة، وحزمة مراجعة وكويز في آخر كل
+                محاضرة. و<b>معالجة الإشارات الرقمية</b> فيها 9 محاضرات، ومذكرة العملي، والمراجعة السريعة، وصفحة العملي بالتاسكات من 1 لـ 7.
             </p>
             <p>
-                باقي المواد — شبكات الحاسب، معالجة الإشارات، الحساب العددي، وتحليل وتصميم النظم — اتبنت لها خريطة كاملة من ملفاتك: كل
-                محاضرة وكل لاب بعدد سلايداته وعنوان كل سلايد، ولينك الملف على الدرايف. الشرح المكتوب ليهم لسه متعملش، ودي الحقيقة من غير
-                تجميل.
+                و<b>كتابة التقارير</b> (8 محاضرات) و<b>قواعد البيانات</b> (10 محاضرات) الشرح المكتوب فيهم كامل سلايد بسلايد. و<b>تحليل
+                وتصميم النظم</b> و<b>شبكات الحاسب</b> اتعمل لهم شرح اللابات من 1 لـ 9، ومعاهم خريطة كاملة من ملفاتك: كل محاضرة وكل لاب بعدد
+                سلايداته وعنوان كل سلايد ولينك الملف على الدرايف.
+            </p>
+            <p>
+                اللي لسه: المحاضرات المكتوبة لتحليل وتصميم النظم وشبكات الحاسب، و<b>الحساب العددي</b> اللي عنده الخريطة بس. ودي الحقيقة من
+                غير تجميل.
             </p>
 
             <p className="footer-note">
@@ -130,9 +135,9 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                 <h1>{subject.name}</h1>
                 <p className="sub">{subject.nameEn}</p>
                 <div className="page-meta">
-                    {subject.lectures.length ? <span>{`${subject.lectures.length} محاضرة`}</span> : null}
-                    {subject.sheets.length ? <span>{`${subject.sheets.length} شيت`}</span> : null}
-                    {subject.labs.length ? <span>{`${subject.labs.length} لاب`}</span> : null}
+                    {subject.lectures.length ? <span>{`${subject.lectures.length} ${arCount(subject.lectures.length, 'محاضرة', 'محاضرات')}`}</span> : null}
+                    {subject.sheets.length ? <span>{`${subject.sheets.length} ${arCount(subject.sheets.length, 'شيت', 'شيتات')}`}</span> : null}
+                    {subject.labs.length ? <span>{`${subject.labs.length} ${arCount(subject.labs.length, 'لاب', 'لابات')}`}</span> : null}
                     {progress.total ? <span>{`${progress.done} من ${progress.total} جزء متعلّم`}</span> : null}
                 </div>
             </header>
@@ -147,7 +152,7 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                         <Link className="list-row" to={`/${subject.id}/labs-guide`}>
                             <span className="list-num">★</span>
                             <span className="list-name">{subject.labsDoc.toc.titleAr}</span>
-                            <span className="list-detail">{`${subject.labsDoc.toc.modules.length} أقسام`}</span>
+                            <span className="list-detail">{`${subject.labsDoc.toc.modules.length} ${arCount(subject.labsDoc.toc.modules.length, 'قسم', 'أقسام')}`}</span>
                             <span className="list-value">افتح ←</span>
                         </Link>
                     </div>
@@ -161,7 +166,7 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                         <Link className="list-row" to={`/${subject.id}/modules`}>
                             <span className="list-num">★</span>
                             <span className="list-name">{subject.modules.toc.titleAr}</span>
-                            <span className="list-detail">{`${subject.modules.toc.modules.length} أقسام`}</span>
+                            <span className="list-detail">{`${subject.modules.toc.modules.length} ${arCount(subject.modules.toc.modules.length, 'قسم', 'أقسام')}`}</span>
                             <span className="list-value">افتح ←</span>
                         </Link>
                     </div>
@@ -213,7 +218,7 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                     <Link key={sheet.slug} className="list-row" to={`/${subject.id}/sheet/${sheet.slug}`}>
                         <span className="list-num">{sheet.num}</span>
                         <span className="list-name">{sheet.titleAr}</span>
-                        <span className="list-detail">{`${sheet.problems.length} مسألة`}</span>
+                        <span className="list-detail">{`${sheet.problems.length} ${arCount(sheet.problems.length, 'مسألة', 'مسائل')}`}</span>
                         <span className="list-value">حل ←</span>
                     </Link>
                 ))}
@@ -316,7 +321,7 @@ export function SheetsIndex({ subject }: { subject: FullSubject }) {
                         <span className="list-num">{sheet.num}</span>
                         <span className="list-name">{sheet.titleAr}</span>
                         <span className="list-detail">{sheet.titleEn}</span>
-                        <span className="list-value">{`${sheet.problems.length} مسألة`}</span>
+                        <span className="list-value">{`${sheet.problems.length} ${arCount(sheet.problems.length, 'مسألة', 'مسائل')}`}</span>
                     </Link>
                 ))}
             </div>

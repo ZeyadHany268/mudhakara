@@ -1,6 +1,14 @@
 import { countDone, deckKey, lectureKey, sectionKey } from './progress';
 import type { Subject } from './site-types';
 
+/**
+ * Arabic count agreement: 3–10 take the plural, 1 and 11+ take the singular.
+ * Keeps "11 قسم" and "7 مسائل" right instead of "11 أقسام" and "7 مسألة".
+ */
+export function arCount(n: number, one: string, few: string): string {
+    return n >= 3 && n <= 10 ? few : one;
+}
+
 export function subjectKeys(subject: Subject): string[] {
     if (subject.kind === 'full') {
         return subject.lectures.flatMap((lecture) =>
