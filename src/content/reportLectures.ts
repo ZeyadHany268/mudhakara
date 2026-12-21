@@ -473,8 +473,8 @@ export const rwL01: Lecture = {
                     k: 'table',
                     head: ['النوع', 'المثال'],
                     rows: [
-                        ['1. Dead weight words and phrases', 'C — As it is well known, As it has been shown, It can be regarded that, It should be emphasized that'],
-                        ['2. Empty words and phrases', 'E — basic principles of, methodologic, important'],
+                        ['1. Dead weight words and phrases', 'E — As it is well known, As it has been shown, It can be regarded that, It should be emphasized that'],
+                        ['2. Empty words and phrases', 'C — basic principles of, methodologic, important'],
                         ['3. Unnecessary jargon and acronyms', 'A — muscular and cardiorespiratory performance, Gliomagenesis, miR'],
                         ['4. Repetitive words or phrases', 'D — illustrate/demonstrate, challenges/difficulties, successful solutions'],
                         ['5. Adverbs', 'B — very, really, quite, basically, generally'],
