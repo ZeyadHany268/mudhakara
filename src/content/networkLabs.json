@@ -80,7 +80,7 @@
     },
     {
      "k": "p",
-     "t": "هنمشي خطوة خطوة: مش هننتقل للخطوة اللي بعدها غير لما تنفذ الحالية وتقولّي النتيجة."
+     "t": "الشرح ماشي خطوة خطوة: نفّذ الخطوة الحالية الأول، وبعدها اقرا اللي بعدها."
     }
    ],
    "sections": [
@@ -127,7 +127,7 @@
       },
       {
        "k": "p",
-       "t": "لو مش لاقي eNSP أو البرنامج مش بيفتح، قولي قبل ما نكمل."
+       "t": "لو eNSP مش متسطب أو البرنامج مش بيفتح، ظبّط ده قبل ما تكمل الشرح."
       },
       {
        "k": "p",
@@ -483,10 +483,6 @@
      ]
     },
     {
-     "title": "كده خلصنا خطوات Lab 1 العملية",
-     "blocks": []
-    },
-    {
      "title": "Lab 1 – Practical Checklist",
      "blocks": [
       {
@@ -560,7 +556,7 @@
    "blocks": [
     {
      "k": "p",
-     "t": "تمام يا هندسة ❤️ هنشرح HCIA – Lab 2: IP Addressing من الصفر، كأنك أول مرة تدرس Networking، وبطريقة تقدر تفهمها وتشرحها لحد تاني."
+     "t": "الصفحة دي بتشرح HCIA – Lab 2: IP Addressing من الصفر، كأنك أول مرة تدرس Networking، وبطريقة تقدر تفهمها وتشرحها لحد تاني."
     },
     {
      "k": "p",
@@ -577,10 +573,6 @@
     }
    ],
    "sections": [
-    {
-     "title": "Lab 2 – IP Addressing",
-     "blocks": []
-    },
     {
      "title": "1. يعني إيه IP Address؟",
      "blocks": [
@@ -2296,10 +2288,6 @@
      ]
     },
     {
-     "title": "7 / 9",
-     "blocks": []
-    },
-    {
      "title": "ملخص الحاجات اللي لازم تكون فاهمها",
      "blocks": [
       {
@@ -2448,7 +2436,7 @@
       },
       {
        "k": "p",
-       "t": "نفّذ الخطوتين دول على الراوتر الأول وقولي ظهر عندك [R1] ولا لأ."
+       "t": "نفّذ الخطوتين دول على الراوتر الأول، وشوف ظهر عندك [R1] ولا لأ."
       },
       {
        "k": "p",
@@ -3032,10 +3020,6 @@
    ],
    "sections": [
     {
-     "title": "Lab 4 – Transport Layer Protocols",
-     "blocks": []
-    },
-    {
      "title": "أولاً: مقدمة عن Transport Layer",
      "blocks": [
       {
@@ -3106,10 +3090,6 @@
        ]
       }
      ]
-    },
-    {
-     "title": "الجزء الأول: TCP – Transmission Control Protocol",
-     "blocks": []
     },
     {
      "title": "1. يعني إيه TCP؟",
@@ -3575,10 +3555,6 @@
        "t": "ويقدر الجهازين يبدأوا نقل البيانات."
       }
      ]
-    },
-    {
-     "title": "احفظ التسلسل ده",
-     "blocks": []
     },
     {
      "title": "1. SYN",
@@ -4427,10 +4403,6 @@
      ]
     },
     {
-     "title": "Your score: 8 / 8",
-     "blocks": []
-    },
-    {
      "title": "الجزء الثامن: Telnet Protocol Principles",
      "blocks": [
       {
@@ -4805,7 +4777,7 @@
    "blocks": [
     {
      "k": "p",
-     "t": "يلا بينا 💪❤️ هنشرح **Lab 5 و Lab 6 بالكامل** بنفس طريقتنا في مذاكرة لابات الشبكات، وهنركز على إنك تفهم الفكرة وتعرف تنفذها على **eNSP** وتقدر تجاوب في امتحان العملي."
+     "t": "الصفحة دي بتشرح **Lab 5 و Lab 6 بالكامل**، بنفس طريقة باقي لابات الشبكات: الفكرة الأول، وبعدها التنفيذ على **eNSP**، وآخرها أسئلة العملي."
     },
     {
      "k": "p",
@@ -4827,7 +4799,7 @@
     },
     {
      "k": "p",
-     "t": "أول ما ترفعهم هنبدأ بـ Lab 5 من أول Slide لآخر Slide، وبعده Lab 6، من غير ما نسيب أي جزء. ❤️"
+     "t": "الشرح ماشي على Lab 5 من أول سلايد لآخر سلايد، وبعده Lab 6، من غير ما نسيب أي جزء."
     },
     {
      "k": "p",
@@ -4846,10 +4818,6 @@
     }
    ],
    "sections": [
-    {
-     "title": "Lab 5 – ARP & Switching",
-     "blocks": []
-    },
     {
      "title": "الجزء الأول: Address Resolution Protocol (ARP)",
      "blocks": [
@@ -7316,10 +7284,6 @@
      ]
     },
     {
-     "title": "مراجعة Lab 5 وLab 6 للامتحان العملي",
-     "blocks": []
-    },
-    {
      "title": "أهم الأوامر اللي لازم تحفظها",
      "blocks": [
       {
@@ -7390,8 +7354,105 @@
      "title": "أسئلة امتحان متوقعة",
      "blocks": [
       {
-       "k": "p",
-       "t": "{@body const questions = [{q:\"ما وظيفة ARP؟\",a:[\"تحويل MAC إلى IP\",\"تحويل IP إلى MAC\",\"اختيار أفضل Route\"],correct:1,why:\"ARP بيبحث عن MAC Address المرتبط بعنوان IP.\"},{q:\"ARP Request في Ethernet بيكون Destination MAC بتاعه إيه؟\",a:[\"Unicast MAC\",\"00:00:00:00:00:00\",\"FF:FF:FF:FF:FF:FF\"],correct:2,why:\"الـ Ethernet Frame بيستخدم Broadcast MAC.\"},{q:\"الـ Switch بيتعلم MAC Address من أنهي Field؟\",a:[\"Source MAC\",\"Destination MAC\",\"Source IP\"],correct:0,why:\"بيسجل Source MAC ويربطه بالـ Port اللي استقبل منه الـ Frame.\"},{q:\"مين أعلى أولوية: Static Preference 60 ولا RIP Preference 100؟\",a:[\"RIP\",\"Static\",\"الاتنين متساويين\"],correct:1,why:\"الأقل في Preference هو الأعلى أولوية.\"},{q:\"لو عندك Route /24 وRoute /30 لنفس الوجهة، مين يفوز في Longest Match؟\",a:[\"/24\",\"/30\",\"الأقل Cost دائمًا\"],correct:1,why:\"/30 أكثر تحديدًا من /24.\"},{q:\"إزاي تعمل Floating Static Route؟\",a:[\"تخلي Preference أكبر من الأساسي\",\"تخلي Preference أصغر من الأساسي\",\"تستخدم Broadcast\"],correct:0,why:\"الـ Backup Route لازم يكون أقل أولوية، أي Preference أعلى رقمًا.\"},{q:\"إيه عنوان الـ Default Route؟\",a:[\"255.255.255.255\",\"0.0.0.0 0.0.0.0\",\"127.0.0.1\"],correct:1,why:\"0.0.0.0/0 هو Default Route.\"},{q:\"إيه الأمر اللي يعطل Interface؟\",a:[\"undo shutdown\",\"shutdown\",\"display interface\"],correct:1,why:\"shutdown بيوقف الواجهة، وundo shutdown بيشغلها.\"}]} {@body const [answers,setAnswers] = DIL.useState({})} {@body const [checked,setChecked] = DIL.useState(false)}"
+       "k": "quiz",
+       "items": [
+        {
+         "n": "01",
+         "q": "ما وظيفة ARP؟",
+         "opts": [
+          "تحويل MAC إلى IP",
+          "تحويل IP إلى MAC",
+          "اختيار أفضل Route"
+         ],
+         "ok": 1,
+         "ans": "تحويل IP إلى MAC",
+         "exp": "ARP بيبحث عن MAC Address المرتبط بعنوان IP."
+        },
+        {
+         "n": "02",
+         "q": "ARP Request في Ethernet بيكون Destination MAC بتاعه إيه؟",
+         "opts": [
+          "Unicast MAC",
+          "00:00:00:00:00:00",
+          "FF:FF:FF:FF:FF:FF"
+         ],
+         "ok": 2,
+         "ans": "FF:FF:FF:FF:FF:FF",
+         "exp": "الـ Ethernet Frame بيستخدم Broadcast MAC."
+        },
+        {
+         "n": "03",
+         "q": "الـ Switch بيتعلم MAC Address من أنهي Field؟",
+         "opts": [
+          "Source MAC",
+          "Destination MAC",
+          "Source IP"
+         ],
+         "ok": 0,
+         "ans": "Source MAC",
+         "exp": "بيسجل Source MAC ويربطه بالـ Port اللي استقبل منه الـ Frame."
+        },
+        {
+         "n": "04",
+         "q": "مين أعلى أولوية: Static Preference 60 ولا RIP Preference 100؟",
+         "opts": [
+          "RIP",
+          "Static",
+          "الاتنين متساويين"
+         ],
+         "ok": 1,
+         "ans": "Static",
+         "exp": "الأقل في Preference هو الأعلى أولوية."
+        },
+        {
+         "n": "05",
+         "q": "لو عندك Route /24 وRoute /30 لنفس الوجهة، مين يفوز في Longest Match؟",
+         "opts": [
+          "/24",
+          "/30",
+          "الأقل Cost دائمًا"
+         ],
+         "ok": 1,
+         "ans": "/30",
+         "exp": "/30 أكثر تحديدًا من /24."
+        },
+        {
+         "n": "06",
+         "q": "إزاي تعمل Floating Static Route؟",
+         "opts": [
+          "تخلي Preference أكبر من الأساسي",
+          "تخلي Preference أصغر من الأساسي",
+          "تستخدم Broadcast"
+         ],
+         "ok": 0,
+         "ans": "تخلي Preference أكبر من الأساسي",
+         "exp": "الـ Backup Route لازم يكون أقل أولوية، أي Preference أعلى رقمًا."
+        },
+        {
+         "n": "07",
+         "q": "إيه عنوان الـ Default Route؟",
+         "opts": [
+          "255.255.255.255",
+          "0.0.0.0 0.0.0.0",
+          "127.0.0.1"
+         ],
+         "ok": 1,
+         "ans": "0.0.0.0 0.0.0.0",
+         "exp": "0.0.0.0/0 هو Default Route."
+        },
+        {
+         "n": "08",
+         "q": "إيه الأمر اللي يعطل Interface؟",
+         "opts": [
+          "undo shutdown",
+          "shutdown",
+          "display interface"
+         ],
+         "ok": 1,
+         "ans": "shutdown",
+         "exp": "shutdown بيوقف الواجهة، وundo shutdown بيشغلها."
+        }
+       ]
       },
       {
        "k": "p",
@@ -7399,75 +7460,7 @@
       },
       {
        "k": "p",
-       "t": "{#each questions as q,i}"
-      },
-      {
-       "k": "p",
-       "t": "**{i+1}. {q.q}**"
-      },
-      {
-       "k": "p",
-       "t": "{#if checked}"
-      },
-      {
-       "k": "p",
-       "t": "{#if answers[i]===q.correct}"
-      },
-      {
-       "k": "p",
-       "t": "إجابة صحيحة"
-      },
-      {
-       "k": "p",
-       "t": "{:else}"
-      },
-      {
-       "k": "p",
-       "t": "الإجابة الصحيحة: {q.a[q.correct]}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "{q.why}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "{#if i!==questions.length-1}"
-      },
-      {
-       "k": "p",
-       "t": "{/if} {/each}"
-      },
-      {
-       "k": "p",
-       "t": "{#if checked}"
-      },
-      {
-       "k": "p",
-       "t": "النتيجة: {questions.filter((q,i)=>answers[i]===q.correct).length} / {questions.length}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
        "t": "**نصيحتي للمذاكرة العملية:** ركز جدًا على إنك تعرف تعمل ARP Request وReply، وتفهم MAC Learning وFlooding، وبعدها تتدرب بنفسك على Static Route وFloating Route وDefault Route، لأن الجزء العملي في Lab 6 بيعتمد على فهم تغيير الـ Routing Table عند سقوط الـ Links."
-      },
-      {
-       "k": "h3",
-       "t": "tool said:"
-      },
-      {
-       "k": "p",
-       "t": "File ref_id: \"turn2file0\""
       },
       {
        "k": "p",
@@ -7476,27 +7469,11 @@
      ]
     },
     {
-     "title": "Lab 5",
+     "title": "نص سلايدات الدكتور: ARP (Lab 5)",
      "blocks": [
       {
        "k": "p",
-       "t": "Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
        "t": "Address Resolution Protocol"
-      },
-      {
-       "k": "p",
-       "t": "Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
       },
       {
        "k": "p",
@@ -7508,19 +7485,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
        "t": "Upon completion of this section, you will be able to: Explain how the MAC address is resolved using ARP. Explain the function of the ARP cache table."
       },
       {
        "k": "p",
        "t": "Objectives"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
       },
       {
        "k": "p",
@@ -7533,10 +7502,6 @@
       {
        "k": "p",
        "t": "Dest IP : 10.1.1.2 Source IP : 10.1.1.1 Dest MAC : UNKNOWN Source MAC : 00-01-02-03-04-AA IP : 10.1.1.2/24 MAC: 00-01-02-03-04-BB ETH_II IP DATA FCS Host A Host B"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. As data is encapsulated, the IP protocol at the network layer is able to specify the target IP address to which the data is ultimately destined, as well as the interface via which the data is to be transmitted, however before transmission can occur, the source must be aware of the target Ethernet (MAC) address to which data should be transmitted. The Address Resolution Protocol (ARP) represents a critical part of the TCP/IP protocol suite that enables discovery of MAC forwarding addresses to facilitate IP reachability. The Ethernet next hop must be discovered before data encapsulation can be completed."
       },
       {
        "k": "p",
@@ -7556,19 +7521,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The ARP packet is generated as part of the physical target address discovery process. Initial discovery will contain partial information since the destination hardware address or MAC address is to be discovered. The hardware type refers to Ethernet with the protocol type referring to IP, defining the technologies associated with the ARP discovery. The hardware and protocol length identifies the address length for both the Ethernet MAC address and the IP address, and is defined in bytes. The operation code specifies one of two states, where the ARP discovery is set as REQUEST for which reception of the ARP transmission by the destination will identify that a response should be generated. The response will generate REPLY for which no further operation is necessary by the receiving host of this packet, and following which the ARP packet will be discarded. The source hardware address refers to the MAC address of the sender on the physical segment to which ARP is generated. The source protocol address refers to the IP address of the sender. The destination hardware address specifies the physical (Ethernet) address to which data can be forwarded by the Ethernet protocol standards, however this information is not present in an ARP request, instead replaced by a value of 0. The destination protocol address identifies the intended IP destination for which reachability over Ethernet is to be established."
-      },
-      {
-       "k": "p",
        "t": "Host A wishes to forward data to Host C, but must identify whether it is able to reach the destination at the data link layer."
       },
       {
        "k": "p",
        "t": "ARP Process Host A 10.0.0.2 00-01-02-03-04-BB Host C Host B 10.0.0.3 00-01-02-03-04-CC 10.0.0.1 00-01-02-03-04-AA"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The network layer represents a logical path between a source and a destination. Reaching an intended IP destination relies on firstly being able to establish a physical path to the intended destination, and in order to do that, an association must be made between the intended IP destination and the physi cal next hop interface to which traffic can be forwarded. For a given destination the host will determine the IP address to which data is to be forwarded, however before encapsulation of the data can commence, the host must determine whether a physical forwarding path is known. If the forwarding path is known encapsulation to the destination can proceed, however quite often the destination is not known and ARP must be implemented before data encapsulation can be performed."
       },
       {
        "k": "p",
@@ -7584,15 +7541,7 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The ARP cache (pronounced as [kash]) is a table for association of host destination IP addresses and associated physical (MAC) addresses. Any host that is engaged in communication with a local or remote destination will first need to learn of the destination MAC via which communication can be established. Learned addresses will populate the ARP cache table and remain active for a fixed period of time, during which the intended destination can be discovered without the need for addition ARP discovery processes. Following a fixed period, the ARP cache table will remove ARP entries to maintain the ARP cache table’s integrity, since any change in the physical location of a destination host may result in the sending host inadvertently addressing data to a destination at which the destination host no longer resides. The ARP cache lookup is the first operation that an end system will perform before determining whether it is necessary to generate an ARP request. For destinations beyond the boundaries of the hosts own network, an ARP cache lookup is performed to discover the physical destination address of the gateway, via which the intended destination network can be reached."
-      },
-      {
-       "k": "p",
        "t": "ARP Request Process Host A Host C Host B 10.0.0.3 00-01-02-03-04-CC 10.0.0.1 00-01-02-03-04-AA D.MAC S.MAC ARP Dest IP: 10.0.0.3 Source IP: 10.0.0.1 Dest MAC: 00-00-00-00-00-00 Source MAC: 00-01-02-03-04-AA Operation Code: Request FF-FF-FF-FF-FF-FF 00-01-02-03-04-AA 10.0.0.2 00-01-02-03-04-BB"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. Where an ARP cache entry is unable to be determined, the ARP request process is performed. This process involves generation of an ARP request packet, and population of the fields with the source and destination protocol addresses, as well as the source hardware address. The destination hardware address is unknown. As such the destination hardware address is populated with a value equivalent to 0. The ARP request is encapsulated in an Ethernet frame header and trailer as part of the forwarding process. The source MAC address of the frame header is set as the source address of the sending host. The host is currently unaware of the location of the destination and therefore must send the ARP request as a broadcast to all destinations within the same local network boundary. This means that a broadcast address is used as the destination MAC address. Once the frame is populated, it is forwarded to the physical layer where it is propagated along the physical medium to which the host is connected. The broadcasted ARP packet will be flooded throughout the network to all destinations including any gateway that may be present, however the gateway will prevent this broadcast from being forwarded to any network beyond the current network."
       },
       {
        "k": "p",
@@ -7604,15 +7553,7 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. If the intended network destination exists, the frame will arrive at the physical interface of the destination at which point lower layer processing will ensue. ARP broadcasts mean that all destinations within the network boundary will receive the flooded frame, but will cease to process the ARP request, since the destination protocol address does not match to the IP address of those destinations. Where the destination IP address does match to the receiving host, the ARP packet will be processed. The receiving host will firstly process the frame header and then process the ARP request. The destination host will use the information from the source hardware address field in the ARP header to populate its own ARP cache table, thus allowing for a unicast frame to be generated for any frame forwarding that may be required, to the source from which the ARP request was received."
-      },
-      {
-       "k": "p",
        "t": "ARP Reply Process Page ‹#› Host A Host C Host B 10.0.0.3 00-01-02-03-04-CC 10.0.0.1 00-01-02-03-04-AA 00-01-02-03-04-AA D.MAC S.MAC ARP Dest IP : 10.0.0.1 Source IP : 10.0.0.3 Dest MAC : 00-01-02-03-04-AA Source MAC : 00-01-02-03-04-CC Operation Code: Reply 00-01-02-03-04-CC 10.0.0.2 00-01-02-03-04-BB"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The destination will determine that the ARP packet received is an ARP request and will proceed to generate an ARP reply that will be returned to the source, based on the information found in the ARP header. A separate ARP packet is generated for the reply, for which the source and destination protocol address fields will be populated. However, the destination protocol address in the ARP request packet now represents the source protocol address in the ARP reply packet, and similarly the source protocol address of the ARP request becomes the destination protocol address in the ARP reply. The destination hardware address field is populated with the MAC of the source, discovered as a result of receiving the ARP request. For the required destination hardware address of the ARP request, it is included as the source hardware address of the ARP reply, and the operation code is set to reply, to inform the destination of the purpose of the received ARP packet, following which the destination is able to discard the ARP packet without any further communication. The ARP reply is encapsulated in the Ethernet frame header and trailer, with the destination MAC address of the Ethernet frame containing the MAC entry in the ARP cache table, allowing the frame to be forwarded as a unicast frame back to the host that originated the ARP request."
       },
       {
        "k": "p",
@@ -7621,10 +7562,6 @@
       {
        "k": "p",
        "t": "Host A 10.0.0.2 00-01-02-03-04-BB Host C Host B 10.0.0.3 00-01-02-03-04-CC 10.0.0.1 00-01-02-03-04-AA"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. Upon receiving the ARP reply, the originating host will validate that the intended destination is correct based on the frame header, identify that the packet header is ARP from the type field and discard the frame headers. The ARP reply will then be processed, with the source hardware address of the ARP reply being used to populate the ARP cache table of the originating host (Host A). Following the processing of the ARP reply, the packet is discarded and the destination MAC information is used to facilitate the encapsulation process of the initial application or protocol that originally requested discovery of the destination at the data link layer."
       },
       {
        "k": "p",
@@ -7640,10 +7577,6 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The ARP protocol is also applied to other cases such as where transparent subnet gateways are to be implemented to facilitate communication across data-link networks, where hosts are considered to be part of the same subnetwork. This is referred to as Proxy ARP since the gateway operates as a proxy for the two data-link networks. When an ARP request is generated for a destination that is considered to be part of the same subnet, the request will eventually be received by the gateway. The gateway is able to determine that the intended destination exists beyond the data-link network on which the ARP request was generated. Since ARP requests cannot be forwarded beyond the boundaries of the broadcast domain, the gateway will proceed to generate its own ARP request to determine the reachability to the intended destination, using its own protocol and hardware addresses as the source addresses for the generated ARP request. If the intended destination exists, an ARP reply shall be received by the gateway for which the destinations source hardware address will be used to populate the ARP cache table of the gateway. The gateway upon confirming the reachability to the intended destination will then generate an ARP reply to the original source (Host A) using the hardware address of the interface on which the ARP reply was forwarded. The gateway will as a result operate as an agent between the two data-link networks to facilitate data link layer communication, with both hosts forwarding traffic intended for destinations in different data-link networks to the relevant physical address of the “Proxy” gateway."
-      },
-      {
-       "k": "p",
        "t": "Duplicate IP addresses may be assigned in a single IP network. ARP can be used to discover IP address conflicts."
       },
       {
@@ -7656,10 +7589,6 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. In the event that new hardware is introduced to a network, it is imperative that the host determine whether or not the protocol address to which it has been assigned is unique within the network, so as to prevent duplicate address conflicts. An ARP request is generated as a means of determining whether the protocol address is unique, by setting the destination address in the ARP request to be equal to the host’s own IP address. The ARP request is flooded throughout the network to all link layer destinations by setting the destination MAC as broadcast, to ensure all end stations and gateways receive the flooded frame. All destinations will process the frame, and should any destination discover that the destination IP address within the ARP request match the address of a receiving end station or gateway, an ARP reply will be generated and returned to the host that generated the ARP request. Through this method the originating host is able to identify duplication of the IP address within the network, and flag an IP address conflict so to request that a unique address be assigned. This means of generating a request based on the hosts own IP address defines the basic principles of gratuitous ARP."
-      },
-      {
-       "k": "p",
        "t": "Prior to generating an ARP request, what action must be taken by an end station? When are gratuitous ARP messages generated and propagated on the local network?"
       },
       {
@@ -7668,19 +7597,7 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The host is required to initially determine whether it is already aware of a link layer forwarding address within its own ARP cache (MAC address table). If an entry is discovered the end system is capable of creating the frame for forwarding without the assistance of the address resolution protocol. If an entry cannot be found however, the ARP process will initiate, and an ARP request will be broadcasted on the local network. Gratuitous ARP messages are commonly generated at the point in which an IP address is configured or changed for a device connected to the network, and at any time that a device is physically connected to the network. In both cases the gratuitous ARP process must ensure that the IP address that is used remains unique."
-      },
-      {
-       "k": "p",
        "t": "Establishing a Single Switched Network"
-      },
-      {
-       "k": "p",
-       "t": "Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
       },
       {
        "k": "p",
@@ -7692,10 +7609,6 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
        "t": "Upon completion of this section, you will be able to: Explain the decision making process of a link layer switch. Configure parameters for negotiation on a link layer switch."
       },
       {
@@ -7704,19 +7617,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
        "t": "Switches operate within the scope of the data link layer."
       },
       {
        "k": "p",
        "t": "Building a Single Switched Network G0/0/2 Switch A Host A Host C Host B IP: 10.1.1.1/24 MAC:00-01-02-03-04-AA IP: 10.1.1.2/24 MAC:00-01-02-03-04-BB IP: 10.1.1.3/24 MAC:00-01-02-03-04-CC G0/0/1 G0/0/3"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. As the enterprise network expands, multiple users need to be established as part of a multi-access network. The evolution of network technologies has seen a shift away from shared local networks, to networks which support multiple collision domains and support the use of 100BaseT forms of media that isolated the transmission and reception of data over separate wire pairs, thus eliminating the potential for collisions to occur and allowing higher full duplex transmission rates. The establishment of a switch brings the capability for increased port density to enable the connection of a greater number of end system devices within a single local area network. Each end system or host within a local area network is required to be connected as part of the same IP network in order for communication to be facilitated at the network layer. The IP address however is only relevant to the host systems since switch devices operate within the scope of the link layer and therefore rely on MAC addressing for frame forwarding."
       },
       {
        "k": "p",
@@ -7732,10 +7637,6 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. As a link layer device, each switch relies on a MAC based table that provides association between a destination MAC address and the port interface via which a frame should be forwarded. This is commonly referred to as the MAC address table. The initiation of a switch begins with the switch having no knowledge of end systems and how frames received from end systems should be forwarded. It is necessary that the switch build entries within the MAC address table to determine the path that each frame received should take in order to reach a given destination, so as to limit broadcast traffic within the local network. These path entries are populated in the MAC address table as a result of frames received from end systems. In the example, Host A has forwarded a frame to Switch A, which currently has no entries within its MAC address table."
-      },
-      {
-       "k": "p",
        "t": "The source MAC addresses of received frames are recorded."
       },
       {
@@ -7744,19 +7645,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The frame that is forwarded from Host A contains a broadcast MAC address entry in the destination address field of the frame header. The source address field contains the MAC address of the peering device, in this case Host A. This source MAC address is used by the switch in order to populate the MAC address table, by associating the MAC entry in the source address field with the switch port interface upon which the frame was received. The example demonstrates how the MAC address is associated with the port interface to allow any returning traffic to this MAC destination to be forwarded directly via the associated interface."
-      },
-      {
-       "k": "p",
        "t": "Frames destined for unknown link layer destinations are flooded."
       },
       {
        "k": "p",
        "t": "Forwarding The First Data 00-01-02-03-04-AA FF-FF-FF-FF-FF-FF ARP SM DM G0/0/3 Switch A Host A Host C Host B IP: 10.1.1.1/24 MAC:00-01-02-03-04-AA IP: 10.1.1.2/24 MAC:00-01-02-03-04-BB IP: 10.1.1.3/24 MAC:00-01-02-03-04-CC G0/0/1 G0/0/2"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The general behavior of an ARP request involves the frame being flooded to all intended destinations primarily due to the MAC broadcast (FF-FF-FF-FF-FF-FF) that represents the current destination. The switch is therefore responsible for forwarding this frame out of every port interface with exception to the port interface on which the frame was received, in an attempt to locate the intended IP destination as listed within the ARP header for which an ARP reply can be generated. As demonstrated in the example, individual frames are flooded from the switch via port interfaces G0/0/2 and G0/0/3 towards hosts B and host C respectively."
       },
       {
        "k": "p",
@@ -7772,23 +7665,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. As a result of the ARP request header, the receiving host is able to determine that the ARP header is intended for the IP destination of 10.1.1.3, along with the local source address (MAC) from which the frame originated, and use this information to generate a unicast reply. The information regarding Host A is associated with the IP address of 10.1.1.3 and stored within the MAC address table of Host C. In doing so, the generation of broadcast traffic is minimized, thereby reducing the number of interrupts to local destinations as well as reduction of the number of frames propagating the local network. Once the frame is received from Host C by Switch A, the switch will populate the MAC address table with the source MAC address of the frame received, and associate it with the port interface on which the frame was received. The switch then uses the MAC address table to perform a lookup, in order to discover the forwarding interface, based on the destination MAC address of the frame. In this case the MAC address of the frame refers to Host A, for which an entry now exists via interface G0/0/1, allowing the frame to be forwarded to the known destination."
-      },
-      {
-       "k": "p",
        "t": "Basic Configuration system-view Enter system view, return user view with Ctrl+Z. [SWA]interface GigabitEthernet 0/0/1 [SWA-GigabitEthernet0/0/1]undo negotiation auto [SWA-GigabitEthernet0/0/1]duplex full [SWA-GigabitEthernet0/0/1]speed 100 Host A Switch A G0/0/1"
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. Early Ethernet systems operated based on a 10Mbps half-duplex mode and applied mechanisms such as CSMA/CD to ensure system stability. The transition to a twisted pair medium gave rise to the emergence of full-duplex Ethernet, which greatly improved Ethernet performance and meant two forms of duplex could be negotiated. The auto-negotiation technology allows newer Ethernet systems to be compatible with earlier Ethernet systems. In auto-negotiation mode, interfaces on both ends of a link negotiate their operating parameters, including the duplex mode, rate, and flow control. If the negotiation succeeds, the two interfaces work with the same operating parameters. In some cases however it is necessary to manually define the negotiation parameters, such as where Gigabit Ethernet interfaces that are working in auto-negotiation mode are connected via a 100 Mbps network cable. In such cases, negotiation between the interfaces will fail. Due to different product models, HUAWEI switches may not support the change port duplex mode, see the product manual."
-      },
-      {
-       "k": "p",
        "t": "Basic Configuration Verification Host A Switch A G0/0/1 [SWA]display interface GigabitEthernet 0/0/1 GigabitEthernet0/0/1 current state : UP Line protocol current state : UP …… Speed : 100, Loopback: NONE Duplex: FULL, Negotiation: DISABLE"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. In the event that the configuration parameters for negotiation are changed from using auto negotiation, the defined parameters should be checked using the display interface command to verify that the negotiated parameters allow for the link layer interface negotiation to be successful. This is verified by the line protocol current state being displayed as UP. The displayed information reflects the current parameter settings for an interface."
       },
       {
        "k": "p",
@@ -7797,10 +7678,6 @@
       {
        "k": "p",
        "t": "Summary"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. When a host or other end system is connected to a switch port interface, a gratuitous ARP is generated that is designed to ensure that IP addresses remain unique within a network segment. The gratuitous ARP message however also provides the switch with information regarding the MAC address of the host, which is then included in the MAC address table and associated with the port interface on which the host is connected. If the physical connection of a host connected to a switch port interface is removed, the switch will discover the physical link is down and remove the MAC entry from the MAC address table. Once the medium is connected to another port interface, the port will detect that the physical link is active and a gratuitous ARP will be generated by the host, allowing the switch to discover and populate the MAC address table with the MAC address of the connected host."
       },
       {
        "k": "p",
@@ -7816,33 +7693,13 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "h3",
-       "t": "tool said:"
-      },
-      {
-       "k": "p",
-       "t": "File ref_id: \"turn2file1\""
-      },
-      {
-       "k": "p",
        "t": "Basic Knowledge of IP Routing"
       }
      ]
     },
     {
-     "title": "Lab 6",
+     "title": "نص سلايدات الدكتور: IP Routing (Lab 6) — الجزء الأول",
      "blocks": [
-      {
-       "k": "p",
-       "t": "Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
       {
        "k": "p",
        "t": "The forwarding of frames and switching has introduced the data link layer operations, and in particular the role of IEEE 802 based standards as the supporting underlying communication mechanism, over which upper layer protocol suites generally operate. With the introduction of routing, the physics that define upper layer protocols and internetwork communication are established. An enterprise network domain generally consists of multiple networks for which routing decisions are needed to ensure optimal routes are used, in order to forward IP packets (or datagrams) to intended network destinations. This section introduces the foundations on which such IP routing is based."
@@ -7850,10 +7707,6 @@
       {
        "k": "p",
        "t": "Foreword"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
       },
       {
        "k": "p",
@@ -7865,19 +7718,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
        "t": "An IP network, or networks, controlled by one or more operators with a clear policy that governs how routing decisions are made."
       },
       {
        "k": "p",
        "t": "Autonomous Systems"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. An enterprise network generally can be understood as an instance of an autonomous system. As defined within RFC 1030, an autonomous system or AS, as it is also commonly known, is a connected group of one or more IP prefixes run by one or more network operators which has a SINGLE and CLEARLY DEFINED routing policy. The concept of autonomous systems originally considered the existence of a single routing protocol, however as networks have evolved, it is possible to support multiple routing protocols that interoperate through the injection of routes from one protocol to another. A routing policy can be understood to be a set of rules that determine how traffic is managed within an autonomous system, to which a single, or multiple operator(s) must adhere to."
       },
       {
        "k": "p",
@@ -7889,19 +7734,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The principles surrounding switching have dealt mainly with the forwarding of traffic within the scope of a local area network and the gateway, which has until now defined the boundary of the broadcast domain. Routers are the primary form of network layer device used to define the gateway of each local area network and enable IP network segmentation. Routers generally function as a means for routing packets from one local network to the next, relying on IP addressing to define the IP network to which packets are destined."
-      },
-      {
-       "k": "p",
        "t": "Routers are responsible for the decision making process that determines the path via which packets are forwarded."
       },
       {
        "k": "p",
        "t": "Routing Decisions ? Destination"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The router is responsible for determining the forwarding path via which packets are to be sent the route to a given destination. It is the responsibility of each router to make decisions as to how the data is forwarded. Where a router has multiple paths to a given destination, route decisions based on calculations are made to determine the best next hop to the intended destination. The decisions governing the route that should be taken can vary depending on the routing protocol in use, ultimately relying on metrics of each protocol to make decisions in relation to varying factors such as bandwidth and hop count."
       },
       {
        "k": "p",
@@ -7920,10 +7757,6 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. Routers forward packets based on routing tables and a forwarding information base (FIB), and maintain at least one routing table and one FIB. Routers select routes based on routing tables and forward packets based on the FIB. A router uses a local routing table to store protocol routes and preferred routes. The router then sends the preferred routes to the FIB to guide packet forwarding. The router selects routes according to the priorities of protocols and costs stored in the routing table. A routing table contains key data for each IP packet. The destination & mask are used in combination to identify the destination IP address or the destination network segment where the destination host or router resides. The protocol (Proto) field, indicates the protocol through which routes are learned. The preference (Pre) specifies the preference value that is associated with the protocol, and is used to decide which protocol is applied to the routing table where two protocols offer similar routes. The router selects the route with the highest preference (the smallest value) as the optimal route. A cost value represents the metric that is used to distinguish when multiple routes to the same destination have the same preference, the route with the lowest cost is selected as the optimal route. A next-hop value indicates the IP address of the next network layer device or gateway that an IP packet passes through. In the example given a next-hop of 127.0.0.1 refers to the local interface of the device as being the next-hop. Finally the interface parameter indicates the outgoing interface through which an IP packet is forwarded."
-      },
-      {
-       "k": "p",
        "t": "Routing Decisions – Preference Route Direct OSPF Static RIP Preference 0 10 60 100"
       },
       {
@@ -7936,19 +7769,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. A routing table may contain the routes originating from multiple protocols to a given destination. Not all routing protocols are considered equal, and where the longest match for multiple routes of differing routing protocols to the same destination are equal, a decision must be made regarding which routing protocol (including static routes) will take precedence. Only one routing protocol at any one time determines the optimal route to a destination. To select the optimal route, each routing protocol (including the static route) is configured with a preference (the smaller the value, the higher the preference). When multiple routing information sources coexist, the route with the highest preference is selected as the optimal route and added to the local routing table. In the example, two protocols are defined that provide a means of discovery of the 10.1.1.0 network via two different paths. The path defined by the RIP protocol appears to provide a more direct route to the intended destination, however due to the preference value, the route defined by the OSPF protocol is preferred and therefore installed in the routing table as the preferred route. A summary of the default preference values of some common routing mechanisms are provided to give an understanding of the default preference order."
-      },
-      {
-       "k": "p",
        "t": "Routing Decisions – Metric 20.1.1.0/30 RTA RTB 30.1.1.0/30 OSPF OSPF OSPF Metric = 100 OSPF Metric = 50 [RTA]display ip routing-table Destination/Mask Proto Pre Cost Flags NextHop Interface 10.1.1.0/30 OSPF 10 50 RD 30.1.1.2 Ethernet0/0/1 10.1.1.0/30 Ethernet0/0/1"
       },
       {
        "k": "p",
        "t": "Ethernet0/0/2 .2 .2 .1 .1"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. Where the route is unable to be distinguished by either a longest match value or preference, the cost metric is taken as the decision maker in identifying the route that should be installed in the routing table. Cost represents the length of a path to a destination network. Each segment provides a cost metric value along a path that is combined to identify the cost of the route. Another common factor is network bandwidth, on which the cost mechanism is sometimes based. A link with a higher speed (capacity) represents a lower cost value, allowing preference of one path over another to be made, whilst links of equal speed are given a balanced cost for efficient load balancing purposes. A lower metric always takes precedence and therefore the metric of 50 as shown in the example, defines the optimal route to the given destination for which an entry can be found in the routing table."
       },
       {
        "k": "p",
@@ -7960,19 +7785,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. By using the “preference” and the “cost”, IP Routing-table can be established. And the IP Routing-table can be devided into three kinds based on different source. Direct routes Static routes Dynamic routes"
-      },
-      {
-       "k": "p",
        "t": "Routes to the same network destination will be initially compared and chosen based on a longest match."
       },
       {
        "k": "p",
        "t": "Routing Decisions – Longest Match 20.1.1.0/30 10.1.1.0/30 RTA RTB RTC .1 .1 .2 .2 Ethernet0/0/0 [RTA]display ip routing-table Destination/Mask Proto Pre Cost Flags NextHop Interface 10.1.1.0/24 Static 60 0 RD 20.1.1.2 Ethernet0/0/0 10.1.1.0/30 Static 60 0 RD 20.1.1.2 Ethernet0/0/0"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. In order to allow packets to reach their intended destination, routers must make specific decisions regarding the routes that are learned and which of those routes are applied. A router is likely to learn about the path to a given network destination via routing information that is advertised from neighboring routers, alternatively it is possible for the statically applied routes to be manually implemented through administrator intervention. Each entry in the FIB table contains the physical or logical interface through which a packet is sent in order to reach the next router. An entry also indicates whether the packet can be sent directly to a destination host in a directly connected network. The router performs an \"AND\" operation on the destination address in the packet and the network mask of each entry in the FIB table. The router then compares the result of the \"AND\" operation with the entries in the FIB table to find a match. The router chooses the optimal route to forward packets according to the best or \"longest\" match. In the example, two entries to the network 10.1.1.0 exist with a next-hop of 20.1.1.2. Forwarding to the destination of 10.1.1.1 will result in the longest match principle being applied, for which the network address 10.1.1.0/30 provides the longest match."
       },
       {
        "k": "p",
@@ -7984,10 +7801,6 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The capability of a router to forward an IP packet to a given destination requires that certain forwarding information be known. Any router wishing to forward an IP packet must firstly be aware of a valid destination address to which the packet is to be forwarded, this means that an entry must exist in the routing table that the router is able to consult. This entry must also identify the interface via which IP packets must be transmitted and the next-hop along the path, to which the packet is expected to be received before consultation for the next forwarding decision is performed."
-      },
-      {
-       "k": "p",
        "t": "What is the order in which routing decisions are made? What does the preference represent?"
       },
       {
@@ -7996,25 +7809,13 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. When router chooses the best route, first, put the routes with the smallest preference value into IP routing-table; if the priority is equal, then compares metric values to decide which routes to put into the routing table; finally, when looking up the routing table, it chooses the route items to guide the data packet forwarding according to the longest mask matching principle. The preference is typically used to denote the reliability of a route over routes that may be considered less reliable. Vendors of routing equipment may however assign different preference values for protocols that are supported within each vendors own product. The preference values of some common routing protocols supported by Huawei routing devices can be found within this section."
-      },
-      {
-       "k": "p",
        "t": "IP Static Routes"
       }
      ]
     },
     {
-     "title": "Lab 6 p2",
+     "title": "نص سلايدات الدكتور: IP Routing (Lab 6) — الجزء الثاني",
      "blocks": [
-      {
-       "k": "p",
-       "t": "Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
       {
        "k": "p",
        "t": "The implementation of routes within the IP routing table of a router can be defined manually using static routes or through the use of dynamic routing protocols. The manual configuration of routes enables direct control over the routing table, however may result in route failure should a router’s next-hop fail. The configuration of static routes however is often used to compliment dynamic routing protocols to provide alternative routes in the event dynamically discovered routes fail to provide a valid next-hop. Knowledge of the various applications of static routes and configuration is necessary for effective network administration."
@@ -8025,19 +7826,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
        "t": "Upon completion of this section, you will be able to: Explain the different applications for static routes. Successfully configure static routes in the IP routing table."
       },
       {
        "k": "p",
        "t": "Objectives"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
       },
       {
        "k": "p",
@@ -8053,10 +7846,6 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. A static route is a special route that is manually configured by a network administrator. The disadvantage of static routes is that they cannot adapt to the change in a network automatically, so network changes require manual reconfiguration. Static routes are fit for networks with comparatively simple structures. It is not advisable to configure and maintain static routes for a network with a complex structure. Static routes do however reduce the effect of bandwidth and CPU resource consumption that occurs when other protocols are implemented."
-      },
-      {
-       "k": "p",
        "t": "The forwarding of packets based on a serial interface requires that the outbound interface be defined."
       },
       {
@@ -8069,19 +7858,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. Static routes can be applied to networks that use both serial and Ethernet based media, however in each situation the conditions of applying the static route vary in which either the outbound interface or the next-hop IP address must be defined. The serial medium represents a form of point-to-point (P2P) interface for which the outbound interface must be configured. For a P2P interface, the next-hop address is specified after the outbound interface is specified. That is, the address of the remote interface (interface on the peer device) connected to this interface is the next-hop address. For example, the protocol used to encapsulate over the serial medium is the Point-to-Point protocol (PPP). The remote IP address is obtained following PPP negotiation, therefore it is necessary to specify only the outbound interface. The example also defines a form of point-to-point Ethernet connection, however Ethernet represents a broadcast technology in nature and therefore the principles of point-to-point technology do not apply."
-      },
-      {
-       "k": "p",
        "t": "The forwarding of packets over broadcast networks such as Ethernet, requires that the next-hop be defined."
       },
       {
        "k": "p",
        "t": "Static Route Behavior 192.168.1.0/24 RTA RTB RTC .1 .2 .3 10.0.123.0/24 192.168.3.0/24 192.168.2.0/24"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. In the case of broadcast interfaces such as Ethernet, the next-hop must be defined. Where the Ethernet interface is specified as the outbound interface, multiple next hops are likely to exist and the system will not be able to decide which next-hop is to be used. In determining the next-hop, a router is able to identify the local connection over which the packet should be received. In the example, packets intended for the destination of 192.168.2.0/24 should be forwarded to the next-hop of 10.0.123.2 to ensure delivery. Alternatively reaching the destination of 192.168.3.0 requires that the next-hop of 10.0.123.3 be defined."
       },
       {
        "k": "p",
@@ -8093,19 +7874,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The configuration of the static route is achieved using the ip route-static ip-address { mask | mask-length } interface-type interface-number [ nexthop-address ] where the ip-address refers to the network or host destination address. The mask field can be defined as either a mask value or based on the prefix number. In the case of a broadcast medium such as Ethernet, the next-hop address is used. Where a serial medium is used, the interface-type and interface-number are assigned (e.g. serial 1/0/0) to the command to define the outgoing interface."
-      },
-      {
-       "k": "p",
        "t": "Static routes support load balancing to the same destination where the cost of routes are equal."
       },
       {
        "k": "p",
        "t": "Static Route Load Balancing [RTB]ip route-static 192.168.1.0 255.255.255.0 10.0.12.1 [RTB]ip route-static 192.168.1.0 255.255.255.0 20.0.12.1 20.0.12.0/24 G0/0/1 G0/0/1 10.0.12.0/24 RTA RTB 192.168.1.0/24 .2 .1 192.168.2.0/24 G0/0/0 G0/0/0"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. Where equal cost paths exist between the source and destination networks, load balancing can be implemented to allow traffic to be carried over both links. In order to achieve this using static routes, both routes must meet the parameters for an equal longest match, preference and metric value. The configuration of multiple static routes, one for each next-hop or outbound interface in the case of serial medium is required. The example demonstrates how two ip route-static commands are implemented, each defining the same IP destination address and mask, but alternate next-hop locations. This ensures that the longest match (/24) is equal, and naturally so is the preference value, since both routes are static routes that carry a default preference of 60. The cost of both paths is also equal allowing load balancing to occur."
       },
       {
        "k": "p",
@@ -8124,19 +7897,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The routing table can be queried to verify the results by running the display ip routing-table command after the static routes are configured. The static route is displayed in the routing table, and results show two entries to the same destination, with matching preference and metric values. The different next-hop addresses and variation in the outbound interface identifies the two paths that are taken, and confirms that load balancing has been achieved."
-      },
-      {
-       "k": "p",
        "t": "Floating static routes provide an alternative route in the event that the primary static route fails."
       },
       {
        "k": "p",
        "t": "Floating Static Routes [RTB]ip route-static 192.168.1.0 255.255.255.0 10.0.12.1 [RTB]ip route-static 192.168.1.0 255.255.255.0 20.0.12.1 preference 100 20.0.12.0/24 G0/0/1 G0/0/1 10.0.12.0/24 RTA RTB 192.168.1.0/24 .2 .1 192.168.2.0/24 G0/0/0 G0/0/0"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The application of static routes allows for a number of ways that routes can be manipulated to achieve routing requirements. It is possible for the preference of a static route to be changed for the purpose of enabling the preference of one static route over another, or where used with other protocols, to ensure the static route is either preferred or preference is given to the alternative routing protocol. The default preference value of a static route is 60, therefore by adjusting this preference value, a given static route can be treated with unequal preference over any other route, including other static routes. In the example given, two static routes exist over two physical LAN segments, while normally both static routes would be considered equal, the second route has been given a lesser preference (higher value) causing it to be removed from the routing table. The principle of a floating static route means that the route with a lesser preference will be applied to the routing table, should the primary route ever fail."
       },
       {
        "k": "p",
@@ -8159,10 +7924,6 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. In using the display ip routing-table command, it is possible for the results of the change to the preference value that results in the floating static route, to be observed. Normally two equal cost routes would be displayed in the routing table defining the same destination, however having alternative next-hop values and outbound interfaces. In this case however, only one instance can be seen, containing the default static route preference value of 60. Since the second static route now has a preference value of 100, it is not immediately included in the routing table since it is no longer considered an optimal route."
-      },
-      {
-       "k": "p",
        "t": "In disabling the primary route, the floating static route is then added to the routing table."
       },
       {
@@ -8182,19 +7943,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. In the event that the primary static route should fail as a result of physical link failure or through the disabling of an interface, the static route will no longer be able to provide a route to the intended destination and therefore will be removed from the routing table. The floating static route is likely to become the next best option for reaching the intended destination, and will be added to the routing table to allow packets to be transmitted over a second alternative path to the intended destination, allowing continuity in light of any failure. When the physical connection for the original route is restored, the original static route also will take over from the current floating static route, for which the route will be restored in the routing table causing the floating static route to once again await application."
-      },
-      {
-       "k": "p",
        "t": "Default routes provide a form of last resort route in the event that no other longest match is found within the routing table."
       },
       {
        "k": "p",
        "t": "Default Static Routes 10.0.12.0/24 RTA RTB 192.168.1.0/24 .2 .1 192.168.2.0/24 192.168.3.0/24 [RTA]ip route-static 0.0.0.0 0.0.0.0 10.0.12.2 G0/0/0 G0/0/0"
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The default static route is a special form of static route that is applied to networks in which the destination address is unknown, in order to allow a forwarding path to be made available. This provides an effective means of routing traffic for an unknown destination to a router or gateway that may have knowledge of the forwarding path within an enterprise network. The default route relies on the “any network” address of 0.0.0.0 to match any network to which a match could not be found in the routing table, and provides a default forwarding path to which packets for all unknown network destinations should be routed. In the example, a default static route has been implemented on RTA, identifying that should packets for a network that is unknown be received, such packets should be forwarded to the destination 10.0.12.2. In terms of routing table decision making, as a static route, the default route maintains a preference of 60 by default, however operates as a last resort in terms of the longest match rule in the route matching process."
       },
       {
        "k": "p",
@@ -8213,10 +7966,6 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The configuration of the static route once configured will appear within the routing table of the router. The display ip routing-table command is used to view this detail. As a result, all routes in the example where not associated with any other routes in the routing table will be forwarded to the next-hop destination of 10.0.12.2 via the interface Gigabit Ethernet 0/0/0."
-      },
-      {
-       "k": "p",
        "t": "What should be altered to enable a static route to become a floating static route? Which network address should be defined to allow a default static route to be implemented in the routing table?"
       },
       {
@@ -8225,15 +7974,7 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. A floating static route can be implemented by adjusting the preference value of a static route where two static routes support load balancing. A default static route can be implemented in the routing table by specifying the ‘any network’ address of 0.0.0.0 as the destination address along with a next-hop address of the interface to which packets captured by this default static route are to be forwarded."
-      },
-      {
-       "k": "p",
        "t": "Hands On: Configure the Static Routes and Default Routes of the following topology then test your configuration."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
       },
       {
        "k": "p",
@@ -8242,19 +7983,11 @@
      ]
     },
     {
-     "title": "Step 1:",
+     "title": "نص سلايدات الدكتور: Step 1",
      "blocks": [
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
        "t": "Run the display current-configuration command to check the configuration. display ip interface brief Step 1: Cont."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
       },
       {
        "k": "p",
@@ -8262,15 +7995,7 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
        "t": "display ip interface brief Step 1: Cont."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
       },
       {
        "k": "p",
@@ -8278,15 +8003,7 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
        "t": "display ip interface brief Step 1: Cont."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
       },
       {
        "k": "p",
@@ -8294,15 +8011,7 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
        "t": "Use the ping command to test network connectivity from R2 Step 1: Cont."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
       },
       {
        "k": "p",
@@ -8311,12 +8020,8 @@
      ]
     },
     {
-     "title": "Step 2:",
+     "title": "نص سلايدات الدكتور: Step 2",
      "blocks": [
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
       {
        "k": "p",
        "t": "If R2 wishes to communicate with the network segment 10.0.3.0, a route destined for this network segment must be configured on R2, and routes destined for the R2 interface must be configured on R3."
@@ -8331,19 +8036,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
        "t": "display ip routing-table"
       },
       {
        "k": "p",
        "t": "Step 2: Cont."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
       },
       {
        "k": "p",
@@ -8356,12 +8053,8 @@
      ]
     },
     {
-     "title": "Step 3:",
+     "title": "نص سلايدات الدكتور: Step 3",
      "blocks": [
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
       {
        "k": "p",
        "t": "display ip routing-table"
@@ -8369,10 +8062,6 @@
       {
        "k": "p",
        "t": "Step 3: Cont."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
       },
       {
        "k": "p",
@@ -8385,12 +8074,8 @@
      ]
     },
     {
-     "title": "Step 4:",
+     "title": "نص سلايدات الدكتور: Step 4",
      "blocks": [
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
       {
        "k": "p",
        "t": "Amend the preferences for on the backup static routes to ensure that the routes are used only when the primary link fails. In this example, the preference of the backup static route is set to 80."
@@ -8401,21 +8086,13 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
        "t": "Test the static Routes View the current static route configuration in the routing table of R2. display ip routing-table"
       }
      ]
     },
     {
-     "title": "Step 5:",
+     "title": "نص سلايدات الدكتور: Step 5",
      "blocks": [
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
       {
        "k": "p",
        "t": "The routing table contains two static routes that were configured in step 3. The value of the Protocol field is Static, indicating a static route. The value of the Preference field is 60, indicating the default preference is used for the route. Test network connectivity to ensure the route between R2 and R3 exists."
@@ -8423,10 +8100,6 @@
       {
        "k": "p",
        "t": "Step 5: Cont."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
       },
       {
        "k": "p",
@@ -8439,12 +8112,8 @@
      ]
     },
     {
-     "title": "Step 6:",
+     "title": "نص سلايدات الدكتور: Step 6",
      "blocks": [
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
       {
        "k": "p",
        "t": "display ip routing-table"
@@ -8452,10 +8121,6 @@
       {
        "k": "p",
        "t": "Step 6: Cont."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
       },
       {
        "k": "p",
@@ -8467,28 +8132,16 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
        "t": "Using default routes to implement network connectivity Enable the interface that was disabled in step 6 on R2. [R2]interface GigabitEthernet 0/0/2 [R2-GigabitEthernet0/0/2]undo shutdown Verify connectivity to the network 10.0.23.0 from R1"
       }
      ]
     },
     {
-     "title": "Step 7:",
+     "title": "نص سلايدات الدكتور: Step 7",
      "blocks": [
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
        "t": "R3 cannot be reached because the route destined for 10.0.23.3 is not configured on R1. display ip routing-table Step 7: Cont."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
       },
       {
        "k": "p",
@@ -8497,10 +8150,6 @@
       {
        "k": "p",
        "t": "After the configuration is complete, test connectivity between R1 and 10.0.23.3. Step 7: Cont."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved. The default route forwards traffic destined for 10.0.23.3 to the next hop of 10.0.13.3 on R3. R3 is directly connected to the 10.0.23.0 network."
       },
       {
        "k": "p",
@@ -8517,12 +8166,8 @@
      ]
     },
     {
-     "title": "Step 8:",
+     "title": "نص سلايدات الدكتور: Step 8",
      "blocks": [
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
       {
        "k": "p",
        "t": "Test the backup default route View the routes of R1 when the link between R1 and R3 is operational. display ip routing-table"
@@ -8530,12 +8175,8 @@
      ]
     },
     {
-     "title": "Step 9:",
+     "title": "نص سلايدات الدكتور: Step 9",
      "blocks": [
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
       {
        "k": "p",
        "t": "Disable Gigabit Ethernet 0/0/0 on R1 and disable interface Gigabit Ethernet 0/0/0 on R3 to simulate a link failure, and then view the routes of R1. Compare the current routes with the routes before Gigabit Ethernet 0/0/0 was disabled."
@@ -8546,19 +8187,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
        "t": "display ip routing-table"
       },
       {
        "k": "p",
        "t": "According to the preceding routing table, the value of 80 in the Preference column indicates that the backup default route 0.0.0.0 is actively forwarding traffic to the next hop of 10.0.23.3. Test network connectivity on R1. ping 10.0.23.3 Step 9: Cont."
-      },
-      {
-       "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
       },
       {
        "k": "p",
@@ -8574,776 +8207,11 @@
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "p",
        "t": "www.huawei.com Thank You"
       },
       {
        "k": "p",
-       "t": "Page ‹#› Copyright © 2019 Huawei Technologies Co., Ltd. All rights reserved."
-      },
-      {
-       "k": "h3",
-       "t": "tool said:"
-      },
-      {
-       "k": "p",
        "t": "The files uploaded by the user in the current message have been fully loaded. Searching won't provide additional information from these specific files. However, remember that some of the previously uploaded files were not fully loaded, so you should invoke msearch to search their full content as needed."
-      }
-     ]
-    },
-    {
-     "title": "الجزء الثالث: Hands-on Lab 6 – تطبيق Static Routes على eNSP",
-     "blocks": [
-      {
-       "k": "p",
-       "t": "ده أهم جزء عملي في اللاب، وعايزك تفهمه كويس لأنك هتطبق عليه Normal Static Route وFloating Route وDefault Route."
-      },
-      {
-       "k": "h3",
-       "t": "1. تجهيز الـ Topology"
-      },
-      {
-       "k": "p",
-       "t": "عندنا 3 Routers: R1 وR2 وR3."
-      },
-      {
-       "k": "p",
-       "t": "**R1**"
-      },
-      {
-       "k": "p",
-       "t": "R1"
-      },
-      {
-       "k": "p",
-       "t": "10.0.12.1"
-      },
-      {
-       "k": "p",
-       "t": "10.0.12.0/24"
-      },
-      {
-       "k": "p",
-       "t": "R2"
-      },
-      {
-       "k": "p",
-       "t": "10.0.12.2"
-      },
-      {
-       "k": "p",
-       "t": "R1 ↔ R3 عبر 10.0.13.0/24"
-      },
-      {
-       "k": "p",
-       "t": "**R1**"
-      },
-      {
-       "k": "p",
-       "t": "10.0.13.1"
-      },
-      {
-       "k": "p",
-       "t": "10.0.13.0/24"
-      },
-      {
-       "k": "p",
-       "t": "**R3**"
-      },
-      {
-       "k": "p",
-       "t": "10.0.13.3"
-      },
-      {
-       "k": "p",
-       "t": "**R2**"
-      },
-      {
-       "k": "p",
-       "t": "10.0.23.2"
-      },
-      {
-       "k": "p",
-       "t": "10.0.23.0/24"
-      },
-      {
-       "k": "p",
-       "t": "**R3**"
-      },
-      {
-       "k": "p",
-       "t": "10.0.23.3"
-      },
-      {
-       "k": "p",
-       "t": "مخطط توضيحي للعناوين؛ وصل الـ Interfaces حسب رسم اللاب الأصلي."
-      },
-      {
-       "k": "h3",
-       "t": "2. Step 1 – Basic Configuration"
-      },
-      {
-       "k": "p",
-       "t": "هنبدأ بإعداد R1."
-      },
-      {
-       "k": "code",
-       "t": "<Huawei> system-view\n[Huawei] sysname R1\n\n[R1] interface GigabitEthernet 0/0/0\n[R1-GigabitEthernet0/0/0] ip address 10.0.13.1 24\n[R1-GigabitEthernet0/0/0] quit\n\n[R1] interface GigabitEthernet 0/0/1\n[R1-GigabitEthernet0/0/1] ip address 10.0.12.1 24\n[R1-GigabitEthernet0/0/1] quit\n\n[R1] interface LoopBack 0\n[R1-LoopBack0] ip address 10.0.1.1 24"
-      },
-      {
-       "k": "p",
-       "t": "دلوقتي R1 عنده 3 عناوين:"
-      },
-      {
-       "k": "table",
-       "head": [
-        "Interface",
-        "IP"
-       ],
-       "rows": [
-        [
-         "GE 0/0/0",
-         "10.0.13.1/24"
-        ],
-        [
-         "GE 0/0/1",
-         "10.0.12.1/24"
-        ],
-        [
-         "LoopBack 0",
-         "10.0.1.1/24"
-        ]
-       ],
-       "ltr": true
-      },
-      {
-       "k": "p",
-       "t": "للتحقق:"
-      },
-      {
-       "k": "code",
-       "t": "<R1> display ip interface brief"
-      },
-      {
-       "k": "h3",
-       "t": "إعداد R2"
-      },
-      {
-       "k": "code",
-       "t": "<Huawei> system-view\n[Huawei] sysname R2\n\n[R2] interface GigabitEthernet 0/0/1\n[R2-GigabitEthernet0/0/1] ip address 10.0.12.2 24\n[R2-GigabitEthernet0/0/1] quit\n\n[R2] interface GigabitEthernet 0/0/2\n[R2-GigabitEthernet0/0/2] ip address 10.0.23.2 24\n[R2-GigabitEthernet0/0/2] quit\n\n[R2] interface LoopBack 0\n[R2-LoopBack0] ip address 10.0.2.2 24"
-      },
-      {
-       "k": "h3",
-       "t": "إعداد R3"
-      },
-      {
-       "k": "code",
-       "t": "<Huawei> system-view\n[Huawei] sysname R3\n\n[R3] interface GigabitEthernet 0/0/0\n[R3-GigabitEthernet0/0/0] ip address 10.0.13.3 24\n[R3-GigabitEthernet0/0/0] quit\n\n[R3] interface GigabitEthernet 0/0/2\n[R3-GigabitEthernet0/0/2] ip address 10.0.23.3 24\n[R3-GigabitEthernet0/0/2] quit\n\n[R3] interface LoopBack 0\n[R3-LoopBack0] ip address 10.0.3.3 24"
-      },
-      {
-       "k": "p",
-       "t": "كرر أمر التحقق على R2 وR3:"
-      },
-      {
-       "k": "code",
-       "t": "display ip interface brief"
-      },
-      {
-       "k": "h3",
-       "t": "3. Step 2 – Test Connectivity"
-      },
-      {
-       "k": "p",
-       "t": "قبل ما نضيف Static Routes، لازم نختبر الاتصال بين الشبكات المتصلة مباشرة."
-      },
-      {
-       "k": "p",
-       "t": "من R2:"
-      },
-      {
-       "k": "code",
-       "t": "<R2> ping 10.0.12.1\n<R2> ping 10.0.23.3"
-      },
-      {
-       "k": "p",
-       "t": "المفروض الاتصال ينجح مع الـ Interfaces المتصلة مباشرة."
-      },
-      {
-       "k": "p",
-       "t": "لكن لو جربنا:"
-      },
-      {
-       "k": "code",
-       "t": "<R2> ping 10.0.3.3\n<R2> ping 10.0.13.3"
-      },
-      {
-       "k": "p",
-       "t": "ممكن يفشل حسب حالة الـ Routing؛ لأن R2 مش عنده Routes مناسبة للشبكات دي في الوضع الحالي."
-      },
-      {
-       "k": "p",
-       "t": "افحص:"
-      },
-      {
-       "k": "code",
-       "t": "<R2> display ip routing-table"
-      },
-      {
-       "k": "p",
-       "t": "هتلاقي الشبكات المتصلة مباشرة، لكن مفيش Routes للشبكات غير المتصلة به."
-      },
-      {
-       "k": "p",
-       "t": "**وده سبب إننا محتاجين Static Routes.**"
-      },
-      {
-       "k": "h3",
-       "t": "4. Step 3 – Configure Static Routes on R2"
-      },
-      {
-       "k": "p",
-       "t": "هنضيف Route على R2 للوصول إلى:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "`10.0.13.0/24`",
-        "`10.0.3.0/24`"
-       ]
-      },
-      {
-       "k": "p",
-       "t": "عن طريق R3، وعنوانه على الشبكة المشتركة مع R2 هو `10.0.23.3`."
-      },
-      {
-       "k": "p",
-       "t": "الأوامر:"
-      },
-      {
-       "k": "code",
-       "t": "[R2] ip route-static 10.0.13.0 24 10.0.23.3\n\n[R2] ip route-static 10.0.3.0 24 10.0.23.3"
-      },
-      {
-       "k": "p",
-       "t": "معنى أول أمر:"
-      },
-      {
-       "k": "p",
-       "t": "للوصول إلى شبكة `10.0.13.0/24` ابعت الـ Packet إلى R3."
-      },
-      {
-       "k": "p",
-       "t": "معنى ثاني أمر:"
-      },
-      {
-       "k": "p",
-       "t": "للوصول إلى شبكة `10.0.3.0/24` ابعت الـ Packet إلى R3."
-      },
-      {
-       "k": "p",
-       "t": "للتحقق:"
-      },
-      {
-       "k": "code",
-       "t": "<R2> display ip routing-table"
-      },
-      {
-       "k": "p",
-       "t": "المفروض تلاقي الشبكتين موجودتين كـ Static Routes، والـ Preference الافتراضي 60."
-      },
-      {
-       "k": "h3",
-       "t": "5. Step 4 – Configure Backup Static Routes"
-      },
-      {
-       "k": "p",
-       "t": "دلوقتي عندنا مشكلة:"
-      },
-      {
-       "k": "p",
-       "t": "R2 بيستخدم R3 للوصول إلى الشبكتين."
-      },
-      {
-       "k": "p",
-       "t": "لو الرابط بين R2 وR3 وقع، الاتصال هيفشل."
-      },
-      {
-       "k": "p",
-       "t": "الحل: نعمل Backup Route عن طريق R1."
-      },
-      {
-       "k": "p",
-       "t": "لكن مش عايزين المسار الاحتياطي يشتغل طول الوقت؛ عايزينه يشتغل فقط لما الأساسي يفشل."
-      },
-      {
-       "k": "p",
-       "t": "إذن نستخدم Floating Static Route."
-      },
-      {
-       "k": "p",
-       "t": "على R1:"
-      },
-      {
-       "k": "code",
-       "t": "[R1] ip route-static 10.0.3.0 24 10.0.13.3"
-      },
-      {
-       "k": "p",
-       "t": "على R2:"
-      },
-      {
-       "k": "code",
-       "t": "[R2] ip route-static 10.0.13.0 255.255.255.0 10.0.12.1 preference 80\n\n[R2] ip route-static 10.0.3.0 24 10.0.12.1 preference 80"
-      },
-      {
-       "k": "p",
-       "t": "على R3:"
-      },
-      {
-       "k": "code",
-       "t": "[R3] ip route-static 10.0.12.0 24 10.0.13.1"
-      },
-      {
-       "k": "p",
-       "t": "ركز في الفرق:"
-      },
-      {
-       "k": "table",
-       "head": [
-        "Route",
-        "Preference"
-       ],
-       "rows": [
-        [
-         "Primary عبر R3",
-         "60"
-        ],
-        [
-         "Backup عبر R1",
-         "80"
-        ]
-       ],
-       "ltr": false
-      },
-      {
-       "k": "p",
-       "t": "بما إن 60 أقل من 80، المسار الأساسي هو اللي بيشتغل."
-      },
-      {
-       "k": "h3",
-       "t": "6. Step 5 – Verify Static Routes"
-      },
-      {
-       "k": "p",
-       "t": "على R2:"
-      },
-      {
-       "k": "code",
-       "t": "<R2> display ip routing-table"
-      },
-      {
-       "k": "p",
-       "t": "المفروض تلاقي المسارات الأساسية:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "Destination `10.0.13.0/24`",
-        "Destination `10.0.3.0/24`",
-        "Preference = 60",
-        "Next Hop = 10.0.23.3"
-       ]
-      },
-      {
-       "k": "p",
-       "t": "اختبر:"
-      },
-      {
-       "k": "code",
-       "t": "<R2> ping 10.0.13.3\n<R2> ping 10.0.3.3"
-      },
-      {
-       "k": "h3",
-       "t": "7. Step 6 – Test Backup Static Routes"
-      },
-      {
-       "k": "p",
-       "t": "دلوقتي هنعمل محاكاة لفشل الرابط بين R2 وR3."
-      },
-      {
-       "k": "p",
-       "t": "على R2:"
-      },
-      {
-       "k": "code",
-       "t": "[R2] interface GigabitEthernet 0/0/2\n\n[R2-GigabitEthernet0/0/2] shutdown\n\n[R2-GigabitEthernet0/0/2] quit"
-      },
-      {
-       "k": "p",
-       "t": "إيه اللي حصل؟"
-      },
-      {
-       "k": "ol",
-       "items": [
-        "الرابط بين R2 وR3 اتوقف.",
-        "المسار الأساسي بقى غير صالح.",
-        "الراوتر بيدور على بديل.",
-        "المسار الاحتياطي Preference 80 يدخل Routing Table."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "اعرض الجدول:"
-      },
-      {
-       "k": "code",
-       "t": "<R2> display ip routing-table"
-      },
-      {
-       "k": "p",
-       "t": "المفروض تلاقي:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "Next Hop أصبح `10.0.12.1`.",
-        "Preference أصبح 80."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "اختبر تاني:"
-      },
-      {
-       "k": "code",
-       "t": "<R2> ping 10.0.13.3\n<R2> ping 10.0.3.3"
-      },
-      {
-       "k": "p",
-       "t": "المفروض الاتصال يستمر عن طريق R1."
-      },
-      {
-       "k": "p",
-       "t": "إثبات إن الـ Floating Static Route يقدر يحافظ على الاتصال عند فشل المسار الأساسي، بشرط وجود مسار رجوع صالح من جهة الوجهة."
-      },
-      {
-       "k": "h3",
-       "t": "8. Step 7 – Configure Default Route"
-      },
-      {
-       "k": "p",
-       "t": "دلوقتي رجّع Interface على R2:"
-      },
-      {
-       "k": "code",
-       "t": "[R2] interface GigabitEthernet 0/0/2\n[R2-GigabitEthernet0/0/2] undo shutdown"
-      },
-      {
-       "k": "p",
-       "t": "على R1 جرب:"
-      },
-      {
-       "k": "code",
-       "t": "<R1> ping 10.0.23.3"
-      },
-      {
-       "k": "p",
-       "t": "الاختبار ممكن يفشل لأن R1 مش عنده Route لشبكة `10.0.23.0/24`."
-      },
-      {
-       "k": "p",
-       "t": "افحص:"
-      },
-      {
-       "k": "code",
-       "t": "<R1> display ip routing-table"
-      },
-      {
-       "k": "p",
-       "t": "الحل إننا نضيف Default Route على R1:"
-      },
-      {
-       "k": "code",
-       "t": "[R1] ip route-static 0.0.0.0 0.0.0.0 10.0.13.3"
-      },
-      {
-       "k": "p",
-       "t": "معنى الأمر:"
-      },
-      {
-       "k": "p",
-       "t": "أي شبكة R1 مش عارف يوصل لها، يبعت البيانات إلى R3."
-      },
-      {
-       "k": "p",
-       "t": "اختبر:"
-      },
-      {
-       "k": "code",
-       "t": "<R1> ping 10.0.23.3"
-      },
-      {
-       "k": "p",
-       "t": "المفروض الاتصال ينجح."
-      },
-      {
-       "k": "h3",
-       "t": "9. Step 8 – Configure Backup Default Route"
-      },
-      {
-       "k": "p",
-       "t": "عايزين نعمل طريق احتياطي لو الرابط المباشر بين R1 وR3 وقع."
-      },
-      {
-       "k": "p",
-       "t": "على R1:"
-      },
-      {
-       "k": "code",
-       "t": "[R1] ip route-static 0.0.0.0 0.0.0.0 10.0.12.2 preference 80"
-      },
-      {
-       "k": "p",
-       "t": "على R3:"
-      },
-      {
-       "k": "code",
-       "t": "[R3] ip route-static 10.0.12.0 24 10.0.23.2 preference 80"
-      },
-      {
-       "k": "p",
-       "t": "النتيجة:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "الطريق الأساسي من R1 إلى R3 عبر `10.0.13.3`.",
-        "الطريق الاحتياطي من R1 إلى R2 عبر `10.0.12.2`.",
-        "الطريق الاحتياطي Preference = 80."
-       ]
-      },
-      {
-       "k": "h3",
-       "t": "10. Step 9 – Test Backup Default Route"
-      }
-     ]
-    },
-    {
-     "title": "أولًا اعرض Routing Table على R1:",
-     "blocks": [
-      {
-       "k": "code",
-       "t": "<R1> display ip routing-table"
-      },
-      {
-       "k": "p",
-       "t": "بعدها اعمل محاكاة لفشل الرابط بين R1 وR3."
-      },
-      {
-       "k": "p",
-       "t": "على R1:"
-      },
-      {
-       "k": "code",
-       "t": "[R1] interface GigabitEthernet 0/0/0\n[R1-GigabitEthernet0/0/0] shutdown\n[R1-GigabitEthernet0/0/0] quit"
-      },
-      {
-       "k": "p",
-       "t": "على R3:"
-      },
-      {
-       "k": "code",
-       "t": "[R3] interface GigabitEthernet 0/0/0\n[R3-GigabitEthernet0/0/0] shutdown\n[R3-GigabitEthernet0/0/0] quit"
-      },
-      {
-       "k": "p",
-       "t": "اعرض Routing Table على R1:"
-      },
-      {
-       "k": "code",
-       "t": "<R1> display ip routing-table"
-      },
-      {
-       "k": "p",
-       "t": "المفروض الـ Backup Default Route يظهر بقيمة Preference 80."
-      },
-      {
-       "k": "p",
-       "t": "اختبر:"
-      },
-      {
-       "k": "code",
-       "t": "<R1> ping 10.0.23.3"
-      },
-      {
-       "k": "p",
-       "t": "وبعدين:"
-      },
-      {
-       "k": "code",
-       "t": "<R1> tracert 10.0.23.3"
-      },
-      {
-       "k": "p",
-       "t": "الـ Tracert بيوضح الطريق اللي الـ Packet مشت فيه."
-      },
-      {
-       "k": "p",
-       "t": "المفروض تلاقي إنها وصلت إلى R3 عن طريق R2، والـ Next Hop الأول هو `10.0.12.2`."
-      },
-      {
-       "k": "rule"
-      }
-     ]
-    },
-    {
-     "title": "مراجعة Lab 5 وLab 6 للامتحان العملي",
-     "blocks": []
-    },
-    {
-     "title": "أهم الأوامر اللي لازم تحفظها",
-     "blocks": [
-      {
-       "k": "table",
-       "head": [
-        "الأمر",
-        "وظيفته"
-       ],
-       "rows": [
-        [
-         "`arp -a`",
-         "عرض ARP Cache على Windows"
-        ],
-        [
-         "`display arp`",
-         "عرض ARP Table على Huawei"
-        ],
-        [
-         "`display interface ...`",
-         "عرض تفاصيل Interface"
-        ],
-        [
-         "`display ip interface brief`",
-         "عرض حالة وعناوين Interfaces"
-        ],
-        [
-         "`display ip routing-table`",
-         "عرض Routing Table"
-        ],
-        [
-         "`ip route-static ...`",
-         "إنشاء Static Route"
-        ],
-        [
-         "`ping ...`",
-         "اختبار الاتصال"
-        ],
-        [
-         "`tracert ...`",
-         "تتبع مسار البيانات"
-        ],
-        [
-         "`shutdown`",
-         "إيقاف Interface"
-        ],
-        [
-         "`undo shutdown`",
-         "تشغيل Interface"
-        ],
-        [
-         "`undo negotiation auto`",
-         "إيقاف Auto Negotiation"
-        ],
-        [
-         "`duplex full`",
-         "ضبط Full Duplex"
-        ],
-        [
-         "`speed 100`",
-         "ضبط السرعة 100 Mbps"
-        ]
-       ],
-       "ltr": false
-      }
-     ]
-    },
-    {
-     "title": "أسئلة امتحان متوقعة",
-     "blocks": [
-      {
-       "k": "p",
-       "t": "{@body const questions = [{q:\"ما وظيفة ARP؟\",a:[\"تحويل MAC إلى IP\",\"تحويل IP إلى MAC\",\"اختيار أفضل Route\"],correct:1,why:\"ARP بيبحث عن MAC Address المرتبط بعنوان IP.\"},{q:\"ARP Request في Ethernet بيكون Destination MAC بتاعه إيه؟\",a:[\"Unicast MAC\",\"00:00:00:00:00:00\",\"FF:FF:FF:FF:FF:FF\"],correct:2,why:\"الـ Ethernet Frame بيستخدم Broadcast MAC.\"},{q:\"الـ Switch بيتعلم MAC Address من أنهي Field؟\",a:[\"Source MAC\",\"Destination MAC\",\"Source IP\"],correct:0,why:\"بيسجل Source MAC ويربطه بالـ Port اللي استقبل منه الـ Frame.\"},{q:\"مين أعلى أولوية: Static Preference 60 ولا RIP Preference 100؟\",a:[\"RIP\",\"Static\",\"الاتنين متساويين\"],correct:1,why:\"الأقل في Preference هو الأعلى أولوية.\"},{q:\"لو عندك Route /24 وRoute /30 لنفس الوجهة، مين يفوز في Longest Match؟\",a:[\"/24\",\"/30\",\"الأقل Cost دائمًا\"],correct:1,why:\"/30 أكثر تحديدًا من /24.\"},{q:\"إزاي تعمل Floating Static Route؟\",a:[\"تخلي Preference أكبر من الأساسي\",\"تخلي Preference أصغر من الأساسي\",\"تستخدم Broadcast\"],correct:0,why:\"الـ Backup Route لازم يكون أقل أولوية، أي Preference أعلى رقمًا.\"},{q:\"إيه عنوان الـ Default Route؟\",a:[\"255.255.255.255\",\"0.0.0.0 0.0.0.0\",\"127.0.0.1\"],correct:1,why:\"0.0.0.0/0 هو Default Route.\"},{q:\"إيه الأمر اللي يعطل Interface؟\",a:[\"undo shutdown\",\"shutdown\",\"display interface\"],correct:1,why:\"shutdown بيوقف الواجهة، وundo shutdown بيشغلها.\"}]} {@body const [answers,setAnswers] = DIL.useState({})} {@body const [checked,setChecked] = DIL.useState(false)}"
-      },
-      {
-       "k": "p",
-       "t": "**اختبر نفسك**"
-      },
-      {
-       "k": "p",
-       "t": "{#each questions as q,i}"
-      },
-      {
-       "k": "p",
-       "t": "**{i+1}. {q.q}**"
-      },
-      {
-       "k": "p",
-       "t": "{#if checked}"
-      },
-      {
-       "k": "p",
-       "t": "{#if answers[i]===q.correct}"
-      },
-      {
-       "k": "p",
-       "t": "إجابة صحيحة"
-      },
-      {
-       "k": "p",
-       "t": "{:else}"
-      },
-      {
-       "k": "p",
-       "t": "الإجابة الصحيحة: {q.a[q.correct]}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "{q.why}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "{#if i!==questions.length-1}"
-      },
-      {
-       "k": "p",
-       "t": "{/if} {/each}"
-      },
-      {
-       "k": "p",
-       "t": "{#if checked}"
-      },
-      {
-       "k": "p",
-       "t": "النتيجة: {questions.filter((q,i)=>answers[i]===q.correct).length} / {questions.length}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "**نصيحتي للمذاكرة العملية:** ركز جدًا على إنك تعرف تعمل ARP Request وReply، وتفهم MAC Learning وFlooding، وبعدها تتدرب بنفسك على Static Route وFloating Route وDefault Route، لأن الجزء العملي في Lab 6 بيعتمد على فهم تغيير الـ Routing Table عند سقوط الـ Links."
       }
      ]
     }
@@ -9355,7 +8223,7 @@
    "blocks": [
     {
      "k": "p",
-     "t": "تمام يا زياد ❤️ نبدأ Lab 7 بنفس أسلوب شرح اللابات اللي فاتت: من الصفر، بالتفصيل، ونفهم كل معلومة وسببها، مع أمثلة وأسئلة المناقشة والكويز."
+     "t": "Lab 7 مشروح بنفس أسلوب اللابات اللي فاتت: من الصفر، بالتفصيل، وكل معلومة بسببها، مع أمثلة وأسئلة المناقشة والكويز."
     },
     {
      "k": "p",
@@ -9363,7 +8231,7 @@
     },
     {
      "k": "p",
-     "t": "ارفع ملف Lab 7 – Network هنا، وهنبدأ مباشرة من أول Slide لآخر Slide، من غير ما نسيب أي جزئية."
+     "t": "الشرح ماشي على ملف Lab 7 – Network من أول سلايد لآخر سلايد، من غير ما نسيب أي جزئية."
     },
     {
      "k": "p",
@@ -10407,10 +9275,6 @@
      ]
     },
     {
-     "title": "الجزء الأول: FTP Protocol",
-     "blocks": []
-    },
-    {
      "title": "1. ما هو FTP؟",
      "blocks": [
       {
@@ -10811,10 +9675,6 @@
        ]
       }
      ]
-    },
-    {
-     "title": "الجزء الثاني: DHCP Protocol",
-     "blocks": []
     },
     {
      "title": "1. ما هو DHCP؟",
@@ -11512,10 +10372,6 @@
        "t": "خلينا نشرح كل واحدة بالتفصيل."
       }
      ]
-    },
-    {
-     "title": "Topology 1: Basic Device Configuration",
-     "blocks": []
     },
     {
      "title": "1. تغيير اسم الراوتر",

@@ -953,19 +953,21 @@
       },
       {
        "k": "p",
-       "t": "**المطلوب تنفيذه** {@body const tasks = [\"إنشاء Folder جديد باسم MyProject\",\"الدخول إلى الـ Folder\",\"تنفيذ git init\",\"إنشاء ملف main.cpp وكتابة كود بسيط داخله\",\"تنفيذ git status\",\"إضافة الملف باستخدام git add main.cpp\",\"تنفيذ git status مرة أخرى\",\"عمل Commit باستخدام git commit -m \\\"First commit\\\"\",\"تنفيذ git status والتأكد أن المشروع نظيف\"]} {@body const [done,setDone] = DIL.useState([])}"
+       "t": "**المطلوب تنفيذه**"
       },
       {
-       "k": "p",
-       "t": "{done.length} / {tasks.length} completed"
-      },
-      {
-       "k": "p",
-       "t": "{Math.round(done.length/tasks.length*100)}%"
-      },
-      {
-       "k": "p",
-       "t": "{#each tasks as task,i} setDone(old=>v?[...old,i]:old.filter(x=>x!==i))}>{task} {/each}"
+       "k": "ol",
+       "items": [
+        "إنشاء Folder جديد باسم MyProject",
+        "الدخول إلى الـ Folder",
+        "تنفيذ git init",
+        "إنشاء ملف main.cpp وكتابة كود بسيط داخله",
+        "تنفيذ git status",
+        "إضافة الملف باستخدام git add main.cpp",
+        "تنفيذ git status مرة أخرى",
+        "عمل Commit باستخدام git commit -m \"First commit\"",
+        "تنفيذ git status والتأكد أن المشروع نظيف"
+       ]
       },
       {
        "k": "rule"
@@ -980,36 +982,89 @@
        "t": "جاوب بنفسك الأول، وبعدها افتح الإجابة للتأكد."
       },
       {
-       "k": "p",
-       "t": "{@body const questions = [{q:\"What is Version Control System?\",a:\"A system that tracks and manages changes to files over time, allowing users to retrieve previous versions.\"},{q:\"What is the difference between Git and GitHub?\",a:\"Git is a distributed version control system. GitHub is an online platform for hosting Git repositories and collaboration.\"},{q:\"What does Distributed mean in Git?\",a:\"Every developer has a local repository containing the project history, not just a working copy of files.\"},{q:\"What are the three main sections in Git?\",a:\"Working Directory, Staging Area, and Git Directory.\"},{q:\"What is the purpose of git init?\",a:\"To initialize a new Git repository by creating the hidden .git directory.\"},{q:\"What is the difference between git add and git commit?\",a:\"git add stages changes. git commit saves staged changes in the repository history.\"},{q:\"What does Untracked mean?\",a:\"A file that Git is not tracking yet.\"},{q:\"Why do we run git add again after modifying a staged file?\",a:\"Because git add stages the file as it exists at that moment. Later changes are not staged automatically.\"}]} {@body const [revealed,setRevealed] = DIL.useState([])}"
-      },
-      {
-       "k": "p",
-       "t": "{#each questions as q,i}"
-      },
-      {
-       "k": "p",
-       "t": "**Q{i+1}. {q.q}**"
-      },
-      {
-       "k": "p",
-       "t": "{#if revealed.includes(i)}"
-      },
-      {
-       "k": "p",
-       "t": "{q.a}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "{#if i!==questions.length-1}"
-      },
-      {
-       "k": "p",
-       "t": "{/if} {/each}"
+       "k": "qa",
+       "items": [
+        {
+         "id": "01",
+         "q": "What is Version Control System?",
+         "body": [
+          {
+           "k": "p",
+           "t": "A system that tracks and manages changes to files over time, allowing users to retrieve previous versions."
+          }
+         ]
+        },
+        {
+         "id": "02",
+         "q": "What is the difference between Git and GitHub?",
+         "body": [
+          {
+           "k": "p",
+           "t": "Git is a distributed version control system. GitHub is an online platform for hosting Git repositories and collaboration."
+          }
+         ]
+        },
+        {
+         "id": "03",
+         "q": "What does Distributed mean in Git?",
+         "body": [
+          {
+           "k": "p",
+           "t": "Every developer has a local repository containing the project history, not just a working copy of files."
+          }
+         ]
+        },
+        {
+         "id": "04",
+         "q": "What are the three main sections in Git?",
+         "body": [
+          {
+           "k": "p",
+           "t": "Working Directory, Staging Area, and Git Directory."
+          }
+         ]
+        },
+        {
+         "id": "05",
+         "q": "What is the purpose of git init?",
+         "body": [
+          {
+           "k": "p",
+           "t": "To initialize a new Git repository by creating the hidden .git directory."
+          }
+         ]
+        },
+        {
+         "id": "06",
+         "q": "What is the difference between git add and git commit?",
+         "body": [
+          {
+           "k": "p",
+           "t": "git add stages changes. git commit saves staged changes in the repository history."
+          }
+         ]
+        },
+        {
+         "id": "07",
+         "q": "What does Untracked mean?",
+         "body": [
+          {
+           "k": "p",
+           "t": "A file that Git is not tracking yet."
+          }
+         ]
+        },
+        {
+         "id": "08",
+         "q": "Why do we run git add again after modifying a staged file?",
+         "body": [
+          {
+           "k": "p",
+           "t": "Because git add stages the file as it exists at that moment. Later changes are not staged automatically."
+          }
+         ]
+        }
+       ]
       },
       {
        "k": "p",
@@ -1033,7 +1088,7 @@
       },
       {
        "k": "p",
-       "t": "**نصيحتي:** نفّذ Hands-on 1 بنفسك، وابعتلي الـ CMD Output. هنراجع تنفيذك ونفهم أي خطأ قبل ما ننتقل للجزء التالي."
+       "t": "**الأهم هنا:** نفّذ Hands-on 1 بنفسك قبل ما تكمل. ولو أمر طلع غلط، ارجع للجزء اللي شرحه."
       },
       {
        "k": "p",
@@ -1621,35 +1676,11 @@
       },
       {
        "k": "p",
-       "t": "{#each [\"C1\",\"C2\",\"C3\",\"C4\"] as c,i}"
-      },
-      {
-       "k": "p",
-       "t": "**{c}**"
-      },
-      {
-       "k": "p",
-       "t": "{/each}"
-      },
-      {
-       "k": "p",
        "t": "HEAD عند C4"
       },
       {
        "k": "p",
        "t": "**After reset --hard C2**"
-      },
-      {
-       "k": "p",
-       "t": "{#each [\"C1\",\"C2\"] as c,i}"
-      },
-      {
-       "k": "p",
-       "t": "**{c}**"
-      },
-      {
-       "k": "p",
-       "t": "{/each}"
       },
       {
        "k": "p",
@@ -2069,8 +2100,139 @@
        "t": "ده اختبار على نفس الأفكار والأوامر اللي شرحناها. حاول تجاوب قبل ما تشوف الحل."
       },
       {
-       "k": "p",
-       "t": "{@body const qs=[{q:\"Which command initializes a new Git repository?\",o:[\"git start\",\"git init\",\"git create\",\"git commit\"],a:1,e:\"git init ينشئ Repository جديد.\"},{q:\"Which section stores the changes prepared for the next commit?\",o:[\"Working Directory\",\"GitHub\",\"Staging Area\",\"Git Directory\"],a:2,e:\"Staging Area هي منطقة تجهيز التعديلات قبل Commit.\"},{q:\"What does git add do?\",o:[\"Creates a commit\",\"Deletes changes\",\"Stages changes\",\"Displays history\"],a:2,e:\"git add بيجهز التعديلات للـ Commit.\"},{q:\"A new file that Git does not track is called:\",o:[\"Modified\",\"Untracked\",\"Committed\",\"Staged\"],a:1,e:\"الملف الجديد بيكون Untracked لحد ما تضيفه.\"},{q:\"What happens after git restore --staged main.cpp?\",o:[\"The file is deleted\",\"Changes are permanently discarded\",\"The file is unstaged but modifications remain\",\"A commit is created\"],a:2,e:\"الأمر يلغي Stage فقط، والتعديلات بتفضل في Working Directory.\"},{q:\"Which command discards unstaged modifications?\",o:[\"git restore main.cpp\",\"git log\",\"git add main.cpp\",\"git init\"],a:0,e:\"git restore بيرجع الملف لآخر نسخة محفوظة.\"},{q:\"Which command shows the last two commits with their changes?\",o:[\"git log -2\",\"git log -p -2\",\"git status -2\",\"git commit -p\"],a:1,e:\"-p لعرض التغييرات، و-2 لآخر Commitين.\"},{q:\"What does git checkout a123456 do?\",o:[\"Deletes the commit\",\"Creates a tag\",\"Moves to that commit for inspection\",\"Resets the branch\"],a:2,e:\"ينقلك للـ Commit المحدد، وغالبًا تدخل Detached HEAD.\"},{q:\"Which command moves the current branch back and resets files?\",o:[\"git restore\",\"git reset --hard hash\",\"git checkout hash\",\"git tag\"],a:1,e:\"reset --hard بيرجع الفرع والملفات والـ Staging للحالة المحددة.\"},{q:\"What is the purpose of a Git Tag?\",o:[\"Delete a branch\",\"Store source code\",\"Give a named label to a commit\",\"Stage a file\"],a:2,e:\"Tag اسم وصفي بيسهل الإشارة إلى Commit معين.\"}]} {@body const [answers,setAnswers]=DIL.useState({})} {@body const [submitted,setSubmitted]=DIL.useState(false)} {@body const score=qs.filter((q,i)=>answers[i]===String(q.a)).length}"
+       "k": "quiz",
+       "items": [
+        {
+         "n": "01",
+         "q": "Which command initializes a new Git repository?",
+         "opts": [
+          "git start",
+          "git init",
+          "git create",
+          "git commit"
+         ],
+         "ok": 1,
+         "ans": "git init",
+         "exp": "git init ينشئ Repository جديد."
+        },
+        {
+         "n": "02",
+         "q": "Which section stores the changes prepared for the next commit?",
+         "opts": [
+          "Working Directory",
+          "GitHub",
+          "Staging Area",
+          "Git Directory"
+         ],
+         "ok": 2,
+         "ans": "Staging Area",
+         "exp": "Staging Area هي منطقة تجهيز التعديلات قبل Commit."
+        },
+        {
+         "n": "03",
+         "q": "What does git add do?",
+         "opts": [
+          "Creates a commit",
+          "Deletes changes",
+          "Stages changes",
+          "Displays history"
+         ],
+         "ok": 2,
+         "ans": "Stages changes",
+         "exp": "git add بيجهز التعديلات للـ Commit."
+        },
+        {
+         "n": "04",
+         "q": "A new file that Git does not track is called:",
+         "opts": [
+          "Modified",
+          "Untracked",
+          "Committed",
+          "Staged"
+         ],
+         "ok": 1,
+         "ans": "Untracked",
+         "exp": "الملف الجديد بيكون Untracked لحد ما تضيفه."
+        },
+        {
+         "n": "05",
+         "q": "What happens after git restore --staged main.cpp?",
+         "opts": [
+          "The file is deleted",
+          "Changes are permanently discarded",
+          "The file is unstaged but modifications remain",
+          "A commit is created"
+         ],
+         "ok": 2,
+         "ans": "The file is unstaged but modifications remain",
+         "exp": "الأمر يلغي Stage فقط، والتعديلات بتفضل في Working Directory."
+        },
+        {
+         "n": "06",
+         "q": "Which command discards unstaged modifications?",
+         "opts": [
+          "git restore main.cpp",
+          "git log",
+          "git add main.cpp",
+          "git init"
+         ],
+         "ok": 0,
+         "ans": "git restore main.cpp",
+         "exp": "git restore بيرجع الملف لآخر نسخة محفوظة."
+        },
+        {
+         "n": "07",
+         "q": "Which command shows the last two commits with their changes?",
+         "opts": [
+          "git log -2",
+          "git log -p -2",
+          "git status -2",
+          "git commit -p"
+         ],
+         "ok": 1,
+         "ans": "git log -p -2",
+         "exp": "-p لعرض التغييرات، و-2 لآخر Commitين."
+        },
+        {
+         "n": "08",
+         "q": "What does git checkout a123456 do?",
+         "opts": [
+          "Deletes the commit",
+          "Creates a tag",
+          "Moves to that commit for inspection",
+          "Resets the branch"
+         ],
+         "ok": 2,
+         "ans": "Moves to that commit for inspection",
+         "exp": "ينقلك للـ Commit المحدد، وغالبًا تدخل Detached HEAD."
+        },
+        {
+         "n": "09",
+         "q": "Which command moves the current branch back and resets files?",
+         "opts": [
+          "git restore",
+          "git reset --hard hash",
+          "git checkout hash",
+          "git tag"
+         ],
+         "ok": 1,
+         "ans": "git reset --hard hash",
+         "exp": "reset --hard بيرجع الفرع والملفات والـ Staging للحالة المحددة."
+        },
+        {
+         "n": "10",
+         "q": "What is the purpose of a Git Tag?",
+         "opts": [
+          "Delete a branch",
+          "Store source code",
+          "Give a named label to a commit",
+          "Stage a file"
+         ],
+         "ok": 2,
+         "ans": "Give a named label to a commit",
+         "exp": "Tag اسم وصفي بيسهل الإشارة إلى Commit معين."
+        }
+       ]
       },
       {
        "k": "p",
@@ -2078,71 +2240,7 @@
       },
       {
        "k": "p",
-       "t": "{#each qs as q,i}"
-      },
-      {
-       "k": "p",
-       "t": "**{i+1}. {q.q}**"
-      },
-      {
-       "k": "p",
-       "t": "{#if submitted}"
-      },
-      {
-       "k": "p",
-       "t": "{#if answers[i]===String(q.a)}"
-      },
-      {
-       "k": "p",
        "t": "Correct"
-      },
-      {
-       "k": "p",
-       "t": "{:else}"
-      },
-      {
-       "k": "p",
-       "t": "Incorrect – {q.o[q.a]}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "{q.e}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "{#if i!==qs.length-1}"
-      },
-      {
-       "k": "p",
-       "t": "{/if} {/each} {#if submitted}"
-      },
-      {
-       "k": "p",
-       "t": "=7?\"success\":\"danger\"} tabularNums>{score}/10"
-      },
-      {
-       "k": "p",
-       "t": "**{score>=9?\"Excellent!\":score>=7?\"Good job!\":\"راجع الأجزاء اللي غلطت فيها وحاول تاني.\"}**"
-      },
-      {
-       "k": "p",
-       "t": "{:else}"
-      },
-      {
-       "k": "p",
-       "t": "Answered {Object.keys(answers).length} of 10"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
       },
       {
        "k": "rule"
@@ -2158,15 +2256,22 @@
       },
       {
        "k": "p",
-       "t": "**Final Practical Challenge** {@body const practical=[\"إنشاء Repository جديد\",\"إنشاء main.cpp وعمل أول Commit\",\"إضافة Function جديدة وعمل Commit ثاني\",\"تعديل الملف ثم تجربة git restore --staged\",\"تجربة git restore وإلغاء تعديل\",\"إنشاء 3 Commits على الأقل\",\"عرض التاريخ باستخدام git log --oneline\",\"عمل Tag باسم v1.0 لأول Commit\",\"Checkout للـ Tag ومشاهدة النسخة القديمة\",\"الرجوع إلى Master والتأكد من آخر نسخة\"]} {@body const [checks,setChecks]=DIL.useState([])}"
+       "t": "**Final Practical Challenge**"
       },
       {
-       "k": "p",
-       "t": "{checks.length} / {practical.length} completed"
-      },
-      {
-       "k": "p",
-       "t": "{#each practical as item,i} setChecks(old=>v?[...old,i]:old.filter(x=>x!==i))}>{item} {/each}"
+       "k": "ol",
+       "items": [
+        "إنشاء Repository جديد",
+        "إنشاء main.cpp وعمل أول Commit",
+        "إضافة Function جديدة وعمل Commit ثاني",
+        "تعديل الملف ثم تجربة git restore --staged",
+        "تجربة git restore وإلغاء تعديل",
+        "إنشاء 3 Commits على الأقل",
+        "عرض التاريخ باستخدام git log --oneline",
+        "عمل Tag باسم v1.0 لأول Commit",
+        "Checkout للـ Tag ومشاهدة النسخة القديمة",
+        "الرجوع إلى Master والتأكد من آخر نسخة"
+       ]
       },
       {
        "k": "p",
@@ -2181,7 +2286,7 @@
       },
       {
        "k": "p",
-       "t": "الخطوة الأفضل دلوقتي إنك تنفذ الـ Final Practical Challenge بنفسك وتبعتلي الـ CMD Output، وأنا هراجعلك الأوامر والنتائج كأننا في مناقشة العملي."
+       "t": "الخطوة الأفضل دلوقتي إنك تنفذ الـ Final Practical Challenge بنفسك، وتراجع كل أمر ونتيجته، لأن ده أقرب شكل لأسئلة العملي."
       }
      ]
     }
@@ -4754,40 +4859,153 @@
        "t": "دي أهم الأسئلة اللي لازم تكون قادر تجاوب عليها في المناقشة العملية."
       },
       {
-       "k": "p",
-       "t": "{@body const qa=[{q:\"What is a Git Branch?\",a:\"A lightweight movable pointer to a commit, representing a separate line of development.\"},{q:\"Does creating a branch move HEAD?\",a:\"No. git branch creates a new pointer at the current commit, but HEAD stays on the current branch.\"},{q:\"What does the asterisk (*) mean in git branch?\",a:\"It indicates the currently checked-out branch.\"},{q:\"What is HEAD?\",a:\"A special pointer that identifies the current position in the repository, usually by pointing to the current branch.\"},{q:\"What is a Fast-forward Merge?\",a:\"A merge where the current branch can move directly forward to the target branch because there is a direct path in history.\"},{q:\"Does Fast-forward create a new commit?\",a:\"No. It moves the current branch pointer to an existing commit.\"},{q:\"Why is it called a 3-way Merge?\",a:\"Because Git uses the common ancestor (base), the last commit of the current branch, and the last commit of the incoming branch.\"},{q:\"Does every 3-way Merge produce conflicts?\",a:\"No. Conflicts occur only when Git cannot automatically combine conflicting changes.\"},{q:\"What happens in change vs no-change?\",a:\"The changed version wins because the other branch did not modify that part.\"},{q:\"What is a Merge Commit?\",a:\"A new commit that combines the histories of two branches and usually has two parents.\"},{q:\"What is Git Cherry-pick?\",a:\"It applies the changes of a specific commit from another branch to the current branch.\"},{q:\"What is the difference between cherry-pick and merge?\",a:\"Merge integrates a branch's history, while cherry-pick applies a selected commit's changes.\"},{q:\"What does --no-commit do in cherry-pick?\",a:\"It applies and stages the selected changes without automatically creating a new commit.\"},{q:\"Why do we use .gitignore?\",a:\"To tell Git which untracked files and directories should be ignored.\"}]} {@body const [shown,setShown]=DIL.useState([])}"
+       "k": "qa",
+       "items": [
+        {
+         "id": "01",
+         "q": "What is a Git Branch?",
+         "body": [
+          {
+           "k": "p",
+           "t": "A lightweight movable pointer to a commit, representing a separate line of development."
+          }
+         ]
+        },
+        {
+         "id": "02",
+         "q": "Does creating a branch move HEAD?",
+         "body": [
+          {
+           "k": "p",
+           "t": "No. git branch creates a new pointer at the current commit, but HEAD stays on the current branch."
+          }
+         ]
+        },
+        {
+         "id": "03",
+         "q": "What does the asterisk (*) mean in git branch?",
+         "body": [
+          {
+           "k": "p",
+           "t": "It indicates the currently checked-out branch."
+          }
+         ]
+        },
+        {
+         "id": "04",
+         "q": "What is HEAD?",
+         "body": [
+          {
+           "k": "p",
+           "t": "A special pointer that identifies the current position in the repository, usually by pointing to the current branch."
+          }
+         ]
+        },
+        {
+         "id": "05",
+         "q": "What is a Fast-forward Merge?",
+         "body": [
+          {
+           "k": "p",
+           "t": "A merge where the current branch can move directly forward to the target branch because there is a direct path in history."
+          }
+         ]
+        },
+        {
+         "id": "06",
+         "q": "Does Fast-forward create a new commit?",
+         "body": [
+          {
+           "k": "p",
+           "t": "No. It moves the current branch pointer to an existing commit."
+          }
+         ]
+        },
+        {
+         "id": "07",
+         "q": "Why is it called a 3-way Merge?",
+         "body": [
+          {
+           "k": "p",
+           "t": "Because Git uses the common ancestor (base), the last commit of the current branch, and the last commit of the incoming branch."
+          }
+         ]
+        },
+        {
+         "id": "08",
+         "q": "Does every 3-way Merge produce conflicts?",
+         "body": [
+          {
+           "k": "p",
+           "t": "No. Conflicts occur only when Git cannot automatically combine conflicting changes."
+          }
+         ]
+        },
+        {
+         "id": "09",
+         "q": "What happens in change vs no-change?",
+         "body": [
+          {
+           "k": "p",
+           "t": "The changed version wins because the other branch did not modify that part."
+          }
+         ]
+        },
+        {
+         "id": "10",
+         "q": "What is a Merge Commit?",
+         "body": [
+          {
+           "k": "p",
+           "t": "A new commit that combines the histories of two branches and usually has two parents."
+          }
+         ]
+        },
+        {
+         "id": "11",
+         "q": "What is Git Cherry-pick?",
+         "body": [
+          {
+           "k": "p",
+           "t": "It applies the changes of a specific commit from another branch to the current branch."
+          }
+         ]
+        },
+        {
+         "id": "12",
+         "q": "What is the difference between cherry-pick and merge?",
+         "body": [
+          {
+           "k": "p",
+           "t": "Merge integrates a branch's history, while cherry-pick applies a selected commit's changes."
+          }
+         ]
+        },
+        {
+         "id": "13",
+         "q": "What does --no-commit do in cherry-pick?",
+         "body": [
+          {
+           "k": "p",
+           "t": "It applies and stages the selected changes without automatically creating a new commit."
+          }
+         ]
+        },
+        {
+         "id": "14",
+         "q": "Why do we use .gitignore?",
+         "body": [
+          {
+           "k": "p",
+           "t": "To tell Git which untracked files and directories should be ignored."
+          }
+         ]
+        }
+       ]
       },
       {
        "k": "p",
        "t": "**Discussion Questions**"
-      },
-      {
-       "k": "p",
-       "t": "{#each qa as q,i}"
-      },
-      {
-       "k": "p",
-       "t": "**{i+1}. {q.q}**"
-      },
-      {
-       "k": "p",
-       "t": "{#if shown.includes(i)}"
-      },
-      {
-       "k": "p",
-       "t": "{q.a}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "{#if i!==qa.length-1}"
-      },
-      {
-       "k": "p",
-       "t": "{/if} {/each}"
       },
       {
        "k": "rule"
@@ -4805,20 +5023,24 @@
        "t": "عندك Repository اسمه `StudentSystem`، والمطلوب تطور عليه باستخدام Branches."
       },
       {
-       "k": "p",
-       "t": "{@body const practical=[\"أنشئ Branch اسمه dev\",\"أنشئ Branch اسمه math-feature\",\"اعرض كل الـ Branches\",\"اعرض Log History باستخدام graph\",\"انتقل إلى dev\",\"أضف Function اسمها displayStudents واعمل Commit\",\"اعرض Log History ولاحظ حركة HEAD\",\"ارجع إلى master واعمل Fast-forward Merge مع dev\",\"انتقل إلى math-feature\",\"أضف Function اسمها sum واعمل Commit\",\"ادمج math-feature في master\",\"حدد نوع الـ Merge الناتج\",\"اعمل Tag باسم v1.0 لآخر إصدار\",\"انتقل إلى math-feature مرة أخرى\",\"نفذ Cherry-pick لآخر Commit موجود في master على math-feature\"]} {@body const [completed,setCompleted]=DIL.useState([])}"
-      },
-      {
-       "k": "p",
-       "t": "{completed.length} / {practical.length} completed"
-      },
-      {
-       "k": "p",
-       "t": "{Math.round(completed.length/practical.length*100)}%"
-      },
-      {
-       "k": "p",
-       "t": "{#each practical as p,i} setCompleted(old=>v?[...old,i]:old.filter(x=>x!==i))}>{p} {/each}"
+       "k": "ol",
+       "items": [
+        "أنشئ Branch اسمه dev",
+        "أنشئ Branch اسمه math-feature",
+        "اعرض كل الـ Branches",
+        "اعرض Log History باستخدام graph",
+        "انتقل إلى dev",
+        "أضف Function اسمها displayStudents واعمل Commit",
+        "اعرض Log History ولاحظ حركة HEAD",
+        "ارجع إلى master واعمل Fast-forward Merge مع dev",
+        "انتقل إلى math-feature",
+        "أضف Function اسمها sum واعمل Commit",
+        "ادمج math-feature في master",
+        "حدد نوع الـ Merge الناتج",
+        "اعمل Tag باسم v1.0 لآخر إصدار",
+        "انتقل إلى math-feature مرة أخرى",
+        "نفذ Cherry-pick لآخر Commit موجود في master على math-feature"
+       ]
       },
       {
        "k": "p",
@@ -4848,7 +5070,7 @@
       },
       {
        "k": "p",
-       "t": "**اقتراحي للخطوة الجاية:** نبدأ نحل Lab 2 عمليًا بنفس أسلوب Lab 1؛ أنا أديك خطوة واحدة، أنت تنفذها في CMD وتبعتلي الـ Output، وبعدها ننتقل للي بعدها، ومش هديك الحل قبل ما تجرب بنفسك."
+       "t": "**الخطوة الجاية:** حل Lab 2 عمليًا بنفس أسلوب Lab 1: نفّذ كل خطوة في CMD، وقارن الناتج باللي في الشرح، وبعدها انتقل للي بعدها."
       }
      ]
     }
@@ -7587,40 +7809,163 @@
        "t": "دي أسئلة مهمة جدًا، خصوصًا إن Lab 3 فيه Commands كتير بتتشابه."
       },
       {
-       "k": "p",
-       "t": "{@body const qa=[{q:\"What is a Merge Conflict?\",a:\"A situation where Git cannot automatically combine different changes made to the same lines in the same file.\"},{q:\"What does <<<<<<< HEAD represent?\",a:\"The beginning of the current side of the conflict. During a normal merge it represents the checked-out branch.\"},{q:\"How do you resolve a Merge Conflict?\",a:\"Edit the conflicted file, remove conflict markers, keep the required code, stage the file, then commit the merge.\"},{q:\"What is the difference between git branch -d and -D?\",a:\"-d prevents deleting a branch with unmerged changes, while -D forces deletion.\"},{q:\"Can you delete the currently checked-out branch?\",a:\"No. You must switch to another branch first.\"},{q:\"Does deleting a merged branch delete its commits?\",a:\"No. Commits that are reachable from another branch remain in the repository history.\"},{q:\"What is Git Rebase?\",a:\"It reapplies commits from the current branch on top of another branch, creating new commits with new hashes.\"},{q:\"Does rebase move the base branch?\",a:\"No. It updates the currently checked-out feature branch, not the base branch.\"},{q:\"Why do we merge after rebase?\",a:\"To move the base branch forward and include the rebased feature changes. This can usually be a fast-forward merge.\"},{q:\"Why is rebase dangerous on shared branches?\",a:\"Because it rewrites commit history and changes commit hashes, which can cause problems for collaborators.\"},{q:\"What is Git Stash?\",a:\"A way to temporarily save uncommitted changes and clean the working directory without creating a normal commit.\"},{q:\"What is the difference between stash apply and pop?\",a:\"Apply restores changes but keeps the stash. Pop restores changes and removes the stash after successful application.\"},{q:\"What does git stash drop do?\",a:\"Deletes a stash entry without applying its changes.\"},{q:\"How do you continue a rebase after resolving conflicts?\",a:\"Stage the resolved files using git add, then execute git rebase --continue.\"},{q:\"What happens if you run git rebase --abort?\",a:\"Git cancels the current rebase and returns the branch to its pre-rebase state.\"}]} {@body const [revealed,setRevealed]=DIL.useState([])}"
+       "k": "qa",
+       "items": [
+        {
+         "id": "01",
+         "q": "What is a Merge Conflict?",
+         "body": [
+          {
+           "k": "p",
+           "t": "A situation where Git cannot automatically combine different changes made to the same lines in the same file."
+          }
+         ]
+        },
+        {
+         "id": "02",
+         "q": "What does <<<<<<< HEAD represent?",
+         "body": [
+          {
+           "k": "p",
+           "t": "The beginning of the current side of the conflict. During a normal merge it represents the checked-out branch."
+          }
+         ]
+        },
+        {
+         "id": "03",
+         "q": "How do you resolve a Merge Conflict?",
+         "body": [
+          {
+           "k": "p",
+           "t": "Edit the conflicted file, remove conflict markers, keep the required code, stage the file, then commit the merge."
+          }
+         ]
+        },
+        {
+         "id": "04",
+         "q": "What is the difference between git branch -d and -D?",
+         "body": [
+          {
+           "k": "p",
+           "t": "-d prevents deleting a branch with unmerged changes, while -D forces deletion."
+          }
+         ]
+        },
+        {
+         "id": "05",
+         "q": "Can you delete the currently checked-out branch?",
+         "body": [
+          {
+           "k": "p",
+           "t": "No. You must switch to another branch first."
+          }
+         ]
+        },
+        {
+         "id": "06",
+         "q": "Does deleting a merged branch delete its commits?",
+         "body": [
+          {
+           "k": "p",
+           "t": "No. Commits that are reachable from another branch remain in the repository history."
+          }
+         ]
+        },
+        {
+         "id": "07",
+         "q": "What is Git Rebase?",
+         "body": [
+          {
+           "k": "p",
+           "t": "It reapplies commits from the current branch on top of another branch, creating new commits with new hashes."
+          }
+         ]
+        },
+        {
+         "id": "08",
+         "q": "Does rebase move the base branch?",
+         "body": [
+          {
+           "k": "p",
+           "t": "No. It updates the currently checked-out feature branch, not the base branch."
+          }
+         ]
+        },
+        {
+         "id": "09",
+         "q": "Why do we merge after rebase?",
+         "body": [
+          {
+           "k": "p",
+           "t": "To move the base branch forward and include the rebased feature changes. This can usually be a fast-forward merge."
+          }
+         ]
+        },
+        {
+         "id": "10",
+         "q": "Why is rebase dangerous on shared branches?",
+         "body": [
+          {
+           "k": "p",
+           "t": "Because it rewrites commit history and changes commit hashes, which can cause problems for collaborators."
+          }
+         ]
+        },
+        {
+         "id": "11",
+         "q": "What is Git Stash?",
+         "body": [
+          {
+           "k": "p",
+           "t": "A way to temporarily save uncommitted changes and clean the working directory without creating a normal commit."
+          }
+         ]
+        },
+        {
+         "id": "12",
+         "q": "What is the difference between stash apply and pop?",
+         "body": [
+          {
+           "k": "p",
+           "t": "Apply restores changes but keeps the stash. Pop restores changes and removes the stash after successful application."
+          }
+         ]
+        },
+        {
+         "id": "13",
+         "q": "What does git stash drop do?",
+         "body": [
+          {
+           "k": "p",
+           "t": "Deletes a stash entry without applying its changes."
+          }
+         ]
+        },
+        {
+         "id": "14",
+         "q": "How do you continue a rebase after resolving conflicts?",
+         "body": [
+          {
+           "k": "p",
+           "t": "Stage the resolved files using git add, then execute git rebase --continue."
+          }
+         ]
+        },
+        {
+         "id": "15",
+         "q": "What happens if you run git rebase --abort?",
+         "body": [
+          {
+           "k": "p",
+           "t": "Git cancels the current rebase and returns the branch to its pre-rebase state."
+          }
+         ]
+        }
+       ]
       },
       {
        "k": "p",
        "t": "**Lab 3 – Discussion**"
-      },
-      {
-       "k": "p",
-       "t": "{#each qa as q,i}"
-      },
-      {
-       "k": "p",
-       "t": "**{i+1}. {q.q}**"
-      },
-      {
-       "k": "p",
-       "t": "{#if revealed.includes(i)}"
-      },
-      {
-       "k": "p",
-       "t": "{q.a}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "{#if i!==qa.length-1}"
-      },
-      {
-       "k": "p",
-       "t": "{/if} {/each}"
       },
       {
        "k": "rule"
@@ -7630,8 +7975,113 @@
        "t": "قبل ما نعتبر إنك خلصت اللاب، جرّب تجاوب على الحالات دي."
       },
       {
-       "k": "p",
-       "t": "{@body const quiz=[{q:\"You modified a file but are not ready to commit. You need to switch branches. Which command should you use?\",o:[\"git reset --hard\",\"git stash\",\"git branch -d\",\"git commit\"],a:1,why:\"Stash يحفظ التعديلات مؤقتًا وينظف Working Directory.\"},{q:\"You want to restore a stash and keep it in the stash list.\",o:[\"git stash pop\",\"git stash drop\",\"git stash apply\",\"git stash clear\"],a:2,why:\"Apply بيرجع التعديلات ويحتفظ بالـ Stash.\"},{q:\"You resolved a conflict during rebase. What is next?\",o:[\"git commit\",\"git merge master\",\"git rebase --continue\",\"git branch -d\"],a:2,why:\"لاستكمال Rebase نستخدم rebase --continue.\"},{q:\"Two branches modified the same line differently. What can happen?\",o:[\"Fast-forward\",\"Merge Conflict\",\"Automatic deletion\",\"Tag conflict\"],a:1,why:\"Git لا يستطيع تحديد التعديل المطلوب تلقائيًا.\"},{q:\"You rebased dev on master. What happens to master?\",o:[\"It moves automatically\",\"It gets deleted\",\"It remains at its previous position\",\"It becomes detached\"],a:2,why:\"Rebase يحرك ويعيد بناء الـ Branch الحالي، وليس الـ Base Branch.\"},{q:\"After a successful rebase, you switch to master and merge dev. What is the expected merge type?\",o:[\"3-way\",\"Fast-forward\",\"Cherry-pick\",\"Conflict always\"],a:1,why:\"الـ Rebase أنشأ مسارًا مباشرًا من master إلى dev.\"},{q:\"Which command deletes a branch even if it has unmerged commits?\",o:[\"git branch -d\",\"git branch -D\",\"git stash drop\",\"git reset\"],a:1,why:\"D الكبيرة تعني Force Delete.\"},{q:\"Which command restores changes and removes the stash after successful application?\",o:[\"git stash apply\",\"git stash list\",\"git stash pop\",\"git stash drop\"],a:2,why:\"Pop يسترجع التعديلات ويحذف الـ Stash عند نجاح العملية.\"}]} {@body const [ans,setAns]=DIL.useState({})} {@body const [result,setResult]=DIL.useState(false)} {@body const score=quiz.filter((q,i)=>ans[i]===String(q.a)).length}"
+       "k": "quiz",
+       "items": [
+        {
+         "n": "01",
+         "q": "You modified a file but are not ready to commit. You need to switch branches. Which command should you use?",
+         "opts": [
+          "git reset --hard",
+          "git stash",
+          "git branch -d",
+          "git commit"
+         ],
+         "ok": 1,
+         "ans": "git stash",
+         "exp": "Stash يحفظ التعديلات مؤقتًا وينظف Working Directory."
+        },
+        {
+         "n": "02",
+         "q": "You want to restore a stash and keep it in the stash list.",
+         "opts": [
+          "git stash pop",
+          "git stash drop",
+          "git stash apply",
+          "git stash clear"
+         ],
+         "ok": 2,
+         "ans": "git stash apply",
+         "exp": "Apply بيرجع التعديلات ويحتفظ بالـ Stash."
+        },
+        {
+         "n": "03",
+         "q": "You resolved a conflict during rebase. What is next?",
+         "opts": [
+          "git commit",
+          "git merge master",
+          "git rebase --continue",
+          "git branch -d"
+         ],
+         "ok": 2,
+         "ans": "git rebase --continue",
+         "exp": "لاستكمال Rebase نستخدم rebase --continue."
+        },
+        {
+         "n": "04",
+         "q": "Two branches modified the same line differently. What can happen?",
+         "opts": [
+          "Fast-forward",
+          "Merge Conflict",
+          "Automatic deletion",
+          "Tag conflict"
+         ],
+         "ok": 1,
+         "ans": "Merge Conflict",
+         "exp": "Git لا يستطيع تحديد التعديل المطلوب تلقائيًا."
+        },
+        {
+         "n": "05",
+         "q": "You rebased dev on master. What happens to master?",
+         "opts": [
+          "It moves automatically",
+          "It gets deleted",
+          "It remains at its previous position",
+          "It becomes detached"
+         ],
+         "ok": 2,
+         "ans": "It remains at its previous position",
+         "exp": "Rebase يحرك ويعيد بناء الـ Branch الحالي، وليس الـ Base Branch."
+        },
+        {
+         "n": "06",
+         "q": "After a successful rebase, you switch to master and merge dev. What is the expected merge type?",
+         "opts": [
+          "3-way",
+          "Fast-forward",
+          "Cherry-pick",
+          "Conflict always"
+         ],
+         "ok": 1,
+         "ans": "Fast-forward",
+         "exp": "الـ Rebase أنشأ مسارًا مباشرًا من master إلى dev."
+        },
+        {
+         "n": "07",
+         "q": "Which command deletes a branch even if it has unmerged commits?",
+         "opts": [
+          "git branch -d",
+          "git branch -D",
+          "git stash drop",
+          "git reset"
+         ],
+         "ok": 1,
+         "ans": "git branch -D",
+         "exp": "D الكبيرة تعني Force Delete."
+        },
+        {
+         "n": "08",
+         "q": "Which command restores changes and removes the stash after successful application?",
+         "opts": [
+          "git stash apply",
+          "git stash list",
+          "git stash pop",
+          "git stash drop"
+         ],
+         "ok": 2,
+         "ans": "git stash pop",
+         "exp": "Pop يسترجع التعديلات ويحذف الـ Stash عند نجاح العملية."
+        }
+       ]
       },
       {
        "k": "p",
@@ -7640,50 +8090,6 @@
       {
        "k": "p",
        "t": "8 Questions · اختار إجابة واحدة لكل سؤال"
-      },
-      {
-       "k": "p",
-       "t": "{#each quiz as q,i}"
-      },
-      {
-       "k": "p",
-       "t": "**{i+1}. {q.q}**"
-      },
-      {
-       "k": "p",
-       "t": "{#if result}"
-      },
-      {
-       "k": "p",
-       "t": "{ans[i]===String(q.a)?\"Correct\":\"Incorrect – \"+q.o[q.a]}"
-      },
-      {
-       "k": "p",
-       "t": "{q.why}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "{#if i!==quiz.length-1}"
-      },
-      {
-       "k": "p",
-       "t": "{/if} {/each} {#if result}"
-      },
-      {
-       "k": "p",
-       "t": "=6?\"success\":\"danger\"}>{score} / 8"
-      },
-      {
-       "k": "p",
-       "t": "{:else}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
       },
       {
        "k": "rule"
@@ -7745,7 +8151,7 @@
       },
       {
        "k": "p",
-       "t": "**الخطوة الجاية:** نبدأ تنفيذ Hands-on بتاع Lab 3 على جهازك، خطوة بخطوة. أنت تبعتلي الـ CMD Output بعد كل مرحلة، وأنا أراجع النتيجة وأوضحلك أي خطأ قبل ما نكمل."
+       "t": "**الخطوة الجاية:** نفّذ Hands-on بتاع Lab 3 على جهازك خطوة بخطوة، وقارن الـ CMD Output بعد كل مرحلة باللي في الشرح قبل ما تكمل."
       }
      ]
     }
@@ -9306,64 +9712,85 @@
        "t": "حاول تجاوب عليهم قبل ما تبص على الإجابات."
       },
       {
-       "k": "p",
-       "t": "{@body const questions = [{q:\"إيه الفرق الأساسي بين git fetch و git pull؟\",a:[\"الاتنين بيعملوا نفس الحاجة بالضبط\",\"fetch بيجيب التحديثات فقط، وpull بيجيبها ويحاول يدمجها\",\"pull بيرفع التعديلات على GitHub\"],correct:1,why:\"Fetch بيحدّث معلومات الـ Remote، أما Pull فبيعمل Fetch وبعده Merge حسب إعدادات التتبع.\"},{q:\"إيه وظيفة git push -u origin feature؟\",a:[\"حذف الـ Branch\",\"رفع الـ Branch وتحديد Upstream ليه\",\"دمج الـ Branch في main\"],correct:1,why:\"بيرفع الـ Branch إلى origin وبيعمل Tracking بين المحلي والبعيد.\"},{q:\"إيه الفرق بين Fork و Clone؟\",a:[\"Fork نسخة على GitHub، وClone نسخة محلية على الجهاز\",\"الاتنين بيعملوا نسخة محلية\",\"Clone بيعمل Repository جديد على حسابك\"],correct:0,why:\"Fork بيعمل نسخة مستقلة على GitHub، وبعدها تقدر تعمل Clone للنسخة دي على جهازك.\"},{q:\"في Pull Request، معنى Base Branch إيه؟\",a:[\"الفرع اللي فيه التعديلات الجديدة\",\"الفرع اللي عايز تدخل فيه التعديلات\",\"اسم الـ Remote\"],correct:1,why:\"Base هو الفرع المستهدف، وCompare هو الفرع اللي جاي منه التغيير.\"},{q:\"لو عدلت Feature Branch بعد إنشاء Pull Request وعملت Push، إيه اللي يحصل؟\",a:[\"لازم تعمل PR جديد\",\"الـ PR الحالي يتحدث تلقائيًا\",\"التعديلات تختفي\"],correct:1,why:\"الـ PR مرتبط بالـ Branch، فأي commits جديدة ترفعها عليه بتظهر تلقائيًا.\"},{q:\"أي طريقة دمج بتجمع كل commits الـ PR في Commit واحد؟\",a:[\"Merge Commit\",\"Rebase and Merge\",\"Squash and Merge\"],correct:2,why:\"Squash and Merge بتجمع تغييرات الـ PR في Commit واحد على الـ Base Branch.\"}]} {@body const [answers,setAnswers] = DIL.useState({})} {@body const [show,setShow] = DIL.useState(false)}"
+       "k": "quiz",
+       "items": [
+        {
+         "n": "01",
+         "q": "إيه الفرق الأساسي بين git fetch و git pull؟",
+         "opts": [
+          "الاتنين بيعملوا نفس الحاجة بالضبط",
+          "fetch بيجيب التحديثات فقط، وpull بيجيبها ويحاول يدمجها",
+          "pull بيرفع التعديلات على GitHub"
+         ],
+         "ok": 1,
+         "ans": "fetch بيجيب التحديثات فقط، وpull بيجيبها ويحاول يدمجها",
+         "exp": "Fetch بيحدّث معلومات الـ Remote، أما Pull فبيعمل Fetch وبعده Merge حسب إعدادات التتبع."
+        },
+        {
+         "n": "02",
+         "q": "إيه وظيفة git push -u origin feature؟",
+         "opts": [
+          "حذف الـ Branch",
+          "رفع الـ Branch وتحديد Upstream ليه",
+          "دمج الـ Branch في main"
+         ],
+         "ok": 1,
+         "ans": "رفع الـ Branch وتحديد Upstream ليه",
+         "exp": "بيرفع الـ Branch إلى origin وبيعمل Tracking بين المحلي والبعيد."
+        },
+        {
+         "n": "03",
+         "q": "إيه الفرق بين Fork و Clone؟",
+         "opts": [
+          "Fork نسخة على GitHub، وClone نسخة محلية على الجهاز",
+          "الاتنين بيعملوا نسخة محلية",
+          "Clone بيعمل Repository جديد على حسابك"
+         ],
+         "ok": 0,
+         "ans": "Fork نسخة على GitHub، وClone نسخة محلية على الجهاز",
+         "exp": "Fork بيعمل نسخة مستقلة على GitHub، وبعدها تقدر تعمل Clone للنسخة دي على جهازك."
+        },
+        {
+         "n": "04",
+         "q": "في Pull Request، معنى Base Branch إيه؟",
+         "opts": [
+          "الفرع اللي فيه التعديلات الجديدة",
+          "الفرع اللي عايز تدخل فيه التعديلات",
+          "اسم الـ Remote"
+         ],
+         "ok": 1,
+         "ans": "الفرع اللي عايز تدخل فيه التعديلات",
+         "exp": "Base هو الفرع المستهدف، وCompare هو الفرع اللي جاي منه التغيير."
+        },
+        {
+         "n": "05",
+         "q": "لو عدلت Feature Branch بعد إنشاء Pull Request وعملت Push، إيه اللي يحصل؟",
+         "opts": [
+          "لازم تعمل PR جديد",
+          "الـ PR الحالي يتحدث تلقائيًا",
+          "التعديلات تختفي"
+         ],
+         "ok": 1,
+         "ans": "الـ PR الحالي يتحدث تلقائيًا",
+         "exp": "الـ PR مرتبط بالـ Branch، فأي commits جديدة ترفعها عليه بتظهر تلقائيًا."
+        },
+        {
+         "n": "06",
+         "q": "أي طريقة دمج بتجمع كل commits الـ PR في Commit واحد؟",
+         "opts": [
+          "Merge Commit",
+          "Rebase and Merge",
+          "Squash and Merge"
+         ],
+         "ok": 2,
+         "ans": "Squash and Merge",
+         "exp": "Squash and Merge بتجمع تغييرات الـ PR في Commit واحد على الـ Base Branch."
+        }
+       ]
       },
       {
        "k": "p",
        "t": "**اختبر فهمك**"
-      },
-      {
-       "k": "p",
-       "t": "{#each questions as q,i}"
-      },
-      {
-       "k": "p",
-       "t": "**{i+1}. {q.q}**"
-      },
-      {
-       "k": "p",
-       "t": "{#if show}"
-      },
-      {
-       "k": "p",
-       "t": "{#if answers[i]===q.correct}"
-      },
-      {
-       "k": "p",
-       "t": "إجابة صحيحة"
-      },
-      {
-       "k": "p",
-       "t": "{:else}"
-      },
-      {
-       "k": "p",
-       "t": "الإجابة الصحيحة: {q.a[q.correct]}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "{q.why}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "{#if i!==questions.length-1}"
-      },
-      {
-       "k": "p",
-       "t": "{/if} {/each}"
-      },
-      {
-       "k": "p",
-       "t": "{#if show}"
       },
       {
        "k": "p",
@@ -9375,15 +9802,11 @@
       },
       {
        "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
        "t": "**كده خلصنا محتوى Lab 4 بالكامل**: GitHub، Remote Repositories، Clone، Push، Fetch، Pull، Collaboration، Branches، Pull Requests، Code Review، Merge Strategies، Conflicts، Forking والـ Hands-on."
       },
       {
        "k": "p",
-       "t": "الخطوة الأفضل دلوقتي إننا ننفذ الـ Hands-on عمليًا على GitHub وPowerShell، خطوة خطوة، وتبعتلي ناتج كل مجموعة أوامر قبل ما نكمل."
+       "t": "الخطوة الأفضل دلوقتي إن الـ Hands-on يتنفذ عمليًا على GitHub وPowerShell، خطوة خطوة، مع مراجعة ناتج كل مجموعة أوامر قبل اللي بعدها."
       }
      ]
     }
@@ -11486,8 +11909,129 @@
        "k": "rule"
       },
       {
-       "k": "p",
-       "t": "{@body const qs=[{q:\"ما الهدف الأساسي من CI؟\",o:[\"نشر الموقع تلقائيًا فقط\",\"دمج التغييرات واختبارها باستمرار\",\"حذف الـ Branches\"],a:1,e:\"CI تهدف للتكامل المستمر واكتشاف الأخطاء مبكرًا عن طريق الاختبارات.\"},{q:\"ما الفرق بين Continuous Delivery و Continuous Deployment؟\",o:[\"لا يوجد فرق\",\"Delivery تجهز النسخة للنشر، وDeployment تنشرها تلقائيًا\",\"Deployment لا تستخدم اختبارات\"],a:1,e:\"Delivery غالبًا تحتاج موافقة يدوية للنشر، بينما Deployment تنشر تلقائيًا بعد نجاح الشروط.\"},{q:\"ما العنصر الذي يحدد الحدث الذي يشغّل Workflow؟\",o:[\"jobs\",\"steps\",\"on\"],a:2,e:\"on هو المسؤول عن تحديد Events مثل push وpull_request.\"},{q:\"ما وظيفة runs-on؟\",o:[\"تحديد نظام التشغيل والـ Runner\",\"تحديد اسم الـ Repository\",\"تحديد رسالة Commit\"],a:0,e:\"runs-on يحدد بيئة تنفيذ الـ Job مثل ubuntu-latest.\"},{q:\"هل Jobs المستقلة تعمل بالتوازي افتراضيًا؟\",o:[\"نعم\",\"لا، دائمًا بالتتابع\",\"فقط على Windows\"],a:0,e:\"Jobs المستقلة تعمل بالتوازي، ويمكن ترتيبها باستخدام needs.\"},{q:\"ما الفرق بين run و uses؟\",o:[\"run يستخدم Action وuses يشغّل Shell\",\"run يشغّل أمرًا وuses يستدعي Action\",\"الاتنين متطابقان\"],a:1,e:\"run للأوامر، وuses للأدوات الجاهزة.\"},{q:\"ما وظيفة actions/checkout؟\",o:[\"رفع الملفات إلى GitHub\",\"تنزيل وتجهيز كود Repository داخل Runner\",\"تشغيل الاختبارات\"],a:1,e:\"الـ Runner لا يحتوي على كود المشروع تلقائيًا؛ Checkout يجهزه.\"},{q:\"أين يجب وضع ملفات Workflow؟\",o:[\"src/workflows\",\" .github/workflows\",\"في جذر المشروع مباشرة\"],a:1,e:\"المسار الصحيح هو .github/workflows داخل جذر Repository.\"},{q:\"ما وظيفة assertEquals في اختبار Java؟\",o:[\"مقارنة النتيجة الفعلية بالمتوقعة\",\"إنشاء Student\",\"تشغيل GitHub Actions\"],a:0,e:\"لو القيمة الفعلية لا تساوي المتوقعة، الاختبار يفشل.\"},{q:\"ماذا يحدث عند فشل اختبار في Workflow؟\",o:[\"GitHub يصلح الكود تلقائيًا\",\"تظهر نتيجة فشل ويمكن مراجعة Logs\",\"يتم دمج PR تلقائيًا\"],a:1,e:\"GitHub يعرض تفاصيل الخطأ في Logs، لكنه لا يصلح الكود نيابة عنك.\"}]} {@body const [ans,setAns]=DIL.useState({})} {@body const [graded,setGraded]=DIL.useState(false)}"
+       "k": "quiz",
+       "items": [
+        {
+         "n": "01",
+         "q": "ما الهدف الأساسي من CI؟",
+         "opts": [
+          "نشر الموقع تلقائيًا فقط",
+          "دمج التغييرات واختبارها باستمرار",
+          "حذف الـ Branches"
+         ],
+         "ok": 1,
+         "ans": "دمج التغييرات واختبارها باستمرار",
+         "exp": "CI تهدف للتكامل المستمر واكتشاف الأخطاء مبكرًا عن طريق الاختبارات."
+        },
+        {
+         "n": "02",
+         "q": "ما الفرق بين Continuous Delivery و Continuous Deployment؟",
+         "opts": [
+          "لا يوجد فرق",
+          "Delivery تجهز النسخة للنشر، وDeployment تنشرها تلقائيًا",
+          "Deployment لا تستخدم اختبارات"
+         ],
+         "ok": 1,
+         "ans": "Delivery تجهز النسخة للنشر، وDeployment تنشرها تلقائيًا",
+         "exp": "Delivery غالبًا تحتاج موافقة يدوية للنشر، بينما Deployment تنشر تلقائيًا بعد نجاح الشروط."
+        },
+        {
+         "n": "03",
+         "q": "ما العنصر الذي يحدد الحدث الذي يشغّل Workflow؟",
+         "opts": [
+          "jobs",
+          "steps",
+          "on"
+         ],
+         "ok": 2,
+         "ans": "on",
+         "exp": "on هو المسؤول عن تحديد Events مثل push وpull_request."
+        },
+        {
+         "n": "04",
+         "q": "ما وظيفة runs-on؟",
+         "opts": [
+          "تحديد نظام التشغيل والـ Runner",
+          "تحديد اسم الـ Repository",
+          "تحديد رسالة Commit"
+         ],
+         "ok": 0,
+         "ans": "تحديد نظام التشغيل والـ Runner",
+         "exp": "runs-on يحدد بيئة تنفيذ الـ Job مثل ubuntu-latest."
+        },
+        {
+         "n": "05",
+         "q": "هل Jobs المستقلة تعمل بالتوازي افتراضيًا؟",
+         "opts": [
+          "نعم",
+          "لا، دائمًا بالتتابع",
+          "فقط على Windows"
+         ],
+         "ok": 0,
+         "ans": "نعم",
+         "exp": "Jobs المستقلة تعمل بالتوازي، ويمكن ترتيبها باستخدام needs."
+        },
+        {
+         "n": "06",
+         "q": "ما الفرق بين run و uses؟",
+         "opts": [
+          "run يستخدم Action وuses يشغّل Shell",
+          "run يشغّل أمرًا وuses يستدعي Action",
+          "الاتنين متطابقان"
+         ],
+         "ok": 1,
+         "ans": "run يشغّل أمرًا وuses يستدعي Action",
+         "exp": "run للأوامر، وuses للأدوات الجاهزة."
+        },
+        {
+         "n": "07",
+         "q": "ما وظيفة actions/checkout؟",
+         "opts": [
+          "رفع الملفات إلى GitHub",
+          "تنزيل وتجهيز كود Repository داخل Runner",
+          "تشغيل الاختبارات"
+         ],
+         "ok": 1,
+         "ans": "تنزيل وتجهيز كود Repository داخل Runner",
+         "exp": "الـ Runner لا يحتوي على كود المشروع تلقائيًا؛ Checkout يجهزه."
+        },
+        {
+         "n": "08",
+         "q": "أين يجب وضع ملفات Workflow؟",
+         "opts": [
+          "src/workflows",
+          " .github/workflows",
+          "في جذر المشروع مباشرة"
+         ],
+         "ok": 1,
+         "ans": " .github/workflows",
+         "exp": "المسار الصحيح هو .github/workflows داخل جذر Repository."
+        },
+        {
+         "n": "09",
+         "q": "ما وظيفة assertEquals في اختبار Java؟",
+         "opts": [
+          "مقارنة النتيجة الفعلية بالمتوقعة",
+          "إنشاء Student",
+          "تشغيل GitHub Actions"
+         ],
+         "ok": 0,
+         "ans": "مقارنة النتيجة الفعلية بالمتوقعة",
+         "exp": "لو القيمة الفعلية لا تساوي المتوقعة، الاختبار يفشل."
+        },
+        {
+         "n": "10",
+         "q": "ماذا يحدث عند فشل اختبار في Workflow؟",
+         "opts": [
+          "GitHub يصلح الكود تلقائيًا",
+          "تظهر نتيجة فشل ويمكن مراجعة Logs",
+          "يتم دمج PR تلقائيًا"
+         ],
+         "ok": 1,
+         "ans": "تظهر نتيجة فشل ويمكن مراجعة Logs",
+         "exp": "GitHub يعرض تفاصيل الخطأ في Logs، لكنه لا يصلح الكود نيابة عنك."
+        }
+       ]
       },
       {
        "k": "p",
@@ -11495,63 +12039,11 @@
       },
       {
        "k": "p",
-       "t": "{#each qs as q,i}"
-      },
-      {
-       "k": "p",
-       "t": "**{i+1}. {q.q}**"
-      },
-      {
-       "k": "p",
-       "t": "{#if graded}"
-      },
-      {
-       "k": "p",
-       "t": "{#if ans[i]===q.a}"
-      },
-      {
-       "k": "p",
        "t": "صحيح"
       },
       {
        "k": "p",
-       "t": "{:else}"
-      },
-      {
-       "k": "p",
-       "t": "خطأ – الإجابة: {q.o[q.a]}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "{q.e}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "{#if i!==qs.length-1}"
-      },
-      {
-       "k": "p",
-       "t": "{/if} {/each}"
-      },
-      {
-       "k": "p",
-       "t": "{#if graded}"
-      },
-      {
-       "k": "p",
        "t": "{qs.filter((q,i)=>ans[i]===q.a).length} / {qs.length}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
       },
       {
        "k": "p",
@@ -14955,18 +15447,6 @@
       },
       {
        "k": "p",
-       "t": "{#each [1,2,3,5,8,13] as n}"
-      },
-      {
-       "k": "p",
-       "t": "{n}"
-      },
-      {
-       "k": "p",
-       "t": "{/each}"
-      },
-      {
-       "k": "p",
        "t": "1, 2, 3, 5, 8, 13"
       },
       {
@@ -17741,11 +18221,168 @@
      "blocks": [
       {
        "k": "p",
-       "t": "جهزتلك اختبار مراجعة تفاعلي على المفاهيم الأساسية. حاول تجاوب من غير ما ترجع للشرح، وبعدها شوف نتيجتك."
+       "t": "الاختبار ده على المفاهيم الأساسية. حاول تجاوب من غير ما ترجع للشرح، وبعدها شوف نتيجتك."
       },
       {
-       "k": "p",
-       "t": "{@body const questions = [ {q:\"In Trello, what represents a single task?\",o:[\"Board\",\"List\",\"Card\",\"Workspace\"],a:2,e:\"الـ Card هي المهمة الواحدة، والـ List قسم والـ Board المشروع.\"}, {q:\"What are the two main parts of Trello Automation?\",o:[\"Board and List\",\"Trigger and Action\",\"Label and Card\",\"Member and Date\"],a:1,e:\"Trigger هو الحدث، وAction هي العملية اللي بتحصل بسببه.\"}, {q:\"Which Jira issue type represents a user requirement?\",o:[\"Bug\",\"Task\",\"Story\",\"Sub-task\"],a:2,e:\"Story بتوصف وظيفة من وجهة نظر المستخدم.\"}, {q:\"What does SHOP-15 represent?\",o:[\"Sprint 15\",\"Project SHOP, Issue 15\",\"Version 15\",\"Epic 15\"],a:1,e:\"SHOP هو Project Key و15 رقم الـ Issue.\"}, {q:\"What is the difference between Status and Priority?\",o:[\"No difference\",\"Status is importance, Priority is progress\",\"Status is progress, Priority is importance\",\"Both indicate time\"],a:2,e:\"Status بتوضح المهمة وصلت لفين، وPriority بتوضح أهميتها.\"}, {q:\"Which methodology uses fixed-length Sprints?\",o:[\"Kanban\",\"Scrum\",\"Waterfall only\",\"Trello\"],a:1,e:\"Scrum بيعتمد على Sprints محددة المدة.\"}, {q:\"What does Acceptance Criteria define?\",o:[\"Developer salary\",\"Conditions for accepting a feature\",\"Project name\",\"Sprint duration\"],a:1,e:\"هي الشروط القابلة للاختبار اللي لازم تتحقق لقبول الـ Feature.\"}, {q:\"What does a Burndown Chart show?\",o:[\"Completed releases\",\"Remaining work over time\",\"Team salaries\",\"Number of developers\"],a:1,e:\"بيوضح كمية الشغل المتبقية خلال الـ Sprint.\"}, {q:\"Which SOLID principle says a class should have one responsibility?\",o:[\"OCP\",\"LSP\",\"SRP\",\"DIP\"],a:2,e:\"Single Responsibility Principle.\"}, {q:\"Which technique replaces Magic Numbers with named values?\",o:[\"Extract Class\",\"Replace With Constant\",\"Extract Method\",\"Guard Clause\"],a:1,e:\"Replace With Constant بيخلي الرقم الثابت واضح المعنى.\"}, {q:\"Which refactoring technique extracts shared behavior into a parent class?\",o:[\"Extract Interface\",\"Extract Method\",\"Extract Super Class\",\"Split Temporary Variable\"],a:2,e:\"Extract Super Class بتجمع العناصر المشتركة في Parent Class.\"}, {q:\"What must remain unchanged during refactoring?\",o:[\"Variable names\",\"Code structure\",\"Program functionality\",\"Number of methods\"],a:2,e:\"الهدف تحسين الكود مع الحفاظ على وظيفته وسلوكه.\"} ]} {@body const [answers,setAnswers] = DIL.useState({})} {@body const [submitted,setSubmitted] = DIL.useState(false)} {@body const score = questions.filter((q,i)=>answers[i]===String(q.a)).length}"
+       "k": "quiz",
+       "items": [
+        {
+         "n": "01",
+         "q": "In Trello, what represents a single task?",
+         "opts": [
+          "Board",
+          "List",
+          "Card",
+          "Workspace"
+         ],
+         "ok": 2,
+         "ans": "Card",
+         "exp": "الـ Card هي المهمة الواحدة، والـ List قسم والـ Board المشروع."
+        },
+        {
+         "n": "02",
+         "q": "What are the two main parts of Trello Automation?",
+         "opts": [
+          "Board and List",
+          "Trigger and Action",
+          "Label and Card",
+          "Member and Date"
+         ],
+         "ok": 1,
+         "ans": "Trigger and Action",
+         "exp": "Trigger هو الحدث، وAction هي العملية اللي بتحصل بسببه."
+        },
+        {
+         "n": "03",
+         "q": "Which Jira issue type represents a user requirement?",
+         "opts": [
+          "Bug",
+          "Task",
+          "Story",
+          "Sub-task"
+         ],
+         "ok": 2,
+         "ans": "Story",
+         "exp": "Story بتوصف وظيفة من وجهة نظر المستخدم."
+        },
+        {
+         "n": "04",
+         "q": "What does SHOP-15 represent?",
+         "opts": [
+          "Sprint 15",
+          "Project SHOP, Issue 15",
+          "Version 15",
+          "Epic 15"
+         ],
+         "ok": 1,
+         "ans": "Project SHOP, Issue 15",
+         "exp": "SHOP هو Project Key و15 رقم الـ Issue."
+        },
+        {
+         "n": "05",
+         "q": "What is the difference between Status and Priority?",
+         "opts": [
+          "No difference",
+          "Status is importance, Priority is progress",
+          "Status is progress, Priority is importance",
+          "Both indicate time"
+         ],
+         "ok": 2,
+         "ans": "Status is progress, Priority is importance",
+         "exp": "Status بتوضح المهمة وصلت لفين، وPriority بتوضح أهميتها."
+        },
+        {
+         "n": "06",
+         "q": "Which methodology uses fixed-length Sprints?",
+         "opts": [
+          "Kanban",
+          "Scrum",
+          "Waterfall only",
+          "Trello"
+         ],
+         "ok": 1,
+         "ans": "Scrum",
+         "exp": "Scrum بيعتمد على Sprints محددة المدة."
+        },
+        {
+         "n": "07",
+         "q": "What does Acceptance Criteria define?",
+         "opts": [
+          "Developer salary",
+          "Conditions for accepting a feature",
+          "Project name",
+          "Sprint duration"
+         ],
+         "ok": 1,
+         "ans": "Conditions for accepting a feature",
+         "exp": "هي الشروط القابلة للاختبار اللي لازم تتحقق لقبول الـ Feature."
+        },
+        {
+         "n": "08",
+         "q": "What does a Burndown Chart show?",
+         "opts": [
+          "Completed releases",
+          "Remaining work over time",
+          "Team salaries",
+          "Number of developers"
+         ],
+         "ok": 1,
+         "ans": "Remaining work over time",
+         "exp": "بيوضح كمية الشغل المتبقية خلال الـ Sprint."
+        },
+        {
+         "n": "09",
+         "q": "Which SOLID principle says a class should have one responsibility?",
+         "opts": [
+          "OCP",
+          "LSP",
+          "SRP",
+          "DIP"
+         ],
+         "ok": 2,
+         "ans": "SRP",
+         "exp": "Single Responsibility Principle."
+        },
+        {
+         "n": "10",
+         "q": "Which technique replaces Magic Numbers with named values?",
+         "opts": [
+          "Extract Class",
+          "Replace With Constant",
+          "Extract Method",
+          "Guard Clause"
+         ],
+         "ok": 1,
+         "ans": "Replace With Constant",
+         "exp": "Replace With Constant بيخلي الرقم الثابت واضح المعنى."
+        },
+        {
+         "n": "11",
+         "q": "Which refactoring technique extracts shared behavior into a parent class?",
+         "opts": [
+          "Extract Interface",
+          "Extract Method",
+          "Extract Super Class",
+          "Split Temporary Variable"
+         ],
+         "ok": 2,
+         "ans": "Extract Super Class",
+         "exp": "Extract Super Class بتجمع العناصر المشتركة في Parent Class."
+        },
+        {
+         "n": "12",
+         "q": "What must remain unchanged during refactoring?",
+         "opts": [
+          "Variable names",
+          "Code structure",
+          "Program functionality",
+          "Number of methods"
+         ],
+         "ok": 2,
+         "ans": "Program functionality",
+         "exp": "الهدف تحسين الكود مع الحفاظ على وظيفته وسلوكه."
+        }
+       ]
       },
       {
        "k": "p",
@@ -17753,67 +18390,7 @@
       },
       {
        "k": "p",
-       "t": "{#each questions as q,i}"
-      },
-      {
-       "k": "p",
-       "t": "**{i+1}. {q.q}**"
-      },
-      {
-       "k": "p",
-       "t": "{#if submitted}"
-      },
-      {
-       "k": "p",
-       "t": "{#if answers[i]===String(q.a)}"
-      },
-      {
-       "k": "p",
        "t": "Correct"
-      },
-      {
-       "k": "p",
-       "t": "{:else}"
-      },
-      {
-       "k": "p",
-       "t": "Incorrect – Correct answer: {q.o[q.a]}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "{q.e}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
-      },
-      {
-       "k": "p",
-       "t": "{#if i!==questions.length-1}"
-      },
-      {
-       "k": "p",
-       "t": "{/if} {/each} {#if submitted}"
-      },
-      {
-       "k": "p",
-       "t": "=9?\"success\":\"default\"} tabularNums>{score} / {questions.length}"
-      },
-      {
-       "k": "p",
-       "t": "**{score>=10?\"ممتاز جدًا!\":score>=7?\"شغل كويس، راجع الأخطاء.\":\"محتاج مراجعة تاني.\"}**"
-      },
-      {
-       "k": "p",
-       "t": "{:else}"
-      },
-      {
-       "k": "p",
-       "t": "{/if}"
       },
       {
        "k": "p",

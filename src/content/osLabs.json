@@ -10,7 +10,7 @@
    "blocks": [
     {
      "k": "p",
-     "t": "تمام يا هندسة. هنبدأ من **Lab 1 لحد Lab 6 في OS – Memory Management Project**، وهنشرحهم بالترتيب اعتمادًا على ملفات اللابات والمحاضرات الموجودة في الـ Sources، مش شرح عام من الإنترنت."
+     "t": "الصفحة دي بتشرح **Lab 1 لحد Lab 6 في OS – Memory Management Project**، بالترتيب، واعتمادًا على ملفات اللابات والمحاضرات اللي في المادة نفسها، مش شرح عام من الإنترنت."
     },
     {
      "k": "p",
@@ -628,8 +628,61 @@
        "t": "جاوب من غير ما ترجع للشرح:"
       },
       {
-       "k": "p",
-       "t": "{@body const questions = [{q:\"مين المسؤول عن تحميل الـ Kernel إلى RAM؟\",o:[\"BIOS\",\"Boot Loader\",\"Command Prompt\",\"MMU\"],a:1,e:\"الـ Boot Loader مسؤول عن تحميل الـ Kernel وتجهيز بيئة تشغيله.\"},{q:\"إيه وظيفة entry.S؟\",o:[\"تنفيذ أوامر المستخدم\",\"تهيئة النظام الأولية قبل FOS_initialize()\",\"إدارة الـ Free Frame List\",\"تحميل ملفات المستخدم\"],a:1,e:\"entry.S بيجهز المعالج والـ Segment Registers قبل دخول كود الـ Kernel.\"},{q:\"فين بنخزن الأوامر المتاحة في FOS؟\",o:[\"commands[]\",\"frames_info\",\"free_frame_list\",\"env_page_directory\"],a:0,e:\"الأوامر بتتخزن في Array اسمها commands[] من عناصر struct Command.\"},{q:\"لو عايز تضيف Command جديد، هتعدل إيه؟\",o:[\"commands.h فقط\",\"commands.c فقط\",\"Declaration + Definition + commands[]\",\"boot.S\"],a:2,e:\"بنضيف Declaration وDefinition وEntry في commands[]\"}]} {@body const [answers,setAnswers] = DIL.useState({})} {@body const [show,setShow] = DIL.useState(false)}"
+       "k": "quiz",
+       "items": [
+        {
+         "n": "01",
+         "q": "مين المسؤول عن تحميل الـ Kernel إلى RAM؟",
+         "opts": [
+          "BIOS",
+          "Boot Loader",
+          "Command Prompt",
+          "MMU"
+         ],
+         "ok": 1,
+         "ans": "Boot Loader",
+         "exp": "الـ Boot Loader مسؤول عن تحميل الـ Kernel وتجهيز بيئة تشغيله."
+        },
+        {
+         "n": "02",
+         "q": "إيه وظيفة entry.S؟",
+         "opts": [
+          "تنفيذ أوامر المستخدم",
+          "تهيئة النظام الأولية قبل FOS_initialize()",
+          "إدارة الـ Free Frame List",
+          "تحميل ملفات المستخدم"
+         ],
+         "ok": 1,
+         "ans": "تهيئة النظام الأولية قبل FOS_initialize()",
+         "exp": "entry.S بيجهز المعالج والـ Segment Registers قبل دخول كود الـ Kernel."
+        },
+        {
+         "n": "03",
+         "q": "فين بنخزن الأوامر المتاحة في FOS؟",
+         "opts": [
+          "commands[]",
+          "frames_info",
+          "free_frame_list",
+          "env_page_directory"
+         ],
+         "ok": 0,
+         "ans": "commands[]",
+         "exp": "الأوامر بتتخزن في Array اسمها commands[] من عناصر struct Command."
+        },
+        {
+         "n": "04",
+         "q": "لو عايز تضيف Command جديد، هتعدل إيه؟",
+         "opts": [
+          "commands.h فقط",
+          "commands.c فقط",
+          "Declaration + Definition + commands[]",
+          "boot.S"
+         ],
+         "ok": 2,
+         "ans": "Declaration + Definition + commands[]",
+         "exp": "بنضيف Declaration وDefinition وEntry في commands[]"
+        }
+       ]
       },
       {
        "k": "cards",
@@ -704,10 +757,6 @@
     }
    ],
    "sections": [
-    {
-     "title": "الجزء الأول: Understanding Memory",
-     "blocks": []
-    },
     {
      "title": "1. يعني إيه Memory Address؟",
      "blocks": [
@@ -912,10 +961,6 @@
        "k": "rule"
       }
      ]
-    },
-    {
-     "title": "الجزء الثاني: Physical Memory Organization",
-     "blocks": []
     },
     {
      "title": "5. شكل أول 1 MB من الـ Physical Memory",
@@ -2305,8 +2350,49 @@
        "t": "مش هديك الحل دلوقتي. عايزك تفكر بنفسك كأنك في امتحان عملي."
       },
       {
-       "k": "p",
-       "t": "{@body const tasks = [{q:\"عندك Physical Address = 0x300000. ما هو الـ Virtual Address المقابل باستخدام KERNEL_BASE؟\",h:\"استخدم VA = PA + KERNEL_BASE.\"},{q:\"لو عندك char* ptr = 0x100، وبعد 5 عمليات ptr++، العنوان هيبقى كام؟\",h:\"char* بيتحرك Byte واحد في كل مرة.\"},{q:\"لو عندك int* ptr = 0x100، وبعد 3 عمليات ptr++، العنوان هيبقى كام؟\",h:\"كل حركة بمقدار sizeof(int).\"},{q:\"أنشأت Array فيها 6 Integers عند 0xF1000000. ما عنوان الـ Array التالية؟\",h:\"احسب حجم أول Array بالـ Bytes ثم اجمعه مع عنوان البداية.\"}]} {@body const [answers,setAnswers] = DIL.useState([\"\",\"\",\"\",\"\"])} {@body const [hints,setHints] = DIL.useState({})}"
+       "k": "qa",
+       "items": [
+        {
+         "id": "01",
+         "q": "عندك Physical Address = 0x300000. ما هو الـ Virtual Address المقابل باستخدام KERNEL_BASE؟",
+         "body": [
+          {
+           "k": "p",
+           "t": "**تلميح:** استخدم VA = PA + KERNEL_BASE."
+          }
+         ]
+        },
+        {
+         "id": "02",
+         "q": "لو عندك char* ptr = 0x100، وبعد 5 عمليات ptr++، العنوان هيبقى كام؟",
+         "body": [
+          {
+           "k": "p",
+           "t": "**تلميح:** char* بيتحرك Byte واحد في كل مرة."
+          }
+         ]
+        },
+        {
+         "id": "03",
+         "q": "لو عندك int* ptr = 0x100، وبعد 3 عمليات ptr++، العنوان هيبقى كام؟",
+         "body": [
+          {
+           "k": "p",
+           "t": "**تلميح:** كل حركة بمقدار sizeof(int)."
+          }
+         ]
+        },
+        {
+         "id": "04",
+         "q": "أنشأت Array فيها 6 Integers عند 0xF1000000. ما عنوان الـ Array التالية؟",
+         "body": [
+          {
+           "k": "p",
+           "t": "**تلميح:** احسب حجم أول Array بالـ Bytes ثم اجمعه مع عنوان البداية."
+          }
+         ]
+        }
+       ]
       },
       {
        "k": "cards",
@@ -3996,8 +4082,74 @@
        "t": "جاوب من غير ما ترجع للشرح، وأنا هراجع إجاباتك وأوضح أي نقطة غلط."
       },
       {
-       "k": "p",
-       "t": "{@body const questions = [{q:\"حجم الـ Page في FOS طبقًا للاب كام؟\",opts:[\"1 KB\",\"2 KB\",\"4 KB\",\"8 KB\"],a:2,why:\"الـ Page والـ Page Frame حجم كل واحدة 4 KB = 2^12 bytes.\"},{q:\"الـ CR3 بيحتفظ بإيه؟\",opts:[\"عنوان Page Table\",\"Physical Address للـ Page Directory\",\"Virtual Address للـ Kernel\",\"حجم الـ Page\"],a:1,why:\"CR3 هو Page Directory Base Register، وبيحتفظ بالـ Physical Address للـ Page Directory الحالية.\"},{q:\"الماكرو PDX بيطلع إيه؟\",opts:[\"OFFSET\",\"PAGE INDEX\",\"DIRECTORY INDEX\",\"FRAME NUMBER\"],a:2,why:\"PDX بيستخرج أول 10 bits من العنوان، وهي DIR.\"},{q:\"لو Present Bit = 0 وحاولنا نوصل للصفحة، إيه اللي يحصل؟\",opts:[\"تتم القراءة عادي\",\"Page-not-present exception\",\"يتم إنشاء Page Table تلقائيًا دائمًا\",\"يتغير CR3\"],a:1,why:\"المعالج يكتشف إن الـ Entry غير صالحة للتحويل ويولد Page-not-present exception.\"},{q:\"في Sharing، لو عنوانين بيشاوروا على نفس Physical Frame وكتبت A من الأول، هتقرأ إيه من التاني؟\",opts:[\"صفر\",\"قيمة مختلفة\",\"A\",\"Panic بالضرورة\"],a:2,why:\"الاتنين بيشاوروا على نفس الـ Physical Frame، فالتغيير من أي عنوان يظهر عند الآخر.\"}]} {@body const [answers,setAnswers] = DIL.useState({})} {@body const [checked,setChecked] = DIL.useState(false)}"
+       "k": "quiz",
+       "items": [
+        {
+         "n": "01",
+         "q": "حجم الـ Page في FOS طبقًا للاب كام؟",
+         "opts": [
+          "1 KB",
+          "2 KB",
+          "4 KB",
+          "8 KB"
+         ],
+         "ok": 2,
+         "ans": "4 KB",
+         "exp": "الـ Page والـ Page Frame حجم كل واحدة 4 KB = 2^12 bytes."
+        },
+        {
+         "n": "02",
+         "q": "الـ CR3 بيحتفظ بإيه؟",
+         "opts": [
+          "عنوان Page Table",
+          "Physical Address للـ Page Directory",
+          "Virtual Address للـ Kernel",
+          "حجم الـ Page"
+         ],
+         "ok": 1,
+         "ans": "Physical Address للـ Page Directory",
+         "exp": "CR3 هو Page Directory Base Register، وبيحتفظ بالـ Physical Address للـ Page Directory الحالية."
+        },
+        {
+         "n": "03",
+         "q": "الماكرو PDX بيطلع إيه؟",
+         "opts": [
+          "OFFSET",
+          "PAGE INDEX",
+          "DIRECTORY INDEX",
+          "FRAME NUMBER"
+         ],
+         "ok": 2,
+         "ans": "DIRECTORY INDEX",
+         "exp": "PDX بيستخرج أول 10 bits من العنوان، وهي DIR."
+        },
+        {
+         "n": "04",
+         "q": "لو Present Bit = 0 وحاولنا نوصل للصفحة، إيه اللي يحصل؟",
+         "opts": [
+          "تتم القراءة عادي",
+          "Page-not-present exception",
+          "يتم إنشاء Page Table تلقائيًا دائمًا",
+          "يتغير CR3"
+         ],
+         "ok": 1,
+         "ans": "Page-not-present exception",
+         "exp": "المعالج يكتشف إن الـ Entry غير صالحة للتحويل ويولد Page-not-present exception."
+        },
+        {
+         "n": "05",
+         "q": "في Sharing، لو عنوانين بيشاوروا على نفس Physical Frame وكتبت A من الأول، هتقرأ إيه من التاني؟",
+         "opts": [
+          "صفر",
+          "قيمة مختلفة",
+          "A",
+          "Panic بالضرورة"
+         ],
+         "ok": 2,
+         "ans": "A",
+         "exp": "الاتنين بيشاوروا على نفس الـ Physical Frame، فالتغيير من أي عنوان يظهر عند الآخر."
+        }
+       ]
       },
       {
        "k": "cards",
@@ -4491,8 +4643,39 @@
        "t": "عايز أتأكد إن فكرة الـ Free Frame List وضحت قبل ما ندخل على `map_frame()`، لأنها من أهم Functions في اللاب."
       },
       {
-       "k": "p",
-       "t": "{@body const [ans,setAns] = DIL.useState([\"\",\"\",\"\"])} {@body const qs=[{q:\"عندنا free_frame_list فيها Frame 2 → Frame 5 → Frame 7. نفذنا allocate_frame()، مين هتتسحب؟\",o:[\"Frame 2\",\"Frame 5\",\"Frame 7\"],a:\"Frame 2\",e:\"الـ allocate_frame بتسحب أول عنصر من الـ Free List.\"},{q:\"لو references = 3، ده معناه إيه؟\",o:[\"فيه 3 Free Frames\",\"3 Pages بتستخدم نفس Frame\",\"الـ Frame حجمها 3 KB\"],a:\"3 Pages بتستخدم نفس Frame\",e:\"references هو عدد الـ Pages المرتبطة بالـ Physical Frame.\"},{q:\"هل free_frame() بتمسح محتويات الـ RAM؟\",o:[\"آه\",\"لأ، بتضيف الـ Frame للـ Free List\"],a:\"لأ، بتضيف الـ Frame للـ Free List\",e:\"هي بتعيد الـ Frame لقائمة المساحات المتاحة، مش بتمسح بياناتها.\"}]}"
+       "k": "qa",
+       "items": [
+        {
+         "id": "01",
+         "q": "عندنا free_frame_list فيها Frame 2 → Frame 5 → Frame 7. نفذنا allocate_frame()، مين هتتسحب؟",
+         "body": [
+          {
+           "k": "p",
+           "t": "Frame 2"
+          }
+         ]
+        },
+        {
+         "id": "02",
+         "q": "لو references = 3، ده معناه إيه؟",
+         "body": [
+          {
+           "k": "p",
+           "t": "3 Pages بتستخدم نفس Frame"
+          }
+         ]
+        },
+        {
+         "id": "03",
+         "q": "هل free_frame() بتمسح محتويات الـ RAM؟",
+         "body": [
+          {
+           "k": "p",
+           "t": "لأ، بتضيف الـ Frame للـ Free List"
+          }
+         ]
+        }
+       ]
       },
       {
        "k": "cards",
@@ -4512,7 +4695,7 @@
       {
        "k": "note",
        "title": "آخر حاجة في الشرح",
-       "t": "الشرح في الملف ده وصل لحد `allocate_frame()` و `free_frame()`. باقي خطوات Lab 4 مش موجودة في الشرح اللي عندي، فمافيش هنا حاجة زيادة عليها.",
+       "t": "الشرح في الملف ده وصل لحد `allocate_frame()` و `free_frame()`. باقي خطوات Lab 4 مش موجودة في ملفات المادة، فمفيش هنا حاجة زيادة عليها.",
        "tone": "note"
       }
      ]
@@ -4525,7 +4708,7 @@
    "blocks": [
     {
      "k": "p",
-     "t": "تمام، نبدأ **OS Lab 5** بنفس طريقة شرحنا للابات السابقة: نفهم الفكرة الأول، وبعدها نمشي على كل جزء بالتفصيل والأمثلة، مع التركيز على المطلوب في العملي."
+     "t": "**OS Lab 5** بيتمشي عليه بنفس طريقة باقي اللابات: الفكرة الأول، وبعدها كل جزء بالتفصيل والأمثلة، مع التركيز على المطلوب في العملي."
     },
     {
      "k": "p",
@@ -4533,7 +4716,7 @@
     },
     {
      "k": "p",
-     "t": "ارفع ملف Lab 5 (PDF أو PPT أو DOCX)، وأنا أبدأ شرحه من أوله بالترتيب."
+     "t": "ملف Lab 5 مش موجود في فولدر المادة على الدرايف، فلما ينزل هيتشرح من أوله بالترتيب."
     },
     {
      "k": "note",
@@ -5026,8 +5209,45 @@
      "title": "نختبر فهمك قبل ما نكمل",
      "blocks": [
       {
-       "k": "p",
-       "t": "{@body const questions = [{q:\"إيه الفرق الأساسي بين Program Binary وProgram Environment؟\",a:[\"الاتنين نفس الحاجة\",\"Binary هو الكود التنفيذي، وEnvironment معلومات إدارة البرنامج أثناء تشغيله\",\"Environment هو ملف الـ EXE الموجود على الهارد\"],correct:1,why:\"الـ Binary هو البرنامج التنفيذي، أما Environment فهو الـ Data Structure اللي الـ Kernel بيدير بيها نسخة البرنامج.\"},{q:\"ليه كل User Program محتاج Page Directory خاص بيه؟\",a:[\"عشان كل برنامج يكون له Virtual Address Space مستقلة\",\"عشان نكرر كود الـ Kernel\",\"عشان نمنع استخدام الـ Stack\"],correct:0,why:\"كل برنامج لازم يكون له Mapping مستقل لعناوينه الافتراضية.\"},{q:\"ليه بننسخ Kernel Page Directory Entries للـ User Page Directory؟\",a:[\"عشان البرامج تشارك نفس الـ Heap\",\"عشان كل برنامج يقدر يشوف ويستخدم Kernel mappings\",\"عشان نحذف الـ Page Directory القديم\"],correct:1,why:\"الـ Kernel لازم يفضل mapped بنفس الطريقة في كل Address Space.\"}]} {@body const [answers,setAnswers] = DIL.useState({})} {@body const [submitted,setSubmitted] = DIL.useState(false)}"
+       "k": "quiz",
+       "items": [
+        {
+         "n": "01",
+         "q": "إيه الفرق الأساسي بين Program Binary وProgram Environment؟",
+         "opts": [
+          "الاتنين نفس الحاجة",
+          "Binary هو الكود التنفيذي، وEnvironment معلومات إدارة البرنامج أثناء تشغيله",
+          "Environment هو ملف الـ EXE الموجود على الهارد"
+         ],
+         "ok": 1,
+         "ans": "Binary هو الكود التنفيذي، وEnvironment معلومات إدارة البرنامج أثناء تشغيله",
+         "exp": "الـ Binary هو البرنامج التنفيذي، أما Environment فهو الـ Data Structure اللي الـ Kernel بيدير بيها نسخة البرنامج."
+        },
+        {
+         "n": "02",
+         "q": "ليه كل User Program محتاج Page Directory خاص بيه؟",
+         "opts": [
+          "عشان كل برنامج يكون له Virtual Address Space مستقلة",
+          "عشان نكرر كود الـ Kernel",
+          "عشان نمنع استخدام الـ Stack"
+         ],
+         "ok": 0,
+         "ans": "عشان كل برنامج يكون له Virtual Address Space مستقلة",
+         "exp": "كل برنامج لازم يكون له Mapping مستقل لعناوينه الافتراضية."
+        },
+        {
+         "n": "03",
+         "q": "ليه بننسخ Kernel Page Directory Entries للـ User Page Directory؟",
+         "opts": [
+          "عشان البرامج تشارك نفس الـ Heap",
+          "عشان كل برنامج يقدر يشوف ويستخدم Kernel mappings",
+          "عشان نحذف الـ Page Directory القديم"
+         ],
+         "ok": 1,
+         "ans": "عشان كل برنامج يقدر يشوف ويستخدم Kernel mappings",
+         "exp": "الـ Kernel لازم يفضل mapped بنفس الطريقة في كل Address Space."
+        }
+       ]
       },
       {
        "k": "cards",
@@ -5062,7 +5282,7 @@
       {
        "k": "note",
        "title": "آخر حاجة في الشرح",
-       "t": "الشرح وصل لحد الـ Virtual Address Space بتاعة البرنامج. باقي أجزاء Lab 6 مش موجودة في الشرح اللي عندي.",
+       "t": "الشرح وصل لحد الـ Virtual Address Space بتاعة البرنامج. باقي أجزاء Lab 6 مش موجودة في ملفات المادة.",
        "tone": "note"
       }
      ]
