@@ -487,7 +487,7 @@ export const dbL03: Lecture = {
             { en: 'Regular (strong) entity type', ar: 'نوع كيان عادي له مفتاح.' },
             { en: 'Weak entity type', ar: 'كيان ضعيف بلا مفتاح، مفتاحه مفتاح المالك + جزئي.' },
             { en: 'Merged relation', ar: 'دمج نوعي كيانات وعلاقة 1:1 في relation واحد.' },
-            { en: 'Cross-reference relation', ar: 'relation تالت بيربط مفاتيح relationين.' },
+            { en: 'Cross-reference relation', ar: 'relation تالت بيربط مفاتيح الـ relations الاتنين.' },
             { en: 'Multivalued attribute mapping', ar: 'relation جديد بمفتاح = القيمة + مفتاح الكيان.' },
             { en: 'Ternary / n-ary relationship', ar: 'علاقة بدرجة 3 أو n.' },
             { en: 'Redundant relationship', ar: 'علاقة ثنائية بتتشتق دايماً من علاقة أعلى درجة.' },

@@ -373,7 +373,7 @@ export const dbL04: Lecture = {
         {
             id: 'opt8d',
             label: 'الجزء 9',
-            title: 'Option 8D: جدول واحد وmultiple type attributes',
+            title: 'Option 8D: جدول واحد و multiple type attributes',
             blocks: [
                 {
                     k: 'p',
