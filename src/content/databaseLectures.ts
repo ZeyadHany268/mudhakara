@@ -460,7 +460,7 @@ export const dbL01: Lecture = {
             ],
             stops: [
                 {
-                    slides: '33-38',
+                    slides: '32-38',
                     title: 'Data Models وفئاتها',
                     blocks: [
                         {
