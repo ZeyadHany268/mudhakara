@@ -513,6 +513,16 @@
     .brand-text {
         display: none;
     }
+
+    /* Tighten the gaps only: the controls keep their size, the burger keeps its 34px. */
+    .nav {
+        gap: 4px;
+        padding-inline: 8px;
+    }
+
+    .nav-burger {
+        flex: 0 0 34px;
+    }
 }
 
 /* ---------- theme switcher ---------- */

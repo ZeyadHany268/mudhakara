@@ -331,3 +331,25 @@
         grid-template-columns: minmax(0, 78px) minmax(0, 1fr);
     }
 }
+
+/* Phone: the lab/section chips stay on one scrollable line so the content starts high. */
+@media (max-width: 720px) {
+    .rv-jump {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+        scroll-snap-type: x proximity;
+    }
+
+    .rv-jump::-webkit-scrollbar {
+        display: none;
+    }
+
+    .rv-jumpchip {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+    }
+}

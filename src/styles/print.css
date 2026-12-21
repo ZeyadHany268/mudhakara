@@ -2,6 +2,7 @@
    code blocks keep their own dark background with their light text. */
 @media print {
     @page {
+        size: A4;
         margin: 13mm 11mm;
     }
 
@@ -166,5 +167,60 @@
     .sec-label,
     .crumb {
         color: var(--ink-2) !important;
+    }
+
+    /* Paper is plain black and white: the screen hero becomes a thin box. */
+    .hb-hero,
+    .rv-hero {
+        background: #fff !important;
+        background-image: none !important;
+        color: var(--ink) !important;
+        border: 1px solid #cfcfd6 !important;
+        border-radius: 6px !important;
+        box-shadow: none !important;
+        padding: 10pt 10pt 8pt !important;
+    }
+
+    .hb-ghost {
+        display: none !important;
+    }
+
+    .hb-hero .hb-title,
+    .hb-hero .hb-kicker,
+    .hb-hero .hb-source,
+    .hb-hero .hb-count,
+    .rv-hero .hb-title,
+    .rv-hero .hb-kicker,
+    .rv-hero .hb-source {
+        color: var(--ink) !important;
+    }
+
+    .hb-kicker,
+    .rv-jumpchip {
+        background: #fff !important;
+        border-color: #cfcfd6 !important;
+        color: var(--ink-2) !important;
+    }
+
+    .rv-jumpchip b {
+        color: var(--ink-2) !important;
+    }
+
+    /* Gradient-clipped text prints as a dark blob: force plain ink. */
+    .osm-gnum,
+    .rv-lawnum,
+    [class*='grad'] {
+        background: none !important;
+        background-image: none !important;
+        -webkit-background-clip: border-box !important;
+        background-clip: border-box !important;
+        -webkit-text-fill-color: currentColor !important;
+        color: var(--ink-2) !important;
+    }
+
+    /* Interactive helpers have no place on paper. */
+    .ask-btn,
+    .ask-glyph {
+        display: none !important;
     }
 }
