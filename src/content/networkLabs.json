@@ -2408,10 +2408,6 @@
       {
        "k": "p",
        "t": "استنى لحد ما يظهر سطر الأوامر بالشكل ده تقريبًا:"
-      },
-      {
-       "k": "p",
-       "t": "Plain text"
       }
      ]
     },
@@ -2423,8 +2419,8 @@
        "t": "اكتب:"
       },
       {
-       "k": "p",
-       "t": "Plain text system-view"
+       "k": "code",
+       "t": "system-view"
       },
       {
        "k": "p",
@@ -2435,8 +2431,8 @@
        "t": "بعدها اكتب:"
       },
       {
-       "k": "p",
-       "t": "Plain text sysname R1"
+       "k": "code",
+       "t": "sysname R1"
       },
       {
        "k": "p",
@@ -2447,8 +2443,8 @@
        "t": "المفروض يظهر:"
       },
       {
-       "k": "p",
-       "t": "Plain text [R1]"
+       "k": "code",
+       "t": "[R1]"
       },
       {
        "k": "p",
@@ -2517,7 +2513,11 @@
       },
       {
        "k": "p",
-       "t": "أ. إعداد رسائل الترحيب Plain text system-view header shell information \"Welcome to Huawei certification lab.\" header login information \"Please enter password.\""
+       "t": "أ. إعداد رسائل الترحيب"
+      },
+      {
+       "k": "code",
+       "t": "system-view\nheader shell information \"Welcome to Huawei certification lab.\"\nheader login information \"Please enter password.\""
       },
       {
        "k": "p",
@@ -2529,15 +2529,19 @@
       },
       {
        "k": "p",
-       "t": "ب. إعداد كلمة مرور Console Plain text user-interface console 0 authentication-mode password set authentication password cipher"
+       "t": "ب. إعداد كلمة مرور Console"
+      },
+      {
+       "k": "code",
+       "t": "user-interface console 0\nauthentication-mode password\nset authentication password cipher"
       },
       {
        "k": "p",
        "t": "هيطلب منك كلمة مرور مرتين:"
       },
       {
-       "k": "p",
-       "t": "Plain text Enter Password(): Confirm password:"
+       "k": "code",
+       "t": "Enter Password():\nConfirm password:"
       },
       {
        "k": "p",
@@ -2548,8 +2552,8 @@
        "t": "بعدها:"
       },
       {
-       "k": "p",
-       "t": "Plain text idle-timeout 20 0 display this quit"
+       "k": "code",
+       "t": "idle-timeout 20 0\ndisplay this\nquit"
       },
       {
        "k": "p",
@@ -2573,8 +2577,8 @@
        "t": "لو المنفذ عندك اسمه Ethernet0/0/0، نفّذ:"
       },
       {
-       "k": "p",
-       "t": "Plain text interface Ethernet 0/0/0 ip address 10.0.13.1 24 description This interface connects to R3-G0/0/0 display this quit"
+       "k": "code",
+       "t": "interface Ethernet 0/0/0\nip address 10.0.13.1 24\ndescription This interface connects to R3-G0/0/0\ndisplay this\nquit"
       },
       {
        "k": "p",
@@ -2602,16 +2606,16 @@
        "t": "افتح Console الخاص بـ R3."
       },
       {
-       "k": "p",
-       "t": "Plain text system-view sysname R3"
+       "k": "code",
+       "t": "system-view\nsysname R3"
       },
       {
        "k": "p",
        "t": "بعدها اضبط عنوان الواجهة المقابلة:"
       },
       {
-       "k": "p",
-       "t": "Plain text interface Ethernet 0/0/0 ip address 10.0.13.3 24 display this quit"
+       "k": "code",
+       "t": "interface Ethernet 0/0/0\nip address 10.0.13.3 24\ndisplay this\nquit"
       },
       {
        "k": "p",
@@ -2627,8 +2631,8 @@
        "t": "على R1 وR3 نفّذ:"
       },
       {
-       "k": "p",
-       "t": "Plain text display ip interface brief"
+       "k": "code",
+       "t": "display ip interface brief"
       },
       {
        "k": "p",
@@ -2639,8 +2643,8 @@
        "t": "المفروض الواجهة المتوصلة بين الراوترين تكون:"
       },
       {
-       "k": "p",
-       "t": "Plain text Physical: UP Protocol: UP"
+       "k": "code",
+       "t": "Physical: UP Protocol: UP"
       },
       {
        "k": "p",
@@ -2656,8 +2660,8 @@
        "t": "ارجع إلى R1:"
       },
       {
-       "k": "p",
-       "t": "Plain text ping 10.0.13.3"
+       "k": "code",
+       "t": "ping 10.0.13.3"
       },
       {
        "k": "p",
@@ -2665,7 +2669,11 @@
       },
       {
        "k": "p",
-       "t": "النتيجة المطلوبة Plain text 5 packet(s) transmitted 5 packet(s) received 0.00% packet loss"
+       "t": "النتيجة المطلوبة"
+      },
+      {
+       "k": "code",
+       "t": "5 packet(s) transmitted 5 packet(s) received 0.00% packet loss"
       },
       {
        "k": "p",
@@ -2681,8 +2689,8 @@
        "t": "على R1:"
       },
       {
-       "k": "p",
-       "t": "Plain text dir"
+       "k": "code",
+       "t": "dir"
       },
       {
        "k": "p",
@@ -2696,7 +2704,11 @@
       },
       {
        "k": "p",
-       "t": "أ. عرض الإعدادات المحفوظة Plain text display saved-configuration"
+       "t": "أ. عرض الإعدادات المحفوظة"
+      },
+      {
+       "k": "code",
+       "t": "display saved-configuration"
       },
       {
        "k": "p",
@@ -2704,23 +2716,27 @@
       },
       {
        "k": "p",
-       "t": "ب. حفظ الإعدادات الحالية Plain text save"
+       "t": "ب. حفظ الإعدادات الحالية"
+      },
+      {
+       "k": "code",
+       "t": "save"
       },
       {
        "k": "p",
        "t": "هيظهر تأكيد:"
       },
       {
-       "k": "p",
-       "t": "Plain text Are you sure to continue? (y/n)[n]:y"
+       "k": "code",
+       "t": "Are you sure to continue? (y/n)[n]:y"
       },
       {
        "k": "p",
        "t": "اكتب:"
       },
       {
-       "k": "p",
-       "t": "Plain text y"
+       "k": "code",
+       "t": "y"
       },
       {
        "k": "p",
@@ -2728,7 +2744,15 @@
       },
       {
        "k": "p",
-       "t": "Plain text Configuration file had been saved successfully ج. عرض الإعدادات المحفوظة مرة أخرى Plain text display saved-configuration د. عرض الإعدادات الحالية Plain text display current-configuration"
+       "t": "Configuration file had been saved successfully ج. عرض الإعدادات المحفوظة مرة أخرى"
+      },
+      {
+       "k": "p",
+       "t": "display saved-configuration د. عرض الإعدادات الحالية"
+      },
+      {
+       "k": "code",
+       "t": "display current-configuration"
       },
       {
        "k": "p",
@@ -2752,8 +2776,8 @@
        "t": "على R3 نفّذ:"
       },
       {
-       "k": "p",
-       "t": "Plain text display startup"
+       "k": "code",
+       "t": "display startup"
       },
       {
        "k": "p",
@@ -2769,16 +2793,16 @@
        "t": "السلايدات بتشرح كمان كيفية حذف ملف الإعدادات المحفوظ:"
       },
       {
-       "k": "p",
-       "t": "Plain text reset saved-configuration"
+       "k": "code",
+       "t": "reset saved-configuration"
       },
       {
        "k": "p",
        "t": "هيطلب تأكيد:"
       },
       {
-       "k": "p",
-       "t": "Plain text Are you sure? (y/n)[n]:y"
+       "k": "code",
+       "t": "Are you sure? (y/n)[n]:y"
       },
       {
        "k": "p",
@@ -2789,8 +2813,8 @@
        "t": "بعدها أمر إعادة التشغيل:"
       },
       {
-       "k": "p",
-       "t": "Plain text reboot"
+       "k": "code",
+       "t": "reboot"
       },
       {
        "k": "p",
@@ -2806,8 +2830,8 @@
        "t": "بعد تنفيذ إعدادات اللاب، المفروض تلاقي إعدادات مشابهة للآتي:"
       },
       {
-       "k": "p",
-       "t": "Plain text sysname R1"
+       "k": "code",
+       "t": "sysname R1"
       },
       {
        "k": "p",
@@ -2826,8 +2850,8 @@
        "t": "والـ R3:"
       },
       {
-       "k": "p",
-       "t": "Plain text sysname R3"
+       "k": "code",
+       "t": "sysname R3"
       },
       {
        "k": "p",
