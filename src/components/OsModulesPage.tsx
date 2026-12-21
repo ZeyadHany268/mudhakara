@@ -2,7 +2,7 @@ import React from 'react';
 import type { OsModules } from '../content/osModules-types';
 import { rich } from './Blocks';
 import { HbBlockView } from './HandbookPage';
-import { scrollToId } from '../router';
+import { Link } from '../router';
 import { AskButton, blocksText } from './AskButton';
 
 function shortLabel(title: string) {
@@ -17,7 +17,10 @@ function ghost(titleEn: string) {
     return titleEn.split(/[—-]/)[0].trim().slice(0, 8);
 }
 
-export function OsModulesPage({ modules }: { modules: OsModules }) {
+export function OsModulesPage({ modules, subjectId, only }: { modules: OsModules; subjectId?: string; only?: string }) {
+    const active = only ? modules.modules.find((m) => m.slug === only) : undefined;
+    const shown = active ? [active] : modules.modules;
+    const jump = (slug: string) => (subjectId ? `/${subjectId}/labs-guide/${slug}` : undefined);
     return (
         <article className="hb">
             <header className="hb-hero">
@@ -27,21 +30,28 @@ export function OsModulesPage({ modules }: { modules: OsModules }) {
                     <h1 className="hb-title">{modules.titleAr}</h1>
                     <p className="hb-source">{modules.intro}</p>
                     <nav className="rv-jump" aria-label="أقسام الشرح">
-                        {modules.modules.map((m, i) => (
-                            <button
-                                key={m.slug}
-                                type="button"
-                                className="rv-jumpchip"
-                                onClick={() => scrollToId(`osm-${m.slug}`)}
-                            >
-                                <b>{String(i + 1).padStart(2, '0')}</b> {shortLabel(m.title)}
-                            </button>
-                        ))}
+                        {modules.modules.map((m, i) => {
+                            const to = jump(m.slug);
+                            const label = (
+                                <>
+                                    <b>{String(i + 1).padStart(2, '0')}</b> {shortLabel(m.title)}
+                                </>
+                            );
+                            return to ? (
+                                <Link key={m.slug} to={to} className={`rv-jumpchip${m.slug === only ? ' is-active' : ''}`}>
+                                    {label}
+                                </Link>
+                            ) : (
+                                <span key={m.slug} className="rv-jumpchip">{label}</span>
+                            );
+                        })}
                     </nav>
                 </div>
             </header>
 
-            {modules.modules.map((m, i) => (
+            {shown.map((m) => {
+                const i = modules.modules.findIndex((x) => x.slug === m.slug);
+                return (
                 <section className="osm-group" id={`osm-${m.slug}`} key={m.slug}>
                     <div className="osm-ghead">
                         <span className="osm-gnum">{String(i + 1).padStart(2, '0')}</span>
@@ -62,7 +72,8 @@ export function OsModulesPage({ modules }: { modules: OsModules }) {
                         </div>
                     ))}
                 </section>
-            ))}
+                );
+            })}
 
             <p className="footer-note">{modules.sourceNote}</p>
         </article>

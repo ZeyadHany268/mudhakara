@@ -283,13 +283,23 @@ export function Sidebar({
                                 <span>شرح اللابات</span>
                                 <i>{subject.labsDoc.toc.modules.length}</i>
                             </p>
+                            {subject.id === 'saad' ? (
+                                <Link
+                                    to={`/${subject.id}/cheatsheet`}
+                                    className={`side-link${isActive(path, `/${subject.id}/cheatsheet`, true) ? ' is-active' : ''}`}
+                                    onClick={onClose}
+                                >
+                                    <span className="side-num">★</span>
+                                    <span className="side-txt" dir="auto">شيت أوامر Git</span>
+                                </Link>
+                            ) : null}
                             {subject.labsDoc.toc.modules.map((group, gi) => {
-                                const to = `/${subject.id}/labs-guide`;
+                                const to = `/${subject.id}/labs-guide/${group.slug}`;
                                 return (
                                     <Link
                                         key={group.slug}
                                         to={to}
-                                        className={`side-link${gi === 0 && isActive(path, to, true) ? ' is-active' : ''}`}
+                                        className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
                                         onClick={onClose}
                                     >
                                         <span className="side-num">{String(gi + 1).padStart(2, '0')}</span>
@@ -462,13 +472,23 @@ export function Sidebar({
                                 <span>شرح اللابات</span>
                                 <i>{subject.labsDoc.toc.modules.length}</i>
                             </p>
+                            {subject.id === 'saad' ? (
+                                <Link
+                                    to={`/${subject.id}/cheatsheet`}
+                                    className={`side-link${isActive(path, `/${subject.id}/cheatsheet`, true) ? ' is-active' : ''}`}
+                                    onClick={onClose}
+                                >
+                                    <span className="side-num">★</span>
+                                    <span className="side-txt" dir="auto">شيت أوامر Git</span>
+                                </Link>
+                            ) : null}
                             {subject.labsDoc.toc.modules.map((group, gi) => {
-                                const to = `/${subject.id}/labs-guide`;
+                                const to = `/${subject.id}/labs-guide/${group.slug}`;
                                 return (
                                     <Link
                                         key={group.slug}
                                         to={to}
-                                        className={`side-link${gi === 0 && isActive(path, to, true) ? ' is-active' : ''}`}
+                                        className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
                                         onClick={onClose}
                                     >
                                         <span className="side-num">{String(gi + 1).padStart(2, '0')}</span>

@@ -7,6 +7,8 @@ import { LessonPage, ReviewPage } from './components/LessonPage';
 import { HandbookIndex, HandbookSectionPage } from './components/HandbookPage';
 import { RevisionPage } from './components/RevisionPage';
 import { OsModulesPage } from './components/OsModulesPage';
+import { CheatSheetPage } from './components/CheatSheetPage';
+import { gitCheatsheet } from './content/gitCheatsheet';
 import { lessonDeck, lessonFor, lessonForDeck } from './lessons';
 import { Navbar, SearchPalette, Sidebar } from './components/Shell';
 import { defaultSubject, subjects } from './subjects';
@@ -103,11 +105,18 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
                 ),
             };
         }
+        if (section === 'cheatsheet' && subject.id === 'saad') {
+            return { subject, node: <CheatSheetPage sheet={gitCheatsheet} /> };
+        }
         if (section === 'labs-guide') {
             const lab = subject.labsDoc;
             return {
                 subject,
-                node: lab ? <AsyncDoc load={lab.load}>{(doc) => <OsModulesPage modules={doc} />}</AsyncDoc> : <NotFound />,
+                node: lab ? (
+                    <AsyncDoc load={lab.load}>
+                        {(doc) => <OsModulesPage modules={doc} subjectId={subject.id} only={slug} />}
+                    </AsyncDoc>
+                ) : <NotFound />,
             };
         }
         if (section === 'modules') {
@@ -184,11 +193,18 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
     }
 
     const [, section, value, extra] = segments;
+    if (section === 'cheatsheet' && subject.id === 'saad') {
+        return { subject, node: <CheatSheetPage sheet={gitCheatsheet} /> };
+    }
     if (section === 'labs-guide') {
         const labsDoc = subject.labsDoc;
         return {
             subject,
-            node: labsDoc ? <AsyncDoc load={labsDoc.load}>{(doc) => <OsModulesPage modules={doc} />}</AsyncDoc> : <NotFound />,
+            node: labsDoc ? (
+                <AsyncDoc load={labsDoc.load}>
+                    {(doc) => <OsModulesPage modules={doc} subjectId={subject.id} only={value} />}
+                </AsyncDoc>
+            ) : <NotFound />,
         };
     }
     if (section === 'lesson' && value) {
