@@ -414,7 +414,8 @@ body::after {
     background:
         linear-gradient(rgba(18, 24, 44, 0.9), rgba(18, 24, 44, 0.9)) padding-box,
         linear-gradient(120deg, rgba(34, 211, 238, 0.9), rgba(139, 92, 246, 0.85)) border-box;
-    color: var(--ink) !important;
+    /* the button sits on a fixed dark pill in every theme */
+    color: #e9edff !important;
     font-size: var(--fs-xs);
     font-weight: 600;
     text-decoration: none !important;

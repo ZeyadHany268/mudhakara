@@ -779,8 +779,8 @@
     display: inline-block;
     font-family: var(--font-mono);
     font-size: var(--fs-2xs);
-    color: #b9c4ff;
-    background: rgba(109, 77, 250, .18);
+    color: var(--pill-ink);
+    background: var(--pill-bg);
     border-radius: 999px;
     padding: 2px 8px;
     margin-bottom: 6px;
@@ -888,9 +888,9 @@
 .cheat-cmd {
     font-family: var(--font-mono);
     font-size: var(--fs-2xs);
-    color: #9db1ff;
-    background: rgba(120, 140, 255, .09);
-    border: 1px solid rgba(120, 140, 255, .18);
+    color: var(--pill-ink);
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-line);
     border-radius: 7px;
     padding: 4px 8px;
     direction: ltr;

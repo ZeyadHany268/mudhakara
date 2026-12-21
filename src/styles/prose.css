@@ -250,7 +250,7 @@
 .figure figcaption {
     margin-top: 8px;
     font-size: var(--fs-2xs);
-    color: #6b7280;
+    color: var(--ink-3);
     text-align: center;
 }
 

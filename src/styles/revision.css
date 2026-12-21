@@ -19,9 +19,10 @@
     gap: 7px;
     font-family: var(--font-ar);
     font-size: var(--fs-xs);
-    color: var(--ink-2);
-    background: rgba(255, 255, 255, .04);
-    border: 1px solid var(--line);
+    /* the hero is dark in every theme, so these chips use fixed light ink */
+    color: #d7dcf5;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .24);
     border-radius: 999px;
     padding: 7px 13px;
     cursor: pointer;
@@ -31,12 +32,12 @@
 .rv-jumpchip b {
     font-family: var(--font-mono);
     font-size: var(--fs-2xs);
-    color: #8ea2ff;
+    color: #a9b6ff;
 }
 
 .rv-jumpchip:hover {
-    color: var(--ink);
-    border-color: var(--accent-line);
+    color: #fff;
+    border-color: rgba(255, 255, 255, .5);
 }
 
 .rv-layer {
@@ -245,9 +246,9 @@
     width: 21px;
     height: 21px;
     border-radius: 7px;
-    background: rgba(109, 77, 250, .18);
-    border: 1px solid rgba(109, 77, 250, .4);
-    color: #b9c4ff;
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-line);
+    color: var(--pill-ink);
     font-family: var(--font-mono);
     font-size: var(--fs-2xs);
     line-height: 19px;
@@ -305,8 +306,8 @@
     display: inline-block;
     font-size: var(--fs-2xs);
     font-weight: 700;
-    color: #b9c4ff;
-    background: rgba(109, 77, 250, .18);
+    color: var(--pill-ink);
+    background: var(--pill-bg);
     border-radius: 5px;
     padding: 2px 7px;
     margin-bottom: 8px;
