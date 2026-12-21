@@ -9,7 +9,7 @@ export const dbL08: Lecture = {
     num: '8',
     titleAr: 'هياكل الفهرسة للملفات',
     titleEn: 'Indexing Structures for Files',
-    source: 'محاضرة 8 — الفصل 14، ملف Lec7.pdf، 36 صفحة',
+    source: 'محاضرة 8 — الفصل 14، ملف Lec7.pdf، 34 صفحة في الـ PDF (الشرح بيشير بأرقام سلايدات الفصل زي 14-11)',
     slideCount: 36,
     hiddenCount: 0,
     hiddenList: 'مفيش',

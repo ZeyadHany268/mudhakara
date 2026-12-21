@@ -9,7 +9,7 @@ export const dbL05: Lecture = {
     num: '5',
     titleAr: 'النموذج العلائقي وقيود القاعدة',
     titleEn: 'The Relational Data Model and Relational Database Constraints',
-    source: 'محاضرة 5 — الفصل 5، ملف lec8.pdf، 36 صفحة',
+    source: 'محاضرة 5 — الفصل 5، ملف lec8.pdf، 35 صفحة في الـ PDF (الشرح بيشير بأرقام سلايدات الفصل زي 5-12)',
     slideCount: 36,
     hiddenCount: 0,
     hiddenList: 'مفيش',

@@ -9,7 +9,7 @@ export const dbL07: Lecture = {
     num: '7',
     titleAr: 'الاعتماديات الوظيفية والتطبيع',
     titleEn: 'Functional Dependencies and Normalization for Relational Databases',
-    source: 'محاضرة 7 — الفصل 10، ملف Lec6.pdf، 36 صفحة',
+    source: 'محاضرة 7 — الفصل 10، ملف Lec6.pdf، 35 صفحة في الـ PDF (الشرح بيشير بأرقام سلايدات الفصل زي 10-12)',
     slideCount: 36,
     hiddenCount: 0,
     hiddenList: 'مفيش',

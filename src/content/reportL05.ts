@@ -10,7 +10,7 @@ export const rwL05: Lecture = {
     num: '5',
     titleAr: 'المراجع والاقتباس وإعادة الصياغة',
     titleEn: 'Reports 3: References, Plagiarism, Quoting & Paraphrasing',
-    source: "محاضرة 5 — [RW'24] Lec5 _Reports 3.pdf، د. سالي سعد، 74 صفحة",
+    source: "محاضرة 5 — [RW'24] Lec5 _Reports 3.pdf، د. سالي سعد، 74 سلايد. الملف 73 صفحة في الـ PDF، وأرقام السلايدات في الشرح هي الأرقام المطبوعة على الشريحة.",
     slideCount: 74,
     hiddenCount: 0,
     hiddenList: 'مفيش',

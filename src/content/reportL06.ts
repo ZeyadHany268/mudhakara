@@ -9,7 +9,7 @@ export const rwL06: Lecture = {
     num: '6',
     titleAr: 'مهارات العرض والتقديم',
     titleEn: 'Presentation Skills',
-    source: "محاضرة 6 — ملف [RW'26] Lec6_Presentation Skills.pdf، 45 صفحة",
+    source: "محاضرة 6 — ملف [RW'26] Lec6_Presentation Skills.pdf، 45 صفحة. أرقام السلايدات المطبوعة على الشرائح بتوصل لـ 48 لأن فيه شرائح من غير رقم، والشرح بيشير بأرقام الشريحة مش برقم الصفحة.",
     slideCount: 45,
     hiddenCount: 0,
     hiddenList: 'مفيش',
