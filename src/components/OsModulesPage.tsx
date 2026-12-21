@@ -19,6 +19,18 @@ function ghost(titleEn: string) {
 
 export function OsModulesPage({ modules, subjectId, only }: { modules: OsModules; subjectId?: string; only?: string }) {
     const active = only ? modules.modules.find((m) => m.slug === only) : undefined;
+    if (only && !active) {
+        return (
+            <article className="hb">
+                <header className="hb-hero">
+                    <div className="hb-hero-body">
+                        <h1 className="hb-title">اللاب مش موجود</h1>
+                        <p className="hb-source">الرابط اللي فتحته مش مربوط بلاب في المادة دي.</p>
+                    </div>
+                </header>
+            </article>
+        );
+    }
     const shown = active ? [active] : modules.modules;
     const jump = (slug: string) => (subjectId ? `/${subjectId}/labs-guide/${slug}` : undefined);
     return (
