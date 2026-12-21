@@ -62,7 +62,7 @@ export const dbL08: Lecture = {
         },
         {
             id: 'primary',
-            label: 'المحاضرة 8',
+            label: 'الجزء 1',
             title: 'الفهرس الأساسي (Primary Index)',
             blocks: [
                 {
@@ -112,7 +112,7 @@ export const dbL08: Lecture = {
         },
         {
             id: 'example1',
-            label: 'المحاضرة 8',
+            label: 'الجزء 2',
             title: 'مثال 1: حساب البلوكات قبل وبعد الفهرس الأساسي',
             blocks: [
                 {
@@ -164,7 +164,7 @@ export const dbL08: Lecture = {
         },
         {
             id: 'clustering',
-            label: 'المحاضرة 8',
+            label: 'الجزء 3',
             title: 'فهرس التجميع (Clustering Index)',
             blocks: [
                 {
@@ -209,7 +209,7 @@ export const dbL08: Lecture = {
         },
         {
             id: 'secondary',
-            label: 'المحاضرة 8',
+            label: 'الجزء 4',
             title: 'الفهرس الثانوي (Secondary Index)',
             blocks: [
                 {
@@ -274,7 +274,7 @@ export const dbL08: Lecture = {
         },
         {
             id: 'multilevel',
-            label: 'المحاضرة 8',
+            label: 'الجزء 5',
             title: 'الفهارس متعددة المستويات (Multilevel Indexes)',
             blocks: [
                 {

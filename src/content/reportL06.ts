@@ -64,7 +64,7 @@ export const rwL06: Lecture = {
         },
         {
             id: 'structure',
-            label: 'المحاضرة 6',
+            label: 'الجزء 1',
             title: 'بناء العرض وبدايته + Exercise 1',
             blocks: [
                 {
@@ -111,7 +111,7 @@ export const rwL06: Lecture = {
         },
         {
             id: 'signposting',
-            label: 'المحاضرة 6',
+            label: 'الجزء 2',
             title: 'الـ Signposting + Exercise 2',
             blocks: [
                 {
@@ -144,7 +144,7 @@ export const rwL06: Lecture = {
         },
         {
             id: 'body-conclusion',
-            label: 'المحاضرة 6',
+            label: 'الجزء 3',
             title: 'جسم العرض والختام',
             blocks: [
                 {
@@ -171,7 +171,7 @@ export const rwL06: Lecture = {
         },
         {
             id: 'attention',
-            label: 'المحاضرة 6',
+            label: 'الجزء 4',
             title: 'جذب انتباه الجمهور',
             blocks: [
                 {
@@ -219,7 +219,7 @@ export const rwL06: Lecture = {
         },
         {
             id: 'pressure',
-            label: 'المحاضرة 6',
+            label: 'الجزء 5',
             title: 'لغة الجسد والخوف من الكلام قدام الناس',
             blocks: [
                 {
@@ -278,7 +278,7 @@ export const rwL06: Lecture = {
         },
         {
             id: 'dos-donts',
-            label: 'المحاضرة 6',
+            label: 'الجزء 6',
             title: 'Do و Don’t وقواعد السلايدات',
             blocks: [
                 {

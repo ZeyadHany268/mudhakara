@@ -89,7 +89,7 @@ export const dbL07: Lecture = {
         },
         {
             id: 'normalization',
-            label: 'المحاضرة 7',
+            label: 'الجزء 1',
             title: 'التطبيع (Normalization) والشكل الأول 1NF',
             blocks: [
                 {
@@ -151,7 +151,7 @@ export const dbL07: Lecture = {
         },
         {
             id: 'fd',
-            label: 'المحاضرة 7',
+            label: 'الجزء 2',
             title: 'الاعتماديات الوظيفية (Functional Dependencies)',
             blocks: [
                 {
@@ -201,7 +201,7 @@ export const dbL07: Lecture = {
         },
         {
             id: 'keys-2nf',
-            label: 'المحاضرة 7',
+            label: 'الجزء 3',
             title: 'الصفات الأولية والاعتمادية الكاملة والشكل الثاني 2NF',
             blocks: [
                 {
@@ -267,7 +267,7 @@ export const dbL07: Lecture = {
         },
         {
             id: '3nf',
-            label: 'المحاضرة 7',
+            label: 'الجزء 4',
             title: 'الشكل الثالث 3NF',
             blocks: [
                 {
@@ -319,7 +319,7 @@ export const dbL07: Lecture = {
         },
         {
             id: 'bcnf',
-            label: 'المحاضرة 7',
+            label: 'الجزء 5',
             title: 'BCNF والهدف النهائي',
             blocks: [
                 {

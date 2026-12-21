@@ -65,7 +65,7 @@ export const dbL10: Lecture = {
         },
         {
             id: 'select-algs',
-            label: 'المحاضرة 10',
+            label: 'الجزء 1',
             title: 'خوارزميات SELECT (S1–S9)',
             blocks: [
                 {
@@ -127,7 +127,7 @@ export const dbL10: Lecture = {
         },
         {
             id: 'join-algs',
-            label: 'المحاضرة 10',
+            label: 'الجزء 2',
             title: 'خوارزميات JOIN (J1–J3) و join selection factor',
             blocks: [
                 {
@@ -185,7 +185,7 @@ export const dbL10: Lecture = {
         },
         {
             id: 'processing',
-            label: 'المحاضرة 10',
+            label: 'الجزء 3',
             title: 'خطوات معالجة الاستعلام والتحويل من SQL',
             blocks: [
                 {
@@ -234,7 +234,7 @@ export const dbL10: Lecture = {
         },
         {
             id: 'heuristics',
-            label: 'المحاضرة 10',
+            label: 'الجزء 4',
             title: 'تحسين شجرة الاستعلام بالقواعد (Heuristics)',
             blocks: [
                 {
@@ -293,7 +293,7 @@ export const dbL10: Lecture = {
         },
         {
             id: 'cost',
-            label: 'المحاضرة 10',
+            label: 'الجزء 5',
             title: 'تقدير التكلفة والـ selectivity',
             blocks: [
                 {

@@ -72,7 +72,7 @@ export const dbL09: Lecture = {
         },
         {
             id: 'select',
-            label: 'المحاضرة 9',
+            label: 'الجزء 1',
             title: 'SELECT (σ): اختيار صفوف',
             blocks: [
                 {
@@ -112,7 +112,7 @@ export const dbL09: Lecture = {
         },
         {
             id: 'project',
-            label: 'المحاضرة 9',
+            label: 'الجزء 2',
             title: 'PROJECT (π): اختيار أعمدة',
             blocks: [
                 {
@@ -156,7 +156,7 @@ export const dbL09: Lecture = {
         },
         {
             id: 'expressions-rename',
-            label: 'المحاضرة 9',
+            label: 'الجزء 3',
             title: 'تعبيرات الجبر و RENAME (ρ)',
             blocks: [
                 {
@@ -201,7 +201,7 @@ export const dbL09: Lecture = {
         },
         {
             id: 'setops',
-            label: 'المحاضرة 9',
+            label: 'الجزء 4',
             title: 'عمليات نظرية المجموعات: UNION و INTERSECTION و DIFFERENCE',
             blocks: [
                 {
@@ -252,7 +252,7 @@ export const dbL09: Lecture = {
         },
         {
             id: 'cross',
-            label: 'المحاضرة 9',
+            label: 'الجزء 5',
             title: 'CARTESIAN PRODUCT (×)',
             blocks: [
                 {
@@ -296,7 +296,7 @@ export const dbL09: Lecture = {
         },
         {
             id: 'join',
-            label: 'المحاضرة 9',
+            label: 'الجزء 6',
             title: 'JOIN: theta و equijoin و natural',
             blocks: [
                 {
@@ -348,7 +348,7 @@ export const dbL09: Lecture = {
         },
         {
             id: 'aggregate',
-            label: 'المحاضرة 9',
+            label: 'الجزء 7',
             title: 'دوال التجميع والتجميع (Aggregate Functions and Grouping)',
             blocks: [
                 {
@@ -389,7 +389,7 @@ export const dbL09: Lecture = {
         },
         {
             id: 'outer',
-            label: 'المحاضرة 9',
+            label: 'الجزء 8',
             title: 'الـ OUTER JOIN والـ OUTER UNION',
             blocks: [
                 {
@@ -429,7 +429,7 @@ export const dbL09: Lecture = {
         },
         {
             id: 'queries',
-            label: 'المحاضرة 9',
+            label: 'الجزء 9',
             title: 'أمثلة استعلامات كاملة (Q1 و Q6)',
             blocks: [
                 {

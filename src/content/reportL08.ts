@@ -58,7 +58,7 @@ export const rwL08: Lecture = {
         },
         {
             id: 'proposal-parts',
-            label: 'المحاضرة 8',
+            label: 'الجزء 1',
             title: 'الـ Cover Letter وصفحة العنوان',
             blocks: [
                 {
@@ -85,7 +85,7 @@ export const rwL08: Lecture = {
         },
         {
             id: 'proposal-content',
-            label: 'المحاضرة 8',
+            label: 'الجزء 2',
             title: 'المحتوى المقترح للمقترح (خمسة أجزاء)',
             blocks: [
                 {
@@ -114,7 +114,7 @@ export const rwL08: Lecture = {
         },
         {
             id: 'code-doc',
-            label: 'المحاضرة 8',
+            label: 'الجزء 3',
             title: 'توثيق الكود (Code Documentation)',
             blocks: [
                 {
@@ -184,7 +184,7 @@ export const rwL08: Lecture = {
         },
         {
             id: 'mom',
-            label: 'المحاضرة 8',
+            label: 'الجزء 4',
             title: 'محضر الاجتماع (Minutes of Meeting)',
             blocks: [
                 {
@@ -248,7 +248,7 @@ export const rwL08: Lecture = {
         },
         {
             id: 'exercises-task',
-            label: 'المحاضرة 8',
+            label: 'الجزء 5',
             title: 'تمارين المحاضرة والتاسك المطلوب',
             blocks: [
                 {

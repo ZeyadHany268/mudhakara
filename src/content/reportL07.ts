@@ -60,7 +60,7 @@ export const rwL07: Lecture = {
         },
         {
             id: 'timesheet',
-            label: 'المحاضرة 7',
+            label: 'الجزء 1',
             title: 'شيت وقت المشروع (Project Time Sheet)',
             blocks: [
                 {
@@ -100,7 +100,7 @@ export const rwL07: Lecture = {
         },
         {
             id: 'release-notes',
-            label: 'المحاضرة 7',
+            label: 'الجزء 2',
             title: 'الـ Release Notes',
             blocks: [
                 {
@@ -154,7 +154,7 @@ export const rwL07: Lecture = {
         },
         {
             id: 'deployment',
-            label: 'المحاضرة 7',
+            label: 'الجزء 3',
             title: 'دليل النشر (Deployment Guide)',
             blocks: [
                 {
@@ -197,7 +197,7 @@ export const rwL07: Lecture = {
         },
         {
             id: 'user-manual',
-            label: 'المحاضرة 7',
+            label: 'الجزء 4',
             title: 'دليل المستخدم (User Manual)',
             blocks: [
                 {
@@ -274,7 +274,7 @@ export const rwL07: Lecture = {
         },
         {
             id: 'requests',
-            label: 'المحاضرة 7',
+            label: 'الجزء 5',
             title: 'Service Request و Incident و Change Request ونظام التذاكر',
             blocks: [
                 {
@@ -337,7 +337,7 @@ export const rwL07: Lecture = {
         },
         {
             id: 'exercises',
-            label: 'المحاضرة 7',
+            label: 'الجزء 6',
             title: 'تمارين المحاضرة بإجاباتها',
             blocks: [
                 {

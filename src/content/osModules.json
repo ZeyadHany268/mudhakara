@@ -2861,18 +2861,52 @@
        "t": "دي قائمة مراجعة للمفاهيم اللي الملف نفسه بيركز عليها:"
       },
       {
-       "k": "p",
-       "t": "{@body const topics = [{name:\"Buddy System\",desc:\"Splitting, Merging, Levels, Free Lists, Metadata\"},{name:\"Buddy Address\",desc:\"حساب عنوان الـ Buddy باستخدام XOR والـ VA والـ Size\"},{name:\"Allocation\",desc:\"إيجاد الـ Level المناسب والتعامل مع عدم وجود Blocks\"},{name:\"Kernel Heap\",desc:\"الفرق بين Block Allocator وPage Allocator\"},{name:\"CUSTOM FIT\",desc:\"Exact Fit ثم Worst Fit ثم Extend Break\"},{name:\"Address Translation\",desc:\"Virtual ↔ Physical Address مع الحفاظ على Offset\"},{name:\"Working Set\",desc:\"Active List وSecond List وFIFO وLRU\"},{name:\"Page Fault\",desc:\"Validation وPlacement وPage File\"},{name:\"Blocking\",desc:\"Ready وBlocked وSleep وWakeup\"},{name:\"Synchronization\",desc:\"SpinLock وSleepLock وMissing Wake-up\"}]} {@body const [done,setDone] = DIL.useState([])}"
-      },
-      {
-       "k": "cards",
-       "title": "**مستوى مراجعتك**",
-       "items": [
-        {
-         "label": "",
-         "title": "",
-         "body": "{#each topics as t,i} setDone(old=>v?[...old,i]:old.filter(x=>x!==i))}> {/each}"
-        }
+       "k": "table",
+       "head": [
+        "المفهوم",
+        "اللي لازم تكون عارفه"
+       ],
+       "rows": [
+        [
+         "Buddy System",
+         "Splitting، Merging، Levels، Free Lists، Metadata"
+        ],
+        [
+         "Buddy Address",
+         "حساب عنوان الـ Buddy باستخدام XOR والـ VA والـ Size"
+        ],
+        [
+         "Allocation",
+         "إيجاد الـ Level المناسب والتعامل مع عدم وجود Blocks"
+        ],
+        [
+         "Kernel Heap",
+         "الفرق بين Block Allocator و Page Allocator"
+        ],
+        [
+         "CUSTOM FIT",
+         "Exact Fit ثم Worst Fit ثم Extend Break"
+        ],
+        [
+         "Address Translation",
+         "Virtual ↔ Physical Address مع الحفاظ على الـ Offset"
+        ],
+        [
+         "Working Set",
+         "Active List و Second List و FIFO و LRU"
+        ],
+        [
+         "Page Fault",
+         "Validation و Placement و Page File"
+        ],
+        [
+         "Blocking",
+         "Ready و Blocked و Sleep و Wakeup"
+        ],
+        [
+         "Synchronization",
+         "SpinLock و SleepLock و Missing Wake-up"
+        ]
        ]
       }
      ]
