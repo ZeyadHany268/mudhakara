@@ -1,7 +1,7 @@
 {
  "titleAr": "شيت أوامر Git — من لابات SAAD",
  "titleEn": "Git cheat sheet · SAAD labs",
- "intro": "كل أوامر Git اللي ظهرت في لابات SAAD، لاب لاب وبالترتيب اللي اتشرحت بيه. الوظيفة اللي جنب كل أمر هي كلام اللاب نفسه: إما من جدول الأوامر اللي في اللاب، أو من عنوان الجزء اللي الأمر ظهر فيه.",
+ "intro": "كل أوامر Git اللي ظهرت في لابات SAAD، لاب لاب وبالترتيب اللي اتشرحت بيه، وجنب كل أمر وظيفته بالعربي. الأمر نفسه ممكن يتكرر في أكتر من لاب لو اللاب استخدمه تاني.",
  "sourceNote": "المصدر: لابات SAAD 1 لـ 9 — مفيش أمر مضاف من برّه اللابات.",
  "labs": [
   {
@@ -78,83 +78,83 @@
     },
     {
      "cmd": "git config --global user.name \"Zeyad Hany\"",
-     "fn": "4. Installing Git & Configuration"
+     "fn": "ضبط اسم المستخدم في إعدادات Git"
     },
     {
      "cmd": "git config --global user.email \"your@email.com\"",
-     "fn": "4. Installing Git & Configuration"
+     "fn": "ضبط الإيميل في إعدادات Git"
     },
     {
      "cmd": "git config --global --list",
-     "fn": "4. Installing Git & Configuration"
+     "fn": "عرض إعدادات Git المحفوظة"
     },
     {
      "cmd": "git commit -m \"First version\"",
-     "fn": "5. How does Git save files' history?"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git add main.cpp",
-     "fn": "5. How does Git save files' history?"
+     "fn": "تجهيز الملف للـ Commit"
     },
     {
      "cmd": "git commit -m \"Update main\"",
-     "fn": "5. How does Git save files' history?"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git commit -m \"First commit\"",
-     "fn": "12. Committing Your Changes"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git commit -m \"Initial project\"",
-     "fn": "14. Viewing the Commit History"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git commit -m \"Add student class\"",
-     "fn": "14. Viewing the Commit History"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git commit -m \"Update student functions\"",
-     "fn": "14. Viewing the Commit History"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git commit -m \"Add new feature\"",
-     "fn": "15. Hands-on 2"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git checkout CommitHash",
-     "fn": "16. Switching to a Previous Commit"
+     "fn": "الانتقال إلى Branch أو Commit"
     },
     {
      "cmd": "git checkout a123456",
-     "fn": "16. Switching to a Previous Commit"
+     "fn": "الانتقال إلى Branch أو Commit"
     },
     {
      "cmd": "git checkout main",
-     "fn": "16. Switching to a Previous Commit"
+     "fn": "الرجوع إلى الـ main"
     },
     {
      "cmd": "git reset --hard CommitHash",
-     "fn": "17. Resetting to a Previous Commit"
+     "fn": "إرجاع الفرع لـ Commit قديم ومسح اللي بعده"
     },
     {
      "cmd": "git reset --hard b123456",
-     "fn": "17. Resetting to a Previous Commit"
+     "fn": "إرجاع الفرع لـ Commit قديم ومسح اللي بعده"
     },
     {
      "cmd": "git tag -a v1.0 -m \"First stable release\"",
-     "fn": "18. Git Tags"
+     "fn": "إنشاء Tag على Commit"
     },
     {
      "cmd": "git tag -a v1.0 a123456 -m \"First release\"",
-     "fn": "18. Git Tags"
+     "fn": "إنشاء Tag على Commit"
     },
     {
      "cmd": "git checkout v1.0",
-     "fn": "18. Git Tags"
+     "fn": "الانتقال إلى إصدار الـ Tag"
     },
     {
      "cmd": "git tag -a v1.0 a123456 -m \"First version\"",
-     "fn": "19. Hands-on 3"
+     "fn": "إنشاء Tag على Commit"
     }
    ]
   },
@@ -212,91 +212,91 @@
     },
     {
      "cmd": "git commit -m \"Initial project\"",
-     "fn": "1. What is a Commit?"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git commit -m \"msg\"",
-     "fn": "2. مراجعة الأوامر السابقة"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git checkout <commitHash>",
-     "fn": "2. مراجعة الأوامر السابقة"
+     "fn": "الانتقال إلى Commit معين"
     },
     {
      "cmd": "git add .gitignore",
-     "fn": "5. How to create .gitignore?"
+     "fn": "تجهيز ملف .gitignore للـ Commit"
     },
     {
      "cmd": "git commit -m \"Add gitignore file\"",
-     "fn": "5. How to create .gitignore?"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git branch <branch-name>",
-     "fn": "8. Creating a New Branch"
+     "fn": "إنشاء Branch جديد"
     },
     {
      "cmd": "git branch math-feature",
-     "fn": "8. Creating a New Branch"
+     "fn": "إنشاء Branch جديد"
     },
     {
      "cmd": "git checkout a123456",
-     "fn": "10. Switching to a Branch"
+     "fn": "الانتقال إلى Branch أو Commit"
     },
     {
      "cmd": "git commit -m \"Add new feature\"",
-     "fn": "11. Creating New Commits in a Branch"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git checkout master",
-     "fn": "12. Create Two Branches"
+     "fn": "الرجوع إلى الـ master"
     },
     {
      "cmd": "git checkout math-feature",
-     "fn": "15. Hands-on 2"
+     "fn": "الانتقال إلى Branch أو Commit"
     },
     {
      "cmd": "git add main.cpp",
-     "fn": "15. Hands-on 2"
+     "fn": "تجهيز الملف للـ Commit"
     },
     {
      "cmd": "git commit -m \"Add sum function\"",
-     "fn": "15. Hands-on 2"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git merge math-feature",
-     "fn": "18. How to perform 3-way Merge?"
+     "fn": "دمج Branch داخل اللي انت عليه"
     },
     {
      "cmd": "git commit -m \"Resolve merge conflict\"",
-     "fn": "20. What is a Merge Conflict?"
+     "fn": "حفظ حل التعارض في Commit"
     },
     {
      "cmd": "git merge master",
-     "fn": "21. Hands-on 3 – Merging Branches"
+     "fn": "دمج Branch داخل اللي انت عليه"
     },
     {
      "cmd": "git log --all --oneline",
-     "fn": "24. How to use Git Cherry-pick?"
+     "fn": "عرض تاريخ الـ Commits"
     },
     {
      "cmd": "git checkout main",
-     "fn": "24. How to use Git Cherry-pick?"
+     "fn": "الرجوع إلى الـ main"
     },
     {
      "cmd": "git cherry-pick b444444",
-     "fn": "24. How to use Git Cherry-pick?"
+     "fn": "تطبيق Commit معين على الفرع الحالي"
     },
     {
      "cmd": "git cherry-pick --no-commit <commit-hash>",
-     "fn": "25. Cherry-pick with --no-commit"
+     "fn": "تطبيق Commit من غير عمل Commit جديد"
     },
     {
      "cmd": "git cherry-pick --no-commit b444444",
-     "fn": "25. Cherry-pick with --no-commit"
+     "fn": "تطبيق Commit من غير عمل Commit جديد"
     },
     {
      "cmd": "git commit -m \"Apply bug fix\"",
-     "fn": "25. Cherry-pick with --no-commit"
+     "fn": "حفظ التعديلات في Commit برسالة"
     }
    ]
   },
@@ -366,99 +366,99 @@
     },
     {
      "cmd": "git checkout master",
-     "fn": "3. What happens when we merge?"
+     "fn": "الرجوع إلى الـ master"
     },
     {
      "cmd": "git merge math-feature",
-     "fn": "3. What happens when we merge?"
+     "fn": "دمج Branch داخل اللي انت عليه"
     },
     {
      "cmd": "git status",
-     "fn": "5. How to Resolve the Conflict?"
+     "fn": "معرفة حالة الملفات والـ Staging Area"
     },
     {
      "cmd": "git add main.cpp",
-     "fn": "5. How to Resolve the Conflict?"
+     "fn": "تجهيز الملف للـ Commit"
     },
     {
      "cmd": "git commit -m \"Resolve merge conflict\"",
-     "fn": "5. How to Resolve the Conflict?"
+     "fn": "حفظ حل التعارض في Commit"
     },
     {
      "cmd": "git branch -d math-feature",
-     "fn": "8. Delete Branch – Safe Method"
+     "fn": "حذف Branch آمن بعد الدمج"
     },
     {
      "cmd": "git branch -D math-feature",
-     "fn": "9. Force Delete"
+     "fn": "حذف Branch إجباري"
     },
     {
      "cmd": "git checkout math-feature",
-     "fn": "10. Important Rule"
+     "fn": "الانتقال إلى Branch أو Commit"
     },
     {
      "cmd": "git merge <feature-branch>",
-     "fn": "11. Case Study – Will Git Allow Deletion?"
+     "fn": "دمج Branch داخل اللي انت عليه"
     },
     {
      "cmd": "git checkout feature",
-     "fn": "13. What is Git Rebase?"
+     "fn": "الانتقال إلى Branch أو Commit"
     },
     {
      "cmd": "git branch black-friday",
-     "fn": "14. Rebase Case Study – Black Friday"
+     "fn": "إنشاء Branch جديد"
     },
     {
      "cmd": "git checkout black-friday",
-     "fn": "14. Rebase Case Study – Black Friday"
+     "fn": "الانتقال إلى Branch أو Commit"
     },
     {
      "cmd": "git checkout -b black-friday",
-     "fn": "14. Rebase Case Study – Black Friday"
+     "fn": "إنشاء Branch جديد والانتقال إليه"
     },
     {
      "cmd": "git add .",
-     "fn": "14. Rebase Case Study – Black Friday"
+     "fn": "تجهيز كل التعديلات للـ Commit"
     },
     {
      "cmd": "git commit -m \"Add black friday offers\"",
-     "fn": "14. Rebase Case Study – Black Friday"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git commit -m \"Clean unused code\"",
-     "fn": "14. Rebase Case Study – Black Friday"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git merge black-friday",
-     "fn": "14. Rebase Case Study – Black Friday"
+     "fn": "دمج Branch داخل اللي انت عليه"
     },
     {
      "cmd": "git merge feature",
-     "fn": "15. After Rebase – Why Do We Need Merge?"
+     "fn": "دمج Branch داخل اللي انت عليه"
     },
     {
      "cmd": "git stash -u",
-     "fn": "20. Git Stash Commands"
+     "fn": "تخزين التعديلات مؤقتًا"
     },
     {
      "cmd": "git stash apply \"stash@{1}\"",
-     "fn": "20. Git Stash Commands"
+     "fn": "استرجاع Stash من غير حذفه"
     },
     {
      "cmd": "git stash drop \"stash@{1}\"",
-     "fn": "20. Git Stash Commands"
+     "fn": "حذف Stash من القايمة"
     },
     {
      "cmd": "git checkout main",
-     "fn": "21. Sarah's Problem – Complete Solution"
+     "fn": "الرجوع إلى الـ main"
     },
     {
      "cmd": "git commit -m \"Fix critical checkout bug\"",
-     "fn": "21. Sarah's Problem – Complete Solution"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git checkout feature-branch",
-     "fn": "21. Sarah's Problem – Complete Solution"
+     "fn": "الانتقال إلى Branch أو Commit"
     },
     {
      "cmd": "git init",
@@ -548,87 +548,87 @@
     },
     {
      "cmd": "git clone https://github.com/SystemAinShams/Game.git",
-     "fn": "4. Clone – تنزيل Repository على جهازك"
+     "fn": "تنزيل Repository موجود على جهازك"
     },
     {
      "cmd": "git init",
-     "fn": "5. ربط Local Repository بـ GitHub"
+     "fn": "إنشاء Repository جديد"
     },
     {
      "cmd": "git remote add origin https://github.com/username/repository.git",
-     "fn": "5. ربط Local Repository بـ GitHub"
+     "fn": "ربط المشروع بـ Remote"
     },
     {
      "cmd": "git add .",
-     "fn": "6. Push – رفع شغلك على GitHub"
+     "fn": "تجهيز كل التعديلات للـ Commit"
     },
     {
      "cmd": "git commit -m \"Add student feature\"",
-     "fn": "6. Push – رفع شغلك على GitHub"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git push -u origin main",
-     "fn": "6. Push – رفع شغلك على GitHub"
+     "fn": "رفع الـ Branch وربطه بالـ Remote"
     },
     {
      "cmd": "git log --oneline main..origin/main",
-     "fn": "8. Getting Updates – Fetch vs Pull"
+     "fn": "عرض تاريخ الـ Commits"
     },
     {
      "cmd": "git merge origin/main",
-     "fn": "8. Getting Updates – Fetch vs Pull"
+     "fn": "دمج Branch داخل اللي انت عليه"
     },
     {
      "cmd": "git merge",
-     "fn": "8. Getting Updates – Fetch vs Pull"
+     "fn": "دمج التحديثات اللي اتجابت من الـ Remote"
     },
     {
      "cmd": "git checkout main",
-     "fn": "8. Getting Updates – Fetch vs Pull"
+     "fn": "الرجوع إلى الـ main"
     },
     {
      "cmd": "git checkout -b new-feature",
-     "fn": "9. Collaboration Using Branches"
+     "fn": "إنشاء Branch جديد والانتقال إليه"
     },
     {
      "cmd": "git commit -m \"Add new feature\"",
-     "fn": "9. Collaboration Using Branches"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git push --set-upstream origin new-feature",
-     "fn": "9. Collaboration Using Branches"
+     "fn": "رفع الـ Branch وربطه بالـ Remote"
     },
     {
      "cmd": "git push -u origin new-feature",
-     "fn": "9. Collaboration Using Branches"
+     "fn": "رفع الـ Branch وربطه بالـ Remote"
     },
     {
      "cmd": "git commit -m \"Fix review comments\"",
-     "fn": "11. Review Code Changes & Comments"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git checkout new-feature",
-     "fn": "13. Resolving Pull Request Conflicts"
+     "fn": "الانتقال إلى Branch أو Commit"
     },
     {
      "cmd": "git merge main",
-     "fn": "13. Resolving Pull Request Conflicts"
+     "fn": "دمج Branch داخل اللي انت عليه"
     },
     {
      "cmd": "git commit -m \"Resolve merge conflicts\"",
-     "fn": "13. Resolving Pull Request Conflicts"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git clone REPO_URL",
-     "fn": "16. Git and GitHub Best Practices"
+     "fn": "تنزيل Repository موجود على جهازك"
     },
     {
      "cmd": "git add main.cpp",
-     "fn": "16. Git and GitHub Best Practices"
+     "fn": "تجهيز الملف للـ Commit"
     },
     {
      "cmd": "git commit -m \"Add main cpp file\"",
-     "fn": "16. Git and GitHub Best Practices"
+     "fn": "حفظ التعديلات في Commit برسالة"
     }
    ]
   },
@@ -638,27 +638,27 @@
    "commands": [
     {
      "cmd": "git push",
-     "fn": "4. GitHub Actions"
+     "fn": "رفع الـ Commits للـ Remote"
     },
     {
      "cmd": "git add .github/workflows/github-actions-demo.yml",
-     "fn": "15. Running Your Workflow"
+     "fn": "تجهيز ملف الـ Workflow للـ Commit"
     },
     {
      "cmd": "git commit -m \"Add GitHub Actions workflow\"",
-     "fn": "15. Running Your Workflow"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git clone REPO_URL",
-     "fn": "17. إنشاء Pull Request وتشغيل الاختبارات"
+     "fn": "تنزيل Repository موجود على جهازك"
     },
     {
      "cmd": "git add .",
-     "fn": "17. إنشاء Pull Request وتشغيل الاختبارات"
+     "fn": "تجهيز كل التعديلات للـ Commit"
     },
     {
      "cmd": "git commit -m \"Add first workflow\"",
-     "fn": "17. إنشاء Pull Request وتشغيل الاختبارات"
+     "fn": "حفظ التعديلات في Commit برسالة"
     }
    ]
   },
@@ -668,23 +668,23 @@
    "commands": [
     {
      "cmd": "git clone REPOSITORY_URL",
-     "fn": "13. Jira Integrations"
+     "fn": "تنزيل Repository موجود على جهازك"
     },
     {
      "cmd": "git checkout -b SHOP-15-create-login-api",
-     "fn": "13. Jira Integrations"
+     "fn": "إنشاء Branch جديد والانتقال إليه"
     },
     {
      "cmd": "git add .",
-     "fn": "13. Jira Integrations"
+     "fn": "تجهيز كل التعديلات للـ Commit"
     },
     {
      "cmd": "git commit -m \"SHOP-15 Create login API\"",
-     "fn": "13. Jira Integrations"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git push -u origin SHOP-15-create-login-api",
-     "fn": "13. Jira Integrations"
+     "fn": "رفع الـ Branch وربطه بالـ Remote"
     }
    ]
   },
@@ -694,71 +694,71 @@
    "commands": [
     {
      "cmd": "git clone https://github.com/EngMohamedRaafat/CodeRefactoring.git",
-     "fn": "1. Open the Project"
+     "fn": "تنزيل Repository موجود على جهازك"
     },
     {
      "cmd": "git checkout master",
-     "fn": "13. Git Workflow في Lab 9"
+     "fn": "الرجوع إلى الـ master"
     },
     {
      "cmd": "git checkout -b task1-cr",
-     "fn": "13. Git Workflow في Lab 9"
+     "fn": "إنشاء Branch جديد والانتقال إليه"
     },
     {
      "cmd": "git add .",
-     "fn": "13. Git Workflow في Lab 9"
+     "fn": "تجهيز كل التعديلات للـ Commit"
     },
     {
      "cmd": "git commit -m \"Refactor Task 1\"",
-     "fn": "13. Git Workflow في Lab 9"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git merge task1-cr",
-     "fn": "13. Git Workflow في Lab 9"
+     "fn": "دمج Branch داخل اللي انت عليه"
     },
     {
      "cmd": "git checkout -b task2-cr",
-     "fn": "13. Git Workflow في Lab 9"
+     "fn": "إنشاء Branch جديد والانتقال إليه"
     },
     {
      "cmd": "git commit -m \"Refactor Task 2\"",
-     "fn": "13. Git Workflow في Lab 9"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git merge task2-cr",
-     "fn": "13. Git Workflow في Lab 9"
+     "fn": "دمج Branch داخل اللي انت عليه"
     },
     {
      "cmd": "git checkout -b task3-cr",
-     "fn": "13. Git Workflow في Lab 9"
+     "fn": "إنشاء Branch جديد والانتقال إليه"
     },
     {
      "cmd": "git commit -m \"Refactor Task 3\"",
-     "fn": "13. Git Workflow في Lab 9"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git merge task3-cr",
-     "fn": "13. Git Workflow في Lab 9"
+     "fn": "دمج Branch داخل اللي انت عليه"
     },
     {
      "cmd": "git checkout -b task4-fix",
-     "fn": "13. Git Workflow في Lab 9"
+     "fn": "إنشاء Branch جديد والانتقال إليه"
     },
     {
      "cmd": "git commit -m \"Fix Task 4\"",
-     "fn": "13. Git Workflow في Lab 9"
+     "fn": "حفظ التعديلات في Commit برسالة"
     },
     {
      "cmd": "git merge task4-fix",
-     "fn": "13. Git Workflow في Lab 9"
+     "fn": "دمج Branch داخل اللي انت عليه"
     },
     {
      "cmd": "git remote add origin REPOSITORY_URL",
-     "fn": "13. Git Workflow في Lab 9"
+     "fn": "ربط المشروع بـ Remote"
     },
     {
      "cmd": "git push -u origin master",
-     "fn": "13. Git Workflow في Lab 9"
+     "fn": "رفع الـ Branch وربطه بالـ Remote"
     }
    ]
   }
