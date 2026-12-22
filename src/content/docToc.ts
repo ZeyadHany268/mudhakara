@@ -30,12 +30,12 @@ export const handbookToc: HandbookToc = {
 export const osModulesToc: ModulesToc = {
     titleAr: "شرح ملف OS’26-27 — Part II: Group Modules",
     modules: [
-        { slug: "project", title: "أولاً: نفهم المشروع ككل" },
         { slug: "dynamic-allocator", title: "Module 1: Dynamic Allocator" },
         { slug: "kernel-heap", title: "Module 2: Kernel Heap" },
         { slug: "fault-handler-1", title: "Module 3: Fault Handler I (Placement)" },
         { slug: "blocking", title: "Module 4: Blocking" },
-        { slug: "review", title: "مراجعة شاملة للملف" },
+        { slug: "essay-questions", title: "أسئلة مقالية بالإنجليزي" },
+        { slug: "review", title: "مراجعة سريعة" },
     ],
 };
 

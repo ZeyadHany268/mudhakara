@@ -149,9 +149,9 @@ export function HbBlockView({ block }: { block: HbBlock }) {
                         <div className="hb-qcard" key={i}>
                             <div className="hb-qhead">
                                 <span className="hb-qid">{item.id}</span>
-                                <span className="hb-qtext">{rich(item.q)}</span>
+                                <span className="hb-qtext" dir="auto">{rich(item.q)}</span>
                             </div>
-                            <div className="hb-qbody">
+                            <div className="hb-qbody" dir="auto">
                                 {item.body.map((b, j) => (
                                     <HbBlockView key={j} block={b} />
                                 ))}

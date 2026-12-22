@@ -1,295 +1,20 @@
 {
  "titleAr": "شرح ملف OS’26-27 — Part II: Group Modules",
  "titleEn": "OS — GROUP MODULES",
- "intro": "شرح الملف كامل: المشروع ككل، وبعده الأربع Modules اللي مطلوب تنفيذها — Dynamic Allocator، Kernel Heap، Fault Handler I، و Blocking — وبعده مراجعة شاملة.",
- "sourceNote": "المحتوى من شرحك للملف: 79 سلايد، أربع Modules.",
+ "intro": "الفكرة والنظري لكل موديول: معمول ليه، بيحل مشكلة إيه، وبيشتغل إزاي — من غير شرح Functions ولا Code ولا خطوات تنفيذ المشروع. وفي آخر الصفحة أسئلة مقالية بالإنجليزي بإجاباتها للتدريب.",
+ "sourceNote": "المحتوى من شرحك للفكرة النظرية للموديولات الأربعة، والأسئلة المقالية اللي طلبتها للتدريب.",
  "modules": [
-  {
-   "slug": "project",
-   "title": "أولاً: نفهم المشروع ككل",
-   "blocks": [
-    {
-     "k": "p",
-     "t": "قبل ما ندخل في الموديولات، فيه نقطة مهمة في تقسيم المشروع."
-    },
-    {
-     "k": "p",
-     "t": "الملف بيوضح إن Group Modules هي الـ Prerequisites لباقي أجزاء المشروع."
-    },
-    {
-     "k": "cards",
-     "title": "**Project Structure**",
-     "items": [
-      {
-       "label": "",
-       "title": "**Group Modules**",
-       "body": "Dynamic Allocator · Kernel Heap · Fault Handler I · Blocking"
-      },
-      {
-       "label": "",
-       "title": "**Individual Modules**",
-       "body": "Fault Handler II · User Heap · CPU Scheduling · IPC · Shared Memory"
-      },
-      {
-       "label": "",
-       "title": "**Integration & Overall Testing**",
-       "body": "Scenarios and Bonuses"
-      }
-     ]
-    },
-    {
-     "k": "p",
-     "t": "يعني الـ Group Modules مش أجزاء منفصلة وخلاص؛ دي بتجهز الخدمات الأساسية اللي باقي الـ OS هيعتمد عليها."
-    },
-    {
-     "k": "p",
-     "t": "مثلاً:"
-    },
-    {
-     "k": "ul",
-     "items": [
-      "الـ Kernel Heap محتاج Dynamic Allocator عشان يدير المساحات الصغيرة.",
-      "الـ Fault Handler محتاج يقدر يتعامل مع الـ Memory والـ Working Set.",
-      "الـ Blocking محتاج Scheduler وProcess Queues عشان يوقف Processes ويرجع يشغلها."
-     ]
-    },
-    {
-     "k": "rule"
-    }
-   ],
-   "sections": []
-  },
   {
    "slug": "dynamic-allocator",
    "title": "Module 1: Dynamic Allocator",
    "blocks": [],
    "sections": [
     {
-     "title": "1. إيه هو Dynamic Allocator؟",
+     "title": "1. إيه المشكلة اللي بيحلها؟",
      "blocks": [
       {
        "k": "p",
-       "t": "خلينا نبدأ بمشكلة بسيطة."
-      },
-      {
-       "k": "p",
-       "t": "تخيل إن عندك Memory Page حجمها 4 KB، وعايز تحجز منها مساحة 300 Bytes."
-      },
-      {
-       "k": "p",
-       "t": "هل منطقي تحجز الـ 4 KB كلها عشان تستخدم 300 Bytes بس؟"
-      },
-      {
-       "k": "p",
-       "t": "طبعاً لأ، لأنك كده بتضيع مساحة كبيرة من الـ Memory."
-      },
-      {
-       "k": "p",
-       "t": "هنا بييجي دور الـ Dynamic Allocator."
-      },
-      {
-       "k": "p",
-       "t": "**وظيفته:** إنه يسمح بحجز وتحرير مساحات صغيرة من الـ Heap بطريقة سريعة وموفرة للذاكرة."
-      },
-      {
-       "k": "p",
-       "t": "الـ Allocator بيتعامل مع طلبات مختلفة الأحجام، زي:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "100 Bytes",
-        "300 Bytes",
-        "512 Bytes",
-        "1 KB",
-        "2 KB"
-       ]
-      },
-      {
-       "k": "p",
-       "t": "وكل طلب بياخد Block مناسب لحجمه."
-      }
-     ]
-    },
-    {
-     "title": "2. الـ Buddy System",
-     "blocks": [
-      {
-       "k": "p",
-       "t": "الملف بيشرح إن الـ Dynamic Allocator بيعتمد على فكرة اسمها:"
-      },
-      {
-       "k": "p",
-       "t": "**Buddy System**"
-      },
-      {
-       "k": "p",
-       "t": "الفكرة إننا بنقسم الـ Memory Block إلى نصفين متساويين، وكل نصفين دول بنسميهم Buddies."
-      },
-      {
-       "k": "p",
-       "t": "مثلاً عندنا Page حجمها 4 KB."
-      },
-      {
-       "k": "p",
-       "t": "التقسيم بيكون كالتالي:"
-      },
-      {
-       "k": "table",
-       "head": [
-        "المستوى",
-        "حجم الـ Block"
-       ],
-       "rows": [
-        [
-         "البداية",
-         "4 KB"
-        ],
-        [
-         "أول تقسيمة",
-         "2 KB + 2 KB"
-        ],
-        [
-         "تاني تقسيمة",
-         "1 KB + 1 KB"
-        ],
-        [
-         "تالت تقسيمة",
-         "512 B + 512 B"
-        ],
-        [
-         "رابع تقسيمة",
-         "256 B + 256 B"
-        ]
-       ],
-       "ltr": false
-      },
-      {
-       "k": "p",
-       "t": "وهكذا لحد ما نوصل للحجم المناسب للطلب."
-      },
-      {
-       "k": "p",
-       "t": "**مهم جداً:** مش كل طلب لازم يتقسم لحد أصغر Block؛ إحنا بنوقف عند أصغر Block حجمه يكفي الطلب."
-      },
-      {
-       "k": "h3",
-       "t": "مثال"
-      },
-      {
-       "k": "p",
-       "t": "لو طلبنا 300 Bytes:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "256 Bytes مش كفاية.",
-        "512 Bytes كفاية."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "إذن هنحجز Block حجمه 512 Bytes."
-      },
-      {
-       "k": "p",
-       "t": "ولو طلبنا 800 Bytes:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "512 Bytes مش كفاية.",
-        "1 KB كفاية."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "إذن هنحجز 1 KB."
-      },
-      {
-       "k": "p",
-       "t": "وده معناه إن الـ Buddy System بيستخدم أحجام Blocks عبارة عن Powers of Two."
-      }
-     ]
-    },
-    {
-     "title": "3. ليه الـ Minimum Block Size هو 16 Bytes؟",
-     "blocks": [
-      {
-       "k": "p",
-       "t": "الملف بيوضح إن كل Block محتاج Metadata عشان نعرف معلوماته ونقدر نديره."
-      },
-      {
-       "k": "p",
-       "t": "الـ Metadata بتحتوي على:"
-      },
-      {
-       "k": "table",
-       "head": [
-        "Field",
-        "الحجم"
-       ],
-       "rows": [
-        [
-         "level",
-         "1 Byte"
-        ],
-        [
-         "is_free",
-         "1 Byte"
-        ],
-        [
-         "prev",
-         "4 Bytes"
-        ],
-        [
-         "next",
-         "4 Bytes"
-        ],
-        [
-         "**Total**",
-         "**10 Bytes**"
-        ]
-       ],
-       "ltr": false
-      },
-      {
-       "k": "p",
-       "t": "يعني كل Block محتاج 10 Bytes على الأقل للمعلومات الإدارية الخاصة بيه."
-      },
-      {
-       "k": "p",
-       "t": "وعشان كده الـ Minimum Block Size في التصميم هو 16 Bytes."
-      },
-      {
-       "k": "p",
-       "t": "الـ Metadata مهمة جداً؛ لأنها بتخلينا نعرف:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "حجم الـ Block.",
-        "هل هو Free ولا Allocated؟",
-        "مكانه في الـ Free List.",
-        "الـ Previous وNext Blocks في الـ Linked List."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "4. Free Block Lists",
-     "blocks": [
-      {
-       "k": "p",
-       "t": "إحنا محتاجين نعرف كل الـ Blocks الفاضية الموجودة عندنا، ومش عايزين ندور على كل الـ Memory في كل مرة نعمل فيها Allocation."
-      },
-      {
-       "k": "p",
-       "t": "الحل إننا نستخدم مجموعة Linked Lists."
-      },
-      {
-       "k": "p",
-       "t": "كل List مسؤولة عن حجم معين من الـ Blocks."
+       "t": "الـ Operating System عنده Memory، والبرامج والـ Kernel محتاجين يحجزوا منها مساحات بأحجام مختلفة."
       },
       {
        "k": "p",
@@ -298,413 +23,93 @@
       {
        "k": "ul",
        "items": [
-        "List 4: Blocks حجمها 16 Bytes.",
-        "List 5: Blocks حجمها 32 Bytes.",
-        "List 6: Blocks حجمها 64 Bytes."
+        "برنامج محتاج 100 Bytes.",
+        "برنامج تاني محتاج 500 Bytes.",
+        "برنامج تالت محتاج 1 KB."
        ]
       },
       {
        "k": "p",
-       "t": "وهكذا حسب الـ Level."
-      },
-      {
-       "k": "p",
-       "t": "كل List عبارة عن Doubly Linked List، وده معناه إن كل عنصر عنده:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "Pointer للعنصر اللي قبله `prev`.",
-        "Pointer للعنصر اللي بعده `next`."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "وبكده نقدر نضيف ونحذف Blocks بسرعة."
+       "t": "المشكلة إن لو كل مرة حجزنا مساحة كبيرة ثابتة، هنضيّع Memory كتير."
       }
      ]
     },
     {
-     "title": "5. أهم Functions في Dynamic Allocator",
+     "title": "2. فكرته إيه؟",
      "blocks": [
       {
        "k": "p",
-       "t": "الملف محدد 3 Functions أساسية مطلوب تنفيذها:"
-      },
-      {
-       "k": "table",
-       "head": [
-        "Function",
-        "وظيفتها"
-       ],
-       "rows": [
-        [
-         "`buddy_init()`",
-         "تهيئة الـ Free Lists"
-        ],
-        [
-         "`get_block_size()`",
-         "معرفة حجم Block معين"
-        ],
-        [
-         "`alloc_block()`",
-         "حجز Block"
-        ],
-        [
-         "`free_block()`",
-         "تحرير Block"
-        ]
-       ],
-       "ltr": false
+       "t": "الـ Dynamic Allocator هو نظام مسؤول عن إدارة المساحات الصغيرة في الـ Memory."
       },
       {
        "k": "p",
-       "t": "الـ `buddy_init()` و`PrintFreeBlockLists()` موجودين كـ Given Functions في الملف، أما الثلاث Functions الأساسية المذكورة في البداية فهي المطلوب التعامل معها في التنفيذ."
-      },
-      {
-       "k": "h3",
-       "t": "6. إزاي `alloc_block()` بتشتغل؟"
+       "t": "يعني هو أشبه بمخزن فيه مساحات بأحجام مختلفة، وكل ما حد يطلب مساحة، بنحاول نديه أصغر مساحة مناسبة لطلبه."
       },
       {
        "k": "p",
-       "t": "دي أهم Function في الـ Dynamic Allocator."
-      },
-      {
-       "k": "code",
-       "t": "void *alloc_block(uint32 required_size);",
-       "lang": "c"
+       "t": "في المشروع بنستخدم فكرة اسمها **Buddy System**."
       },
       {
        "k": "p",
-       "t": "بتستقبل الحجم اللي المستخدم محتاجه، وبترجع Pointer لأول الـ Block المحجوز."
+       "t": "تخيل عندك قطعة أرض مساحتها 1024 متر، وعايز تدي حد 300 متر. بدل ما تديه الأرض كلها، بتقسمها لنصفين: 512 و512، وبعدين تختار مساحة 512 لأنها تكفي طلبه."
       },
       {
        "k": "p",
-       "t": "لكن فيه تفصيلة مهمة: إحنا مش بنحسب حجم البيانات بس، لازم نحسب الـ Metadata كمان."
-      },
+       "t": "ولو احتجت مساحة أكبر في المستقبل، ممكن تجمع قطعتين متجاورتين من نفس الأصل."
+      }
+     ]
+    },
+    {
+     "title": "3. بيعمل مهمته إزاي؟",
+     "blocks": [
       {
        "k": "p",
-       "t": "يعني:"
+       "t": "عنده فكرتين أساسيتين:"
       },
       {
-       "k": "formula",
-       "t": "ActualSize = required_size + META_DATA_SIZE"
-      },
+       "k": "cards",
+       "title": "",
+       "items": [
+        {
+         "label": "",
+         "title": "**أولاً: Splitting**",
+         "body": "لو المساحة المتاحة أكبر من المطلوب، بيقسمها لأجزاء أصغر لحد ما يوصل لحجم مناسب."
+        },
+        {
+         "label": "",
+         "title": "**ثانياً: Merging**",
+         "body": "لما مساحة تتحرر، بيشوف هل الـ Buddy بتاعها متحرر هو كمان، ولو الاتنين فاضيين بيجمعهم في مساحة أكبر."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "4. ليه مهم؟",
+     "blocks": [
       {
        "k": "p",
-       "t": "مثلاً لو المستخدم طلب 300 Bytes والـ Metadata حجمها 10 Bytes:"
-      },
-      {
-       "k": "formula",
-       "t": "ActualSize = 300 + 10 = 310"
-      },
-      {
-       "k": "p",
-       "t": "دلوقتي محتاجين نلاقي أصغر Power of Two يستوعب 310."
+       "t": "عشان:"
       },
       {
        "k": "ul",
        "items": [
-        "256 مش كفاية.",
-        "512 كفاية."
+        "نقلل إهدار الـ Memory.",
+        "نقدر نحجز أحجام مختلفة.",
+        "نعيد استخدام المساحات المحررة.",
+        "نمنع تفتت المساحات الصغيرة قدر الإمكان."
        ]
-      },
+      }
+     ]
+    },
+    {
+     "title": "5. الخلاصة",
+     "blocks": [
       {
-       "k": "p",
-       "t": "إذن هنحجز Block حجمه 512 Bytes."
-      },
-      {
-       "k": "p",
-       "t": "**خطوات Allocation حسب الملف:**"
-      },
-      {
-       "k": "ol",
-       "items": [
-        "نحدد الـ Level المناسب للحجم المطلوب.",
-        "نبص على الـ Free List الخاصة بالـ Level ده.",
-        "لو فيها Block فاضي، نستخدمه مباشرة.",
-        "لو مفيش، نبدأ ندور في الـ Levels الأكبر.",
-        "لو لقينا Block أكبر، نقسمه إلى Buddy Blocks.",
-        "نضيف الـ Blocks الناتجة في الـ Lists المناسبة.",
-        "نكرر التقسيم لحد ما نوصل للحجم المطلوب.",
-        "نحدّث الـ Metadata والـ Free Lists.",
-        "نرجع عنوان الـ Block بعد الـ Metadata."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "خلينا نفهم الحالات الثلاثة اللي الملف بيعرضها."
-      },
-      {
-       "k": "p",
-       "t": "**Case 1: الـ Block موجود**"
-      },
-      {
-       "k": "p",
-       "t": "مثلاً عندنا List فيها Block حجمه 512 Bytes، والمستخدم طالب 300 Bytes."
-      },
-      {
-       "k": "p",
-       "t": "هنحجز الـ Block مباشرة، ونشيله من الـ Free List، ونحدّث حالته إلى Allocated."
-      },
-      {
-       "k": "p",
-       "t": "**Case 2: مفيش Block بالحجم المطلوب لكن فيه Block أكبر**"
-      },
-      {
-       "k": "p",
-       "t": "مثلاً طالبين 300 Bytes، ومفيش 512 Bytes فاضية، لكن فيه 1 KB."
-      },
-      {
-       "k": "p",
-       "t": "هنقسم الـ 1 KB إلى:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "Buddy A = 512 Bytes",
-        "Buddy B = 512 Bytes"
-       ]
-      },
-      {
-       "k": "p",
-       "t": "نحجز واحد ونسيب التاني في الـ Free List."
-      },
-      {
-       "k": "p",
-       "t": "**Case 3: مفيش أي Block مناسب**"
-      },
-      {
-       "k": "p",
-       "t": "هنطلب Page جديدة من الـ Page Allocator عن طريق:"
-      },
-      {
-       "k": "code",
-       "t": "create_buddy_space();",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "بعد كده نقسم الـ Page إلى Blocks ونبدأ نستخدمها."
-      },
-      {
-       "k": "p",
-       "t": "ولو مفيش Memory متاحة أصلاً، نرجع:"
-      },
-      {
-       "k": "code",
-       "t": "NULL",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "وكمان لو `required_size == 0` لازم نرجع `NULL`."
-      },
-      {
-       "k": "h3",
-       "t": "7. إزاي `free_block()` بتشتغل؟"
-      },
-      {
-       "k": "code",
-       "t": "void free_block(void* va);",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "دي عكس الـ Allocation."
-      },
-      {
-       "k": "p",
-       "t": "لكن الـ Buddy System عنده ميزة مهمة جداً: لما نحرر Block، مش بنسيبه وخلاص، بنحاول ندمجه مع الـ Buddy بتاعه."
-      },
-      {
-       "k": "p",
-       "t": "**الخطوات:**"
-      },
-      {
-       "k": "ol",
-       "items": [
-        "نستقبل عنوان الـ Block.",
-        "نرجع للـ Metadata الخاصة بيه.",
-        "نعرف الـ Level والحالة الحالية.",
-        "نعلّم الـ Block إنه Free.",
-        "نضيفه للـ Free List المناسبة.",
-        "نحدد مكان الـ Buddy الخاص بيه.",
-        "نشوف هل الـ Buddy Free وفي نفس الـ Level ولا لأ."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "عندنا حالتين:"
-      },
-      {
-       "k": "p",
-       "t": "**Case 1: الـ Buddy مش Free أو في Level مختلف**"
-      },
-      {
-       "k": "p",
-       "t": "مش هنعمل Merge."
-      },
-      {
-       "k": "p",
-       "t": "هنسيب الـ Block في الـ Free List وننهي العملية."
-      },
-      {
-       "k": "p",
-       "t": "**Case 2: الـ Buddy Free وفي نفس الـ Level**"
-      },
-      {
-       "k": "p",
-       "t": "هنا نقدر نعمل Merge:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "نشيل الـ Block الأول من الـ List.",
-        "نشيل الـ Buddy من الـ List.",
-        "ندمج الاتنين في Block واحد أكبر.",
-        "نحدّث الـ Metadata.",
-        "نضيف الـ Block الجديد للـ Level الأعلى.",
-        "نكرر نفس العملية مع الـ Buddy الجديد."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "وده اسمه:"
-      },
-      {
-       "k": "p",
-       "t": "**Coalescing / Merging**"
-      },
-      {
-       "k": "h3",
-       "t": "8. إزاي نعرف الـ Buddy باستخدام الـ Virtual Address؟"
-      },
-      {
-       "k": "p",
-       "t": "دي من أهم أفكار الـ Buddy System في الملف."
-      },
-      {
-       "k": "p",
-       "t": "الـ Slide بيقول إننا نقدر نعرف الـ Buddy باستخدام:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "Block VA",
-        "Block Size",
-        "Bitwise Operations"
-       ]
-      },
-      {
-       "k": "p",
-       "t": "الفكرة إن الـ Buddy بيكون في نفس المستوى، وبيختلف عن الـ Block الحالي في Bit معينة من العنوان."
-      },
-      {
-       "k": "p",
-       "t": "لو حجم الـ Block هو Power of Two، نقدر نستخدم XOR:"
-      },
-      {
-       "k": "formula",
-       "t": "BuddyVA = BlockVA oplus BlockSize"
-      },
-      {
-       "k": "p",
-       "t": "لكن لازم ناخد في اعتبارنا إن الحساب بيكون بالنسبة لبداية الـ Page أو الـ Buddy Space، مش بالضرورة على العنوان المطلق لو الـ Page مش محاذية بالنسبة للـ Address Space المستخدم."
-      },
-      {
-       "k": "p",
-       "t": "مثال مبسط:"
-      },
-      {
-       "k": "p",
-       "t": "لو عندنا Block حجمه 512 Bytes، هنستخدم قيمة 512 في عملية XOR مع الـ Offset الخاص بالـ Block داخل الـ Page."
-      },
-      {
-       "k": "p",
-       "t": "النتيجة هتحدد مكان الـ Buddy."
-      },
-      {
-       "k": "p",
-       "t": "وده مهم لأن مجرد إن فيه Block تاني Free جنبك مش معناه إنه Buddy بتاعك؛ لازم يكونوا اتقسموا من نفس الـ Parent Block."
-      },
-      {
-       "k": "h3",
-       "t": "9. إمتى نرجع الـ Page بالكامل؟"
-      },
-      {
-       "k": "p",
-       "t": "تخيل إننا عملنا Allocation من Page معينة، وبعد فترة حررنا كل الـ Blocks اللي جواها."
-      },
-      {
-       "k": "p",
-       "t": "لو الـ Page كلها بقت Free واندَمجت لحد ما رجعنا للـ Level الأكبر، مش محتاجين نحتفظ بيها."
-      },
-      {
-       "k": "p",
-       "t": "بنرجعها للـ Page Allocator باستخدام:"
-      },
-      {
-       "k": "code",
-       "t": "delete_buddy_space(va);",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "وده بيسمح للـ Memory إنها تتستخدم في Allocation تاني."
-      },
-      {
-       "k": "h3",
-       "t": "10. مميزات وعيوب Buddy System"
-      },
-      {
-       "k": "table",
-       "head": [
-        "المميزات",
-        "العيوب"
-       ],
-       "rows": [
-        [
-         "Allocation سريع",
-         "Metadata Overhead"
-        ],
-        [
-         "Free سريع",
-         "Internal Fragmentation"
-        ],
-        [
-         "إمكانية دمج الـ Blocks",
-         "تقسيم ودمج متكرر"
-        ],
-        [
-         "إعادة استخدام الـ Memory",
-         "ممكن يحصل أداء ضعيف مع التبادل المستمر"
-        ]
-       ],
-       "ltr": false
-      },
-      {
-       "k": "p",
-       "t": "الـ Complexity حسب الملف:"
-      },
-      {
-       "k": "formula",
-       "t": "O(log_2(PageSize))"
-      },
-      {
-       "k": "p",
-       "t": "كحد أعلى لعمليات الـ Splitting والـ Merging."
-      },
-      {
-       "k": "p",
-       "t": "**مثال مهم:** لو طلبت 300 Bytes، النظام هيحجز 512 Bytes، وبالتالي فيه مساحة داخلية غير مستخدمة."
-      },
-      {
-       "k": "p",
-       "t": "وده اسمه Internal Fragmentation."
-      },
-      {
-       "k": "rule"
+       "k": "note",
+       "title": "الخلاصة",
+       "t": "Dynamic Allocator هو المسؤول عن توزيع وإدارة المساحات الصغيرة داخل الـ Memory.",
+       "tone": "note"
       }
      ]
     }
@@ -716,609 +121,98 @@
    "blocks": [],
    "sections": [
     {
-     "title": "1. إيه هو Kernel Heap؟",
+     "title": "1. إيه المشكلة اللي بيحلها؟",
      "blocks": [
       {
        "k": "p",
-       "t": "الـ Kernel محتاج يحجز Memory أثناء تشغيل النظام، مش بس وقت الـ Initialization."
+       "t": "الـ Kernel نفسه محتاج Memory أثناء تشغيل النظام."
       },
       {
        "k": "p",
-       "t": "مثلاً:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "إنشاء Data Structures.",
-        "إنشاء Working Set Elements.",
-        "تخزين معلومات خاصة بالـ Processes.",
-        "إنشاء Kernel Stacks."
-       ]
+       "t": "مثلاً لما ينشئ Process جديدة، محتاج يخزن معلومات عنها. ولما ينشئ Data Structure جديدة، محتاج يحجز لها مساحة."
       },
       {
        "k": "p",
-       "t": "لو كل مرة محتاجين مساحة نستخدمها لازم نحدد حجم ثابت مسبقاً، النظام هيبقى محدود جداً."
-      },
-      {
-       "k": "p",
-       "t": "عشان كده بنحتاج Dynamic Allocation داخل الـ Kernel."
-      },
-      {
-       "k": "p",
-       "t": "وده دور الـ Kernel Heap."
-      },
-      {
-       "k": "p",
-       "t": "**الهدف حسب الملف:** السماح للـ Kernel بعمل Dynamic Allocation وFree لأحجام مختلفة أثناء Runtime."
+       "t": "فالسؤال: إزاي الـ Kernel يقدر يحجز مساحات Memory مختلفة الأحجام أثناء تشغيل النظام؟ هنا بيظهر دور الـ Kernel Heap."
       }
      ]
     },
     {
-     "title": "2. إيه المشكلة اللي الـ Kernel Heap بيحلها؟",
+     "title": "2. فكرته إيه؟",
      "blocks": [
       {
        "k": "p",
-       "t": "الـ Slides بتشرح إن الـ Kernel في الوضع الحالي عنده One-to-One Mapping لأول 256 MB من الـ RAM."
+       "t": "الـ Kernel Heap عبارة عن منطقة من الـ Virtual Memory مخصصة للـ Kernel عشان يقدر يحجز منها مساحات حسب احتياجه."
       },
       {
        "k": "p",
-       "t": "يعني الـ Kernel Virtual Address بيقابل Physical Address بنفس الإزاحة حسب الـ Mapping الموجود."
+       "t": "يعني اعتبر إن الـ Kernel عنده مخزن خاص بيه، بيقدر ياخد منه مساحة ويرجعها لما يخلص منها."
       },
       {
-       "k": "p",
-       "t": "لكن المشكلة إن الـ Kernel مش قادر يستخدم المساحات الإضافية في الـ Virtual Address Space بنفس الطريقة المباشرة دي."
-      },
-      {
-       "k": "p",
-       "t": "الحل هو إنشاء Kernel Heap في مساحة Virtual Address مستقلة، وربطها بالـ Physical Memory باستخدام Page Tables."
-      },
-      {
-       "k": "p",
-       "t": "بالتالي:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "الـ Virtual Address ممكن يكون في منطقة الـ Kernel Heap.",
-        "الـ Physical Address ممكن يكون في مكان مختلف تماماً في الـ RAM.",
-        "الـ MMU والـ Page Tables مسؤولين عن الترجمة."
-       ]
+       "k": "note",
+       "title": "نقطة مهمة",
+       "t": "الـ Kernel بيتعامل مع Virtual Addresses، والـ RAM الحقيقية بتتعامل مع Physical Addresses، فلازم يكون فيه Mapping بين الاتنين عن طريق Page Tables.",
+       "tone": "warn"
       }
      ]
     },
     {
-     "title": "3. مكان الـ Kernel Heap",
+     "title": "3. بيعمل مهمته إزاي؟",
      "blocks": [
       {
        "k": "p",
-       "t": "الملف بيوضح إن الـ Kernel Heap موجود في نهاية الـ Virtual Address Space المخصصة للنظام."
-      },
-      {
-       "k": "p",
-       "t": "والمنطقة دي متقسمة إلى:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "USED Area",
-        "UNUSED Area"
-       ]
-      },
-      {
-       "k": "p",
-       "t": "والحد الفاصل بينهم اسمه:"
-      },
-      {
-       "k": "code",
-       "t": "kheapPageAllocBreak",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "أما بداية المنطقة فهي:"
-      },
-      {
-       "k": "code",
-       "t": "kheapPageAllocStart",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "يعني الـ Break بيحدد نهاية الجزء المستخدم حالياً من الـ Page Allocator."
-      }
-     ]
-    },
-    {
-     "title": "4. عندنا نوعين من Allocators",
-     "blocks": [
-      {
-       "k": "p",
-       "t": "دي من أهم النقاط في الـ Kernel Heap."
-      },
-      {
-       "k": "p",
-       "t": "الملف بيقسم الـ Allocation إلى نوعين:"
+       "t": "الـ Kernel Heap عنده طريقتين لتوفير المساحات:"
       },
       {
        "k": "cards",
-       "title": "**Kernel Heap Allocation**",
+       "title": "",
        "items": [
         {
          "label": "",
-         "title": "**Block Allocator**",
-         "body": "≤ `DYN_ALLOC_MAX_BLOCK_SIZE` يستخدم Buddy System. للـ Small Allocations."
+         "title": "**Small Allocations**",
+         "body": "بيستخدم Dynamic Allocator عشان يحجز Blocks صغيرة من الـ Memory."
         },
         {
          "label": "",
-         "title": "**Page Allocator**",
-         "body": "> `DYN_ALLOC_MAX_BLOCK_SIZE` يستخدم Pages. للـ Large Allocations."
+         "title": "**Large Allocations**",
+         "body": "بيستخدم Page Allocator عشان يحجز Pages كاملة."
         }
        ]
       },
       {
-       "k": "h3",
-       "t": "Block Allocator"
+       "k": "p",
+       "t": "يعني لو الـ Kernel محتاج مساحة صغيرة، يستخدم Block Allocator، ولو محتاج مساحة كبيرة، يستخدم Page Allocator."
       },
       {
        "k": "p",
-       "t": "بيستخدم لما الحجم المطلوب يكون:"
-      },
-      {
-       "k": "formula",
-       "t": "Size ≤ DYN_ALLOC_MAX_BLOCK_SIZE"
-      },
-      {
-       "k": "p",
-       "t": "وبيستخدم Buddy System اللي شرحناه في الموديول الأول."
-      },
-      {
-       "k": "h3",
-       "t": "Page Allocator"
-      },
-      {
-       "k": "p",
-       "t": "بيستخدم لما الحجم المطلوب يكون أكبر من:"
-      },
-      {
-       "k": "formula",
-       "t": "Size > DYN_ALLOC_MAX_BLOCK_SIZE"
-      },
-      {
-       "k": "p",
-       "t": "هنا بنحجز Pages كاملة، وكل Page حجمها 4 KB."
-      },
-      {
-       "k": "p",
-       "t": "يعني لو طلبنا 10 KB:"
-      },
-      {
-       "k": "formula",
-       "t": "RequiredPages = ⌈ frac{10}{4} ⌉ = 3"
-      },
-      {
-       "k": "p",
-       "t": "هنحتاج 3 Pages، أي 12 KB."
-      },
-      {
-       "k": "p",
-       "t": "وده ممكن يسبب Internal Fragmentation."
-      },
-      {
-       "k": "p",
-       "t": "**مهم:** الـ Kernel Heap بيستخدم الـ Buddy System للـ Small Blocks، والـ Page Allocator للـ Large Blocks، والاتنين بيشتغلوا تحت نفس واجهة الـ `kmalloc()` و`kfree()`."
+       "t": "والهدف إنه يقدر يتعامل مع أي حجم تقريباً حسب المساحة المتاحة."
       }
      ]
     },
     {
-     "title": "5. CUSTOM FIT Strategy",
+     "title": "4. الفرق بينه وبين Dynamic Allocator؟",
      "blocks": [
       {
        "k": "p",
-       "t": "الـ Page Allocator في المشروع بيستخدم Strategy اسمها:"
-      },
-      {
-       "k": "p",
-       "t": "**CUSTOM FIT**"
-      },
-      {
-       "k": "p",
-       "t": "والـ Slides بتحدد ترتيب البحث كالتالي:"
-      },
-      {
-       "k": "ol",
-       "items": [
-        "Search for EXACT FIT.",
-        "لو مفيش، Search for WORST FIT.",
-        "لو مفيش، Extend the BREAK.",
-        "لو مفيش مساحة متاحة، Return NULL."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "خلينا نفهمها بمثال."
-      },
-      {
-       "k": "p",
-       "t": "تخيل إن الـ Heap فيه Free Areas بالأحجام دي:"
+       "t": "دي نقطة مهمة جداً:"
       },
       {
        "k": "ul",
        "items": [
-        "1 MB",
-        "2 MB",
-        "4 MB"
+        "**Dynamic Allocator:** بيدير الـ Blocks الصغيرة.",
+        "**Kernel Heap:** بيوفر للـ Kernel مساحة Dynamic Allocation، وبيستخدم Dynamic Allocator و Page Allocator مع بعض."
        ]
-      },
-      {
-       "k": "p",
-       "t": "وإنت طالب 2 MB."
-      },
-      {
-       "k": "p",
-       "t": "أول حاجة بندور على Exact Fit، وهنلاقي 2 MB، فنستخدمها مباشرة."
-      },
-      {
-       "k": "p",
-       "t": "طيب لو طالب 1.5 MB؟"
-      },
-      {
-       "k": "p",
-       "t": "مفيش Exact Fit."
-      },
-      {
-       "k": "p",
-       "t": "هنبحث عن Worst Fit، يعني أكبر مساحة Free مناسبة للطلب، وهي 4 MB."
-      },
-      {
-       "k": "p",
-       "t": "نستخدم منها 1.5 MB، ويتبقى 2.5 MB."
-      },
-      {
-       "k": "p",
-       "t": "ولو مفيش أي Free Area مناسبة، بنحاول نمد الـ Break ونضيف Pages جديدة لو فيه مساحة متاحة."
-      },
-      {
-       "k": "p",
-       "t": "**ملاحظة:** المقصود بالـ Worst Fit هنا أكبر Free Hole مناسب، مش أكبر Hole بشكل مطلق لو كان أصغر من الطلب."
       }
      ]
     },
     {
-     "title": "6. `kmalloc()`",
+     "title": "5. الخلاصة",
      "blocks": [
       {
-       "k": "code",
-       "t": "void* kmalloc(unsigned int size);",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "دي أهم Function في الـ Kernel Heap."
-      },
-      {
-       "k": "p",
-       "t": "بتستقبل حجم المساحة المطلوبة، وتقرر هتستخدم أنهي Allocator."
-      },
-      {
-       "k": "p",
-       "t": "الـ Logic:"
-      },
-      {
-       "k": "code",
-       "t": "kmalloc(size)\n      |\n      v\nCheck requested size\n      |\n      v\nsize <= DYN_ALLOC_MAX_BLOCK_SIZE?\n      |\n   Yes|       No\n      |        |\n      v        v\nBuddy       Page\nSystem      Allocator\n      |        |\n      +----+---+\n           |\n           v\n    Return address",
-       "lang": "text"
-      },
-      {
-       "k": "p",
-       "t": "يعني مش مطلوب من الـ User إنه يحدد نوع الـ Allocator؛ هو بيطلب حجم، والـ Kernel هو اللي بيقرر."
-      }
-     ]
-    },
-    {
-     "title": "7. `kfree()`",
-     "blocks": [
-      {
-       "k": "code",
-       "t": "void kfree(void* virtual_address);",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "دي بتحدد نوع الـ Allocation من خلال العنوان اللي استقبلته."
-      },
-      {
-       "k": "ul",
-       "items": [
-        "لو العنوان تابع لـ Buddy System Page، نستخدم `free_block()`.",
-        "لو العنوان تابع للـ Page Allocator، نحرر المساحة المحجوزة.",
-        "لو العنوان Invalid، المفروض يحصل `panic()`."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "وفي حالة تحرير الـ Page Allocator، فيه حاجتين مهمين جداً:"
-      },
-      {
-       "k": "ol",
-       "items": [
-        "دمج الـ Free Areas المتجاورة.",
-        "تحديث `kheapPageAllocBreak` لو بنحرر آخر مساحة مستخدمة في نهاية الـ Heap."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "ليه بنعمل Merge؟"
-      },
-      {
-       "k": "p",
-       "t": "لأن ممكن يكون عندنا مساحتين متجاورتين، كل واحدة 1 MB، والمستخدم يطلب 2 MB."
-      },
-      {
-       "k": "p",
-       "t": "لو فضلنا محتفظين بيهم كمساحتين منفصلتين، مش هنقدر نلبي الطلب رغم إن مجموع المساحتين يكفي."
-      }
-     ]
-    },
-    {
-     "title": "8. `kheap_physical_address()`",
-     "blocks": [
-      {
-       "k": "code",
-       "t": "unsigned int kheap_physical_address(\n    unsigned int virtual_address\n);",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "دي بتحول:"
-      },
-      {
-       "k": "p",
-       "t": "**Kernel Virtual Address → Physical Address**"
-      },
-      {
-       "k": "p",
-       "t": "يعني لو عندي Virtual Address وعايز أعرف هو مربوط بأنهي Physical Address."
-      },
-      {
-       "k": "p",
-       "t": "لو مفيش Mapping، نرجع صفر."
-      },
-      {
-       "k": "p",
-       "t": "لازم تشتغل مع النوعين:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "Block Allocator",
-        "Page Allocator"
-       ]
-      },
-      {
-       "k": "p",
-       "t": "والملف بيطلب Complexity:"
-      },
-      {
-       "k": "formula",
-       "t": "O(1)"
-      }
-     ]
-    },
-    {
-     "title": "9. `kheap_virtual_address()`",
-     "blocks": [
-      {
-       "k": "code",
-       "t": "unsigned int kheap_virtual_address(\n    unsigned int physical_address\n);",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "دي العكس:"
-      },
-      {
-       "k": "p",
-       "t": "**Physical Address → Kernel Virtual Address**"
-      },
-      {
-       "k": "p",
-       "t": "ولو مفيش Mapping ترجع صفر."
-      },
-      {
-       "k": "p",
-       "t": "برضه مطلوب منها \\(O(1)\\)."
-      },
-      {
-       "k": "p",
-       "t": "خد بالك إن المطلوب يشمل الـ Offset داخل الـ Page، مش مجرد بداية الـ Page."
-      },
-      {
-       "k": "p",
-       "t": "مثلاً لو الـ Virtual Address عنده Offset يساوي 100، لازم الـ Physical Address المقابل يحتفظ بنفس الـ Offset."
-      }
-     ]
-    },
-    {
-     "title": "10. `create_buddy_space()` و`delete_buddy_space()`",
-     "blocks": [
-      {
-       "k": "p",
-       "t": "الاتنين بيربطوا الـ Dynamic Allocator بالـ Page Allocator."
-      },
-      {
-       "k": "code",
-       "t": "void* create_buddy_space();",
-       "lang": "c"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "يحجز Page جديدة من الـ Page Allocator.",
-        "يعلّم عليها إنها Buddy System Page.",
-        "يرجع عنوانها."
-       ]
-      },
-      {
-       "k": "code",
-       "t": "void delete_buddy_space(void *va);",
-       "lang": "c"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "يحرر الـ Page من الـ Page Allocator.",
-        "يشيل العلامة اللي بتحدد إنها Buddy System Page."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "وده مهم جداً عشان `kfree()` تعرف تميز بين النوعين."
-      }
-     ]
-    },
-    {
-     "title": "11. `krealloc()` – Bonus",
-     "blocks": [
-      {
-       "k": "code",
-       "t": "void *krealloc(void *virtual_address, uint32 new_size);",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "دي بتحاول تغير حجم Allocation موجود بالفعل."
-      },
-      {
-       "k": "p",
-       "t": "مثلاً:"
-      },
-      {
-       "k": "code",
-       "t": "ptr = kmalloc(100);\nptr = krealloc(ptr, 300);",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "هنا بنحاول نكبر المساحة من 100 إلى 300 Bytes."
-      },
-      {
-       "k": "p",
-       "t": "ممكن يحصل:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "توسيع في نفس المكان.",
-        "نقل لمكان جديد.",
-        "فشل وترجع `NULL`."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "وفي حالة الفشل، الـ Old Address يفضل صالح زي ما هو."
-      },
-      {
-       "k": "p",
-       "t": "الملف محدد 3 حالات مهمة:"
-      },
-      {
-       "k": "table",
-       "head": [
-        "الحالة",
-        "التصرف"
-       ],
-       "rows": [
-        [
-         "`virtual_address == NULL`",
-         "زي `kmalloc()`"
-        ],
-        [
-         "`new_size == 0`",
-         "زي `kfree()`"
-        ],
-        [
-         "الحجم الجديد أكبر أو أصغر",
-         "محاولة تغيير المساحة"
-        ]
-       ],
-       "ltr": false
-      },
-      {
-       "k": "p",
-       "t": "والـ Bonus مطلوب يشتغل مع:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "Block → Block",
-        "Page → Page",
-        "Block → Page",
-        "Page → Block"
-       ]
-      },
-      {
-       "k": "p",
-       "t": "ودي اسمها Cross-Allocators."
-      }
-     ]
-    },
-    {
-     "title": "12. تهيئة الـ Kernel Heap",
-     "blocks": [
-      {
-       "k": "p",
-       "t": "الملف بيطلب تفعيل الـ Kernel Heap من:"
-      },
-      {
-       "k": "code",
-       "t": "inc/memlayout.h",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "عن طريق:"
-      },
-      {
-       "k": "code",
-       "t": "USE_KHEAP = 1",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "كمان فيه Function موجودة بالفعل:"
-      },
-      {
-       "k": "code",
-       "t": "void kheap_init();",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "وظيفتها:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "استدعاء `buddy_init()`.",
-        "ضبط الـ Page Allocation Strategy إلى `CUSTOM_FIT`.",
-        "ضبط `kheapPageAllocStart`.",
-        "ضبط `kheapPageAllocBreak`."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "والملف بيأكد إن الـ `kheap_init()` بتتنادى أثناء `FOS_initialize()`."
-      },
-      {
-       "k": "p",
-       "t": "ملاحظة مهمة"
-      },
-      {
-       "k": "p",
-       "t": "الـ Kernel Heap أساسي لباقي الموديولات، والملف بيشترط حماية أي Shared Data باستخدام Locks داخل Critical Sections."
-      },
-      {
-       "k": "rule"
+       "k": "note",
+       "title": "الخلاصة",
+       "t": "Kernel Heap هو المخزن الديناميكي الخاص بالـ Kernel، اللي بيسمح له يحجز ويحرر Memory أثناء تشغيل النظام.",
+       "tone": "note"
       }
      ]
     }
@@ -1334,643 +228,108 @@
      "blocks": [
       {
        "k": "p",
-       "t": "خلينا نفهم الموضوع من البداية."
+       "t": "خلينا نفهم الأول الـ Virtual Memory."
       },
       {
        "k": "p",
-       "t": "كل Process عندها Virtual Address Space."
+       "t": "كل Process بتتعامل مع Virtual Address Space، لكن مش شرط كل الصفحات اللي محتاجاها تكون موجودة فعلياً في الـ RAM."
       },
       {
        "k": "p",
-       "t": "لما الـ Process تحاول توصل لعنوان معين، الـ CPU بيستخدم الـ MMU عشان يترجم الـ Virtual Address إلى Physical Address."
+       "t": "ليه؟ لأن الـ RAM مساحتها محدودة، ومش منطقي نحمل كل صفحات كل البرامج في الذاكرة طول الوقت. فبعض الصفحات بتكون موجودة على الـ Hard Disk داخل الـ Page File."
       },
       {
        "k": "p",
-       "t": "لكن ساعات الصفحة المطلوبة مش موجودة في الـ RAM."
+       "t": "طيب لو Process حاولت تستخدم Page مش موجودة في الـ RAM، إيه اللي يحصل؟ يحصل **Page Fault**."
+      }
+     ]
+    },
+    {
+     "title": "2. فكرته إيه؟",
+     "blocks": [
+      {
+       "k": "p",
+       "t": "الـ Fault Handler هو الجزء المسؤول عن التعامل مع المشكلة دي."
       },
       {
        "k": "p",
-       "t": "هنا بيحصل:"
-      },
+       "t": "يعني بدل ما النظام يوقف البرنامج لمجرد إن الصفحة مش موجودة في الـ RAM، بيحاول يتعامل مع الموقف بشكل صحيح."
+      }
+     ]
+    },
+    {
+     "title": "3. بيعمل مهمته إزاي؟",
+     "blocks": [
       {
        "k": "p",
-       "t": "**Page Fault Exception**"
-      },
-      {
-       "k": "p",
-       "t": "الـ Processor بيبلغ الـ Kernel إن فيه مشكلة في الوصول للصفحة."
-      },
-      {
-       "k": "p",
-       "t": "الملف بيذكر حالتين أساسيتين:"
+       "t": "تخيل إن عندك برنامج محتاج Page معينة:"
       },
       {
        "k": "ol",
        "items": [
-        "الـ Page Table مش موجودة في الـ Main Memory.",
-        "الصفحة مش موجودة في الـ Main Memory أو مش مسموح بالوصول ليها."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "لكن مش كل Page Fault معناه إن البرنامج غلط."
-      },
-      {
-       "k": "p",
-       "t": "ممكن تكون الصفحة موجودة على الـ HDD في الـ Page File، ومحتاجين نرجعها للـ RAM."
-      },
-      {
-       "k": "p",
-       "t": "وده هو دور الـ Fault Handler."
-      }
-     ]
-    },
-    {
-     "title": "2. الهدف من Fault Handler I",
-     "blocks": [
-      {
-       "k": "p",
-       "t": "الملف بيحدد الهدف:"
-      },
-      {
-       "k": "p",
-       "t": "**Handle the Page Fault Exception by retrieving the faulted page from HDD to Memory.**"
-      },
-      {
-       "k": "p",
-       "t": "يعني لما يحصل Page Fault، نحاول نجيب الصفحة المطلوبة من الـ Page File ونحطها في الـ RAM."
-      },
-      {
-       "k": "p",
-       "t": "لكن قبل ده لازم نتأكد إن الـ Access قانوني."
-      }
-     ]
-    },
-    {
-     "title": "3. إيه اللي بيحصل أثناء إنشاء Process؟",
-     "blocks": [
-      {
-       "k": "p",
-       "t": "الـ Slide الخاصة بـ `env_create()` بتوضح إن فيه 3 Kernel Dynamic Allocations:"
-      },
-      {
-       "k": "ol",
-       "items": [
-        "`create_page_table()`",
-        "`create_user_directory()`",
-        "`create_user_kern_stack()`"
-       ]
-      },
-      {
-       "k": "p",
-       "t": "والملف بيعتبر بعض الأجزاء دي Done، وبعضها Required."
-      },
-      {
-       "k": "p",
-       "t": "الفكرة إن إنشاء Process محتاج:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "Page Directory.",
-        "Page Tables.",
-        "Kernel Stack."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "والـ Kernel Stack الخاص بالـ Process ليه حجم محدد:"
-      },
-      {
-       "k": "code",
-       "t": "KERNEL_STACK_SIZE",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "وفيه نقطة مهمة جداً: لازم نسيب أول Page في أسفل الـ Stack مش Present."
-      },
-      {
-       "k": "p",
-       "t": "دي اسمها:"
-      },
-      {
-       "k": "p",
-       "t": "**Guard Page**"
-      },
-      {
-       "k": "p",
-       "t": "الغرض منها اكتشاف تجاوز حدود الـ Stack بدل ما الكتابة تفسد مساحة Memory مجاورة."
-      }
-     ]
-    },
-    {
-     "title": "4. Working Set",
-     "blocks": [
-      {
-       "k": "p",
-       "t": "دي من أهم الـ Data Structures في الموديول ده."
-      },
-      {
-       "k": "p",
-       "t": "كل Process عندها Working Set بيمثل الصفحات الموجودة حالياً في الـ RAM والتابعة للـ Process."
-      },
-      {
-       "k": "p",
-       "t": "الملف بيستخدم قائمتين:"
-      },
-      {
-       "k": "code",
-       "t": "struct WS_List page_WS_active_list;\nstruct WS_List page_WS_second_list;",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "الأولى:"
-      },
-      {
-       "k": "p",
-       "t": "**Active Working Set**"
-      },
-      {
-       "k": "p",
-       "t": "والثانية:"
-      },
-      {
-       "k": "p",
-       "t": "**Second Working Set**"
-      },
-      {
-       "k": "p",
-       "t": "والـ Structure موجودة داخل:"
-      },
-      {
-       "k": "code",
-       "t": "struct Env",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "وفيها كمان:"
-      },
-      {
-       "k": "code",
-       "t": "int page_WS_max_size;\nint page_2nd_WS_size;\nstruct WorkingSetElement* page_last_WS_element;",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "خلينا نفهم كل واحدة."
-      },
-      {
-       "k": "table",
-       "head": [
-        "Variable",
-        "وظيفته"
-       ],
-       "rows": [
-        [
-         "`page_WS_active_list`",
-         "القائمة الأساسية"
-        ],
-        [
-         "`page_WS_second_list`",
-         "القائمة الثانية"
-        ],
-        [
-         "`page_WS_max_size`",
-         "أقصى حجم إجمالي للقائمتين"
-        ],
-        [
-         "`page_2nd_WS_size`",
-         "الحد الأقصى للقائمة الثانية"
-        ],
-        [
-         "`page_last_WS_element`",
-         "مؤشر لموضع محدد في الـ Active WS"
-        ]
-       ],
-       "ltr": false
-      },
-      {
-       "k": "p",
-       "t": "الملف بيوضح إن الـ Active List بتشتغل FIFO، والـ Second List بتشتغل LRU."
-      },
-      {
-       "k": "p",
-       "t": "وفي حالة FIFO، قيمة `page_2nd_WS_size` بتكون صفر."
-      },
-      {
-       "k": "h3",
-       "t": "يعني إيه FIFO؟"
-      },
-      {
-       "k": "p",
-       "t": "First In First Out."
-      },
-      {
-       "k": "p",
-       "t": "أول Page دخلت الـ Working Set هي أول Page تخرج عند الحاجة لاستبدال صفحة."
-      },
-      {
-       "k": "h3",
-       "t": "يعني إيه LRU؟"
-      },
-      {
-       "k": "p",
-       "t": "Least Recently Used."
-      },
-      {
-       "k": "p",
-       "t": "الصفحة اللي بقالها أطول وقت من غير استخدام هي اللي بنختارها للاستبدال."
-      },
-      {
-       "k": "p",
-       "t": "المهم هنا إن الملف بيستخدم القائمتين لتنظيم الصفحات الموجودة في الذاكرة."
-      }
-     ]
-    },
-    {
-     "title": "5. WorkingSetElement",
-     "blocks": [
-      {
-       "k": "p",
-       "t": "كل عنصر داخل الـ Working Set بيحتفظ بمعلومات عن Page معينة."
-      },
-      {
-       "k": "p",
-       "t": "منها:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "Virtual Address للصفحة.",
-        "Previous Pointer.",
-        "Next Pointer."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "يعني الـ Working Set عبارة عن Linked List من العناصر دي."
-      },
-      {
-       "k": "p",
-       "t": "والملف بيدينا Functions جاهزة للتعامل مع الـ Working Set."
-      },
-      {
-       "k": "h3",
-       "t": "`env_page_ws_list_create_element()`"
-      },
-      {
-       "k": "code",
-       "t": "struct WorkingSetElement*\nenv_page_ws_list_create_element(\n    struct Env* e,\n    uint32 virtual_address\n);",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "وظيفتها:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "تعمل Allocation لعنصر جديد باستخدام `kmalloc()`.",
-        "تهيّئ العنصر بالـ Virtual Address.",
-        "ترجع Pointer للعنصر."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "لو حصل فشل، يحصل Kernel Panic."
-      },
-      {
-       "k": "h3",
-       "t": "`env_page_ws_print()`"
-      },
-      {
-       "k": "code",
-       "t": "void env_page_ws_print(struct Env* e);",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "بتطبع:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "Virtual Addresses.",
-        "Used Bit.",
-        "Modified Bit.",
-        "Buffered Bit.",
-        "مكان `page_last_WS_element`."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "دي مهمة جداً في الـ Debugging."
-      },
-      {
-       "k": "h3",
-       "t": "`env_page_ws_invalidate()`"
-      },
-      {
-       "k": "code",
-       "t": "void env_page_ws_invalidate(\n    struct Env* e,\n    uint32 virtual_address\n);",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "بتدور على العنوان في الـ Working Set."
-      },
-      {
-       "k": "p",
-       "t": "لو لقته:"
-      },
-      {
-       "k": "ol",
-       "items": [
-        "تشيل الـ Element من الـ List.",
-        "تحرر العنصر باستخدام `kfree()`.",
-        "تعمل Unmap للصفحة من الـ Address Space."
+        "البرنامج يحاول يوصل للصفحة.",
+        "الـ CPU يكتشف إن الصفحة مش موجودة في الـ RAM.",
+        "يحصل Page Fault.",
+        "الـ OS يستقبل الـ Fault.",
+        "يتأكد إن العنوان اللي البرنامج بيحاول يستخدمه عنوان قانوني.",
+        "لو العنوان قانوني، يحاول يجيب الصفحة المطلوبة من الـ Page File.",
+        "يحمل الصفحة في RAM.",
+        "يربط الـ Virtual Address بالـ Physical Address.",
+        "يسجل الصفحة في الـ Working Set.",
+        "يسمح للبرنامج يكمل التنفيذ."
        ]
       }
      ]
     },
     {
-     "title": "6. `fault_handler()`",
+     "title": "4. يعني إيه Placement؟",
      "blocks": [
       {
-       "k": "code",
-       "t": "void fault_handler(struct Trapframe *tf);",
-       "lang": "c"
+       "k": "p",
+       "t": "Placement معناها اختيار مكان في الـ RAM نحط فيه الصفحة الجديدة."
       },
       {
        "k": "p",
-       "t": "الملف محدد مكان تنفيذها:"
-      },
-      {
-       "k": "code",
-       "t": "kern/trap/fault_handler.c",
-       "lang": "text"
+       "t": "تخيل إن عندك مكتبة، وكل الكتب اللي محتاجها موجودة في المخزن، لكن مش كلها على الترابيزة. لما تحتاج كتاب: تجيبه من المخزن، تحطه على الترابيزة، وتسجله ضمن الكتب الموجودة عليها."
       },
       {
        "k": "p",
-       "t": "وظيفتها الأساسية هنا هي التأكد إن الـ Faulted Address قانوني ولا لأ."
-      },
-      {
-       "k": "p",
-       "t": "الـ Slide رقم 61 محددة 3 حالات لازم يتم رفضها:"
-      },
-      {
-       "k": "p",
-       "t": "**الحالة الأولى:**"
-      },
-      {
-       "k": "p",
-       "t": "الصفحة موجودة في User Heap لكنها مش Marked."
-      },
-      {
-       "k": "p",
-       "t": "يعني:"
-      },
-      {
-       "k": "code",
-       "t": "PERM_UHPAGE == 0",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "وده معناه إن العنوان مش تابع لصفحة صالحة داخل الـ User Heap حسب الـ Marking الموجود في المشروع."
-      },
-      {
-       "k": "p",
-       "t": "**الحالة الثانية:**"
-      },
-      {
-       "k": "p",
-       "t": "العنوان بيشير إلى Kernel Memory."
-      },
-      {
-       "k": "p",
-       "t": "المفروض الـ User Process متقدرش توصل للمساحة دي بطريقة غير مسموح بيها."
-      },
-      {
-       "k": "p",
-       "t": "**الحالة الثالثة:**"
-      },
-      {
-       "k": "p",
-       "t": "الصفحة موجودة بصلاحيات Read-Only، والـ Process بتحاول تعمل كتابة عليها."
-      },
-      {
-       "k": "p",
-       "t": "لو أي حالة من دول حصلت، لازم نرفض العملية وننهي الـ Process باستخدام:"
-      },
-      {
-       "k": "code",
-       "t": "env_exit();",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "والهدف هو حماية الـ Kernel وباقي الـ Processes."
-      },
-      {
-       "k": "p",
-       "t": "**ملحوظة:** لازم نفرّق بين Invalid Access وبين Page مش موجودة بشكل طبيعي؛ مش كل Fault المفروض ينتهي بـ `env_exit()`."
-      },
-      {
-       "k": "h3",
-       "t": "assistant"
+       "t": "الـ RAM هي الترابيزة، والـ Page File هو المخزن."
       }
      ]
     },
     {
-     "title": "7. `page_fault_handler()`",
+     "title": "5. يعني إيه Working Set؟",
      "blocks": [
       {
-       "k": "code",
-       "t": "void page_fault_handler(\n    struct Env *faulted_env,\n    uint32 fault_va\n);",
-       "lang": "c"
+       "k": "p",
+       "t": "الـ Working Set هي مجموعة الصفحات الخاصة بالـ Process والموجودة حالياً في الـ RAM."
       },
       {
        "k": "p",
-       "t": "دي المسؤولة عن التعامل مع الصفحة اللي حصل فيها Fault."
+       "t": "ليه بنحتاجها؟ عشان النظام يعرف إيه الصفحات الموجودة في الذاكرة حالياً، ويتابع استخدامها."
       },
       {
        "k": "p",
-       "t": "الملف بيشرح هنا سيناريو اسمه:"
-      },
-      {
-       "k": "p",
-       "t": "**Placement**"
-      },
-      {
-       "k": "p",
-       "t": "يعني وضع الصفحة المطلوبة في مكان داخل الـ RAM."
-      },
-      {
-       "k": "p",
-       "t": "خلينا نمشي مع السيناريو خطوة بخطوة."
-      },
-      {
-       "k": "h3",
-       "t": "الخطوة الأولى: التأكد من مساحة Working Set"
-      },
-      {
-       "k": "p",
-       "t": "الملف بيقول:"
-      },
-      {
-       "k": "p",
-       "t": "لو مجموع أحجام القائمتين أصغر من الحد الأقصى:"
-      },
-      {
-       "k": "formula",
-       "t": "ActiveSize + SecondSize < page_WS_max_size"
-      },
-      {
-       "k": "p",
-       "t": "نقدر نضيف Page جديدة من غير ما نحتاج نستبدل صفحة موجودة."
-      },
-      {
-       "k": "h3",
-       "t": "الخطوة الثانية: تحديد الـ Replacement Algorithm"
-      },
-      {
-       "k": "p",
-       "t": "الملف بيعرض سيناريو FIFO:"
-      },
-      {
-       "k": "code",
-       "t": "if (isPageReplacmentAlgorithmFIFO())",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "يعني هنستخدم FIFO Placement."
-      },
-      {
-       "k": "h3",
-       "t": "الخطوة الثالثة: Allocate Space"
-      },
-      {
-       "k": "p",
-       "t": "لازم نوفر مكان للصفحة الجديدة في الـ RAM."
-      },
-      {
-       "k": "p",
-       "t": "وده معناه:"
+       "t": "والملف بيشرح نوعين من التنظيم:"
       },
       {
        "k": "ul",
        "items": [
-        "تجهيز Page Frame.",
-        "عمل Mapping للصفحة في الـ Address Space."
+        "**FIFO:** الصفحة اللي دخلت الأول ممكن تخرج الأول.",
+        "**LRU:** الصفحة الأقل استخداماً مؤخراً هي المرشحة للخروج."
        ]
-      },
+      }
+     ]
+    },
+    {
+     "title": "6. الخلاصة",
+     "blocks": [
       {
-       "k": "h3",
-       "t": "الخطوة الرابعة: قراءة الصفحة من Page File"
-      },
-      {
-       "k": "p",
-       "t": "بنحاول نقرأ الصفحة المطلوبة من الـ Page File ونحملها في الـ RAM."
-      },
-      {
-       "k": "p",
-       "t": "لكن فيه 3 احتمالات:"
-      },
-      {
-       "k": "cards",
-       "title": "**هل الصفحة موجودة في Page File؟**",
-       "items": [
-        {
-         "label": "",
-         "title": "",
-         "body": "Yes نقرأ الصفحة من الـ Page File ونكمل."
-        },
-        {
-         "label": "",
-         "title": "",
-         "body": "No – Stack / Heap مسموح نكمل؛ لأن الصفحة ممكن تكون جديدة ولم يتم تخزينها سابقاً."
-        },
-        {
-         "label": "",
-         "title": "",
-         "body": "No – Other Region الصفحة غير موجودة في الـ Page File وليست Stack أو Heap؛ ننهي الـ Process باستخدام `env_exit()`."
-        }
-       ]
-      },
-      {
-       "k": "p",
-       "t": "ليه بنسمح للـ Stack والـ Heap؟"
-      },
-      {
-       "k": "p",
-       "t": "لأن ممكن الـ Process تطلب مساحة جديدة لأول مرة، وبالتالي الصفحة لسه متخزنتش في الـ Page File."
-      },
-      {
-       "k": "h3",
-       "t": "الخطوة الخامسة: تحديث Working Set"
-      },
-      {
-       "k": "p",
-       "t": "بعد نجاح الـ Placement، لازم نسجل الصفحة الجديدة في الـ Working Set."
-      },
-      {
-       "k": "p",
-       "t": "الملف بيحدد إنها تضاف إلى Tail القائمة."
-      },
-      {
-       "k": "p",
-       "t": "يعني بنعمل:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "إنشاء Working Set Element.",
-        "تسجيل الـ Virtual Address.",
-        "إضافته في نهاية القائمة.",
-        "تحديث المؤشرات المطلوبة."
-       ]
-      },
-      {
-       "k": "h3",
-       "t": "ملخص دورة Page Fault"
-      },
-      {
-       "k": "cards",
-       "title": "",
-       "items": [
-        {
-         "label": "",
-         "title": "**Page Fault Occurs**",
-         "body": ""
-        },
-        {
-         "label": "",
-         "title": "**fault_handler()**",
-         "body": "Validate Faulted Address"
-        },
-        {
-         "label": "",
-         "title": "**page_fault_handler()**",
-         "body": "Check Working Set Capacity"
-        },
-        {
-         "label": "",
-         "title": "**Placement**",
-         "body": "Allocate → Read Page → Update Working Set"
-        }
-       ]
-      },
-      {
-       "k": "p",
-       "t": "خلي بالك: الملف هنا بيشرح Placement لما الـ Working Set لسه فيه مساحة، مش كل سيناريوهات Page Replacement؛ الجزء التاني من Fault Handler موجود في Individual Modules."
-      },
-      {
-       "k": "rule"
+       "k": "note",
+       "title": "الخلاصة",
+       "t": "Fault Handler I مسؤول عن التعامل مع الصفحة المطلوبة لما تكون مش موجودة في الـ RAM، والتحقق من صلاحية الوصول وتحميلها وتسجيلها في الـ Working Set.",
+       "tone": "note"
       }
      ]
     }
@@ -1982,753 +341,514 @@
    "blocks": [],
    "sections": [
     {
-     "title": "1. إيه هو Blocking؟",
+     "title": "1. إيه المشكلة اللي بيحلها؟",
      "blocks": [
       {
        "k": "p",
-       "t": "تخيل عندك Process محتاجة تعمل عملية I/O، والعملية دي هتاخد وقت."
+       "t": "تخيل عندك 3 Processes: Process A و Process B و Process C."
       },
       {
        "k": "p",
-       "t": "هل منطقي نخلي الـ Process تفضل شغالة وتستهلك CPU وهي مستنية؟"
-      },
-      {
-       "k": "p",
-       "t": "لأ."
-      },
-      {
-       "k": "p",
-       "t": "الأفضل إننا نوقف الـ Process مؤقتاً ونسمح للـ Scheduler يشغل Process تانية."
-      },
-      {
-       "k": "p",
-       "t": "ولما العملية اللي كانت مستنياها تخلص، نرجعها للـ Ready Queue."
-      },
-      {
-       "k": "p",
-       "t": "وده اسمه:"
-      },
-      {
-       "k": "p",
-       "t": "**Blocking**"
-      },
-      {
-       "k": "p",
-       "t": "الهدف من الموديول حسب الملف:"
-      },
-      {
-       "k": "p",
-       "t": "تنفيذ Kernel-Based Primitives لدعم Blocking على عمليات I/O."
+       "t": "الـ Process A محتاجة تقرأ بيانات من جهاز، والعملية دي هتاخد وقت. هل منطقي نخلي الـ CPU يفضل مستني A لحد ما البيانات توصل؟ طبعاً لأ، لأن فيه Processes تانية ممكن تستفيد من الـ CPU أثناء الوقت ده."
       }
      ]
     },
     {
-     "title": "2. الفرق بين Ready وBlocked",
+     "title": "2. فكرته إيه؟",
      "blocks": [
       {
        "k": "p",
-       "t": "لازم تكون فاهم حالات الـ Process."
-      },
-      {
-       "k": "table",
-       "head": [
-        "الحالة",
-        "معناها"
-       ],
-       "rows": [
-        [
-         "Running",
-         "بتستخدم الـ CPU حالياً"
-        ],
-        [
-         "Ready",
-         "جاهزة للتنفيذ ومستنية CPU"
-        ],
-        [
-         "Blocked",
-         "متوقفة ومستنية حدث معين"
-        ]
-       ],
-       "ltr": false
+       "t": "Blocking هو إن الـ OS يوقف Process مؤقتاً لأنها مستنية حدث معين، ويسمح للـ CPU ينفذ Process تانية."
       },
       {
        "k": "p",
-       "t": "مثال:"
-      },
+       "t": "يعني بدل ما الـ Process تفضل شغالة وهي مش قادرة تعمل حاجة، بنحطها في حالة اسمها Blocked."
+      }
+     ]
+    },
+    {
+     "title": "3. بيعمل مهمته إزاي؟",
+     "blocks": [
       {
        "k": "p",
-       "t": "عندنا Process اسمها A بتستنى قراءة بيانات."
+       "t": "خلينا نمشي بمثال: عندنا Process A محتاجة بيانات من Disk."
       },
       {
-       "k": "ul",
+       "k": "ol",
        "items": [
-        "A كانت Running.",
-        "طلبت عملية I/O.",
-        "دخلت Blocked.",
-        "الـ Scheduler شغّل Process B.",
-        "لما البيانات وصلت، A رجعت Ready.",
-        "بعد كده الـ Scheduler ممكن يشغلها تاني."
-       ]
-      }
-     ]
-    },
-    {
-     "title": "3. ليه محتاجين Locks؟",
-     "blocks": [
-      {
-       "k": "p",
-       "t": "الملف بيأكد على نقطة مهمة جداً:"
-      },
-      {
-       "k": "p",
-       "t": "**Any Shared Data MUST be Protected by Critical Section via LOCKS.**"
-      },
-      {
-       "k": "p",
-       "t": "يعني لو أكتر من Process بتتعامل مع نفس الـ Data Structure، لازم نحميها."
-      },
-      {
-       "k": "p",
-       "t": "مثلاً عندنا Ready Queue."
-      },
-      {
-       "k": "p",
-       "t": "لو Process بتحاول تضيف عنصر، وفي نفس الوقت Process تانية بتحاول تحذف عنصر، ممكن يحصل Corruption في الـ Queue."
-      },
-      {
-       "k": "p",
-       "t": "عشان كده بنستخدم Locks."
-      }
-     ]
-    },
-    {
-     "title": "4. أنواع Locks",
-     "blocks": [
-      {
-       "k": "p",
-       "t": "الملف بيبدأ بشرح نوعين من الـ Locks:"
-      },
-      {
-       "k": "h3",
-       "t": "SpinLock"
-      },
-      {
-       "k": "p",
-       "t": "الـ SpinLock بيستنى لحد ما الـ Lock يبقى Free."
-      },
-      {
-       "k": "p",
-       "t": "الفكرة:"
-      },
-      {
-       "k": "code",
-       "t": "while (lock == BUSY)\n{\n    // Keep waiting\n}\n\nlock = BUSY;",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "ده مجرد Pseudocode للتوضيح؛ التنفيذ الحقيقي لازم يكون Atomic."
-      },
-      {
-       "k": "p",
-       "t": "المشكلة هنا اسمها:"
-      },
-      {
-       "k": "p",
-       "t": "**Busy Waiting**"
-      },
-      {
-       "k": "p",
-       "t": "يعني الـ Process بتفضل تستهلك CPU وهي مستنية."
-      },
-      {
-       "k": "p",
-       "t": "وده بيكون سيئ لو الـ Critical Section طويلة."
-      },
-      {
-       "k": "h3",
-       "t": "SleepLock"
-      },
-      {
-       "k": "p",
-       "t": "بدل ما نستنى باستخدام CPU، نقدر نوقف الـ Process لحد ما الـ Lock يتحرر."
-      },
-      {
-       "k": "p",
-       "t": "يعني:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "لو الـ Lock Free، نحجزه ونكمل.",
-        "لو Busy، ندخل في Waiting Queue.",
-        "ننام باستخدام `sleep()`.",
-        "لما الـ Lock يتحرر، نتصحى ونحاول نحجزه تاني."
+        "A بتكون Running.",
+        "تطلب قراءة البيانات.",
+        "تكتشف إنها محتاجة تستنى.",
+        "الـ OS يحطها في حالة Blocked.",
+        "الـ Scheduler يختار Process B عشان تستخدم الـ CPU.",
+        "لما البيانات توصل، النظام يصحي A.",
+        "A تنتقل إلى Ready.",
+        "لما ييجي دورها، ترجع Running."
        ]
       },
       {
        "k": "p",
-       "t": "وده بيقلل Busy Waiting."
-      }
-     ]
-    },
-    {
-     "title": "5. SleepLock Architecture",
-     "blocks": [
-      {
-       "k": "p",
-       "t": "الملف بيشرح إننا بنستخدم SpinLock صغير اسمه:"
-      },
-      {
-       "k": "code",
-       "t": "guard",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "وده لحماية عمليات فحص وتعديل الـ Lock والـ Wait Queue."
-      },
-      {
-       "k": "p",
-       "t": "وعندنا كمان:"
-      },
-      {
-       "k": "code",
-       "t": "mylock",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "وده الـ Lock الحقيقي اللي المستخدم محتاج يحجزه."
-      },
-      {
-       "k": "p",
-       "t": "الفكرة:"
+       "t": "ودي الحالات اللي بتعدي عليها الـ Process:"
       },
       {
        "k": "cards",
-       "title": "**Two Locks**",
+       "title": "",
        "items": [
         {
          "label": "",
-         "title": "**guard – SpinLock**",
-         "body": "يحمي الـ Shared Data والـ Wait Queue والعمليات الحساسة."
+         "title": "**Running**",
+         "body": "Process شغالة على CPU."
         },
         {
          "label": "",
-         "title": "**mylock – SleepLock**",
-         "body": "هو الـ Lock اللي الـ Processes بتتنافس على امتلاكه."
+         "title": "**Blocked**",
+         "body": "Process مستنية حدث معين."
+        },
+        {
+         "label": "",
+         "title": "**Ready**",
+         "body": "الحدث حصل وأصبحت جاهزة للتنفيذ."
+        },
+        {
+         "label": "",
+         "title": "**Running**",
+         "body": "رجعت تستخدم CPU."
         }
        ]
-      },
-      {
-       "k": "p",
-       "t": "والـ Critical Section الخاصة بالـ Guard قصيرة جداً."
-      },
-      {
-       "k": "p",
-       "t": "إحنا مش بنستخدم SpinLock عشان نستنى الـ Lock الحقيقي يتحرر؛ بنستخدمه عشان نحمي عملية الفحص وتغيير الحالة."
       }
      ]
     },
     {
-     "title": "6. ليه بنستخدم `while` مش `if`؟",
+     "title": "4. إيه علاقة Locks بالـ Blocking؟",
      "blocks": [
       {
        "k": "p",
-       "t": "الـ Slide رقم 68 بتسأل السؤال ده تحديداً."
+       "t": "تخيل إن عندك Process A و Process B بيحاولوا يستخدموا نفس المورد. مينفعش الاتنين يعدلوا نفس البيانات في نفس الوقت لو ده هيؤدي لمشكلة. عشان كده بنستخدم Locks."
       },
       {
        "k": "p",
-       "t": "في `acquire()` بنكتب:"
+       "t": "الملف بيشرح نوعين:"
       },
       {
-       "k": "code",
-       "t": "while (*thelock == BUSY)\n{\n    // Add process to wait queue\n    // Go to sleep\n}",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "ليه مش:"
-      },
-      {
-       "k": "code",
-       "t": "if (*thelock == BUSY)\n{\n    // Sleep\n}",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "لأن لما الـ Process تصحى، مش شرط يكون الـ Lock بقى Free ليها."
-      },
-      {
-       "k": "p",
-       "t": "ممكن أكتر من Process تصحى في نفس الوقت."
-      },
-      {
-       "k": "p",
-       "t": "وممكن Process تانية تسبقها وتحجز الـ Lock."
-      },
-      {
-       "k": "p",
-       "t": "فلازم ترجع تفحص الحالة تاني."
-      },
-      {
-       "k": "p",
-       "t": "وده سبب استخدام `while`."
-      },
-      {
-       "k": "p",
-       "t": "**القاعدة:** الاستيقاظ مش معناه إنك امتلكت الـ Lock؛ معناه إن عندك فرصة تحاول تحجزه من جديد."
+       "k": "cards",
+       "title": "",
+       "items": [
+        {
+         "label": "",
+         "title": "**SpinLock**",
+         "body": "الـ Process تفضل مستنية وتفحص هل الـ Lock اتحرر ولا لأ. المشكلة إنها بتستهلك CPU أثناء الانتظار."
+        },
+        {
+         "label": "",
+         "title": "**SleepLock**",
+         "body": "بدل ما تفضل تستهلك CPU، الـ Process تنام وتتحط في Waiting Queue لحد ما الـ Lock يتحرر. ولما يتحرر، النظام يصحيها عشان تحاول تحجزه."
+        }
+       ]
       }
      ]
     },
     {
-     "title": "7. مشكلة Missing Wake-up",
+     "title": "5. الخلاصة",
      "blocks": [
       {
-       "k": "p",
-       "t": "دي من أصعب وأهم أفكار الموديول."
-      },
+       "k": "note",
+       "title": "الخلاصة",
+       "t": "Blocking هدفه منع إهدار وقت الـ CPU على Processes مش قادرة تكمل التنفيذ، مع توفير آلية انتظار وإيقاظ آمنة.",
+       "tone": "note"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "essay-questions",
+   "title": "أسئلة مقالية بالإنجليزي — Essay Questions",
+   "blocks": [
+    {
+     "k": "p",
+     "t": "دي الأسئلة اللي طلبتها للتدريب: مواقف افتراضية، حساب Frames، وفهم وظيفة كل جزء — مش حفظ تعريفات. الأسئلة والإجابات بالإنجليزي عشان تتدرب على صياغة إجابة الامتحان."
+    },
+    {
+     "k": "note",
+     "title": "طريقة الاستخدام",
+     "t": "ابدأ تحل السؤال من غير ما تبص على الـ Model Answer، وبعدها قارن إجابتك بالإجابة.",
+     "tone": "note"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Part 1 — Kernel Heap & Dynamic Allocator",
+     "blocks": [
       {
-       "k": "p",
-       "t": "تخيل السيناريو ده:"
-      },
-      {
-       "k": "ul",
+       "k": "qa",
        "items": [
-        "Process A مستنية Lock.",
-        "Process B هتحرر الـ Lock.",
-        "A محتاجة تدخل Wait Queue وتنام.",
-        "B محتاجة تشوف الـ Queue وتصحي المستنيين."
+        {
+         "id": "Q1",
+         "q": "A system has a page size of 4 KB. Assume that no page table exists for the target Kernel Heap virtual address range. If kmalloc() is called twice, each time requesting 4 KB, how many frames are allocated in total?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "ul",
+           "items": [
+            "First call: 1 data frame + 1 page-table frame.",
+            "Second call: 1 additional data frame.",
+            "Both allocations use the same page table."
+           ]
+          },
+          {
+           "k": "p",
+           "t": "**Total = 3 frames.**"
+          }
+         ]
+        },
+        {
+         "id": "Q2",
+         "q": "A system has a page size of 4 KB. If a page table already exists for the Kernel Heap address range, and kmalloc() is called three times, each time requesting 4 KB, how many additional data frames are needed?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "p",
+           "t": "Each allocation requires one 4 KB frame, so the total additional data frames = 3 frames."
+          },
+          {
+           "k": "p",
+           "t": "No additional page-table frame is needed because the page table already exists."
+          }
+         ]
+        },
+        {
+         "id": "Q3",
+         "q": "Why does the Kernel Heap use both a Block Allocator and a Page Allocator?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "p",
+           "t": "The Kernel Heap handles memory requests of different sizes. The Block Allocator efficiently manages small memory allocations, while the Page Allocator manages larger allocations using whole pages. This improves memory utilization and reduces unnecessary waste."
+          }
+         ]
+        },
+        {
+         "id": "Q4",
+         "q": "What happens when two free buddy blocks of the same size become available?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "p",
+           "t": "If the two blocks are buddies, they can be merged into one larger block. This helps reduce memory fragmentation and makes larger memory allocations possible."
+          }
+         ]
+        },
+        {
+         "id": "Q5",
+         "q": "A process requests 2 KB, while another process requests 20 KB. Why might the memory allocator handle these requests differently?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "p",
+           "t": "The 2 KB request is relatively small and can be handled by a Block Allocator. The 20 KB request may be handled using pages by a Page Allocator. Different allocation strategies help manage memory efficiently."
+          }
+         ]
+        }
        ]
-      },
-      {
-       "k": "p",
-       "t": "المشكلة بتحصل لو عملية الـ Sleep وعملية الـ Wake-up مش متزامنتين."
-      },
-      {
-       "k": "h3",
-       "t": "السيناريو الأول: Release الـ Guard قبل إضافة الـ Process للـ Queue"
-      },
-      {
-       "k": "p",
-       "t": "ممكن يحصل:"
-      },
-      {
-       "k": "ol",
-       "items": [
-        "A تلاحظ إن الـ Lock Busy.",
-        "A تحرر الـ Guard.",
-        "B تحرر الـ Lock وتبص على الـ Queue.",
-        "تلاقيها فاضية.",
-        "B تمشي من غير ما تصحي حد.",
-        "A تضيف نفسها للـ Queue وتنام."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "كده A نامت، ومفيش حد هيصحّيها."
-      },
-      {
-       "k": "p",
-       "t": "دي اسمها Missing Wake-up."
-      },
-      {
-       "k": "h3",
-       "t": "السيناريو الثاني: Release الـ Guard بعد إضافة الـ Process وقبل Sleep"
-      },
-      {
-       "k": "p",
-       "t": "ممكن يحصل:"
-      },
-      {
-       "k": "ol",
-       "items": [
-        "A تضيف نفسها للـ Queue.",
-        "B تحرر الـ Lock وتصحّي A.",
-        "A تنتقل للـ Ready Queue.",
-        "A لسه مكملتش تنفيذ `sleep()`.",
-        "A تنفذ `sleep()` وتنام تاني."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "كده حصل Lost Wake-up برضه."
       }
      ]
     },
     {
-     "title": "8. الحل: Atomic Sleep Transition",
+     "title": "Part 2 — Fault Handler (Placement)",
      "blocks": [
       {
-       "k": "p",
-       "t": "الملف بيشرح إن الحل هو إن `sleep()` تكون مسؤولة عن حماية الـ Process Queues، وتحرير الـ Guard في التوقيت المناسب."
-      },
-      {
-       "k": "p",
-       "t": "يعني لازم عملية:"
-      },
-      {
-       "k": "p",
-       "t": "**Put into Wait Queue + Release Guard + Sleep**"
-      },
-      {
-       "k": "p",
-       "t": "تكون متزامنة بشكل يمنع أي Process تانية من إنها تعمل Wake-up في اللحظة الخطأ."
-      },
-      {
-       "k": "p",
-       "t": "وده واحد من أهم أسباب وجود Function اسمها `sleep()` بتستقبل Lock."
+       "k": "qa",
+       "items": [
+        {
+         "id": "Q6",
+         "q": "A process accesses a valid virtual address, but the corresponding page is not currently loaded into RAM. What happens?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "p",
+           "t": "A page fault occurs. The operating system checks whether the address is valid. If it is valid, the OS obtains the required page, places it in RAM, updates the page table, and allows the process to continue."
+          }
+         ]
+        },
+        {
+         "id": "Q7",
+         "q": "What is the difference between a valid page fault and an invalid page fault?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "p",
+           "t": "A valid page fault happens when a process accesses a valid page that is not currently in RAM. The OS can handle it by loading or creating the required page."
+          },
+          {
+           "k": "p",
+           "t": "An invalid page fault happens when the process accesses an illegal address or violates memory protection. The OS cannot handle it as a normal page placement operation."
+          }
+         ]
+        },
+        {
+         "id": "Q8",
+         "q": "A process accesses a newly allocated heap page for the first time. The page has not been loaded into RAM yet. What should the OS do?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "p",
+           "t": "The OS handles the page fault by allocating a physical frame, initializing the page with zeros when required, mapping it to the virtual address, and updating the process's memory information."
+          }
+         ]
+        },
+        {
+         "id": "Q9",
+         "q": "Why does the operating system maintain a Working Set for each process?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "p",
+           "t": "The Working Set keeps track of the pages currently resident in RAM for a process. It helps the operating system manage the process's memory and decide which pages should remain in physical memory."
+          }
+         ]
+        }
+       ]
       }
      ]
     },
     {
-     "title": "9. Functions المطلوبة في Blocking",
+     "title": "Part 3 — Blocking",
      "blocks": [
       {
-       "k": "p",
-       "t": "الملف بيحدد 5 Functions أساسية:"
-      },
-      {
-       "k": "table",
-       "head": [
-        "Function",
-        "الملف"
-       ],
-       "rows": [
-        [
-         "`sleep()`",
-         "`kern/conc/channel.c`"
-        ],
-        [
-         "`wakeup_one()`",
-         "`kern/conc/channel.c`"
-        ],
-        [
-         "`wakeup_all()`",
-         "`kern/conc/channel.c`"
-        ],
-        [
-         "`acquire_sleeplock()`",
-         "`kern/conc/sleeplock.c`"
-        ],
-        [
-         "`release_sleeplock()`",
-         "`kern/conc/sleeplock.c`"
-        ]
-       ],
-       "ltr": false
-      },
-      {
-       "k": "p",
-       "t": "هنفهم كل واحدة."
-      },
-      {
-       "k": "h3",
-       "t": "A. `sleep()`"
-      },
-      {
-       "k": "code",
-       "t": "void sleep(struct Channel *chan, struct spinlock* lk);",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "وظيفتها:"
-      },
-      {
-       "k": "p",
-       "t": "توقف الـ Process الحالية على Channel معينة."
-      },
-      {
-       "k": "p",
-       "t": "لكن فيه شرطين مهمين جداً:"
-      },
-      {
-       "k": "ol",
+       "k": "qa",
        "items": [
-        "لازم تحرر الـ Lock اللي استلمته قبل ما الـ Process تدخل Blocked.",
-        "لما الـ Process تصحى، لازم ترجع تمسك نفس الـ Lock تاني."
+        {
+         "id": "Q10",
+         "q": "A process requests data from a disk. The disk operation takes time. Why is blocking better than continuously waiting for the operation to finish?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "p",
+           "t": "Blocking allows the process to enter the Blocked state while waiting for the I/O operation. The CPU can execute another Ready process instead of wasting CPU time on a process that cannot continue."
+          }
+         ]
+        },
+        {
+         "id": "Q11",
+         "q": "What is the difference between a Blocked process and a Ready process?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "p",
+           "t": "A Blocked process is waiting for an event or resource and cannot execute yet."
+          },
+          {
+           "k": "p",
+           "t": "A Ready process has everything it needs to execute but is waiting for CPU scheduling."
+          }
+         ]
+        },
+        {
+         "id": "Q12",
+         "q": "A process is blocked while waiting for an I/O operation. After the operation completes, does it immediately start executing?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "p",
+           "t": "No. It changes from Blocked to Ready. It starts executing only when the CPU scheduler selects it."
+          }
+         ]
+        },
+        {
+         "id": "Q13",
+         "q": "Explain the difference between SpinLock and SleepLock.",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "p",
+           "t": "A SpinLock makes a process continuously check whether a lock is available, consuming CPU time while waiting."
+          },
+          {
+           "k": "p",
+           "t": "A SleepLock allows the process to sleep or block while waiting, so the CPU can execute another process."
+          }
+         ]
+        }
        ]
-      },
-      {
-       "k": "p",
-       "t": "ليه؟"
-      },
-      {
-       "k": "p",
-       "t": "عشان باقي الـ Processes تقدر تستخدم الـ Shared Data أثناء ما الـ Process دي نايمة."
-      },
-      {
-       "k": "p",
-       "t": "مثلاً لو A مستنية نتيجة عملية معينة، مش منطقي تفضل ماسكة Lock يمنع B من تنفيذ العملية اللي هتصحي A أصلاً."
-      },
-      {
-       "k": "h3",
-       "t": "B. `wakeup_one()`"
-      },
-      {
-       "k": "code",
-       "t": "void wakeup_one(struct Channel *chan);",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "بتصحّي Process واحدة فقط من الـ Processes الموجودة في الـ Wait Queue الخاصة بالـ Channel."
-      },
-      {
-       "k": "p",
-       "t": "وبتغير حالتها إلى Ready."
-      },
-      {
-       "k": "h3",
-       "t": "C. `wakeup_all()`"
-      },
-      {
-       "k": "code",
-       "t": "void wakeup_all(struct Channel *chan);",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "بتصحّي كل الـ Processes الموجودة في الـ Wait Queue الخاصة بالـ Channel."
-      },
-      {
-       "k": "p",
-       "t": "وتغير حالاتهم إلى Ready."
-      },
-      {
-       "k": "p",
-       "t": "الفرق الأساسي:"
-      },
-      {
-       "k": "table",
-       "head": [
-        "Function",
-        "عدد الـ Processes"
-       ],
-       "rows": [
-        [
-         "`wakeup_one()`",
-         "واحدة"
-        ],
-        [
-         "`wakeup_all()`",
-         "الكل"
-        ]
-       ],
-       "ltr": false
-      },
-      {
-       "k": "h3",
-       "t": "D. `acquire_sleeplock()`"
-      },
-      {
-       "k": "code",
-       "t": "void acquire_sleeplock(struct sleeplock *lk);",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "دي بتحاول تحجز الـ SleepLock."
-      },
-      {
-       "k": "p",
-       "t": "لو Free:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "تحجزه.",
-        "تكمل التنفيذ."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "لو Busy:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "تدخل في Wait Queue الخاصة بالـ Lock.",
-        "تعمل Sleep.",
-        "لما تصحى، تعيد المحاولة."
-       ]
-      },
-      {
-       "k": "p",
-       "t": "وده لازم يكون مطابق للـ Synchronization Logic اللي شرحناه."
-      },
-      {
-       "k": "h3",
-       "t": "E. `release_sleeplock()`"
-      },
-      {
-       "k": "code",
-       "t": "void release_sleeplock(struct sleeplock *lk);",
-       "lang": "c"
-      },
-      {
-       "k": "p",
-       "t": "دي بتحرر الـ Lock."
-      },
-      {
-       "k": "p",
-       "t": "والملف بيطلب إنها تصحي كل الـ Processes اللي مستنية على الـ Lock."
-      },
-      {
-       "k": "p",
-       "t": "يعني بتستخدم Wake-up All."
       }
      ]
     },
     {
-     "title": "10. الـ Given Data Structures والـ Given Functions",
+     "title": "Part 4 — Mixed & Scenario Questions",
      "blocks": [
       {
-       "k": "p",
-       "t": "الملف بيدينا حاجات جاهزة المفروض نستخدمها بدل ما نعيد كتابتها."
-      },
-      {
-       "k": "h3",
-       "t": "Given Data Structures"
-      },
-      {
-       "k": "ul",
+       "k": "qa",
        "items": [
-        "SpinLock implementation.",
-        "`ProcessQueues.qlock`.",
-        "Process Status.",
-        "SleepLock Structure.",
-        "Channel Structure."
+        {
+         "id": "Q14",
+         "q": "A process tries to access a page that is not present in RAM. The address is valid, but the page is not mapped to a physical frame yet. Is this necessarily an error? Explain.",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "p",
+           "t": "No. It can be a valid page fault. The operating system checks the address and, if the access is legal, allocates or loads the required page into RAM and updates the page table."
+          }
+         ]
+        },
+        {
+         "id": "Q15",
+         "q": "A process is waiting for a lock. Another process releases that lock. What happens to the waiting process if it was using a SleepLock?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "p",
+           "t": "The waiting process is awakened and moved from the Blocked state to the Ready state. It can execute again when the scheduler selects it."
+          }
+         ]
+        },
+        {
+         "id": "Q16",
+         "q": "Why can memory fragmentation become a problem when allocating and freeing memory repeatedly?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "p",
+           "t": "Repeated allocations and deallocations can leave small free memory blocks scattered across the available memory. Even if the total free memory is sufficient, a large contiguous allocation may not be possible. Buddy System merging helps reduce this problem."
+          }
+         ]
+        },
+        {
+         "id": "Q17",
+         "q": "A process has a valid virtual address, but its physical page is not available in RAM. Explain the relationship between virtual memory, physical memory, and the page table in this situation.",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "p",
+           "t": "Virtual memory provides the process with virtual addresses. Physical memory contains the actual frames. The page table translates virtual addresses into physical addresses. If the required page is absent from RAM, a page fault occurs and the OS handles the missing page."
+          }
+         ]
+        }
        ]
-      },
-      {
-       "k": "p",
-       "t": "أماكنها المذكورة في الملف:"
-      },
-      {
-       "k": "code",
-       "t": "kern/conc/kspinlock.h\nkern/conc/kspinlock.c\nkern/cpu/sched.h\ninc/environment_definitions.h\nkern/conc/sleeplock.h\nkern/conc/channel.h",
-       "lang": "text"
-      },
-      {
-       "k": "h3",
-       "t": "Given Functions"
-      },
-      {
-       "k": "table",
-       "head": [
-        "Function",
-        "وظيفتها"
-       ],
-       "rows": [
-        [
-         "`get_cpu_proc()`",
-         "ترجع الـ Process الحالية"
-        ],
-        [
-         "`sched_insert_ready()`",
-         "تضيف Process للـ Ready Queue"
-        ],
-        [
-         "`queue_size()`",
-         "ترجع حجم Queue"
-        ],
-        [
-         "`enqueue()`",
-         "تضيف Process للـ Queue"
-        ],
-        [
-         "`dequeue()`",
-         "تشيل Process من الـ Queue"
-        ],
-        [
-         "`sched()`",
-         "تستدعي الـ Scheduler"
-        ]
-       ],
-       "ltr": false
-      },
-      {
-       "k": "p",
-       "t": "وأماكنها موجودة في:"
-      },
-      {
-       "k": "ul",
-       "items": [
-        "`kern/proc/user_environment.c`",
-        "`kern/cpu/sched_helpers.c`"
-       ]
-      },
-      {
-       "k": "p",
-       "t": "خلي بالك إن اسم `get_cpu_proc()` في الـ Slide هو المقصود، وراجع الـ Header عندك للتأكد من الـ Declaration الفعلي."
-      },
-      {
-       "k": "rule"
-      },
-      {
-       "k": "h3",
-       "t": "assistant"
       }
      ]
     },
     {
-     "title": "11. مميزات وعيوب SleepLock",
+     "title": "Part 5 — Quick Calculation Practice",
      "blocks": [
       {
-       "k": "p",
-       "t": "الملف بيقارن بين SpinLock وSleepLock:"
-      },
-      {
-       "k": "table",
-       "head": [
-        "SpinLock",
-        "SleepLock"
-       ],
-       "rows": [
-        [
-         "Busy Waiting",
-         "No Busy Waiting"
-        ],
-        [
-         "يستهلك CPU أثناء الانتظار",
-         "يوقف الـ Process"
-        ],
-        [
-         "مناسب للعمليات القصيرة",
-         "مناسب للعمليات الطويلة"
-        ],
-        [
-         "لا يحتاج Sleep/Wakeup System Calls",
-         "يحتاج System Calls"
-        ],
-        [
-         "مناسب لحماية Critical Sections قصيرة",
-         "مناسب لانتظار طويل"
-        ]
-       ],
-       "ltr": false
-      },
-      {
-       "k": "p",
-       "t": "الملف بيذكر إن تكلفة الـ System Call ممكن تكون حوالي 25 ضعف تكلفة Function Call عادية."
-      },
-      {
-       "k": "p",
-       "t": "وعشان كده مش معنى إن SleepLock أفضل إننا نستخدمه في كل مكان."
-      },
-      {
-       "k": "p",
-       "t": "لو العملية قصيرة جداً، SpinLock ممكن يكون أنسب."
-      },
-      {
-       "k": "p",
-       "t": "أما لو الانتظار طويل، SleepLock بيكون أفضل."
-      },
-      {
-       "k": "rule"
+       "k": "qa",
+       "items": [
+        {
+         "id": "Q18",
+         "q": "Page size = 4 KB. No page table exists for the target address range. Two calls to kmalloc() request 8 KB each. Assuming one page-table frame is needed, how many frames are allocated?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "ul",
+           "items": [
+            "First allocation = 2 data frames.",
+            "Second allocation = 2 data frames.",
+            "Page table = 1 frame."
+           ]
+          },
+          {
+           "k": "p",
+           "t": "**Total = 5 frames.**"
+          }
+         ]
+        },
+        {
+         "id": "Q19",
+         "q": "Page size = 4 KB. A page table already exists. Three calls to kmalloc() request 4 KB, 8 KB, and 12 KB. How many data frames are required?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "ul",
+           "items": [
+            "4 KB = 1 frame.",
+            "8 KB = 2 frames.",
+            "12 KB = 3 frames."
+           ]
+          },
+          {
+           "k": "p",
+           "t": "**Total = 6 data frames.** No additional page-table frame is needed."
+          }
+         ]
+        },
+        {
+         "id": "Q20",
+         "q": "A Kernel Heap allocation requires 3 data frames. The required page table does not exist. Assuming one page-table frame is needed, how many frames are required in total?",
+         "body": [
+          {
+           "k": "p",
+           "t": "**Model Answer:**"
+          },
+          {
+           "k": "ul",
+           "items": [
+            "3 data frames + 1 page-table frame."
+           ]
+          },
+          {
+           "k": "p",
+           "t": "**Total = 4 frames.**"
+          }
+         ]
+        }
+       ]
       }
      ]
     }
@@ -2736,117 +856,70 @@
   },
   {
    "slug": "review",
-   "title": "مراجعة شاملة للملف",
+   "title": "مراجعة سريعة",
    "blocks": [
     {
      "k": "p",
-     "t": "دلوقتي خلينا نجمع الأربع Modules ونفهم العلاقة بينهم."
+     "t": "أهم مقارنة عايزك تفهمها وتحفظ فكرتها:"
     },
     {
-     "k": "cards",
-     "title": "",
-     "items": [
-      {
-       "label": "",
-       "title": "**Dynamic Allocator**",
-       "body": "01 بيدير الـ Small Memory Blocks باستخدام Buddy System."
-      },
-      {
-       "label": "",
-       "title": "**Kernel Heap**",
-       "body": "02 بيوفر Dynamic Memory Allocation للـ Kernel باستخدام Block وPage Allocators."
-      },
-      {
-       "label": "",
-       "title": "**Fault Handler I**",
-       "body": "03 بيتعامل مع Page Fault ويحمّل الصفحات المطلوبة من Page File للـ RAM."
-      },
-      {
-       "label": "",
-       "title": "**Blocking**",
-       "body": "04 بيوفر آليات إيقاف وإيقاظ الـ Processes باستخدام Channels وSleepLocks."
-      }
-     ]
+     "k": "table",
+     "head": [
+      "Module",
+      "المشكلة",
+      "الحل"
+     ],
+     "rows": [
+      [
+       "Dynamic Allocator",
+       "إدارة المساحات الصغيرة",
+       "Buddy System"
+      ],
+      [
+       "Kernel Heap",
+       "احتياج الـ Kernel لذاكرة ديناميكية",
+       "Block + Page Allocation"
+      ],
+      [
+       "Fault Handler I",
+       "الصفحة المطلوبة مش موجودة في RAM",
+       "تحميل الصفحة وعمل Placement"
+      ],
+      [
+       "Blocking",
+       "Process مستنية ومش قادرة تكمل",
+       "إيقافها وتشغيل Process أخرى"
+      ]
+     ],
+     "ltr": false
     }
    ],
    "sections": [
     {
-     "title": "أهم Functions لازم تكون عارفها",
+     "title": "تراجع إيه في كل موديول قبل الامتحان",
      "blocks": [
       {
        "k": "table",
        "head": [
         "Module",
-        "Function"
+        "ركز على فهم إيه؟"
        ],
        "rows": [
         [
          "Dynamic Allocator",
-         "`get_block_size()`"
-        ],
-        [
-         "Dynamic Allocator",
-         "`alloc_block()`"
-        ],
-        [
-         "Dynamic Allocator",
-         "`free_block()`"
+         "Buddy System, splitting and merging"
         ],
         [
          "Kernel Heap",
-         "`create_buddy_space()`"
-        ],
-        [
-         "Kernel Heap",
-         "`delete_buddy_space()`"
-        ],
-        [
-         "Kernel Heap",
-         "`kmalloc()`"
-        ],
-        [
-         "Kernel Heap",
-         "`kfree()`"
-        ],
-        [
-         "Kernel Heap",
-         "`kheap_physical_address()`"
-        ],
-        [
-         "Kernel Heap",
-         "`kheap_virtual_address()`"
-        ],
-        [
-         "Kernel Heap",
-         "`krealloc()` – Bonus"
+         "Block Allocator vs Page Allocator, Frames and Page Tables"
         ],
         [
          "Fault Handler",
-         "`fault_handler()`"
-        ],
-        [
-         "Fault Handler",
-         "`page_fault_handler()`"
+         "Valid / Invalid Fault, Placement, Working Set"
         ],
         [
          "Blocking",
-         "`sleep()`"
-        ],
-        [
-         "Blocking",
-         "`wakeup_one()`"
-        ],
-        [
-         "Blocking",
-         "`wakeup_all()`"
-        ],
-        [
-         "Blocking",
-         "`acquire_sleeplock()`"
-        ],
-        [
-         "Blocking",
-         "`release_sleeplock()`"
+         "Blocked vs Ready, SpinLock vs SleepLock"
         ]
        ],
        "ltr": false
@@ -2854,60 +927,22 @@
      ]
     },
     {
-     "title": "أهم النقاط اللي لازم تكون فاهمها عملياً",
+     "title": "ملحوظة في مسائل Frames",
+     "blocks": [
+      {
+       "k": "note",
+       "title": "مهم",
+       "t": "عدم استخدام `kmalloc` قبل كده لا يثبت وحده إن الـ Page Table غير موجود. لازم تعرف هل السؤال افترض وجوده أم لا، وهل الحجزان في نفس نطاق الـ Page Table.",
+       "tone": "warn"
+      }
+     ]
+    },
+    {
+     "title": "أهم حاجة",
      "blocks": [
       {
        "k": "p",
-       "t": "دي قائمة مراجعة للمفاهيم اللي الملف نفسه بيركز عليها:"
-      },
-      {
-       "k": "table",
-       "head": [
-        "المفهوم",
-        "اللي لازم تكون عارفه"
-       ],
-       "rows": [
-        [
-         "Buddy System",
-         "Splitting، Merging، Levels، Free Lists، Metadata"
-        ],
-        [
-         "Buddy Address",
-         "حساب عنوان الـ Buddy باستخدام XOR والـ VA والـ Size"
-        ],
-        [
-         "Allocation",
-         "إيجاد الـ Level المناسب والتعامل مع عدم وجود Blocks"
-        ],
-        [
-         "Kernel Heap",
-         "الفرق بين Block Allocator و Page Allocator"
-        ],
-        [
-         "CUSTOM FIT",
-         "Exact Fit ثم Worst Fit ثم Extend Break"
-        ],
-        [
-         "Address Translation",
-         "Virtual ↔ Physical Address مع الحفاظ على الـ Offset"
-        ],
-        [
-         "Working Set",
-         "Active List و Second List و FIFO و LRU"
-        ],
-        [
-         "Page Fault",
-         "Validation و Placement و Page File"
-        ],
-        [
-         "Blocking",
-         "Ready و Blocked و Sleep و Wakeup"
-        ],
-        [
-         "Synchronization",
-         "SpinLock و SleepLock و Missing Wake-up"
-        ]
-       ]
+       "t": "متحفظش الأربع Modules كتعريفات منفصلة. افهم إنهم بيحلوا أربع مشاكل مختلفة في نظام التشغيل: إدارة الذاكرة الصغيرة، توفير ذاكرة للـ Kernel، التعامل مع الصفحات غير الموجودة في RAM، وتنظيم انتظار الـ Processes."
       }
      ]
     }
