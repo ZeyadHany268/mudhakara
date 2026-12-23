@@ -17,6 +17,20 @@ const SHORT: Record<string, string> = {
     lab6: 'تشغيل البرامج',
 };
 
+/**
+ * The page keeps only what he writes by hand in the lab, plus the one function
+ * that comes right before it in the same lab (the thing it builds on).
+ */
+function handsOnOnly(lab: FnLab): FnLab {
+    const keep = new Set<number>();
+    lab.functions.forEach((fn, i) => {
+        if (fn.tag !== 'write') return;
+        if (i > 0) keep.add(i - 1);
+        keep.add(i);
+    });
+    return { ...lab, functions: lab.functions.filter((_, i) => keep.has(i)) };
+}
+
 function jump(id: string) {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -87,14 +101,16 @@ export function FunctionsRefPage({ subjectId }: { subjectId: string }) {
     const [raw, setRaw] = React.useState('');
     const query = raw.trim().toLowerCase();
 
-    const labs: FnLab[] = doc.labs
+    const trimmed: FnLab[] = doc.labs.map(handsOnOnly).filter((lab) => lab.functions.length > 0);
+
+    const labs: FnLab[] = trimmed
         .map((lab) => ({
             ...lab,
             functions: query ? lab.functions.filter((fn) => hit(fn, query)) : lab.functions,
         }))
         .filter((lab) => lab.functions.length > 0);
 
-    const total = doc.labs.reduce((n, lab) => n + lab.functions.length, 0);
+    const total = trimmed.reduce((n, lab) => n + lab.functions.length, 0);
     const shown = labs.reduce((n, lab) => n + lab.functions.length, 0);
 
     return (
@@ -107,7 +123,7 @@ export function FunctionsRefPage({ subjectId }: { subjectId: string }) {
                     <p className="hb-source">{doc.intro}</p>
 
                     <nav className="rv-jump" aria-label="اللابات">
-                        {doc.labs.map((lab) => (
+                        {trimmed.map((lab) => (
                             <button
                                 key={lab.id}
                                 type="button"
@@ -124,7 +140,7 @@ export function FunctionsRefPage({ subjectId }: { subjectId: string }) {
                             type="search"
                             value={raw}
                             onChange={(event) => setRaw(event.target.value)}
-                            placeholder="دوّر على دالة أو أمر… مثال: allocate_frame أو ap"
+                            placeholder="دوّر على دالة أو أمر… مثال: env_free أو sm"
                             aria-label="بحث في الدوال"
                         />
                         <span className="fn-count">

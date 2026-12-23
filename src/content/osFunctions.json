@@ -1,7 +1,7 @@
 {
- "titleAr": "دوال لابات OS — من Lab 1 لـ Lab 6",
- "titleEn": "OS LABS — FUNCTIONS REFERENCE",
- "intro": "كل الدوال اللي بتتعامل معاها في لابات OS من Lab 1 لـ Lab 6 في صفحة واحدة: الكود، بيعمل إيه، الـ parameters، والـ return، وأكتر حاجة بتغلط فيها. الكود من الـ FOS template نفسه، والدوال اللي بتكتبها بنفسك في اللاب متعلمة Hands-on.",
+ "titleAr": "دوال اللابات — اللي بتكتبها انت واللي قبلها",
+ "titleEn": "OS LABS — HANDS-ON FUNCTIONS",
+ "intro": "الدوال اللي بتكتبها بنفسك في لابات OS بس، ومعاها الدالة اللي بتيجي قبلها في نفس اللاب عشان تفهم اللي بتبني عليه. كل واحدة بكودها وشرحها والـ parameters والـ return وأكتر حاجة بتغلط فيها. الكود من الـ FOS template نفسه.",
  "sourceNote": "FOS_Labs_Template.zip + ملفات Lab 1 و Lab 2 و Lab 3 و Lab 4 و Lab 6 من فولدر OS على درايفك",
  "labs": [
   {
