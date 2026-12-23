@@ -1,0 +1,83 @@
+{
+  "id": "lab5",
+  "num": "5",
+  "title": "Lab 5 — ARP & Switched Network",
+  "subtitle": "ضبط إنترفيس السويتش (duplex/speed)، والـ hands on الكبير: شبكة فيها سويتشين وراوتر وأربع أجهزة.",
+  "exercises": [
+    {
+      "title": "إعداد إنترفيس السويتش يدوي",
+      "goal": "توقف الـ auto negotiation وتظبّط الـ duplex والـ speed على G0/0/1، وتتأكد بالأمر.",
+      "topology": "Host A —G0/0/1— Switch A",
+      "steps": [
+        {
+          "text": "من الـ system view ادخل على الإنترفيس:",
+          "cmds": [
+            "<SWA>system-view",
+            "[SWA]interface GigabitEthernet 0/0/1"
+          ]
+        },
+        {
+          "text": "اقفل الـ negotiation وظبّط duplex و speed:",
+          "cmds": [
+            "[SWA-GigabitEthernet0/0/1]undo negotiation auto",
+            "[SWA-GigabitEthernet0/0/1]duplex full",
+            "[SWA-GigabitEthernet0/0/1]speed 100"
+          ]
+        },
+        {
+          "text": "اتأكد إن الإعدادات أخدت:",
+          "cmds": ["[SWA]display interface GigabitEthernet 0/0/1"]
+        }
+      ],
+      "notes": [
+        "في ناتج `display interface` دور على `Speed : 100` و `Duplex: FULL` و `Negotiation: DISABLE` — دي إثبات إن الإعداد مش بس اتكتب.",
+        "لو دوست `undo negotiation auto` قبل ما تظبّط speed/duplex، الإنترفيس ممكن يقع لحد ما تحدد الاتنين."
+      ]
+    },
+    {
+      "title": "Hands on — شبكة LAN 1 و LAN 2 خلف سويتشين وراوتر",
+      "goal": "شبكة فيها Switch 1 و Switch 2 و R1 وأربع أجهزة: LAN 1 على 1.1.1.0/24 و LAN 2 على 2.2.2.0/24. المطلوب: تسمية الراوتر، الوقت، IP لكل إنترفيس شغال، واختبار الوصول للـ default gateway من PC1 و PC4.",
+      "topology": "PC1, PC2 → Switch 1 → R1 (GE 0/0/1) | R1 (GE 0/0/2) → Switch 2 → PC3, PC4",
+      "steps": [
+        {
+          "text": "سمّي الراوتر وظبّط الوقت والتايم زون (نفس أوامر Lab 3):",
+          "cmds": [
+            "<Huawei>system-view",
+            "[Huawei]sysname R1",
+            "<R1>clock timezone Local add 02:00:00",
+            "<R1>clock datetime 12:00:00 2026-12-24"
+          ]
+        },
+        {
+          "text": "عنوان IP لكل إنترفيس فيزيائي شغال (اللي راكب عليه السويتش):",
+          "cmds": [
+            "[R1]interface GigabitEthernet 0/0/1",
+            "[R1-GigabitEthernet0/0/1]ip address 1.1.1.1 24",
+            "[R1-GigabitEthernet0/0/1]quit",
+            "[R1]interface GigabitEthernet 0/0/2",
+            "[R1-GigabitEthernet0/0/2]ip address 2.2.2.1 24"
+          ]
+        },
+        {
+          "text": "اتأكد إن الإنترفيسين up/up:",
+          "cmds": ["<R1>display ip interface brief"]
+        },
+        {
+          "text": "على PC1 و PC4 ظبّط الـ IP والـ default gateway من تاب Basic Config:",
+          "cmds": [
+            "PC1: IP 1.1.1.2  Mask 255.255.255.0  Gateway 1.1.1.1",
+            "PC4: IP 2.2.2.2  Mask 255.255.255.0  Gateway 2.2.2.1"
+          ]
+        },
+        {
+          "text": "اختبر الوصول للـ gateway من كل جهاز (من تاب Command بتاع الجهاز):",
+          "cmds": ["ping 1.1.1.1   // من PC1", "ping 2.2.2.1   // من PC4"]
+        }
+      ],
+      "notes": [
+        "السلايدات بتحدد المتطلبات والـ hints بس: Sysname، Clock، Interface، Ip address، ping. الأوامر فوق هي الكتابة الحرفية بتاعتهم.",
+        "اختبار من الـ PC مش من الراوتر — ده اللي بيثبت إن الـ gateway صح."
+      ]
+    }
+  ]
+}

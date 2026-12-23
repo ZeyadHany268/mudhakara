@@ -1,0 +1,149 @@
+{
+  "id": "lab7",
+  "num": "7",
+  "title": "Lab 7 — Link State Routing with OSPF",
+  "subtitle": "OSPF single area: router-id، network، التحقق من الـ neighbor، وتغيير الـ hello/dead timers.",
+  "exercises": [
+    {
+      "title": "OSPF single area (Steps 1 → 4)",
+      "goal": "تلات راوترات متوصلين في دايرة، كل واحد بـ OSPF process 1 و router-id، وتعلن الشبكات في area 0، وتتأكد إن الـ neighbor بقى Full.",
+      "topology": "R1 (G0/0/1: 10.0.12.1/24، G0/0/0: 10.0.13.1/24، Lo0: 10.0.1.1/24) — R2 (G0/0/1: 10.0.12.2/24، Lo0: 10.0.2.2/24) — R3 (G0/0/0: 10.0.13.3/24، Lo0: 10.0.3.3/24، Lo2: 172.16.0.1/24)",
+      "steps": [
+        {
+          "text": "**Step 1 — R1** الأساسيات والعناوين:",
+          "cmds": [
+            "<Huawei>system-view",
+            "[Huawei]sysname R1",
+            "[R1]interface GigabitEthernet 0/0/1",
+            "[R1-GigabitEthernet0/0/1]ip address 10.0.12.1 24",
+            "[R1-GigabitEthernet0/0/1]quit",
+            "[R1]interface GigabitEthernet 0/0/0",
+            "[R1-GigabitEthernet0/0/0]ip address 10.0.13.1 24",
+            "[R1-GigabitEthernet0/0/0]quit",
+            "[R1]interface LoopBack 0",
+            "[R1-LoopBack0]ip address 10.0.1.1 24"
+          ]
+        },
+        {
+          "text": "**Step 1 — R2**:",
+          "cmds": [
+            "<Huawei>system-view",
+            "[Huawei]sysname R2",
+            "[R2]interface GigabitEthernet 0/0/1",
+            "[R2-GigabitEthernet0/0/1]ip address 10.0.12.2 24",
+            "[R2-GigabitEthernet0/0/1]quit",
+            "[R2]interface LoopBack 0",
+            "[R2-LoopBack0]ip address 10.0.2.2 24"
+          ]
+        },
+        {
+          "text": "**Step 1 — R3** (فيه loopback تاني 172.16.0.1):",
+          "cmds": [
+            "<Huawei>system-view",
+            "[Huawei]sysname R3",
+            "[R3]interface GigabitEthernet 0/0/0",
+            "[R3-GigabitEthernet0/0/0]ip address 10.0.13.3 24",
+            "[R3-GigabitEthernet0/0/0]quit",
+            "[R3]interface LoopBack 0",
+            "[R3-LoopBack0]ip address 10.0.3.3 24",
+            "[R3-LoopBack0]quit",
+            "[R3]interface LoopBack 2",
+            "[R3-LoopBack2]ip address 172.16.0.1 24"
+          ]
+        },
+        {
+          "text": "**Step 2 — OSPF على R1**: router-id 10.0.1.1 وإعلان الشبكات في area 0:",
+          "cmds": [
+            "[R1]ospf 1 router-id 10.0.1.1",
+            "[R1-ospf-1]area 0",
+            "[R1-ospf-1-area-0.0.0.0]network 10.0.1.0 0.0.0.255",
+            "[R1-ospf-1-area-0.0.0.0]network 10.0.13.0 0.0.0.255",
+            "[R1-ospf-1-area-0.0.0.0]network 10.0.12.0 0.0.0.255"
+          ]
+        },
+        {
+          "text": "**Step 2 — OSPF على R2**:",
+          "cmds": [
+            "[R2]ospf 1 router-id 10.0.2.2",
+            "[R2-ospf-1]area 0",
+            "[R2-ospf-1-area-0.0.0.0]network 10.0.2.0 0.0.0.255",
+            "[R2-ospf-1-area-0.0.0.0]network 10.0.12.0 0.0.0.255"
+          ]
+        },
+        {
+          "text": "**Step 2 — OSPF على R3**:",
+          "cmds": [
+            "[R3]ospf 1 router-id 10.0.3.3",
+            "[R3-ospf-1]area 0",
+            "[R3-ospf-1-area-0.0.0.0]network 10.0.3.0 0.0.0.255",
+            "[R3-ospf-1-area-0.0.0.0]network 10.0.13.0 0.0.0.255"
+          ]
+        },
+        {
+          "text": "**Step 3 — تحقق**: الراوتنج تابل، الـ ping، والـ neighbor:",
+          "cmds": [
+            "<R1>display ip routing-table",
+            "<R2>ping 10.0.1.1",
+            "<R2>ping 10.0.3.3",
+            "<R1>display ospf peer",
+            "<R1>display ospf peer brief"
+          ]
+        },
+        {
+          "text": "**Step 4 — غيّر الـ hello/dead timers** على G0/0/0 في R1 لـ 15 و 60:",
+          "cmds": [
+            "<R1>display ospf interface GigabitEthernet 0/0/0",
+            "[R1]interface GigabitEthernet 0/0/0",
+            "[R1-GigabitEthernet0/0/0]ospf timer hello 15",
+            "[R1-GigabitEthernet0/0/0]ospf timer dead 60",
+            "<R1>display ospf interface GigabitEthernet 0/0/0"
+          ]
+        }
+      ],
+      "notes": [
+        "الـ network command لازم wildcard mask (0.0.0.255) مش subnet mask.",
+        "كل الراوترات لازم نفس الـ process ID، وإلا كل واحد يبقى عنده LSDB لوحده ومش هيتقابلوا.",
+        "الـ adjacency بتبقى مظبوطة لما `State: Full` في `display ospf peer`.",
+        "انتخاب الـ DR مش pre-emptive: لو R1 بقى DR، R3 مش هياخد الدور إلا لو الـ OSPF process اتعمل له reset."
+      ]
+    },
+    {
+      "title": "أوامر OSPF إضافية (من نفس اللاب)",
+      "goal": "الأوامر اللي بتتسأل في الكويز ومش جزء من الـ hands on.",
+      "steps": [
+        {
+          "text": "الـ cost والـ bandwidth reference:",
+          "cmds": [
+            "[RTA]interface GigabitEthernet 0/0/0",
+            "[RTA-GigabitEthernet0/0/0]ospf cost 20",
+            "[RTB]ospf",
+            "[RTB-ospf-1]bandwidth-reference 10000"
+          ]
+        },
+        {
+          "text": "المصادقة (simple/MD5) والـ silent interface والـ network type:",
+          "cmds": [
+            "[RTA]interface GigabitEthernet0/0/0",
+            "[RTA-GigabitEthernet0/0/0]ospf authentication-mode md5 1 huawei",
+            "[RTA]ospf",
+            "[RTA-ospf-1]silent-interface GigabitEthernet0/0/0",
+            "[RTD]interface GigabitEthernet0/0/0",
+            "[RTD-GigabitEthernet0/0/0]ospf network-type p2p"
+          ]
+        },
+        {
+          "text": "الدِبَاجينج (لما الـ neighbor مش بيعلى):",
+          "cmds": [
+            "<RTA>terminal debugging",
+            "<RTA>debugging ospf packet",
+            "<RTA>display ospf 1 interface GigabitEthernet0/0/0"
+          ]
+        }
+      ],
+      "notes": [
+        "الـ cost = 10^8 / bandwidth، والـ bandwidth-reference بيغيّر المرجع ده لما السرعات تكبر.",
+        "الـ silent-interface بيمنع الـ hellos على الإنترفيس، فمفيش neighbor عليه — مفيد للإنترفيس اللي مش عايز OSPF عليه."
+      ]
+    }
+  ]
+}

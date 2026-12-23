@@ -8,6 +8,7 @@ import { HandbookIndex, HandbookSectionPage } from './components/HandbookPage';
 import { RevisionPage } from './components/RevisionPage';
 import { OsModulesPage } from './components/OsModulesPage';
 import { FunctionsRefPage } from './components/FunctionsRefPage';
+import { NetworkCommandsPage } from './components/NetworkCommandsPage';
 import { CheatSheetPage } from './components/CheatSheetPage';
 import { gitCheatsheet } from './content/gitCheatsheet';
 import { lessonDeck, lessonFor, lessonForDeck } from './lessons';
@@ -203,6 +204,9 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
     }
 
     const [, section, value, extra] = segments;
+    if (section === 'commands' && subject.id === 'network') {
+        return { subject, node: <NetworkCommandsPage subjectId={subject.id} /> };
+    }
     if (section === 'cheatsheet' && subject.id === 'saad') {
         return { subject, node: <CheatSheetPage sheet={gitCheatsheet} /> };
     }

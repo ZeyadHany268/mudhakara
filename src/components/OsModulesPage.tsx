@@ -61,6 +61,13 @@ export function OsModulesPage({ modules, subjectId, only }: { modules: OsModules
                 </div>
             </header>
 
+            {subjectId === 'network' && !only ? (
+                <Link className="fn-banner" to={`/${subjectId}/commands`}>
+                    <b>أوامر اللابات العملي</b>
+                    <span>كل تمرين hands-on في Lab 1 لـ Lab 9 في صفحة واحدة: المطلوب، الخطوات بالترتيب، وأوامر VRP بالحرف.</span>
+                </Link>
+            ) : null}
+
             {shown.map((m) => {
                 const i = modules.modules.findIndex((x) => x.slug === m.slug);
                 return (

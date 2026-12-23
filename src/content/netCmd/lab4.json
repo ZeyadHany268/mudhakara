@@ -1,0 +1,51 @@
+{
+  "id": "lab4",
+  "num": "4",
+  "title": "Lab 4 — Transport Layer & Telnet",
+  "subtitle": "TCP/UDP نظري، والعملي كله Telnet: تجهيز السيرفر وتسجيل الدخول من الكلاينت.",
+  "exercises": [
+    {
+      "title": "Telnet: السيرفر والكلاينت",
+      "goal": "R1 سيرفر Telnet على 10.1.1.1/24 و R2 كلاينت على 10.1.1.2/24. تشغّل الخدمة، تعمل user بباسورد، وتدخل من الكلاينت.",
+      "topology": "Telnet Client 10.1.1.2/24 (Ethernet 0/0/0) —cable— Telnet Server 10.1.1.1/24 (Ethernet 0/0/0)",
+      "steps": [
+        {
+          "text": "**على السيرفر**: عنوان IP للإنترفيس:",
+          "cmds": [
+            "[Huawei]interface Ethernet 0/0/0",
+            "[Huawei-Ethernet0/0/0]ip address 10.1.1.1 24"
+          ]
+        },
+        {
+          "text": "**على السيرفر**: فعّل VTY واختار طريقة التحقق password، وبعدين الباسورد:",
+          "cmds": [
+            "[Huawei]user-interface vty 0 4",
+            "[Huawei-ui-vty0-4]authentication-mode password",
+            "[Huawei-ui-vty0-4]set authentication password cipher"
+          ]
+        },
+        {
+          "text": "**على الكلاينت**: اعمل IP واختبر الوصول للسيرفر، وبعدين ادخل بـ telnet:",
+          "cmds": [
+            "[Huawei]interface Ethernet 0/0/0",
+            "[Huawei-Ethernet0/0/0]ip address 10.1.1.2 24",
+            "<Host>telnet 10.1.1.1"
+          ]
+        },
+        {
+          "text": "هيطلب منك الباسورد اللي ظبّطته على السيرفر، وبعدها تدخل على `<Huawei>` بتاع السيرفر:",
+          "cmds": [
+            "Login authentication",
+            "Password:",
+            "<Huawei>"
+          ]
+        }
+      ],
+      "notes": [
+        "الـ VTY لازم يكون عليه authentication قبل أي telnet، وإلا الاتصال بيترفض.",
+        "تلانت شغال على TCP port 23، والـ VTY الافتراضي 5 مستخدمين (vty 0 4).",
+        "لو الـ telnet مش شغال: اتأكد إن الـ IP صح، الـ VTY متظبّط، والخدمة مسموحة (telnet server enable لو الاتجاه ده مطلوب)."
+      ]
+    }
+  ]
+}

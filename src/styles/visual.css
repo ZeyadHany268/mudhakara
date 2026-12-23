@@ -765,3 +765,74 @@ body::after {
 
 .fn-banner b { font-size: 0.95rem; }
 .fn-banner span { font-size: 0.84rem; color: var(--ink-2); line-height: 1.6; }
+
+/* ---------- Network labs hands-on commands ---------- */
+.nc-page .nc-lab { scroll-margin-top: 90px; }
+
+.nc-card { scroll-margin-top: 90px; }
+
+.nc-head { margin: 0 0 6px; }
+
+.nc-title {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--ink);
+}
+
+.nc-goal {
+    margin: 8px 0 10px;
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: var(--ink);
+}
+
+.nc-topo { margin: 0 0 6px; }
+
+.nc-topo code { white-space: pre-wrap; word-break: break-word; line-height: 1.7; }
+
+.nc-steps {
+    margin: 14px 0 6px;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 14px;
+}
+
+.nc-step {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.nc-stepnum {
+    flex: 0 0 auto;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-line, rgba(124, 92, 255, 0.42));
+    background: var(--accent-soft, rgba(124, 92, 255, 0.16));
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 20px;
+    text-align: center;
+}
+
+.nc-stepbody { flex: 1 1 auto; min-width: 0; }
+
+.nc-steptext {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--ink);
+}
+
+.nc-stepbody .hb-code { margin: 8px 0 0; }
+
+.nc-notes { margin-top: 12px; }
+
+@media (max-width: 620px) {
+    .nc-steptext { font-size: 0.88rem; }
+    .nc-stepbody .hb-code pre { font-size: 0.76rem; }
+}

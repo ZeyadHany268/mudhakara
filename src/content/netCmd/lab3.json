@@ -1,0 +1,147 @@
+{
+  "id": "lab3",
+  "num": "3",
+  "title": "Lab 3 — VRP CLI & Basic Device Configuration",
+  "subtitle": "التنقل في الـ CLI، إعدادات الجهاز الأساسية، والـ save والـ reboot. أهم لاب في العملي.",
+  "exercises": [
+    {
+      "title": "تجهيز الراوتر من الصفر (Steps 1 → 11)",
+      "goal": "راوترين AR G3 متوصلين. تظبّط الاسم، الوقت والتايم زون، الـ console password، الـ header، عناوين الإنترفيسين، تتأكد بالـ ping، وتـ save الـ configuration.",
+      "topology": "R1 (GigabitEthernet 0/0/0 — 10.0.13.1/24) —cable— R3 (GigabitEthernet 0/0/0 — 10.0.13.3/24)",
+      "steps": [
+        {
+          "text": "**Step 1** — شوف نسخة السوفتوير والهاردوير:",
+          "cmds": ["<Huawei>display version"]
+        },
+        {
+          "text": "**Step 2** — ظبّط الوقت والتايم زون (من الـ user view):",
+          "cmds": [
+            "<Huawei>clock timezone Local add 08:00:00",
+            "<Huawei>clock datetime 12:00:00 2016-03-11",
+            "<Huawei>display clock"
+          ]
+        },
+        {
+          "text": "**Step 3** — جرّب المساعدة والـ auto-complete:",
+          "cmds": ["<Huawei>display ?", "<Huawei>dis?", "<Huawei>system-view"]
+        },
+        {
+          "text": "**Step 4** — ادخل الـ system view:",
+          "cmds": ["<Huawei>system-view"]
+        },
+        {
+          "text": "**Step 5** — غيّر اسم الراوتر:",
+          "cmds": ["[Huawei]sysname R1", "[R1]sysname R3   // على الراوتر التاني"]
+        },
+        {
+          "text": "**Step 6** — رسايل الدخول (header):",
+          "cmds": [
+            "[R1]header shell information \"Welcome to the Huawei certification lab.\"",
+            "[R1]header login information \"Please enter password.\"",
+            "[R1]quit",
+            "<R1>quit"
+          ]
+        },
+        {
+          "text": "**Step 7** — باسورد الـ console والـ idle timeout:",
+          "cmds": [
+            "[R1]user-interface console 0",
+            "[R1-ui-console0]authentication-mode password",
+            "[R1-ui-console0]set authentication password cipher",
+            "[R1-ui-console0]idle-timeout 20 0",
+            "[R1-ui-console0]display this"
+          ]
+        },
+        {
+          "text": "**Step 8** — عنوان الـ IP و description للإنترفيس:",
+          "cmds": [
+            "[R1]interface GigabitEthernet 0/0/0",
+            "[R1-GigabitEthernet0/0/0]ip address 10.0.13.1 24",
+            "[R1-GigabitEthernet0/0/0]description This interface connects to R3-G0/0/0",
+            "[R1-GigabitEthernet0/0/0]display this",
+            "[R1]display interface GigabitEthernet0/0/0"
+          ]
+        },
+        {
+          "text": "**Step 8 cont.** — نفس الحاجة على الراوتر التاني، وبعدين اختبر الاتصال:",
+          "cmds": [
+            "[R3]interface GigabitEthernet 0/0/0",
+            "[R3-GigabitEthernet0/0/0]ip address 10.0.13.3 24",
+            "<R1>ping 10.0.13.3"
+          ]
+        },
+        {
+          "text": "**Step 9** — شوف ملفات الفلاش:",
+          "cmds": ["<R1>dir"]
+        },
+        {
+          "text": "**Step 10** — شوف الـ saved config، احفظ، واقرأ الـ config الحالي:",
+          "cmds": [
+            "<R1>display saved-configuration",
+            "<R1>save",
+            "<R1>display current-configuration",
+            "<R1>display startup"
+          ]
+        },
+        {
+          "text": "**Step 10 cont.** — امسح الـ saved config من الفلاش (لو مطلوب تصفير الجهاز):",
+          "cmds": ["<R1>reset saved-configuration"]
+        },
+        {
+          "text": "**Step 11** — إعادة تشغيل الجهاز:",
+          "cmds": ["<R1>reboot"]
+        }
+      ],
+      "notes": [
+        "`display saved-configuration` بيرجّع \"There is no correct configuration file in FLASH\" لو لسه محفظتش — ده طبيعي، بعده اعمل `save`.",
+        "`reset saved-configuration` بيمسح الملف من الفلاش بس مش بيعمل reboot لوحده؛ الـ reboot خطوة لوحدها.",
+        "الـ ping بيرجّع Reply time out معناها الإنترفيس مش up/up أو الـ IP غلط، مش مشكلة routing."
+      ]
+    },
+    {
+      "title": "أوامر CLI تانية بتتسأل (من نفس اللاب)",
+      "goal": "الأوامر اللي بتظهر في السلايدات كأمثلة جاهزة ومش جزء من السيناريو، بس بتتسأل في الكويز.",
+      "steps": [
+        {
+          "text": "مستويات الصلاحيات والـ user interfaces:",
+          "cmds": [
+            "[Huawei]command-privilege level 3 view user save",
+            "[Huawei]user-interface vty 0 4",
+            "[Huawei-ui-vty0-4]user privilege level 2",
+            "[Huawei-ui-vty0-4]set authentication password cipher huawei123"
+          ]
+        },
+        {
+          "text": "إعدادات الترمينال (عدد السطور، حجم الـ history، الـ timeout):",
+          "cmds": [
+            "[Huawei]user-interface console 0",
+            "[Huawei-ui-console0]screen-length 30",
+            "[Huawei-ui-console0]history-command max-size 20",
+            "[Huawei-ui-console0]idle-timeout 1 30"
+          ]
+        },
+        {
+          "text": "عنوان IP على إنترفيس و loopback:",
+          "cmds": [
+            "[Huawei]interface GigabitEthernet 0/0/0",
+            "[Huawei-GigabitEthernet0/0/0]ip address 10.0.12.1 255.255.255.0",
+            "[Huawei-GigabitEthernet0/0/0]interface loopback 0",
+            "[Huawei-LoopBack0]ip address 1.1.1.1 32"
+          ]
+        },
+        {
+          "text": "أوامر الـ clock الكاملة:",
+          "cmds": [
+            "<Huawei>clock timezone BJ add 08:00:00",
+            "<Huawei>clock datetime 10:20:29 2016-04-11",
+            "<Huawei>display clock"
+          ]
+        }
+      ],
+      "notes": [
+        "الـ console رقمه 0، والـ VTY من 0 لـ 4 (وممكن تتوسّع لـ 0-14 لو محتاج telnet/ssh أكتر).",
+        "`Ctrl+Z` بيرجّعك للـ user view من أي view، و`Ctrl+A` أول السطر، و`Ctrl+C` بيوقف الأمر."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "lab8",
+  "num": "8",
+  "title": "Lab 8 — FTP & DHCP",
+  "subtitle": "تشغيل FTP سيرفر وجرّب download/upload، وتوزيع IPs بـ DHCP من pool إنترفيس ومن pool global.",
+  "exercises": [
+    {
+      "title": "FTP: السيرفر والكلاينت",
+      "goal": "R1 سيرفر FTP على 172.16.1.1/24 و R2 كلاينت على 172.16.1.2/24. تشغّل الخدمة، تعمل user بصلاحيات، وتنزّل وترفع ملف.",
+      "topology": "FTP Client 172.16.1.2/24 —cable— FTP Server 172.16.1.1/24",
+      "steps": [
+        {
+          "text": "**على السيرفر** فعّل خدمة FTP وحدد الفولدر الافتراضي:",
+          "cmds": [
+            "[Huawei]ftp server enable",
+            "[Huawei]set default ftp-directory flash:/"
+          ]
+        },
+        {
+          "text": "اعمل user وصلاحياته (لازم كل سطر من دول):",
+          "cmds": [
+            "[Huawei]aaa",
+            "[Huawei-aaa]local-user huawei password cipher huawei123",
+            "[Huawei-aaa]local-user huawei service-type ftp",
+            "[Huawei-aaa]local-user huawei ftp-directory flash:/",
+            "[Huawei-aaa]local-user huawei access-limit 200",
+            "[Huawei-aaa]local-user huawei idle-timeout 0 0",
+            "[Huawei-aaa]local-user huawei privilege level 3"
+          ]
+        },
+        {
+          "text": "اتأكد إن السيرفر شغال (بيسمع على TCP 21):",
+          "cmds": ["[Huawei]display ftp-server"]
+        },
+        {
+          "text": "**من الكلاينت** ادخل على السيرفر بالـ user والباسورد:",
+          "cmds": ["<Huawei>ftp 172.16.1.1"]
+        },
+        {
+          "text": "بعد الدخول: اتعامل بالـ mode binary، وشوف الملفات، ونزّل ملف:",
+          "cmds": [
+            "[ftp]binary",
+            "[ftp]dir",
+            "[ftp]get vrp.cc"
+          ]
+        },
+        {
+          "text": "اقفل الاتصال وشوف الملف على الكلاينت، وبعدين ارفع ملف باسم جديد:",
+          "cmds": [
+            "[ftp]bye",
+            "<Huawei>dir",
+            "[ftp]put vrpnew.zip vrpnew2.zip"
+          ]
+        }
+      ],
+      "notes": [
+        "`ftp server enable` افتراضيًا مقفول، ومش هتشتغل غير لما تكتبها.",
+        "الـ user لازم يكون `service-type ftp`، ولو الـ ftp-directory مش متظبّط هيترفض الدخول.",
+        "الـ put بياخد اسم الملف المصدر والاسم الجديد على السيرفر: `put <source> <dest>`."
+      ]
+    },
+    {
+      "title": "DHCP — pool من الإنترفيس و pool global",
+      "goal": "تخلي الراوتر يوزّع IPs على الأجهزة: pool على G0/0/0 للشبكة 10.1.1.0/24، وpool global تاني للشبكة 10.2.2.0/24 على G0/0/1.",
+      "topology": "DHCP Server: G0/0/0 = 10.1.1.1/24 (Host A) | G0/0/1 = 10.2.2.1/24 (Host B)",
+      "steps": [
+        {
+          "text": "فعّل DHCP على الراوتر الأول:",
+          "cmds": ["[Huawei]dhcp enable"]
+        },
+        {
+          "text": "pool على الإنترفيس نفسه مع DNS و excluded IP و lease:",
+          "cmds": [
+            "[Huawei]interface GigabitEthernet0/0/0",
+            "[Huawei-GigabitEthernet0/0/0]dhcp select interface",
+            "[Huawei-GigabitEthernet0/0/0]dhcp server dns-list 10.1.1.2",
+            "[Huawei-GigabitEthernet0/0/0]dhcp server excluded-ip-address 10.1.1.2",
+            "[Huawei-GigabitEthernet0/0/0]dhcp server lease day 3"
+          ]
+        },
+        {
+          "text": "اتأكد من الـ pool:",
+          "cmds": ["[Huawei]display ip pool interface GigabitEthernet0/0/0"]
+        },
+        {
+          "text": "pool global للشبكة التانية، وبعدها اربطه بالإنترفيس:",
+          "cmds": [
+            "[Huawei]ip pool pool2",
+            "[Huawei-ip-pool-pool2]network 10.2.2.0 mask 24",
+            "[Huawei-ip-pool-pool2]gateway-list 10.2.2.1",
+            "[Huawei-ip-pool-pool2]lease day 1",
+            "[Huawei-ip-pool-pool2]quit",
+            "[Huawei]interface GigabitEthernet0/0/1",
+            "[Huawei-GigabitEthernet0/0/1]dhcp select global"
+          ]
+        },
+        {
+          "text": "اتأكد من كل الـ pools:",
+          "cmds": ["[Huawei]display ip pool"]
+        }
+      ],
+      "notes": [
+        "`dhcp select interface` معناها الـ pool جاي من شبكة الإنترفيس نفسه، و`dhcp select global` معناها من pool مسمّى.",
+        "الـ gateway-list في الـ pool الـ global لازم يطابق IP الإنترفيس، وإلا الأجهزة هتاخد gateway غلط.",
+        "الـ lease الافتراضي يوم واحد، والأجهزة بتجدد عند 50% من المدة."
+      ]
+    }
+  ]
+}

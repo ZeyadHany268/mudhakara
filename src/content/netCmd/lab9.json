@@ -1,0 +1,229 @@
+{
+  "id": "lab9",
+  "num": "9",
+  "title": "Lab 9 — The Full Lab (Topology 1 → 4)",
+  "subtitle": "لاب المراجعة الشامل: نفس الأربع توبولوجيز بتوع 3 و 8 و 6 و 7 في لاب واحد. ده أقرب حاجة لشكل العملي.",
+  "exercises": [
+    {
+      "title": "Topology 1 — تنقل الجهاز والـ connectivity",
+      "goal": "راوترين متوصلين: غيّر الأسماء، الوقت والتاريخ، باسورد، idle timeout، header، عناوين الإنترفيسين، واختبر الـ ping.",
+      "steps": [
+        {
+          "text": "الوقت والتايم زون والتحقق:",
+          "cmds": [
+            "<Huawei>clock timezone Local add 08:00:00",
+            "<Huawei>clock datetime 12:00:00 2016-03-11",
+            "<Huawei>display clock"
+          ]
+        },
+        {
+          "text": "باسورد الـ console والـ idle timeout:",
+          "cmds": [
+            "[R1]user-interface console 0",
+            "[R1-ui-console0]authentication-mode password",
+            "[R1-ui-console0]set authentication password cipher huawei",
+            "[R1-ui-console0]idle-timeout 20 0",
+            "[R1-ui-console0]display this"
+          ]
+        },
+        {
+          "text": "الـ header messages:",
+          "cmds": [
+            "[R1]header login information \"Welcome\"",
+            "[R1]header shell information \"Do not reboot\""
+          ]
+        },
+        {
+          "text": "عناوين الإنترفيسين والـ description:",
+          "cmds": [
+            "[R1]interface GigabitEthernet 0/0/0",
+            "[R1-GigabitEthernet0/0/0]ip address 10.0.13.1 24",
+            "[R1-GigabitEthernet0/0/0]description This interface connects to R3-G0/0/0",
+            "[R1-GigabitEthernet0/0/0]display this",
+            "[R1]display interface GigabitEthernet 0/0/0"
+          ]
+        },
+        {
+          "text": "اختبر الوصول:",
+          "cmds": ["[R1]ping 10.0.13.3"]
+        }
+      ],
+      "notes": [
+        "لو الـ ping رد Time out: الإنترفيس مش up/up أو الـ IP غلط، مش مشكلة راوتنج."
+      ]
+    },
+    {
+      "title": "Topology 2 — FTP",
+      "goal": "R1 سيرفر و R2 كلاينت: تشغيل الخدمة، user بصلاحية 15، دخول من الكلاينت، تنزيل ملف باسم جديد ورفعه باسم تاني.",
+      "steps": [
+        {
+          "text": "الأساسيات على الاتنين:",
+          "cmds": [
+            "<Huawei>system-view",
+            "[Huawei]sysname R1",
+            "[R1]interface GigabitEthernet 0/0/1",
+            "[R1-GigabitEthernet0/0/1]ip address 10.0.12.1 24",
+            "<Huawei>system-view",
+            "[Huawei]sysname R2",
+            "[R2]interface GigabitEthernet 0/0/1",
+            "[R2-GigabitEthernet0/0/1]ip address 10.0.12.2 24"
+          ]
+        },
+        {
+          "text": "اختبر الوصول في الاتجاهين:",
+          "cmds": ["[R1]ping 10.0.12.2", "[R2]ping 10.0.12.1"]
+        },
+        {
+          "text": "على R1: فعّل الخدمة وحدد الفولدر والـ user:",
+          "cmds": [
+            "[R1]ftp server enable",
+            "[R1]set default ftp-directory flash:/",
+            "[R1]aaa",
+            "[R1-aaa]local-user huawei password cipher huawei123",
+            "[R1-aaa]local-user huawei service-type ftp",
+            "[R1-aaa]local-user huawei privilege level 15",
+            "[R1-aaa]local-user huawei ftp-directory flash:/",
+            "[R1]display ftp-server"
+          ]
+        },
+        {
+          "text": "من R2: دخول، dir، binary، تنزيل، خروج، وبعدين رفع باسم جديد:",
+          "cmds": [
+            "<R2>ftp 10.0.12.1",
+            "[R2-ftp]dir",
+            "[R2-ftp]binary",
+            "[R2-ftp]get vrpcfg.zip",
+            "[R2-ftp]bye",
+            "<R2>dir",
+            "[R2-ftp]put vrpnew.zip vrpnew2.zip",
+            "<R1>dir"
+          ]
+        }
+      ],
+      "notes": [
+        "لو `vrpcfg.zip` مش موجود على R1، اكتب `save` على R1 الأول عشان يتولّد."
+      ]
+    },
+    {
+      "title": "Topology 3 — Static + Default + Backup",
+      "goal": "نفس سيناريو Lab 6 بالحرف: static routes، floating backup، default route، وbackup default، مع الاختبار بـ shutdown و tracert.",
+      "steps": [
+        {
+          "text": "عناوين التلات راوترات (زي Lab 6 بالظبط):",
+          "cmds": [
+            "[R1]interface GigabitEthernet 0/0/0",
+            "[R1-GigabitEthernet0/0/0]ip address 10.0.13.1 24",
+            "[R1-GigabitEthernet0/0/0]interface GigabitEthernet 0/0/1",
+            "[R1-GigabitEthernet0/0/1]ip address 10.0.12.1 24",
+            "[R1]interface LoopBack 0",
+            "[R1-LoopBack0]ip address 10.0.1.1 24"
+          ]
+        },
+        {
+          "text": "R2 و R3:",
+          "cmds": [
+            "[R2]interface GigabitEthernet 0/0/1",
+            "[R2-GigabitEthernet0/0/1]ip address 10.0.12.2 24",
+            "[R2]interface GigabitEthernet0/0/2",
+            "[R2-GigabitEthernet0/0/2]ip address 10.0.23.2 24",
+            "[R2]interface LoopBack0",
+            "[R2-LoopBack0]ip address 10.0.2.2 24",
+            "[R3]interface GigabitEthernet 0/0/0",
+            "[R3-GigabitEthernet0/0/0]ip address 10.0.13.3 24",
+            "[R3]interface GigabitEthernet0/0/2",
+            "[R3-GigabitEthernet0/0/2]ip address 10.0.23.3 24",
+            "[R3]interface LoopBack 0",
+            "[R3-LoopBack0]ip address 10.0.3.3 24"
+          ]
+        },
+        {
+          "text": "الـ static routes والـ backup:",
+          "cmds": [
+            "[R2]ip route-static 10.0.13.0 24 10.0.23.3",
+            "[R2]ip route-static 10.0.3.0 24 10.0.23.3",
+            "[R1]ip route-static 10.0.3.0 24 10.0.13.3",
+            "[R2]ip route-static 10.0.13.0 255.255.255.0 10.0.12.1 preference 80",
+            "[R2]ip route-static 10.0.3.0 24 10.0.12.1 preference 80",
+            "[R3]ip route-static 10.0.12.0 24 10.0.13.1"
+          ]
+        },
+        {
+          "text": "الـ default route والـ backup default:",
+          "cmds": [
+            "[R1]ip route-static 0.0.0.0 0.0.0.0 10.0.13.3",
+            "[R1]ip route-static 0.0.0.0 0.0.0.0 10.0.12.2 preference 80",
+            "[R3]ip route-static 10.0.12.0 24 10.0.23.2 preference 80"
+          ]
+        },
+        {
+          "text": "الاختبار: اقفل اللينك الأساسي، شوف الجدول، ping و tracert:",
+          "cmds": [
+            "[R2]interface GigabitEthernet0/0/2",
+            "[R2-GigabitEthernet0/0/2]shutdown",
+            "[R2-GigabitEthernet0/0/2]undo shutdown",
+            "[R1]interface GigabitEthernet0/0/0",
+            "[R1-GigabitEthernet0/0/0]shutdown",
+            "<R1>display ip routing-table",
+            "<R1>ping 10.0.23.3",
+            "<R1>tracert 10.0.23.3"
+          ]
+        }
+      ],
+      "notes": [
+        "الـ 80 في عمود Preference معناه إن الـ backup route هو اللي شغال دلوقتي.",
+        "الـ tracert بيوريك المسار الفعلي: لو الباكيتس ماشية عن طريق 10.0.12.2 (R2) يبقى الـ backup شغال صح."
+      ]
+    },
+    {
+      "title": "Topology 4 — OSPF single area",
+      "goal": "نفس سيناريو Lab 7: router-ids 10.0.1.1 / 10.0.2.2 / 10.0.3.3، إعلان الشبكات في area 0، التحقق من الـ peer، وتغيير hello/dead.",
+      "steps": [
+        {
+          "text": "الأساسيات على R1 و R2 و R3 (زي Lab 7):",
+          "cmds": [
+            "[R1]interface GigabitEthernet 0/0/1",
+            "[R1-GigabitEthernet0/0/1]ip address 10.0.12.1 24",
+            "[R1]interface GigabitEthernet 0/0/0",
+            "[R1-GigabitEthernet0/0/0]ip address 10.0.13.1 24",
+            "[R1]interface LoopBack 0",
+            "[R1-LoopBack0]ip address 10.0.1.1 24"
+          ]
+        },
+        {
+          "text": "الـ OSPF على التلاتة:",
+          "cmds": [
+            "[R1]ospf 1 router-id 10.0.1.1",
+            "[R1-ospf-1]area 0",
+            "[R1-ospf-1-area-0.0.0.0]network 10.0.1.0 0.0.0.255",
+            "[R1-ospf-1-area-0.0.0.0]network 10.0.13.0 0.0.0.255",
+            "[R1-ospf-1-area-0.0.0.0]network 10.0.12.0 0.0.0.255",
+            "[R2]ospf 1 router-id 10.0.2.2",
+            "[R2-ospf-1]area 0",
+            "[R2-ospf-1-area-0.0.0.0]network 10.0.2.0 0.0.0.255",
+            "[R2-ospf-1-area-0.0.0.0]network 10.0.12.0 0.0.0.255",
+            "[R3]ospf 1 router-id 10.0.3.3",
+            "[R3-ospf-1]area 0",
+            "[R3-ospf-1-area-0.0.0.0]network 10.0.3.0 0.0.0.255",
+            "[R3-ospf-1-area-0.0.0.0]network 10.0.13.0 0.0.0.255"
+          ]
+        },
+        {
+          "text": "التحقق والـ timers:",
+          "cmds": [
+            "<R1>display ip routing-table",
+            "<R1>display ospf peer",
+            "<R1>display ospf peer brief",
+            "<R1>display ospf interface GigabitEthernet 0/0/0",
+            "[R1]interface GigabitEthernet 0/0/0",
+            "[R1-GigabitEthernet0/0/0]ospf timer hello 15",
+            "[R1-GigabitEthernet0/0/0]ospf timer dead 60",
+            "<R1>display ospf interface GigabitEthernet 0/0/0"
+          ]
+        }
+      ],
+      "notes": [
+        "لو غيّرت الـ hello timer على راوتر واحد بس، الـ neighbor هيقع — لازم على الطرفين."
+      ]
+    }
+  ]
+}

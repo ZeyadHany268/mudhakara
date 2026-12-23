@@ -1,0 +1,138 @@
+{
+  "id": "lab6",
+  "num": "6",
+  "title": "Lab 6 — IP Routing & Static Routes",
+  "subtitle": "الراوتنج تابل، الـ static، الـ floating (backup)، والـ default route مع backup default.",
+  "exercises": [
+    {
+      "title": "Static + Floating + Default Routes (Steps 1 → 9)",
+      "goal": "تلات راوترات: R1 — R2 — R3. توصّلهم ببعض، وتخلي R2 يوصل لشبكات R3 بـ static route، وتعمل backup بيفضل نايم لحد ما اللينك الأساسي يقع، وتظبّط default route على R1.",
+      "topology": "R1 (G0/0/0: 10.0.13.1/24، G0/0/1: 10.0.12.1/24، Lo0: 10.0.1.1/24) — R2 (G0/0/1: 10.0.12.2/24، G0/0/2: 10.0.23.2/24، Lo0: 10.0.2.2/24) — R3 (G0/0/0: 10.0.13.3/24، G0/0/2: 10.0.23.3/24، Lo0: 10.0.3.3/24)",
+      "steps": [
+        {
+          "text": "**Step 1 — R1**: الاسم والعناوين والـ loopback:",
+          "cmds": [
+            "<Huawei>system-view",
+            "[Huawei]sysname R1",
+            "[R1]interface GigabitEthernet 0/0/0",
+            "[R1-GigabitEthernet0/0/0]ip address 10.0.13.1 24",
+            "[R1-GigabitEthernet0/0/0]quit",
+            "[R1]interface GigabitEthernet 0/0/1",
+            "[R1-GigabitEthernet0/0/1]ip address 10.0.12.1 24",
+            "[R1-GigabitEthernet0/0/1]quit",
+            "[R1]interface LoopBack 0",
+            "[R1-LoopBack0]ip address 10.0.1.1 24"
+          ]
+        },
+        {
+          "text": "**Step 1 — R2**:",
+          "cmds": [
+            "<Huawei>system-view",
+            "[Huawei]sysname R2",
+            "[R2]interface GigabitEthernet 0/0/1",
+            "[R2-GigabitEthernet0/0/1]ip address 10.0.12.2 24",
+            "[R2-GigabitEthernet0/0/1]quit",
+            "[R2]interface GigabitEthernet0/0/2",
+            "[R2-GigabitEthernet0/0/2]ip address 10.0.23.2 24",
+            "[R2-GigabitEthernet0/0/2]quit",
+            "[R2]interface LoopBack0",
+            "[R2-LoopBack0]ip address 10.0.2.2 24"
+          ]
+        },
+        {
+          "text": "**Step 1 — R3**:",
+          "cmds": [
+            "<Huawei>system-view",
+            "[Huawei]sysname R3",
+            "[R3]interface GigabitEthernet 0/0/0",
+            "[R3-GigabitEthernet0/0/0]ip address 10.0.13.3 24",
+            "[R3-GigabitEthernet0/0/0]quit",
+            "[R3]interface GigabitEthernet0/0/2",
+            "[R3-GigabitEthernet0/0/2]ip address 10.0.23.3 24",
+            "[R3-GigabitEthernet0/0/2]quit",
+            "[R3]interface LoopBack 0",
+            "[R3-LoopBack0]ip address 10.0.3.3 24"
+          ]
+        },
+        {
+          "text": "اتأكد من العناوين:",
+          "cmds": ["<R1>display ip interface brief"]
+        },
+        {
+          "text": "**Step 2 — اختبر قبل أي routing**: من R2 لشبكات R3 ومن R1 لـ R3، وشوف الـ routing table:",
+          "cmds": [
+            "<R2>ping 10.0.13.3",
+            "<R2>ping 10.0.3.3",
+            "<R2>display ip routing-table"
+          ]
+        },
+        {
+          "text": "**Step 3 — static routes على R2** ناحية 10.0.23.3 (الـ preference 60 افتراضي فمش محتاج تكتبه):",
+          "cmds": [
+            "[R2]ip route-static 10.0.13.0 24 10.0.23.3",
+            "[R2]ip route-static 10.0.3.0 24 10.0.23.3"
+          ]
+        },
+        {
+          "text": "**Step 4 — backup (floating) routes** بـ preference 80، وطريق رجوع على R1 و R3:",
+          "cmds": [
+            "[R1]ip route-static 10.0.3.0 24 10.0.13.3",
+            "[R2]ip route-static 10.0.13.0 255.255.255.0 10.0.12.1 preference 80",
+            "[R2]ip route-static 10.0.3.0 24 10.0.12.1 preference 80",
+            "[R3]ip route-static 10.0.12.0 24 10.0.13.1"
+          ]
+        },
+        {
+          "text": "**Step 5 — اتأكد** إن الـ static routes ظهرت بـ Proto Static و Pre 60:",
+          "cmds": ["<R2>display ip routing-table", "<R2>ping 10.0.13.3"]
+        },
+        {
+          "text": "**Step 6 — اختبر الـ backup**: اقفل اللينك الأساسي G0/0/2 على R2 وشوف الجدول اتغير للـ preference 80:",
+          "cmds": [
+            "[R2]interface GigabitEthernet0/0/2",
+            "[R2-GigabitEthernet0/0/2]shutdown",
+            "[R2-GigabitEthernet0/0/2]quit",
+            "<R2>display ip routing-table",
+            "<R2>ping 10.0.3.3"
+          ]
+        },
+        {
+          "text": "**Step 7 — رجّع الإنترفيس، وظبّط default route على R1**:",
+          "cmds": [
+            "[R2]interface GigabitEthernet 0/0/2",
+            "[R2-GigabitEthernet0/0/2]undo shutdown",
+            "<R1>display ip routing-table",
+            "[R1]ip route-static 0.0.0.0 0.0.0.0 10.0.13.3"
+          ]
+        },
+        {
+          "text": "**Step 8 — backup default route** في الاتجاهين (عشان لو لينك R1-R3 وقع):",
+          "cmds": [
+            "[R1]ip route-static 0.0.0.0 0.0.0.0 10.0.12.2 preference 80",
+            "[R3]ip route-static 10.0.12.0 24 10.0.23.2 preference 80"
+          ]
+        },
+        {
+          "text": "**Step 9 — اختبر الـ backup**: اقفل G0/0/0 على R1 و R3، شوف الجدول، وبعدين ping و tracert:",
+          "cmds": [
+            "[R1]interface GigabitEthernet0/0/0",
+            "[R1-GigabitEthernet0/0/0]shutdown",
+            "[R1-GigabitEthernet0/0/0]quit",
+            "[R3]interface GigabitEthernet0/0/0",
+            "[R3-GigabitEthernet0/0/0]shutdown",
+            "[R3-GigabitEthernet0/0/0]quit",
+            "<R1>display ip routing-table",
+            "<R1>ping 10.0.23.3",
+            "<R1>tracert 10.0.23.3"
+          ]
+        }
+      ],
+      "notes": [
+        "في `ip route-static` الـ 24 هي طول الماسك، وممكن تكتبها 255.255.255.0.",
+        "الـ floating route مش بيظهر في الجدول خالص وهو مش محتاج — بيظهر بس لما الـ route الأعلى preference يقع. لو شوفته ظاهر واللينك شغال، يبقى الـ preference غلط.",
+        "الـ default route هو `0.0.0.0 0.0.0.0`، والـ preference الافتراضي للـ static 60، والـ direct 0، والـ OSPF 10، والـ RIP 100.",
+        "ترتيب اختيار الراوت: longest match الأول، وبعدين الـ preference، وبعدين الـ metric."
+      ]
+    }
+  ]
+}

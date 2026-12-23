@@ -405,6 +405,16 @@ export function Sidebar({
                                     <span className="side-txt" dir="auto">مرجع الدوال</span>
                                 </Link>
                             ) : null}
+                            {subject.id === 'network' ? (
+                                <Link
+                                    to={`/${subject.id}/commands`}
+                                    className={`side-link${isActive(path, `/${subject.id}/commands`) ? ' is-active' : ''}`}
+                                    onClick={onClose}
+                                >
+                                    <span className="side-num">&gt;_</span>
+                                    <span className="side-txt" dir="auto">أوامر اللابات</span>
+                                </Link>
+                            ) : null}
                             {guideExtras.map((module, i) => {
                                 const to = `/${subject.id}/labs-guide/${module.slug}`;
                                 return (
