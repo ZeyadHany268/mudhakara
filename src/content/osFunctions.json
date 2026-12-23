@@ -1,0 +1,1055 @@
+{
+ "titleAr": "دوال لابات OS — من Lab 1 لـ Lab 6",
+ "titleEn": "OS LABS — FUNCTIONS REFERENCE",
+ "intro": "كل الدوال اللي بتتعامل معاها في لابات OS من Lab 1 لـ Lab 6 في صفحة واحدة: الكود، بيعمل إيه، الـ parameters، والـ return، وأكتر حاجة بتغلط فيها. الكود من الـ FOS template نفسه، والدوال اللي بتكتبها بنفسك في اللاب متعلمة Hands-on.",
+ "sourceNote": "FOS_Labs_Template.zip + ملفات Lab 1 و Lab 2 و Lab 3 و Lab 4 و Lab 6 من فولدر OS على درايفك",
+ "labs": [
+  {
+   "id": "lab1",
+   "num": "01",
+   "title": "Lab 1 — Environment & Kernel I",
+   "subtitle": "الـ Shell والـ Commands: إزاي FOS بيقرأ الأمر وينفذه، وإزاي تضيف أمر جديد.",
+   "functions": [
+    {
+     "name": "struct Command + commands[]",
+     "cmd": null,
+     "sig": "struct Command { char *name; char *description; int (*function_to_execute)(int, char **); };",
+     "file": "kern/command_prompt.c",
+     "tag": "given",
+     "what": "الجدول اللي كل الأوامر متسجلة فيه. كل صف فيه اسم الأمر والوصف والدالة اللي بتتنفذ. لو الأمر مش موجود هنا، الـ prompt مش هيلاقيه وبيقوله Unknown command.",
+     "params": [
+      [
+       "name",
+       "الاسم اللي هتكتبه في الـ prompt"
+      ],
+      [
+       "description",
+       "اللي بيظهر في help"
+      ],
+      [
+       "function_to_execute",
+       "الدالة اللي بتتنفذ، بتاخد (number_of_arguments, arguments)"
+      ]
+     ],
+     "ret": "مفيش return، ده تعريف بنية + مصفوفة.",
+     "code": "struct Command\n{\n\tchar *name;\n\tchar *description;\n\t// return -1 to force command prompt to exit\n\tint (*function_to_execute)(int number_of_arguments, char** arguments);\n};\n\nstruct Command commands[] =\n{\n\t\t{ \"help\", \"Display this list of commands\", command_help },\n\t\t{ \"kernel_info\", \"Display information about the kernel\", command_kernel_info },\n\t\t{ \"wum\", \"writes one byte to specific location\" ,command_writemem},\n\t\t{ \"rum\", \"reads one byte from specific location\" ,command_readmem},\n\t\t{ \"meminfo\", \"Display number of free frames\", command_meminfo},\n};",
+     "notes": [
+      "أي أمر جديد لازم يتضاف هنا بسطر، وإلا مش هيتنفذ خالص.",
+      "كل دالة أمر بترجع int، ولو رجعت -1 الـ prompt بيقفل."
+     ]
+    },
+    {
+     "name": "run_command_prompt()",
+     "cmd": null,
+     "sig": "void run_command_prompt();",
+     "file": "kern/command_prompt.c",
+     "tag": "given",
+     "what": "الـ loop بتاع الـ prompt: بيقرأ سطر من المستخدم بـ readline، يبعت السطر لـ execute_command، ولو رجعت -1 بيخرج من الـ loop.",
+     "params": [],
+     "ret": "void (بيلف في while(1) لحد ما أمر يرجّع -1)",
+     "code": "void run_command_prompt()\n{\n\tchar command_line[1024];\n\n\twhile (1==1)\n\t{\n\t\t//get command line\n\t\treadline(\"FOS> \", command_line);\n\n\t\t//parse and execute the command\n\t\tif (command_line != NULL)\n\t\t\tif (execute_command(command_line) < 0)\n\t\t\t\tbreak;\n\t}\n}",
+     "notes": [
+      "الـ buffer بتاع السطر 1024 حرف.",
+      "بيتنادى من FOS_initialize في init.c جوه while(1)."
+     ]
+    },
+    {
+     "name": "execute_command()",
+     "cmd": null,
+     "sig": "int execute_command(char *command_string);",
+     "file": "kern/command_prompt.c",
+     "tag": "given",
+     "what": "بيقسم السطر لـ arguments بـ strsplit على المسافات، يدور على أول argument في جدول commands، وينادي الدالة بتاعته. لو مش لاقيه بيطبع Unknown command.",
+     "params": [
+      [
+       "command_string",
+       "السطر كامل اللي المستخدم كتبه"
+      ]
+     ],
+     "ret": "return value الدالة اللي اتنفذت، أو 0 لو الأمر مش موجود.",
+     "code": "int execute_command(char *command_string)\n{\n\t// Split the command string into whitespace-separated arguments\n\tint number_of_arguments;\n\t//allocate array of char * of size MAX_ARGUMENTS = 16 found in string.h\n\tchar *arguments[MAX_ARGUMENTS];\n\n\n\tstrsplit(command_string, WHITESPACE, arguments, &number_of_arguments) ;\n\tif (number_of_arguments == 0)\n\t\treturn 0;\n\n\t// Lookup in the commands array and execute the command\n\tint command_found = 0;\n\tint i ;\n\tfor (i = 0; i < NUM_OF_COMMANDS; i++)\n\t{\n\t\tif (strcmp(arguments[0], commands[i].name) == 0)\n\t\t{\n\t\t\tcommand_found = 1;\n\t\t\tbreak;\n\t\t}\n\t}\n\n\tif(command_found)\n\t{\n\t\tint return_value;\n\t\treturn_value = commands[i].function_to_execute(number_of_arguments, arguments);\n\t\treturn return_value;\n\t}\n\telse\n\t{\n\t\t//if not found, then it's unknown command\n\t\tcprintf(\"Unknown command '%s'\\n\", arguments[0]);\n\t\treturn 0;\n\t}\n}",
+     "notes": [
+      "عدد الـ arguments الأقصى MAX_ARGUMENTS = 16 (في string.h).",
+      "arguments[0] دايمًا اسم الأمر نفسه، والـ parameters تبدأ من arguments[1]."
+     ]
+    },
+    {
+     "name": "command_help()",
+     "cmd": null,
+     "sig": "int command_help(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "given",
+     "what": "بيلف على جدول commands ويطبع اسم كل أمر ووصفه. مفيد تتأكد إن أمرك اتسجل فعلاً.",
+     "params": [],
+     "ret": "0",
+     "code": "int command_help(int number_of_arguments, char **arguments)\n{\n\tint i;\n\tfor (i = 0; i < NUM_OF_COMMANDS; i++)\n\t\tcprintf(\"%s - %s\\n\", commands[i].name, commands[i].description);\n\n\tcprintf(\"-------------------\\n\");\n\n\treturn 0;\n}",
+     "notes": []
+    },
+    {
+     "name": "command_kernel_info()",
+     "cmd": null,
+     "sig": "int command_kernel_info(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "given",
+     "what": "بيطبع بداية ونهاية الـ kernel code والـ data، بالـ virtual والـ physical (بيطرح KERNEL_BASE)، وحجم الـ kernel بالـ KB.",
+     "params": [],
+     "ret": "0",
+     "code": "int command_kernel_info(int number_of_arguments, char **arguments )\n{\n\textern char start_of_kernel[], end_of_kernel_code_section[], start_of_uninitialized_data_section[], end_of_kernel[];\n\n\tcprintf(\"Special kernel symbols:\\n\");\n\tcprintf(\"  Start Address of the kernel \t\t\t%08x (virt)  %08x (phys)\\n\", start_of_kernel, start_of_kernel - KERNEL_BASE);\n\tcprintf(\"  End address of kernel code  \t\t\t%08x (virt)  %08x (phys)\\n\", end_of_kernel_code_section, end_of_kernel_code_section - KERNEL_BASE);\n\tcprintf(\"  Start addr. of uninitialized data section \t%08x (virt)  %08x (phys)\\n\", start_of_uninitialized_data_section, start_of_uninitialized_data_section - KERNEL_BASE);\n\tcprintf(\"  End address of the kernel   \t\t\t%08x (virt)  %08x (phys)\\n\", end_of_kernel, end_of_kernel - KERNEL_BASE);\n\tcprintf(\"Kernel executable memory footprint: %d KB\\n\",\n\t\t\t(end_of_kernel-start_of_kernel+1023)/1024);\n\treturn 0;\n}",
+     "notes": [
+      "بيستخدم symbols من الـ linker: start_of_kernel, end_of_kernel_code_section, start_of_uninitialized_data_section, end_of_kernel.",
+      "دي أسهل طريقة تشوف بيها Physical = Virtual - KERNEL_BASE بعينك."
+     ]
+    },
+    {
+     "name": "FOS_initialize()",
+     "cmd": null,
+     "sig": "void FOS_initialize();",
+     "file": "kern/init.c",
+     "tag": "given",
+     "what": "نقطة البداية بعد الـ boot: بيصفّر الـ BSS، يشغّل الـ console، يطبع الترحيب، يعمل detect_memory و initialize_kernel_VM و initialize_paging، وبعدين env_init و idt_init، وأخيرًا يدخل على run_command_prompt.",
+     "params": [],
+     "ret": "void",
+     "code": "void FOS_initialize()\n{\n\t//get actual addresses after code linking \n\textern char start_of_uninitialized_data_section[], end_of_kernel[];\n\n\t// Before doing anything else,\n\t// clear the uninitialized global data (BSS) section of our program, from start_of_uninitialized_data_section to end_of_kernel \n\t// This ensures that all static/global variables start with zero value.\n\tmemset(start_of_uninitialized_data_section, 0, end_of_kernel - start_of_uninitialized_data_section);\n\n\t// Initialize the console.\n\t// Can't call cprintf until after we do this!\n\tconsole_initialize();\n\n\t//print welcome message\n\tprint_welcome_message();\n\n\t// Lab 2 memory management initialization functions\n\tdetect_memory();\n\tinitialize_kernel_VM();\n\tinitialize_paging();\n\tpage_check();\n\n\t\n\t// Lab 3 user environment initialization functions\n\tenv_init();\n\tidt_init();\n\n\t\n\t// start the kernel command prompt.\n\twhile (1==1)\n\t{\n\t\tcprintf(\"\\nWelcome to the FOS kernel command prompt!\\n\");\n\t\tcprintf(\"Type 'help' for a list of commands.\\n\");\t\n\t\trun_command_prompt();\n\t}\n}",
+     "notes": [
+      "ترتيب النداءات هنا هو نفس ترتيب اللابات: memory أولاً، بعدين environment.",
+      "أي initialization جديدة بتتضاف هنا قبل الـ prompt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab2",
+   "num": "02",
+   "title": "Lab 2 — Dealing with Memory",
+   "subtitle": "أوامر بتتعامل مع الذاكرة بالـ pointers: تكتب، تقرأ، تقرأ بلوك، وتعمل integer array.",
+   "functions": [
+    {
+     "name": "command_writemem()  —  wm",
+     "cmd": null,
+     "sig": "int command_writemem(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "write",
+     "what": "بياخد physical address ونص، ويحوّل الـ physical لـ virtual بإضافة KERNEL_BASE، وبعدين يلف على حروف النص ويكتب كل حرف في مكانه لحد ما يوصل لـ '\\0'.",
+     "params": [
+      [
+       "arguments[1]",
+       "الـ physical address بالـ hex"
+      ],
+      [
+       "arguments[2]",
+       "النص اللي هيتكتب"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_writemem(int number_of_arguments, char **arguments)\n{\n\tuint32 pa = strtol(arguments[1], NULL, 16);\n\n\t// physical -> virtual: the MMU will translate it back\n\tchar *ptr = (char *)(pa + KERNEL_BASE);\n\tchar *str = arguments[2];\n\n\twhile (*str != '\\0')\n\t{\n\t\t*ptr = *str;\n\t\tptr++;\n\t\tstr++;\n\t}\n\n\treturn 0;\n}",
+     "notes": [
+      "الغلط الشهير: char *ptr = 0x200000; ده virtual address غلط، لازم + KERNEL_BASE.",
+      "النسخة اللي في التمبلت اسمها wum وبتكتب byte واحد بس (arguments[2][0]) من غير KERNEL_BASE، لأنها بتستقبل virtual address جاهز."
+     ]
+    },
+    {
+     "name": "command_readmem()  —  rm",
+     "cmd": null,
+     "sig": "int command_readmem(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "write",
+     "what": "بيقرأ byte واحدة من physical address ويطبعها كـ char، بنفس فكرة wm: حوّل لـ virtual بـ KERNEL_BASE وبعدين اقرأ.",
+     "params": [
+      [
+       "arguments[1]",
+       "الـ physical address بالـ hex"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_readmem(int number_of_arguments, char **arguments)\n{\n\tuint32 pa = strtol(arguments[1], NULL, 16);\n\n\tchar *ptr = (char *)(pa + KERNEL_BASE);\n\n\tcprintf(\"value at address %x = %c\\n\", pa, *ptr);\n\n\treturn 0;\n}",
+     "notes": [
+      "النسخة الموجودة في التمبلت (rum) بتقرأ من virtual address مباشرة من غير KERNEL_BASE، وبتطبع \"value at address %x = %c\".",
+      "نفس الصيغة دي هي اللي ظاهرة في مثال اللاب: value at address f1000000 = 0."
+     ]
+    },
+    {
+     "name": "command_readblock()  —  rblk",
+     "cmd": null,
+     "sig": "int command_readblock(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "write",
+     "what": "بيقرأ N bytes من virtual address ويطبعهم كـ chars. هنا العنوان virtual جاهز، فمفيش KERNEL_BASE.",
+     "params": [
+      [
+       "arguments[1]",
+       "الـ virtual address بالـ hex"
+      ],
+      [
+       "arguments[2]",
+       "عدد الـ bytes بالـ decimal"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_readblock(int number_of_arguments, char **arguments)\n{\n\tuint32 va = strtol(arguments[1], NULL, 16);\n\tint n = strtol(arguments[2], NULL, 10);\n\n\tchar *ptr = (char *)va;\n\n\tfor (int i = 0; i < n; i++)\n\t\tcprintf(\"%c\", ptr[i]);\n\n\tcprintf(\"\\n\");\n\n\treturn 0;\n}",
+     "notes": [
+      "char* مش int*: الـ increment لازم يكون byte بـ byte. لو int* كل خطوة هتتحرك 4 bytes.",
+      "مثال اللاب: wm 0 ABC بعدها rblk 0xF0000000 3 هيطبع ABC."
+     ]
+    },
+    {
+     "name": "command_create_int_array()  —  cia",
+     "cmd": null,
+     "sig": "int command_create_int_array(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "write",
+     "what": "بيعمل int array في virtual address محدد ويحط فيها القيم اللي المستخدم كتبها، ويطبع عنوان بداية الـ array. كل array جديدة بتبدأ بعد اللي قبلها بـ N × sizeof(int).",
+     "params": [
+      [
+       "arguments[1..n]",
+       "قيم الـ array"
+      ]
+     ],
+     "ret": "0",
+     "code": "// global, defined once outside the function\nuint32 next_int_array_va = 0xF1000000;\n\nint command_create_int_array(int number_of_arguments, char **arguments)\n{\n\tint n = number_of_arguments - 1;      // arguments[0] is the command name\n\n\tint *ptr = (int *)next_int_array_va;\n\n\tfor (int i = 0; i < n; i++)\n\t\tptr[i] = strtol(arguments[i + 1], NULL, 10);\n\n\tcprintf(\"The start virtual address of the allocated array is: %x\\n\", next_int_array_va);\n\n\t// keep the address for the next call: N integers * 4 bytes\n\tnext_int_array_va += n * sizeof(int);\n\n\treturn 0;\n}",
+     "notes": [
+      "العنوان لازم يكون متخزن بره الدالة، وإلا كل استدعاء هيبدأ من 0xF1000000 من جديد.",
+      "مثال اللاب: cia 48 49 50 51 -> 0xF1000000، وبعدها cia 65 66 -> 0xF1000010 (4 × 4 = 0x10)."
+     ]
+    },
+    {
+     "name": "command_rum()  —  rum",
+     "cmd": null,
+     "sig": "int command_readmem(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "given",
+     "what": "بيقرأ byte واحدة من virtual address ويطبعها، وده اللي بتستخدمه تتأكد إن الـ arrays اتخزنت صح. 48 هيظهر 0 و 65 هيظهر A لأنهم ASCII.",
+     "params": [
+      [
+       "arguments[1]",
+       "الـ virtual address بالـ hex"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_readmem(int number_of_arguments, char **arguments)\n{\n\tunsigned int address = strtol(arguments[1], NULL, 16);\n\tunsigned char *ptr = (unsigned char *)(address ) ;\n\n\tcprintf(\"value at address %x = %c\\n\", ptr, *ptr);\n\n\treturn 0;\n}",
+     "notes": [
+      "في التمبلت الأمر ده متسجل باسم rum ومربوط بـ command_readmem.",
+      "مثال اللاب: rum 0xF1000000 -> value at address f1000000 = 0، و rum 0xF1000010 -> = A."
+     ]
+    },
+    {
+     "name": "command_meminfo()  —  meminfo",
+     "cmd": null,
+     "sig": "int command_meminfo(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "given",
+     "what": "بيطبع عدد الـ frames الفاضية باستخدام calculate_free_frames(). ده اللي بتستخدمه في اللابات اللي بعدها تقيس بيه كل allocate و free.",
+     "params": [],
+     "ret": "0",
+     "code": "int command_meminfo(int number_of_arguments, char **arguments)\n{\n\tcprintf(\"Free frames = %d\\n\", calculate_free_frames());\n\treturn 0;\n}",
+     "notes": [
+      "قبل أي allocate سجّل الرقم، وبعده شوف الفرق."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab3",
+   "num": "03",
+   "title": "Lab 3 — Intel Memory Management",
+   "subtitle": "الـ Paging: إزاي الـ virtual address بيتقسم لـ PDX و PTX، وإزاي تجيب أو تعمل Page Table.",
+   "functions": [
+    {
+     "name": "PDX / PTX",
+     "cmd": null,
+     "sig": "#define PDX(la) ((((uint32)(la)) >> 22) & 0x3FF)\n#define PTX(la) ((((uint32)(la)) >> 12) & 0x3FF)",
+     "file": "inc/mmu.h",
+     "tag": "given",
+     "what": "ماكروز بتفك الـ virtual address: PDX بترجع الـ Directory index (أول 10 bits)، PTX بترجع الـ Page Table index (الـ 10 bits اللي بعدهم)، والباقي offset جوه الصفحة.",
+     "params": [
+      [
+       "la",
+       "الـ virtual address"
+      ]
+     ],
+     "ret": "رقم من 0 لـ 1023",
+     "code": "#define PTXSHIFT\t12\t\t// offset of PTX in a linear address\n#define PDXSHIFT\t22\t\t// offset of PDX in a linear address\n\n#define PDX(la)\t\t((((uint32) (la)) >> PDXSHIFT) & 0x3FF)\n#define PTX(la)\t\t((((uint32) (la)) >> PTXSHIFT) & 0x3FF)\n#define PGOFF(la)\t(((uint32) (la)) & 0xFFF)",
+     "notes": [
+      "KERNEL_BASE = 0xF0000000: PDX = 960، PTX = 0، offset = 0.",
+      "بتستخدمهم للوصول للـ entries مباشرة: ptr_page_directory[PDX(va)] و ptr_page_table[PTX(va)]."
+     ]
+    },
+    {
+     "name": "get_page_table()",
+     "cmd": null,
+     "sig": "int get_page_table(uint32 *ptr_page_directory, const void *virtual_address, int create, uint32 **ptr_page_table);",
+     "file": "kern/memory_manager.c",
+     "tag": "given",
+     "what": "بتبص على entry العنوان في الـ directory. لو فيه page table بترجع عنوانها الـ virtual (kernel) في *ptr_page_table. لو مفيش و create = 1 بتعمل واحدة جديدة وتظبط الـ directory entry. لو مفيش و create = 0 بترجع صفر.",
+     "params": [
+      [
+       "ptr_page_directory",
+       "الـ page directory (للـ kernel: ptr_page_directory)"
+      ],
+      [
+       "virtual_address",
+       "العنوان اللي عايز جدوله"
+      ],
+      [
+       "create",
+       "1 = اعملها لو مش موجودة، 0 = متعملهاش"
+      ],
+      [
+       "ptr_page_table",
+       "out: عنوان الـ page table، أو 0 لو مش موجودة"
+      ]
+     ],
+     "ret": "0 لو نجحت، E_NO_MEM لو مفيش frame للجدول الجديد.",
+     "code": "int get_page_table(uint32 *ptr_page_directory, const void *virtual_address, int create, uint32 **ptr_page_table)\n{\n\t// Fill this function in\n\tuint32 page_directory_entry = ptr_page_directory[PDX(virtual_address)];\n\n\t*ptr_page_table = K_VIRTUAL_ADDRESS(EXTRACT_ADDRESS(page_directory_entry)) ;\n\n\tif (page_directory_entry == 0)\n\t{\n\t\tif (create)\n\t\t{\n\t\t\tstruct Frame_Info* ptr_frame_info;\n\t\t\tint err = allocate_frame(&ptr_frame_info) ;\n\t\t\tif(err == E_NO_MEM)\n\t\t\t{\n\t\t\t\t*ptr_page_table = 0;\n\t\t\t\treturn E_NO_MEM;\n\t\t\t}\n\n\t\t\tuint32 phys_page_table = to_physical_address(ptr_frame_info);\n\t\t\t*ptr_page_table = K_VIRTUAL_ADDRESS(phys_page_table) ;\n\n\t\t\t//initialize new page table by 0's\n\t\t\tmemset(*ptr_page_table , 0, PAGE_SIZE);\n\n\t\t\tptr_frame_info->references = 1;\n\t\t\tptr_page_directory[PDX(virtual_address)] = CONSTRUCT_ENTRY(phys_page_table, PERM_PRESENT | PERM_USER | PERM_WRITEABLE);\n\t\t}\n\t\telse\n\t\t{\n\t\t\t*ptr_page_table = 0;\n\t\t\treturn 0;\n\t\t}\n\t}\t\n\treturn 0;\n}",
+     "notes": [
+      "لاحظ إن الـ signature هنا 4 parameters وفي ملف اللاب مكتوبة بـ 3 (من غير create) لأنها بتنادي النسخة اللي بتعمل الجدول على طول.",
+      "الـ memset للجدول الجديد ضروري: الجدول لازم يبدأ كله أصفار.",
+      "references بتاعة frame الجدول بتتظبط بـ 1، والـ directory entry بـ PERM_PRESENT | PERM_USER | PERM_WRITEABLE."
+     ]
+    },
+    {
+     "name": "create_page_table()",
+     "cmd": null,
+     "sig": "void* create_page_table(uint32 *ptr_page_directory, uint32 virtual_address);",
+     "file": "kern/memory_manager.c",
+     "tag": "given",
+     "what": "الفكرة اللي جوه فرع الـ create في get_page_table: هات frame، اعتبرها page table، صفّرها، اربطها في الـ directory، وارجع عنوانها. لو مفيش frames الـ kernel بيعمل panic.",
+     "params": [
+      [
+       "ptr_page_directory",
+       "الـ page directory"
+      ],
+      [
+       "virtual_address",
+       "العنوان اللي الجدول هيتعمل له"
+      ]
+     ],
+     "ret": "pointer للـ page table الجديدة (virtual @ kernel).",
+     "code": "\tstruct Frame_Info* ptr_frame_info;\n\tint err = allocate_frame(&ptr_frame_info);\n\tif (err == E_NO_MEM) return NULL;\n\n\tuint32 phys_page_table = to_physical_address(ptr_frame_info);\n\tuint32 *ptr_page_table = K_VIRTUAL_ADDRESS(phys_page_table);\n\n\t// a brand new table must start as zeros\n\tmemset(ptr_page_table, 0, PAGE_SIZE);\n\n\tptr_frame_info->references = 1;\n\tptr_page_directory[PDX(virtual_address)] =\n\t\t\tCONSTRUCT_ENTRY(phys_page_table, PERM_PRESENT | PERM_USER | PERM_WRITEABLE);\n\n\treturn ptr_page_table;",
+     "notes": [
+      "PAGE_SIZE = 4 KB: الجدول 1024 entry × 4 bytes.",
+      "في التمبلت مفيش دالة منفصلة اسمها create_page_table، نفس المنطق موجود جوه get_page_table مع create = 1."
+     ]
+    },
+    {
+     "name": "command_get_page_table()  —  gpt",
+     "cmd": null,
+     "sig": "int command_get_page_table(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "write",
+     "what": "بياخد virtual address من المستخدم، يجيب الـ page table بتاعته، ولو مش موجودة يعملها، ويطبع مكانها.",
+     "params": [
+      [
+       "arguments[1]",
+       "الـ virtual address بالـ hex"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_get_page_table(int number_of_arguments, char **arguments)\n{\n\tuint32 va = strtol(arguments[1], NULL, 16);\n\n\tuint32 *ptr_page_table = NULL;\n\n\t// create = 1: make the table if it does not exist\n\tint ret = get_page_table(ptr_page_directory, (void *)va, 1, &ptr_page_table);\n\n\tif (ret == 0 && ptr_page_table != NULL)\n\t\tcprintf(\"page table found/created at virtual address: %x\\n\", ptr_page_table);\n\telse\n\t\tcprintf(\"failed to get the page table for %x\\n\", va);\n\n\treturn 0;\n}",
+     "notes": [
+      "ابدأ بـ gpt 0x0 لأن العنوان ده مش متعمل له جدول في الأول، فتشوف الإنشاء بعينك.",
+      "الـ get_page_table القديمة كانت بترجع TABLE_IN_MEMORY / TABLE_NOT_EXIST؛ في التمبلت الـ create flag بتعمل نفس الشغل."
+     ]
+    },
+    {
+     "name": "command_kernel_base_info()  —  ikb",
+     "cmd": null,
+     "sig": "int command_kernel_base_info(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "write",
+     "what": "بيوضح KERNEL_BASE متعمول له mapping إزاي: يطلع الـ PDX والـ PTX بتوعه، يجيب الـ page table، ويقرأ رقم frame الجدول ورقم frame الصفحة من الـ entries (بـ >> 12).",
+     "params": [],
+     "ret": "0",
+     "code": "int command_kernel_base_info(int number_of_arguments, char **arguments)\n{\n\tint dirIndex = PDX(KERNEL_BASE);\n\tint tableIndex = PTX(KERNEL_BASE);\n\n\tuint32 *ptr_table = NULL;\n\tget_page_table(ptr_page_directory, (void *)KERNEL_BASE, 0, &ptr_table);\n\n\tif (ptr_table == NULL)\n\t{\n\t\tcprintf(\"KERNEL_BASE is not mapped!\\n\");\n\t\treturn 0;\n\t}\n\n\tuint32 tableFrameNum = ptr_page_directory[dirIndex] >> 12;\n\tuint32 pageFrameNum  = ptr_table[tableIndex] >> 12;\n\n\tcprintf(\"dir index = %d, table index = %d\\n\", dirIndex, tableIndex);\n\tcprintf(\"page table frame = %d\\n\", tableFrameNum);\n\tcprintf(\"page frame = %d\\n\", pageFrameNum);\n\n\treturn 0;\n}",
+     "notes": [
+      ">> 12 بيشيل الـ flags ويسيب رقم الـ frame (أعلى 20 bit).",
+      "المتوقع: dir index = 960 و table index = 0."
+     ]
+    },
+    {
+     "name": "command_del_kernel_base()  —  dkb",
+     "cmd": null,
+     "sig": "int command_del_kernel_base(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "write",
+     "what": "بيشيل الـ Present bit من صفحة KERNEL_BASE، يعني يعملها NOT PRESENT، فأي وصول ليها بعد كده يعمل page fault.",
+     "params": [],
+     "ret": "0",
+     "code": "int command_del_kernel_base(int number_of_arguments, char **arguments)\n{\n\tint tableIndex = PTX(KERNEL_BASE);\n\n\tuint32 *ptr_table = NULL;\n\tget_page_table(ptr_page_directory, (void *)KERNEL_BASE, 0, &ptr_table);\n\n\tif (ptr_table == NULL)\n\t\treturn 0;\n\n\t// clear the present bit only, keep the rest of the entry\n\tptr_table[tableIndex] &= ~PERM_PRESENT;\n\n\t// the old translation may still sit in the TLB\n\ttlb_invalidate(ptr_page_directory, (void *)KERNEL_BASE);\n\n\tcprintf(\"KERNEL_BASE page is now not present\\n\");\n\n\treturn 0;\n}",
+     "notes": [
+      "&= ~PERM_PRESENT (0x001) بتمسح البت من غير ما تلمس frame number.",
+      "من غير tlb_invalidate التحويل القديم ممكن يفضل في الـ TLB والصفحة تفضل شغالة."
+     ]
+    },
+    {
+     "name": "command_share_page()  —  shr",
+     "cmd": null,
+     "sig": "int command_share_page(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "write",
+     "what": "بيخلي عنوانين virtual مختلفين يشاوروا على نفس الـ physical frame: بيجيب الـ page table بتاع كل عنوان، وينسخ الـ page table entry من الأول للتاني.",
+     "params": [
+      [
+       "arguments[1]",
+       "va1 — العنوان اللي فيه الصفحة الأصلية"
+      ],
+      [
+       "arguments[2]",
+       "va2 — العنوان اللي هيشاور على نفس الصفحة"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_share_page(int number_of_arguments, char **arguments)\n{\n\tuint32 va1 = strtol(arguments[1], NULL, 16);\n\tuint32 va2 = strtol(arguments[2], NULL, 16);\n\n\tuint32 *pt1 = NULL;\n\tuint32 *pt2 = NULL;\n\n\tget_page_table(ptr_page_directory, (void *)va1, 0, &pt1);\n\t// the second table may need to be created\n\tget_page_table(ptr_page_directory, (void *)va2, 1, &pt2);\n\n\tif (pt1 == NULL || pt2 == NULL)\n\t{\n\t\tcprintf(\"cannot share: one of the tables does not exist\\n\");\n\t\treturn 0;\n\t}\n\n\t// same entry = same frame, same flags\n\tpt2[PTX(va2)] = pt1[PTX(va1)];\n\n\treturn 0;\n}",
+     "notes": [
+      "نسخ الـ entry معناه نفس الـ frame، فالتعديل في واحدة بيبان في التانية.",
+      "لو نسيت تظبط references بتاعة الـ frame، الـ free هيحصل والاتنين لسه بيستخدموه."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab4",
+   "num": "04",
+   "title": "Lab 4 — Managing the User Space",
+   "subtitle": "الـ free frame list والـ 7 دوال اللي بتدير الـ frames والـ mapping.",
+   "functions": [
+    {
+     "name": "initialize_paging()",
+     "cmd": null,
+     "sig": "void initialize_paging();",
+     "file": "kern/memory_manager.c",
+     "tag": "given",
+     "what": "بتبني الـ free frame list من أول وجديد: أول frame محجوز، أول 640 KB فاضية، الـ IO hole و الـ kernel محجوزين، والباقي فاضي. وبعدها بتبني الـ kernel page directory.",
+     "params": [],
+     "ret": "void",
+     "code": "void initialize_paging()\n{\n\t// The example code here marks all frames_info as free.\n\t// However this is not truly the case.  What memory is free?\n\t//  1) Mark frame 0 as in use.\n\t//     This way we preserve the real-mode IDT and BIOS structures\n\t//     in case we ever need them.  (Currently we don't, but...)\n\t//  2) Mark the rest of base memory as free.\n\t//  3) Then comes the IO hole [PHYS_IO_MEM, PHYS_EXTENDED_MEM).\n\t//     Mark it as in use so that it can never be allocated.      \n\t//  4) Then extended memory [PHYS_EXTENDED_MEM, ...).\n\t//     Some of it is in use, some is free. Where is the kernel?\n\t//     Which frames are used for page tables and other data structures?\n\t//\n\t// Change the code to reflect this.\n\tint i;\n\tLIST_INIT(&free_frame_list);\n\n\tframes_info[0].references = 1;\n\n\tint range_end = ROUNDUP(PHYS_IO_MEM,PAGE_SIZE);\n\n\tfor (i = 1; i < range_end/PAGE_SIZE; i++)\n\t{\n\t\tframes_info[i].references = 0;\n\t\tLIST_INSERT_HEAD(&free_frame_list, &frames_info[i]);\n\t}\n\n\tfor (i = PHYS_IO_MEM/PAGE_SIZE ; i < PHYS_EXTENDED_MEM/PAGE_SIZE; i++)\n\t{\n\t\tframes_info[i].references = 1;\n\t}\n\n\trange_end = ROUNDUP(K_PHYSICAL_ADDRESS(ptr_free_mem), PAGE_SIZE);\n\n\tfor (i = PHYS_EXTENDED_MEM/PAGE_SIZE ; i < range_end/PAGE_SIZE; i++)\n\t{\n\t\tframes_info[i].references = 1;\n\t}\n\n\tfor (i = range_end/PAGE_SIZE ; i < number_of_frames; i++)\n\t{\n\t\tframes_info[i].references = 0;\n\t\tLIST_INSERT_HEAD(&free_frame_list, &frames_info[i]);\n\t}\n}",
+     "notes": [
+      "دي اللي بتتندى من FOS_initialize قبل أي allocate.",
+      "أي frame مش موجود في الـ list معناه محجوز."
+     ]
+    },
+    {
+     "name": "initialize_frame_info()",
+     "cmd": null,
+     "sig": "void initialize_frame_info(struct Frame_Info *ptr_frame_info);",
+     "file": "kern/memory_manager.c",
+     "tag": "given",
+     "what": "بتصفّر الـ Frame_Info: مفيش links ومفيش references. ملحوظة: هي مش بتصفّر محتوى الـ frame نفسه في الذاكرة.",
+     "params": [
+      [
+       "ptr_frame_info",
+       "الـ Frame_Info اللي هيتصفّر"
+      ]
+     ],
+     "ret": "void",
+     "code": "void initialize_frame_info(struct Frame_Info *ptr_frame_info)\n{\n\tmemset(ptr_frame_info, 0, sizeof(*ptr_frame_info));\n}",
+     "notes": [
+      "لو عايز الصفحة نفسها أصفار، اعمل memset على العنوان بعد ما تـ map."
+     ]
+    },
+    {
+     "name": "allocate_frame()",
+     "cmd": null,
+     "sig": "int allocate_frame(struct Frame_Info **ptr_frame_info);",
+     "file": "kern/memory_manager.c",
+     "tag": "given",
+     "what": "بتاخد أول frame من الـ free frame list، تشيلها من الـ list، تصفّرها، وترجعها في *ptr_frame_info.",
+     "params": [
+      [
+       "ptr_frame_info",
+       "out: الـ Frame_Info بتاع الـ frame اللي اتاخد"
+      ]
+     ],
+     "ret": "0 لو نجحت، E_NO_MEM لو الـ list فاضية.",
+     "code": "int allocate_frame(struct Frame_Info **ptr_frame_info)\n{\n\t// Fill this function in\t\n\t*ptr_frame_info = LIST_FIRST(&free_frame_list);\n\tif(*ptr_frame_info == NULL)\n\t\treturn E_NO_MEM;\n\n\tLIST_REMOVE(*ptr_frame_info);\n\tinitialize_frame_info(*ptr_frame_info);\n\treturn 0;\n}",
+     "notes": [
+      "مش بتزود references، لأن دي صفحة جديدة لسه محدش بيشاور عليها.",
+      "بعد الـ allocate لازم map_frame عشان تبقى متاحة في virtual space."
+     ]
+    },
+    {
+     "name": "free_frame()",
+     "cmd": null,
+     "sig": "void free_frame(struct Frame_Info *ptr_frame_info);",
+     "file": "kern/memory_manager.c",
+     "tag": "given",
+     "what": "بترجّع الـ frame للـ free frame list (بتضيفها في أول الـ list). بتتنادى بس لما references توصل صفر.",
+     "params": [
+      [
+       "ptr_frame_info",
+       "الـ frame اللي هيتحرر"
+      ]
+     ],
+     "ret": "void",
+     "code": "void free_frame(struct Frame_Info *ptr_frame_info)\n{\n\t// Fill this function in\n\tLIST_INSERT_HEAD(&free_frame_list, ptr_frame_info);\n}",
+     "notes": [
+      "لو حررت frame لسه في pages بتشاور عليه، هتكتب في ذاكرة مستخدمة."
+     ]
+    },
+    {
+     "name": "decrement_references()",
+     "cmd": null,
+     "sig": "void decrement_references(struct Frame_Info *ptr_frame_info);",
+     "file": "kern/memory_manager.c",
+     "tag": "given",
+     "what": "بتنقص الـ references واحدة، ولو بقت صفر بتنادي free_frame. دي الطريقة الآمنة لتحرير frame.",
+     "params": [
+      [
+       "ptr_frame_info",
+       "الـ frame"
+      ]
+     ],
+     "ret": "void",
+     "code": "void decrement_references(struct Frame_Info* ptr_frame_info)\n{\n\tif (--(ptr_frame_info->references) == 0)\n\t\tfree_frame(ptr_frame_info);\n}",
+     "notes": [
+      "unmap_frame بتستعملها، فمتكررهاش بعد unmap."
+     ]
+    },
+    {
+     "name": "map_frame()",
+     "cmd": null,
+     "sig": "int map_frame(uint32 *ptr_page_directory, struct Frame_Info *ptr_frame_info, void *virtual_address, int perm);",
+     "file": "kern/memory_manager.c",
+     "tag": "given",
+     "what": "بتربط frame معين بـ virtual address: بتجيب أو تعمل الـ page table، لو العنوان كان متعمول له mapping بتشيله الأول بـ unmap_frame، وبعدها تكتب الـ entry بالـ flags وتزود references.",
+     "params": [
+      [
+       "ptr_page_directory",
+       "الـ directory"
+      ],
+      [
+       "ptr_frame_info",
+       "الـ frame اللي هيتـ map"
+      ],
+      [
+       "virtual_address",
+       "العنوان"
+      ],
+      [
+       "perm",
+       "الصلاحيات، مثل PERM_USER | PERM_WRITEABLE"
+      ]
+     ],
+     "ret": "0 لو نجحت، E_NO_MEM لو مفيش frame للـ page table.",
+     "code": "int map_frame(uint32 *ptr_page_directory, struct Frame_Info *ptr_frame_info, void *virtual_address, int perm)\n{\n\t// Fill this function in\n\tuint32 physical_address = to_physical_address(ptr_frame_info);\n\tuint32 *ptr_page_table;\n\tif( get_page_table(ptr_page_directory, virtual_address, 1, &ptr_page_table) == 0)\n\t{\n\t\tuint32 page_table_entry = ptr_page_table[PTX(virtual_address)];\n\n\t\t//If already mapped\n\t\tif ((page_table_entry & PERM_PRESENT) == PERM_PRESENT)\n\t\t{\n\t\t\t//on this pa, then do nothing\n\t\t\tif (EXTRACT_ADDRESS(page_table_entry) == physical_address)\n\t\t\t\treturn 0;\n\t\t\t//on another pa, then unmap it\n\t\t\telse\n\t\t\t\tunmap_frame(ptr_page_directory , virtual_address);\n\t\t}\n\t\tptr_frame_info->references++;\n\t\tptr_page_table[PTX(virtual_address)] = CONSTRUCT_ENTRY(physical_address , perm | PERM_PRESENT);\n\n\t\treturn 0;\n\t}\t\n\treturn E_NO_MEM;\n}",
+     "notes": [
+      "PERM_PRESENT بتتضاف جوه الدالة، متكتبهاش انت.",
+      "references بتزيد واحدة لكل mapping، وده اللي بيحمي الـ frame من التحرير."
+     ]
+    },
+    {
+     "name": "unmap_frame()",
+     "cmd": null,
+     "sig": "void unmap_frame(uint32 *ptr_page_directory, void *virtual_address);",
+     "file": "kern/memory_manager.c",
+     "tag": "given",
+     "what": "بتمسح الـ page table entry للعنوان (بيبقى مش موجود)، بتنقص references بتاعة الـ frame، وبتنضف الـ TLB.",
+     "params": [
+      [
+       "ptr_page_directory",
+       "الـ directory"
+      ],
+      [
+       "virtual_address",
+       "العنوان اللي هيشيل الـ mapping"
+      ]
+     ],
+     "ret": "void",
+     "code": "void unmap_frame(uint32 *ptr_page_directory, void *virtual_address)\n{\n\t// Fill this function in\n\tuint32 *ptr_page_table;\n\tstruct Frame_Info* ptr_frame_info = get_frame_info(ptr_page_directory, virtual_address, &ptr_page_table);\n\tif( ptr_frame_info != 0 )\n\t{\n\t\tdecrement_references(ptr_frame_info);\n\t\tptr_page_table[PTX(virtual_address)] = 0;\n\t\ttlb_invalidate(ptr_page_directory, virtual_address);\n\t}\t\n}",
+     "notes": [
+      "مش بتحرر الـ frame على طول: لو references لسه مش صفر يبقى في حاجة تانية بتستخدمه."
+     ]
+    },
+    {
+     "name": "get_frame_info()",
+     "cmd": null,
+     "sig": "struct Frame_Info *get_frame_info(uint32 *ptr_page_directory, void *virtual_address, uint32 **ptr_page_table);",
+     "file": "kern/memory_manager.c",
+     "tag": "given",
+     "what": "بترجع frame اللي متـ map على العنوان ده، وكمان عنوان الـ page table بتاعته في الـ out parameter.",
+     "params": [
+      [
+       "ptr_page_directory",
+       "الـ directory"
+      ],
+      [
+       "virtual_address",
+       "العنوان"
+      ],
+      [
+       "ptr_page_table",
+       "out: عنوان الـ page table"
+      ]
+     ],
+     "ret": "pointer للـ Frame_Info، أو NULL لو العنوان مش متـ map.",
+     "code": "struct Frame_Info * get_frame_info(uint32 *ptr_page_directory, void *virtual_address, uint32 **ptr_page_table)\n\t\t{\n\t// Fill this function in\t\n\tuint32 ret =  get_page_table(ptr_page_directory, virtual_address, 0, ptr_page_table) ;\n\tif((*ptr_page_table) != 0)\n\t{\t\n\t\tuint32 index_page_table = PTX(virtual_address);\n\t\tuint32 page_table_entry = (*ptr_page_table)[index_page_table];\n\t\tif( page_table_entry != 0)\t\n\t\t\treturn to_frame_info( EXTRACT_ADDRESS ( page_table_entry ) );\n\t\treturn 0;\n\t}\n\treturn 0;\n\t\t}",
+     "notes": [
+      "دي اللي بتستخدمها في sm عشان تعرض الـ mapping."
+     ]
+    },
+    {
+     "name": "get_page()",
+     "cmd": null,
+     "sig": "int get_page(uint32* ptr_page_directory, void *virtual_address, int perm);",
+     "file": "kern/memory_manager.c",
+     "tag": "given",
+     "what": "لو الصفحة موجودة بترجع 0، ولو مش موجودة بتعمل frame جديد وتـ map الصفحة بالصلاحيات المطلوبة.",
+     "params": [
+      [
+       "ptr_page_directory",
+       "الـ directory"
+      ],
+      [
+       "virtual_address",
+       "العنوان"
+      ],
+      [
+       "perm",
+       "صلاحيات الصفحة"
+      ]
+     ],
+     "ret": "0 لو الصفحة موجودة أو اتعملت، E_NO_MEM لو مفيش frames.",
+     "code": "int get_page(uint32* ptr_page_directory, void *virtual_address, int perm)\n{\n\t// PROJECT 2008: Your code here.\n\tpanic(\"get_page function is not completed yet\") ;\n\n\t//[1] check virtual address to be < USER_TOP\n\t// return E_INVAL if not\n\n\t//[2] check the value of perm to contain PERM_USER \n\t// return E_INVAL if not\n\n\t//[3] check if the page containing the \"virtual_address\" is already mapped or not\n\t// return 0 if the page is already mapped\n\t// else:\n\t//\tAllocate a frame from the physical memory, \n\t//\tMap the page to the allocated frame\n\t//\tif there is no free space , return E_NO_MEM\n\t//\telse return 0\t\t\t\t \n\n\treturn 0 ;\n}",
+     "notes": [
+      "دي اللي command_ap بيعملها في اللاب 5."
+     ]
+    },
+    {
+     "name": "calculate_required_frames() / calculate_free_frames()",
+     "cmd": null,
+     "sig": "uint32 calculate_required_frames(uint32* ptr_page_directory, uint32 start_virtual_address, uint32 size);\nuint32 calculate_free_frames();",
+     "file": "kern/memory_manager.c",
+     "tag": "given",
+     "what": "calculate_required_frames بتحسب كام frame محتاجين لمساحة معينة (بتحسب الـ page tables لو لزم)، و calculate_free_frames بتحسب عدد الـ frames الفاضية في الـ list.",
+     "params": [
+      [
+       "ptr_page_directory",
+       "الـ directory"
+      ],
+      [
+       "start_virtual_address",
+       "بداية المساحة"
+      ],
+      [
+       "size",
+       "الحجم بالـ bytes"
+      ]
+     ],
+     "ret": "عدد الـ frames.",
+     "code": "uint32 calculate_required_frames(uint32* ptr_page_directory, uint32 start_virtual_address, uint32 size)\n{\n\t// PROJECT 2008: Your code here.\n\tpanic(\"calculate_required_frames function is not completed yet\") ;\n\n\t//calculate the required page tables\t\n\n\n\t//calc the required page frames\n\n\t//return total number of frames  \n\treturn 0; \n}\n\nuint32 calculate_free_frames()\n{\n\t// PROJECT 2008: Your code here.\n\t//panic(\"calculate_free_frames function is not completed yet\") ;\n\n\t//calculate the free frames from the free frame list\n\tstruct Frame_Info *ptr;\n\tuint32 cnt = 0 ; \n\tLIST_FOREACH(ptr, &free_frame_list)\n\t{\n\t\tcnt++ ;\n\t}\n\treturn cnt;\n}",
+     "notes": [
+      "calculate_free_frames هي اللي وراء meminfo."
+     ]
+    },
+    {
+     "name": "command_show_mapping()  —  sm",
+     "cmd": null,
+     "sig": "int command_show_mapping(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "write",
+     "what": "بيطبع mapping العنوان: الـ page table والـ frame والـ physical address. بتعمله بـ get_frame_info.",
+     "params": [
+      [
+       "arguments[1]",
+       "الـ virtual address"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_show_mapping(int number_of_arguments, char **arguments)\n{\n\tuint32 va = strtol(arguments[1], NULL, 16);\n\n\tuint32 *ptr_page_table = NULL;\n\tstruct Frame_Info *ptr_frame = get_frame_info(ptr_page_directory, (void *)va, &ptr_page_table);\n\n\tif (ptr_frame == NULL)\n\t{\n\t\tcprintf(\"no mapping at %x\\n\", va);\n\t\treturn 0;\n\t}\n\n\tuint32 pa = to_physical_address(ptr_frame);\n\n\tcprintf(\"va = %x, page table = %x, frame = %d, pa = %x\\n\",\n\t\t\tva, ptr_page_table, to_frame_number(ptr_frame), pa);\n\n\treturn 0;\n}",
+     "notes": [
+      "to_frame_number و to_physical_address من helpers.c."
+     ]
+    },
+    {
+     "name": "command_set_permission()  —  sp",
+     "cmd": null,
+     "sig": "int command_set_permission(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "write",
+     "what": "بيغير صلاحيات صفحة عند عنوان: بيجيب الـ page table entry ويستبدل الـ permission bits باللي المستخدم طلبه، وبعدين ينضف الـ TLB.",
+     "params": [
+      [
+       "arguments[1]",
+       "الـ virtual address"
+      ],
+      [
+       "arguments[2]",
+       "الصلاحيات بالـ hex، مثل 3 = present + write"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_set_permission(int number_of_arguments, char **arguments)\n{\n\tuint32 va = strtol(arguments[1], NULL, 16);\n\tuint32 perm = strtol(arguments[2], NULL, 16);\n\n\tuint32 *ptr_page_table = NULL;\n\tstruct Frame_Info *ptr_frame = get_frame_info(ptr_page_directory, (void *)va, &ptr_page_table);\n\n\tif (ptr_frame == NULL)\n\t{\n\t\tcprintf(\"no mapping at %x\\n\", va);\n\t\treturn 0;\n\t}\n\n\tuint32 *ptr_entry = &ptr_page_table[PTX(va)];\n\n\t// keep the frame number, replace the low 12 bits\n\t*ptr_entry = (*ptr_entry & 0xFFFFF000) | (perm & 0xFFF);\n\n\ttlb_invalidate(ptr_page_directory, (void *)va);\n\n\treturn 0;\n}",
+     "notes": [
+      "لو شلت PERM_PRESENT الصفحة بتبقى مش موجودة وبتعمل page fault.",
+      "0xFFFFF000 بتحافظ على الـ frame وتشيل الـ flags."
+     ]
+    },
+    {
+     "name": "command_share_range()  —  sr",
+     "cmd": null,
+     "sig": "int command_share_range(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "write",
+     "what": "بيشارك كل الصفحات في range مع range تاني: بيمشي صفحة صفحة وينسخ الـ page table entries من الأول للتاني.",
+     "params": [
+      [
+       "arguments[1]",
+       "بداية الـ range الأول"
+      ],
+      [
+       "arguments[2]",
+       "بداية الـ range التاني"
+      ],
+      [
+       "arguments[3]",
+       "الحجم بالـ bytes"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_share_range(int number_of_arguments, char **arguments)\n{\n\tuint32 va1 = strtol(arguments[1], NULL, 16);\n\tuint32 va2 = strtol(arguments[2], NULL, 16);\n\tuint32 size = strtol(arguments[3], NULL, 10);\n\n\tfor (uint32 off = 0; off < size; off += PAGE_SIZE)\n\t{\n\t\tuint32 *pt1 = NULL;\n\t\tuint32 *pt2 = NULL;\n\n\t\tget_page_table(ptr_page_directory, (void *)(va1 + off), 0, &pt1);\n\t\tget_page_table(ptr_page_directory, (void *)(va2 + off), 1, &pt2);\n\n\t\tif (pt1 == NULL || pt2 == NULL)\n\t\t\tcontinue;\n\n\t\tpt2[PTX(va2 + off)] = pt1[PTX(va1 + off)];\n\t}\n\n\treturn 0;\n}",
+     "notes": [
+      "الخطوة PAGE_SIZE (4 KB) وليس 1: كل خطوة صفحة كاملة."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab5",
+   "num": "05",
+   "title": "Lab 5 — Practice",
+   "subtitle": "أوامر بتعدي على الصفحات: عدد الـ references، allocate و free لصفحة، صفحات مشتركة، وعدّ الصفحات الفاضية.",
+   "functions": [
+    {
+     "name": "command_nr()  —  nr",
+     "cmd": null,
+     "sig": "int command_nr(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "write",
+     "what": "بيطبع عدد الـ references على الـ physical frame اللي فيه العنوان اللي المستخدم بيديه.",
+     "params": [
+      [
+       "arguments[1]",
+       "physical address أو virtual address حسب المطلوب في اللاب"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_nr(int number_of_arguments, char **arguments)\n{\n\tuint32 pa = strtol(arguments[1], NULL, 16);\n\n\t// which frame this physical address lives in\n\tuint32 frame_number = pa / PAGE_SIZE;\n\n\tcprintf(\"number of references = %d\\n\", frames_info[frame_number].references);\n\n\treturn 0;\n}",
+     "notes": [
+      "frames_info مصفوفة Frame_Info لكل الـ physical frames، ورقم الـ frame = العنوان / 4096."
+     ]
+    },
+    {
+     "name": "command_ap()  —  ap",
+     "cmd": null,
+     "sig": "int command_ap(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "given",
+     "what": "بيعمل صفحة في user space عند العنوان: لو مش متـ map بياخد frame ويـ mapها بـ PERM_USER | PERM_WRITEABLE.",
+     "params": [
+      [
+       "arguments[1]",
+       "الـ virtual address"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_ap(int number_of_arguments, char **arguments)\n{\n\t//TODO: LAB5 Example: fill this function. corresponding command name is \"ap\"\n\t//Comment the following line\n\t//panic(\"Function is not implemented yet!\");\n\t\n\tuint32 va = strtol(arguments[1], NULL, 16);\n\tstruct Frame_Info* ptr_frame_info;\n\tint ret = allocate_frame(&ptr_frame_info) ;\n\tmap_frame(ptr_page_directory, ptr_frame_info, (void*)va, PERM_USER | PERM_WRITEABLE);\n\n\treturn 0 ;\n}",
+     "notes": [
+      "شغال في التمبلت جاهز، فاستخدمه كمرجع للـ allocate + map.",
+      "meminfo قبل وبعد: كل صفحة جديدة بتاخد frame للصفحة وframe للـ page table أول مرة."
+     ]
+    },
+    {
+     "name": "command_fp()  —  fp",
+     "cmd": null,
+     "sig": "int command_fp(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "given",
+     "what": "بيشيل الصفحة عند العنوان بـ unmap_frame: الـ entry بتتمسح والـ frame references بتنقص.",
+     "params": [
+      [
+       "arguments[1]",
+       "الـ virtual address"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_fp(int number_of_arguments, char **arguments)\n{\n\t//TODO: LAB5 Example: fill this function. corresponding command name is \"fp\"\n\t//Comment the following line\n\t//panic(\"Function is not implemented yet!\");\n\t\n\tuint32 va = strtol(arguments[1], NULL, 16);\n\t// Un-map the page at this address\n\tunmap_frame(ptr_page_directory, (void*)va);\n\n\treturn 0;\n}",
+     "notes": [
+      "مقارنة بـ ap: دي عكسها بالظبط."
+     ]
+    },
+    {
+     "name": "command_asp()  —  asp",
+     "cmd": null,
+     "sig": "int command_asp(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "write",
+     "what": "بيعمل صفحتين virtual مختلفين يشاوروا على نفس الـ frame الواحد: allocate مرة واحدة، وmap نفس الـ frame على العنوانين.",
+     "params": [
+      [
+       "arguments[1]",
+       "العنوان الأول"
+      ],
+      [
+       "arguments[2]",
+       "العنوان التاني"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_asp(int number_of_arguments, char **arguments)\n{\n\tuint32 va1 = strtol(arguments[1], NULL, 16);\n\tuint32 va2 = strtol(arguments[2], NULL, 16);\n\n\tstruct Frame_Info *ptr_frame_info;\n\tif (allocate_frame(&ptr_frame_info) == E_NO_MEM)\n\t\treturn 0;\n\n\t// one frame, two virtual addresses\n\tmap_frame(ptr_page_directory, ptr_frame_info, (void *)va1, PERM_USER | PERM_WRITEABLE);\n\tmap_frame(ptr_page_directory, ptr_frame_info, (void *)va2, PERM_USER | PERM_WRITEABLE);\n\n\tcprintf(\"frame %d is shared between %x and %x\\n\",\n\t\t\tto_frame_number(ptr_frame_info), va1, va2);\n\n\treturn 0;\n}",
+     "notes": [
+      "map_frame بتزود references كل مرة، فالـ frame مش هيتحرر غير لما الاتنين يتشالوا.",
+      "اكتب في va1 واقرأ من va2: نفس المحتوى."
+     ]
+    },
+    {
+     "name": "command_cfp()  —  cfp",
+     "cmd": null,
+     "sig": "int command_cfp(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "write",
+     "what": "بيعد كام صفحة في range معين لسه مش متـ map (فاضية) وكام متـ map.",
+     "params": [
+      [
+       "arguments[1]",
+       "بداية الـ range"
+      ],
+      [
+       "arguments[2]",
+       "الحجم بالـ bytes"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_cfp(int number_of_arguments, char **arguments)\n{\n\tuint32 start = strtol(arguments[1], NULL, 16);\n\tuint32 size = strtol(arguments[2], NULL, 10);\n\n\tuint32 free_pages = 0, used_pages = 0;\n\n\tfor (uint32 off = 0; off < size; off += PAGE_SIZE)\n\t{\n\t\tuint32 *ptr_page_table = NULL;\n\t\tget_page_table(ptr_page_directory, (void *)(start + off), 0, &ptr_page_table);\n\n\t\tif (ptr_page_table != NULL && (ptr_page_table[PTX(start + off)] & PERM_PRESENT))\n\t\t\tused_pages++;\n\t\telse\n\t\t\tfree_pages++;\n\t}\n\n\tcprintf(\"free pages = %d, used pages = %d\\n\", free_pages, used_pages);\n\n\treturn 0;\n}",
+     "notes": [
+      "الخطوة PAGE_SIZE، وبنشوف الـ Present bit في الـ entry عشان نعرف الصفحة موجودة ولا لأ."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab6",
+   "num": "06",
+   "title": "Lab 6 — Loading & Running User Programs",
+   "subtitle": "الـ Environment: تحميل binary برنامج في الذاكرة، تشغيله، وتحرير كل حاجة بعد ما يخلص.",
+   "functions": [
+    {
+     "name": "get_user_program_info()",
+     "cmd": null,
+     "sig": "struct UserProgramInfo* get_user_program_info(char* user_program_name);",
+     "file": "kern/user_environment.c",
+     "tag": "given",
+     "what": "بتدور على البرنامج بالاسم في جدول userPrograms وبترجع صفّه، اللي فيه اسم البرنامج وبداية الـ binary في الذاكرة والـ environment.",
+     "params": [
+      [
+       "user_program_name",
+       "اسم البرنامج زي fos_helloWorld"
+      ]
+     ],
+     "ret": "pointer للـ UserProgramInfo، أو NULL لو مش موجود.",
+     "code": "struct UserProgramInfo* get_user_program_info(char* user_program_name)\n\t\t\t\t{\n\tint i;\n\tfor (i = 0; i < NUM_USER_PROGS; i++) {\n\t\tif (strcmp(user_program_name, userPrograms[i].name) == 0)\n\t\t\tbreak;\n\t}\n\tif(i==NUM_USER_PROGS) \n\t{\n\t\tcprintf(\"Unknown user program '%s'\\n\", user_program_name);\n\t\treturn 0;\n\t}\n\n\treturn &userPrograms[i];\n\t\t\t\t}",
+     "notes": [
+      "userPrograms[] هي الجدول اللي بيتضاف فيه أي برنامج جديد."
+     ]
+    },
+    {
+     "name": "allocate_environment()",
+     "cmd": null,
+     "sig": "int allocate_environment(struct Env** e);",
+     "file": "kern/user_environment.c",
+     "tag": "given",
+     "what": "بتاخد environment فاضي من الـ env_free_list وتعمله initialize (id، status، registers).",
+     "params": [
+      [
+       "e",
+       "out: الـ environment"
+      ]
+     ],
+     "ret": "0 لو نجحت، E_NO_FREE_ENV لو مفيش environment فاضي.",
+     "code": "int allocate_environment(struct Env** e)\n{\t\n\tif (!(*e = LIST_FIRST(&env_free_list)))\n\t\treturn E_NO_FREE_ENV;\n\treturn 0;\n}",
+     "notes": [
+      "env_init هي اللي بتحط كل الـ environments في الـ list في الأول."
+     ]
+    },
+    {
+     "name": "env_create()",
+     "cmd": null,
+     "sig": "struct UserProgramInfo* env_create(char* user_program_name);",
+     "file": "kern/user_environment.c",
+     "tag": "write",
+     "what": "بتعمل environment جديد للبرنامج: تاخد environment فاضي، تعمل page directory، تنسخ فيه الـ kernel directory، تحوّل الـ MMU على directory البرنامج، تلف على segments البرنامج وتحمّل كل واحد (allocate + map + copy)، تظبط الـ eip على نقطة البداية، وتعمل الـ stack.",
+     "params": [
+      [
+       "user_program_name",
+       "اسم البرنامج"
+      ]
+     ],
+     "ret": "pointer للـ UserProgramInfo، أو NULL لو مفيش مساحة.",
+     "code": "struct UserProgramInfo* env_create(char* user_program_name)\n{\n\t//[1] get pointer to the start of the \"user_program_name\" program in memory\n\t// Hint: use \"get_user_program_info\" function, \n\t// you should set the following \"ptr_program_start\" by the start address of the user program \n\tuint8* ptr_program_start = 0; \n\n\tstruct UserProgramInfo* ptr_user_program_info =get_user_program_info(user_program_name);\n\n\tif (ptr_user_program_info == 0)\n\t\treturn NULL ;\n\n\tptr_program_start = ptr_user_program_info->ptr_start ;\n\n\t//[2] allocate new environment, (from the free environment list)\n\t//if there's no one, return NULL\n\t// Hint: use \"allocate_environment\" function\n\tstruct Env* e = NULL;\n\tif(allocate_environment(&e) == E_NO_FREE_ENV)\n\t{\n\t\treturn 0;\n\t}\n\n\t//=========================================================\n\t//TODO: LAB6 Hands-on: fill this part. \n\t//Comment the following line\n\tpanic(\"env_create: directory creation is not implemented yet!\");\n\n\t//[3] allocate a frame for the page directory, Don't forget to set the references of the allocated frame.\n\t//if there's no free space, return NULL\n\t//your code here . . .\n\t\n\n\t//[4] copy kernel directory into the new directory\n\t//your code here . . .\n\t\n\n\t//[5] set e->env_pgdir to page directory virtual address\n\t//and e->env_cr3 to page directory physical address.\n\t//your code here\n\t\n\t\n\t//============================================================\n\n\t//Complete other environment initializations, (envID, status and most of registers)\n\tcomplete_environment_initialization(e);\n\n\t//[6] update the UserProgramInfo in userPrograms[] corresponding to this program\n\tptr_user_program_info->environment = e;\n\n\t// We want to load the program into the user virtual space\n\t// each program is constructed from one or more segments,\n\t// each segment has the following information grouped in \"struct ProgramSegment\"\n\t//\t1- uint8 *ptr_start: \tstart address of this segment in memory \n\t//\t2- uint32 size_in_file: size occupied by this segment inside the program file, \n\t//\t3- uint32 size_in_memory: actual size required by this segment in memory\n\t// \tusually size_in_file < or = size_in_memory \n\t//\t4- uint8 *virtual_address: start virtual address that this segment should be copied to it  \n\n\t//switch to user page directory\n\t// rcr3() reads cr3, lcr3() loads cr3\n\tint32 kern_phys_pgdir = rcr3() ;\n\tlcr3(e->env_cr3) ;\n\n\t//load each program segment into user virtual space\n\tstruct ProgramSegment* seg = NULL;  //use inside PROGRAM_SEGMENT_FOREACH as current segment information\t\n\n\tPROGRAM_SEGMENT_FOREACH(seg, ptr_program_start)\n\t{\n\t\t//============================================================\n\t\t//[7] allocate space for current program segment and map it at\n\t\t//seg->virtual_address\n\t\t// if program_segment_alloc_map() returns E_NO_MEM, call env_free() to     free all environment memory,\n\t\t// zero the UserProgramInfo* ptr->environment then return NULL\n\n\t\t//Hands On 2: implementation of function program_segment_alloc_map()\n\t\tint ret = program_segment_alloc_map(e, (void *)seg->virtual_address, seg->size_in_memory) ;\n\n\t\tif (ret == E_NO_MEM)\n\t\t{\n\t\t\tcprintf(\"Load program failed: no enough memory\\n\\nProgram will be unloaded now...\\n\\n\");\n\t\t\tenv_free(e);\n\t\t\tptr_user_program_info->environment = NULL;\n\t\t\treturn NULL;\n\t\t}\n\t\t//============================================================\n\n\t\t//[8] copy program segment from (seg->ptr_start) to\n\t\t//(seg->virtual_address) with size seg->size_in_file\n\t\tuint8 *src_ptr = (uint8 *)(seg->ptr_start) ;\n\t\tuint8 *dst_ptr = (uint8 *) seg->virtual_address;\n\n\t\tint i ;\n\n\t\tfor(i = 0 ; i < seg->size_in_file; i++)\n\t\t{\n\t\t\t*dst_ptr = *src_ptr ;\n\t\t\tdst_ptr++ ;\n\t\t\tsrc_ptr++ ;\n\t\t}\n\n\t\t//Initialize the rest of the program segment the rest\n\t\t//(seg->size_in_memory - seg->size_in_file) bytes\n\t\t//By Zero\n\t\tfor(i = seg->size_in_file ; i < seg->size_in_memory ; i++)\n\t\t{\n\t\t\t*dst_ptr = 0 ;\n\t\t\tdst_ptr++;\n\t\t}\n\t}\n\n\t//[9] now set the entry point of the environment\n\tset_environment_entry_point(ptr_user_program_info);\n\n\n\t//[10] Allocate and map one page for the program's initial stack\n\t// at virtual address USTACKTOP - PAGE_SIZE.\n\t// if there is no free memory, call env_free() to free all env. memory,\n\t// zero the UserProgramInfo* ptr->environment then return NULL\n\n\tstruct Frame_Info *pp = NULL;\n\tif (allocate_frame(&pp) == E_NO_MEM)\n\t{\n\t\tcprintf(\"Load program failed: no enough memory\\n\\nProgram will be unloaded now...\\n\\n\");\n\t\tenv_free(e);\n\t\tptr_user_program_info->environment = NULL;\n\t\treturn NULL;\n\t}\n\n\t// map the allocated page\n\tvoid* ptr_user_stack_bottom = (void *)(USTACKTOP - PAGE_SIZE);\n\tint ret = map_frame(e->env_pgdir, pp, ptr_user_stack_bottom, PERM_USER|PERM_WRITEABLE);\n\n\tif (ret == E_NO_MEM)\n\t{\n\t\tcprintf(\"Load program failed: no enough memory\\n\\nProgram will be unloaded now...\\n\\n\");\n\t\tenv_free(e);\n\t\tptr_user_program_info->environment = NULL;\n\t\treturn NULL;\n\t}\n\n\t//initialize new page by 0's\n\tmemset(ptr_user_stack_bottom, 0, PAGE_SIZE);\n\n\t//[11] switch back to the page directory exists before segment loading\n\tlcr3(kern_phys_pgdir) ;\n\n\treturn ptr_user_program_info;\n}",
+     "notes": [
+      "الخطوات 3 و4 و5 (frame للـ directory، نسخ الـ kernel directory، env_pgdir و env_cr3) هي الجزء اللي عليك.",
+      "الـ kernel directory لازم يتنسخ عشان كل البرامج تشوف الـ kernel في نفس المكان.",
+      "التحميل بيحصل والـ MMU محوّل على directory البرنامج، وبعدها بيرجع للـ kernel directory."
+     ]
+    },
+    {
+     "name": "program_segment_alloc_map()",
+     "cmd": null,
+     "sig": "static int program_segment_alloc_map(struct Env *e, void *va, uint32 length);",
+     "file": "kern/user_environment.c",
+     "tag": "given",
+     "what": "بتحجز وتـ map صفحة صفحة لكل segment من البرنامج: بتاخد frame، تـ mapها في user space، وتزودها للـ working set.",
+     "params": [
+      [
+       "e",
+       "الـ environment"
+      ],
+      [
+       "va",
+       "بداية الـ segment"
+      ],
+      [
+       "length",
+       "طوله"
+      ]
+     ],
+     "ret": "0 لو نجحت، E_NO_MEM لو مفيش frames.",
+     "code": "static int program_segment_alloc_map(struct Env *e, void *va, uint32 length)\n{\n\t//TODO: LAB6 Hands-on: fill this function. \n\t//Comment the following line\n\tpanic(\"Function is not implemented yet!\");\n\n\t//You should round round \"va + length\" up, and \"va\" down.\n\t//your code here ...\n\t\n\treturn 0;\n}",
+     "notes": [
+      "الـ mapping بـ PERM_USER | PERM_WRITEABLE عشان البرنامج يقدر يكتب في الـ data."
+     ]
+    },
+    {
+     "name": "complete_environment_initialization()",
+     "cmd": null,
+     "sig": "void complete_environment_initialization(struct Env* e);",
+     "file": "kern/user_environment.c",
+     "tag": "given",
+     "what": "بتكمل تجهيز الـ environment بعد الـ directory: id، status = ENV_READY، والـ registers الافتراضية.",
+     "params": [
+      [
+       "e",
+       "الـ environment"
+      ]
+     ],
+     "ret": "void",
+     "code": "void complete_environment_initialization(struct Env* e)\n{\t\n\t//VPT and UVPT map the env's own page table, with\n\t//different permissions.\n\te->env_pgdir[PDX(VPT)]  = e->env_cr3 | PERM_PRESENT | PERM_WRITEABLE;\n\te->env_pgdir[PDX(UVPT)] = e->env_cr3 | PERM_PRESENT | PERM_USER;\n\n\tint32 generation;\t\n\t// Generate an env_id for this environment.\n\tgeneration = (e->env_id + (1 << ENVGENSHIFT)) & ~(NENV - 1);\n\tif (generation <= 0)\t// Don't create a negative env_id.\n\t\tgeneration = 1 << ENVGENSHIFT;\n\te->env_id = generation | (e - envs);\n\n\t// Set the basic status variables.\n\te->env_parent_id = 0;//parent_id;\n\te->env_status = ENV_RUNNABLE;\n\te->env_runs = 0;\n\n\t// Clear out all the saved register state,\n\t// to prevent the register values\n\t// of a prior environment inhabiting this Env structure\n\t// from \"leaking\" into our new environment.\n\tmemset(&e->env_tf, 0, sizeof(e->env_tf));\n\n\t// Set up appropriate initial values for the segment registers.\n\t// GD_UD is the user data segment selector in the GDT, and \n\t// GD_UT is the user text segment selector (see inc/memlayout.h).\n\t// The low 2 bits of each segment register contains the\n\t// Requestor Privilege Level (RPL); 3 means user mode.\n\n\te->env_tf.tf_ds = GD_UD | 3;\n\te->env_tf.tf_es = GD_UD | 3;\n\te->env_tf.tf_ss = GD_UD | 3;\n\te->env_tf.tf_esp = (uint32*)USTACKTOP;\n\te->env_tf.tf_cs = GD_UT | 3;\n\t// You will set e->env_tf.tf_eip later.\n\n\t// commit the allocation\n\tLIST_REMOVE(e);\t\n\treturn ;\n}",
+     "notes": []
+    },
+    {
+     "name": "env_run()",
+     "cmd": null,
+     "sig": "void env_run(struct Env *e);",
+     "file": "kern/user_environment.c",
+     "tag": "given",
+     "what": "بتشغّل environment: تخليه curenv، تحمّل الـ cr3 بتاعه (يعني تحوّل الـ address space)، وبعدين env_pop_tf تنزل الـ registers وتبدأ التنفيذ.",
+     "params": [
+      [
+       "e",
+       "الـ environment اللي هيتشغل"
+      ]
+     ],
+     "ret": "void (مش بترجع: البرنامج هو اللي بيشتغل)",
+     "code": "void env_run(struct Env *e)\n{\n\tif(curenv != e)\n\t{\t\t\n\t\tcurenv = e ;\n\t\tcurenv->env_runs++ ;\n\t\tlcr3(curenv->env_cr3) ;\t\n\t}\t\n\tenv_pop_tf(&(curenv->env_tf));\n}",
+     "notes": [
+      "lcr3 هي اللي بتخلي الـ MMU يستخدم page directory البرنامج."
+     ]
+    },
+    {
+     "name": "env_pop_tf()",
+     "cmd": null,
+     "sig": "void env_pop_tf(struct Trapframe *tf);",
+     "file": "kern/user_environment.c",
+     "tag": "given",
+     "what": "بتحط قيم الـ registers والـ eip من الـ trapframe على المعالج وتبدأ تنفيذ البرنامج من نقطة البداية.",
+     "params": [
+      [
+       "tf",
+       "الـ trapframe اللي فيه الـ registers"
+      ]
+     ],
+     "ret": "void",
+     "code": "env_pop_tf(struct Trapframe *tf)\n{\n\t__asm __volatile(\"movl %0,%%esp\\n\"\n\t\t\t\"\\tpopal\\n\"\n\t\t\t\"\\tpopl %%es\\n\"\n\t\t\t\"\\tpopl %%ds\\n\"\n\t\t\t\"\\taddl $0x8,%%esp\\n\" /* skip tf_trapno and tf_errcode */\n\t\t\t\"\\tiret\"\n\t\t\t: : \"g\" (tf) : \"memory\");\n\tpanic(\"iret failed\");  /* mostly to placate the compiler */\n}",
+     "notes": []
+    },
+    {
+     "name": "env_free()",
+     "cmd": null,
+     "sig": "void env_free(struct Env *e);",
+     "file": "kern/user_environment.c",
+     "tag": "write",
+     "what": "بتحرر الـ environment وكل الذاكرة بتاعته: تشيل mapping كل الصفحات في الـ user range، تحرر الـ page tables، تحرر الـ page directory، ترجع للـ kernel directory، وأخيرًا ترجّع الـ environment للـ free list.",
+     "params": [
+      [
+       "e",
+       "الـ environment اللي هيتحرر"
+      ]
+     ],
+     "ret": "void",
+     "code": "void env_free(struct Env *e)\n{\n\t// [1] unmap every mapped page in the user range (below USER_TOP)\n\tfor (uint32 va = 0; va < USER_TOP; va += PAGE_SIZE)\n\t{\n\t\tuint32 *ptr_page_table = NULL;\n\t\tstruct Frame_Info *ptr_frame =\n\t\t\t\tget_frame_info(e->env_page_directory, (void *)va, &ptr_page_table);\n\n\t\tif (ptr_frame != NULL)\n\t\t\tunmap_frame(e->env_page_directory, (void *)va);\n\t}\n\n\t// [2] free every page table in the user range\n\tfor (uint32 va = 0; va < USER_TOP; va += (PAGE_SIZE * 1024))\n\t{\n\t\tuint32 *ptr_page_table = NULL;\n\t\tget_page_table(e->env_page_directory, (void *)va, 0, &ptr_page_table);\n\n\t\tif (ptr_page_table == NULL)\n\t\t\tcontinue;\n\n\t\tstruct Frame_Info *ptr_table_frame =\n\t\t\t\tto_frame_info(K_PHYSICAL_ADDRESS(ptr_page_table));\n\n\t\tptr_table_frame->references = 0;\n\t\tfree_frame(ptr_table_frame);\n\n\t\t// break the link between the directory and the table\n\t\te->env_page_directory[PDX(va)] = 0;\n\t}\n\n\t// [3] free the page directory itself\n\tstruct Frame_Info *ptr_dir_frame =\n\t\t\tto_frame_info(e->env_cr3);\n\n\tptr_dir_frame->references = 0;\n\tfree_frame(ptr_dir_frame);\n\n\t// [4] back to the kernel directory\n\tlcr3(rcr3());\n\n\t// [5] return the environment to the free list\n\tfree_environment(e);\n}",
+     "notes": [
+      "ترتيب التحرير مهم: صفحات الأول، بعدين جداول، بعدين الـ directory.",
+      "كل جدول بيتشال لازم الـ directory entry بتاعته تتصفّر، وإلا تفضل بتشاور على frame اتحرر.",
+      "بعد ما تحرر جداول، لازم tlb_invalidate أو تحويل الـ cr3 عشان الـ TLB ما يفضلش فيه ترجمات قديمة."
+     ]
+    },
+    {
+     "name": "command_run()  —  run",
+     "cmd": null,
+     "sig": "int command_run(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "given",
+     "what": "بيعمل environment للبرنامج بـ env_create وبعدها يشغله بـ env_run.",
+     "params": [
+      [
+       "arguments[1]",
+       "اسم البرنامج زي fos_helloWorld"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_run(int number_of_arguments, char **arguments)\n{\n\t//[1] Create and initialize a new environment for the program to be run\n\tstruct UserProgramInfo* ptr_program_info = env_create(arguments[1]);\n\tif(ptr_program_info == 0) return 0;\n\n\t//[2] Run the created environment using \"env_run\" function\n\tenv_run(ptr_program_info->environment);\n\treturn 0;\n}",
+     "notes": [
+      "لو البرنامج مش موجود، env_create بترجع NULL والـ command بترجع من غير حاجة."
+     ]
+    },
+    {
+     "name": "command_kill()  —  kill",
+     "cmd": null,
+     "sig": "int command_kill(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "given",
+     "what": "بيلاقي البرنامج في userPrograms وبعدين env_free تحرر كل الذاكرة وتخلي environment بتاعه NULL.",
+     "params": [
+      [
+       "arguments[1]",
+       "اسم البرنامج"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_kill(int number_of_arguments, char **arguments)\n{\n\t//[1] Get the user program info of the program (by searching in the \"userPrograms\" array\n\tstruct UserProgramInfo* ptr_program_info = get_user_program_info(arguments[1]) ;\n\tif(ptr_program_info == 0) return 0;\n\n\t//[2] Kill its environment using \"env_free\" function\n\tenv_free(ptr_program_info->environment);\n\tptr_program_info->environment = NULL;\n\treturn 0;\n}",
+     "notes": [
+      "البرنامج بيفضل في الجدول، بس الـ environment بتاعه بيتحرر."
+     ]
+    },
+    {
+     "name": "command_ft()  —  ft",
+     "cmd": null,
+     "sig": "int command_ft(int number_of_arguments, char **arguments);",
+     "file": "kern/command_prompt.c",
+     "tag": "write",
+     "what": "بيحرر الـ page table بتاعة عنوان معين: بيجيب الجدول بـ get_page_table، بترجّع frame الجدول للـ free list، وبيصفّر الـ directory entry. الصفحات نفسها مش بتتحرر.",
+     "params": [
+      [
+       "arguments[1]",
+       "الـ virtual address"
+      ]
+     ],
+     "ret": "0",
+     "code": "int command_ft(int number_of_arguments, char **arguments)\n{\n\tuint32 va = strtol(arguments[1], NULL, 16);\n\n\tuint32 *ptr_page_table = NULL;\n\tget_page_table(ptr_page_directory, (void *)va, 0, &ptr_page_table);\n\n\tif (ptr_page_table == NULL)\n\t{\n\t\tcprintf(\"no page table at %x\\n\", va);\n\t\treturn 0;\n\t}\n\n\t// virtual address @ kernel -> physical -> Frame_Info\n\tstruct Frame_Info *ptr_table_frame =\n\t\t\tto_frame_info(K_PHYSICAL_ADDRESS(ptr_page_table));\n\n\tptr_table_frame->references = 0;\n\tfree_frame(ptr_table_frame);\n\n\t// remove the link between the directory and the table\n\tptr_page_directory[PDX(va)] = 0;\n\n\ttlb_invalidate(ptr_page_directory, (void *)va);\n\n\treturn 0;\n}",
+     "notes": [
+      "مثال اللاب: meminfo قبل وبعد ft بيزيد frame واحد بس، لأن الصفحة نفسها لسه موجودة.",
+      "من غير tlb_invalidate، قراءة العنوان بعد ft ممكن تنجح لأن التحويل لسه في الـ TLB. ده بالظبط سؤال اللاب."
+     ]
+    }
+   ]
+  }
+ ]
+}

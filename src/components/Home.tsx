@@ -342,6 +342,12 @@ export function LabsIndex({ subject }: { subject: FullSubject }) {
                 <p className="sub">كل لاب: المطلوب بالظبط، وإزاي تعمله خطوة خطوة، والأخطاء اللي بتضيّع وقت.</p>
             </header>
             {subject.id === 'os' ? (
+                <Link className="fn-banner" to={`/${subject.id}/functions`}>
+                    <b>مرجع دوال اللابات</b>
+                    <span>كل دالة في Lab 1 لـ Lab 6 في صفحة واحدة: الكود، والـ parameters، والـ return.</span>
+                </Link>
+            ) : null}
+            {subject.id === 'os' ? (
                 <div className="callout callout--warning">
                     <b>Lab 5</b>
                     ملف لاب 5 مش موجود في فولدر المادة على الدرايف، فمش مكتوب هنا. باقي اللابات كلها موجودة بالترتيب.

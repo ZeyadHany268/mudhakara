@@ -7,6 +7,7 @@ import { LessonPage, ReviewPage } from './components/LessonPage';
 import { HandbookIndex, HandbookSectionPage } from './components/HandbookPage';
 import { RevisionPage } from './components/RevisionPage';
 import { OsModulesPage } from './components/OsModulesPage';
+import { FunctionsRefPage } from './components/FunctionsRefPage';
 import { CheatSheetPage } from './components/CheatSheetPage';
 import { gitCheatsheet } from './content/gitCheatsheet';
 import { lessonDeck, lessonFor, lessonForDeck } from './lessons';
@@ -107,6 +108,9 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
         }
         if (section === 'cheatsheet' && subject.id === 'saad') {
             return { subject, node: <CheatSheetPage sheet={gitCheatsheet} /> };
+        }
+        if (section === 'functions') {
+            return { subject, node: <FunctionsRefPage subjectId={subject.id} /> };
         }
         if (section === 'labs-guide') {
             const lab = subject.labsDoc;
