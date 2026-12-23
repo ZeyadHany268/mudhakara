@@ -522,6 +522,16 @@ export function Sidebar({
                                 <span>شرح اللابات</span>
                                 <i>{subject.labsDoc.toc.modules.length}</i>
                             </p>
+                            {subject.id === 'network' ? (
+                                <Link
+                                    to={`/${subject.id}/commands`}
+                                    className={`side-link${isActive(path, `/${subject.id}/commands`, true) ? ' is-active' : ''}`}
+                                    onClick={onClose}
+                                >
+                                    <span className="side-num">&gt;_</span>
+                                    <span className="side-txt" dir="auto">أوامر اللابات</span>
+                                </Link>
+                            ) : null}
                             {subject.id === 'saad' ? (
                                 <Link
                                     to={`/${subject.id}/cheatsheet`}
