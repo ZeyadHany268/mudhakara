@@ -16,6 +16,9 @@ export function registerServiceWorker() {
                 };
                 document.addEventListener('visibilitychange', check);
                 window.addEventListener('focus', check);
+                /* A link that only changes the hash does not reload the page, so check for a new
+                   build then too: an old bundle does not know routes added by a newer deploy. */
+                window.addEventListener('hashchange', check);
             })
             .catch(() => {
                 /* no service worker: the site still works, just not offline */

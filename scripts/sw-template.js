@@ -58,7 +58,8 @@ self.addEventListener('fetch', (event) => {
             (async () => {
                 const cache = await caches.open(CACHE);
                 try {
-                    const fresh = await fetch(request);
+                    /* cache: 'reload' skips the HTTP cache, so a new deploy is seen immediately. */
+                    const fresh = await fetch(request, { cache: 'reload' });
                     if (fresh && fresh.status === 200) cache.put(request, fresh.clone());
                     return fresh;
                 } catch (err) {
