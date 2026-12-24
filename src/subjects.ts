@@ -20,6 +20,7 @@ import { dbL10 } from './content/databaseL10';
 import type { SearchItem } from './content';
 import type { Handbook } from './content/handbook-types';
 import { otherSubjects } from './data/other-subjects';
+import { networkExams } from './content/networkExams';
 import type { FullSubject, OutlineSubject, OutlineSubjectBase, SearchHit, Subject } from './site-types';
 import { arCount } from './stats';
 
@@ -163,7 +164,23 @@ export const networkSubject: OutlineSubject = {
         'شبكات الحاسب: المحاضرات التسعة واللابات التسعة. لابات 1 لـ 9 مشروحة بالكامل على ترتيب سلايدات الدكتور، وتحتها خريطة كل محاضرة وكل لاب من الملف نفسه.',
     status: 'لابات 1 لـ 9 مشروحة (eNSP، VLSM، Routing، OSPF، FTP و DHCP). المحاضرات لسه بترتيب سلايداتها كلينكات.',
     labsDoc: { toc: networkLabsToc, load: loadNetworkLabs },
-    searchIndex: () => (networkBase ? outlineIndex(networkBase) : []),
+    searchIndex: () => [
+        ...(networkBase ? outlineIndex(networkBase) : []),
+        ...networkExams.questions.map((question) => ({
+            title: `${question.label} — ${question.title}`,
+            path: '/network/exams',
+            kind: 'امتحانات العملي',
+            meta: question.topics.join(' · '),
+            hay: [
+                question.label,
+                question.title,
+                question.summary,
+                ...question.topics,
+                ...question.steps.map((step) => `${step.text} ${(step.cmds || []).join(' ')}`),
+            ].join(' '),
+            anchor: question.id,
+        })),
+    ],
 };
 
 export const reportSubject: FullSubject = {

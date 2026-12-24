@@ -415,6 +415,16 @@ export function Sidebar({
                                     <span className="side-txt" dir="auto">أوامر اللابات</span>
                                 </Link>
                             ) : null}
+                            {subject.id === 'network' ? (
+                                <Link
+                                    to={`/${subject.id}/exams`}
+                                    className={`side-link${isActive(path, `/${subject.id}/exams`) ? ' is-active' : ''}`}
+                                    onClick={onClose}
+                                >
+                                    <span className="side-num">؟</span>
+                                    <span className="side-txt" dir="auto">امتحانات العملي</span>
+                                </Link>
+                            ) : null}
                             {guideExtras.map((module, i) => {
                                 const to = `/${subject.id}/labs-guide/${module.slug}`;
                                 return (
@@ -530,6 +540,16 @@ export function Sidebar({
                                 >
                                     <span className="side-num">&gt;_</span>
                                     <span className="side-txt" dir="auto">أوامر اللابات</span>
+                                </Link>
+                            ) : null}
+                            {subject.id === 'network' ? (
+                                <Link
+                                    to={`/${subject.id}/exams`}
+                                    className={`side-link${isActive(path, `/${subject.id}/exams`, true) ? ' is-active' : ''}`}
+                                    onClick={onClose}
+                                >
+                                    <span className="side-num">؟</span>
+                                    <span className="side-txt" dir="auto">امتحانات العملي</span>
                                 </Link>
                             ) : null}
                             {subject.id === 'saad' ? (
