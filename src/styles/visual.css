@@ -970,13 +970,13 @@ body::after {
     position: fixed;
     inset: 0;
     z-index: 90;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
+    display: block;
     padding: 16px;
     overflow: auto;
+    -webkit-overflow-scrolling: touch;
     background: rgba(6, 8, 18, 0.93);
     cursor: zoom-out;
+    direction: ltr;
 }
 
 .ne-zoom img {
@@ -984,6 +984,7 @@ body::after {
     width: 100%;
     max-width: 1200px;
     height: auto;
+    margin: 0 auto;
     border-radius: 8px;
     background: #ffffff;
 }
@@ -1005,6 +1006,7 @@ body::after {
 @media (max-width: 640px) {
     .ne-paper { padding: 6px; }
     .ne-title { font-size: 1rem; }
-    .ne-zoom img { width: 1500px; max-width: none; }
+    .ne-zoom { padding: 8px; }
+    .ne-zoom img { width: 1200px; max-width: none; margin: 0; }
     .ne-stepbody .hb-code pre { font-size: 0.72rem; }
 }
