@@ -8,6 +8,14 @@
       "title": "Telnet: السيرفر والكلاينت",
       "goal": "R1 سيرفر Telnet على 10.1.1.1/24 و R2 كلاينت على 10.1.1.2/24. تشغّل الخدمة، تعمل user بباسورد، وتدخل من الكلاينت.",
       "topology": "Telnet Client 10.1.1.2/24 (Ethernet 0/0/0) —cable— Telnet Server 10.1.1.1/24 (Ethernet 0/0/0)",
+      "images": [
+        {
+          "src": "./netTopo/telnet.webp",
+          "alt": "توبولوجي اللاب: Telnet Client عنوانه 10.1.1.2/24 متوصل بكابل Ethernet بمنفذ 0/0/0 في Telnet Server عنوانه 10.1.1.1/24",
+          "w": 1400,
+          "h": 303
+        }
+      ],
       "steps": [
         {
           "text": "**على السيرفر**: عنوان IP للإنترفيس:",

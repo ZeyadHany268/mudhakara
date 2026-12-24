@@ -56,6 +56,26 @@ function ExerciseCard({ labId, exercise, index }: { labId: string; exercise: NcE
                 </p>
             ) : null}
 
+            {exercise.images && exercise.images.length ? (
+                <div className="nc-topoimg">
+                    {exercise.images.map((image) => (
+                        <figure key={image.src + image.alt}>
+                            <a href={image.src} target="_blank" rel="noopener noreferrer">
+                                <img
+                                    src={image.src}
+                                    alt={image.alt}
+                                    width={image.w}
+                                    height={image.h}
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </a>
+                            <figcaption className="nc-topohint">اسحب الصورة أو دوس عليها تكبير</figcaption>
+                        </figure>
+                    ))}
+                </div>
+            ) : null}
+
             <ol className="nc-steps">
                 {exercise.steps.map((step, i) => (
                     <StepRow key={i} step={step} n={i + 1} />

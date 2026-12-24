@@ -791,6 +791,52 @@ body::after {
 
 .nc-topo code { white-space: pre-wrap; word-break: break-word; line-height: 1.7; }
 
+.nc-topoimg {
+    margin: 10px 0 4px;
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+
+.nc-topoimg figure {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #ffffff;
+    min-width: 0;
+    direction: ltr;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.nc-topoimg a { display: block; }
+
+.nc-topohint { display: none; }
+
+.nc-topoimg img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+@media (max-width: 640px) {
+    .nc-topoimg img {
+        width: 620px;
+        max-width: none;
+    }
+
+    .nc-topohint {
+        display: block;
+        margin: 6px 2px 0;
+        font-size: 0.72rem;
+        color: var(--ink-2);
+        direction: rtl;
+        text-align: right;
+    }
+}
+
 .nc-steps {
     margin: 14px 0 6px;
     padding: 0;

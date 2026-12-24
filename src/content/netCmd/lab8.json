@@ -8,6 +8,14 @@
       "title": "FTP: السيرفر والكلاينت",
       "goal": "R1 سيرفر FTP على 172.16.1.1/24 و R2 كلاينت على 172.16.1.2/24. تشغّل الخدمة، تعمل user بصلاحيات، وتنزّل وترفع ملف.",
       "topology": "FTP Client 172.16.1.2/24 —cable— FTP Server 172.16.1.1/24",
+      "images": [
+        {
+          "src": "./netTopo/ftp-client-server.webp",
+          "alt": "توبولوجي اللاب: FTP Client عنوانه 172.16.1.2/24 متوصل بكابل بـ FTP Server عنوانه 172.16.1.1/24",
+          "w": 1400,
+          "h": 366
+        }
+      ],
       "steps": [
         {
           "text": "**على السيرفر** فعّل خدمة FTP وحدد الفولدر الافتراضي:",
@@ -63,6 +71,20 @@
       "title": "DHCP — pool من الإنترفيس و pool global",
       "goal": "تخلي الراوتر يوزّع IPs على الأجهزة: pool على G0/0/0 للشبكة 10.1.1.0/24، وpool global تاني للشبكة 10.2.2.0/24 على G0/0/1.",
       "topology": "DHCP Server: G0/0/0 = 10.1.1.1/24 (Host A) | G0/0/1 = 10.2.2.1/24 (Host B)",
+      "images": [
+        {
+          "src": "./netTopo/dhcp-interface.webp",
+          "alt": "توبولوجي pool الإنترفيس: Host A متوصل بمنفذ G0/0/0 في DHCP Server، العنوان 10.1.1.1/24",
+          "w": 1400,
+          "h": 301
+        },
+        {
+          "src": "./netTopo/dhcp-global.webp",
+          "alt": "توبولوجي pool الـ global: Host B متوصل بمنفذ G0/0/1 في DHCP Server، العنوان 10.2.2.1/24",
+          "w": 1400,
+          "h": 297
+        }
+      ],
       "steps": [
         {
           "text": "فعّل DHCP على الراوتر الأول:",

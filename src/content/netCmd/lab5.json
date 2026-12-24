@@ -8,6 +8,14 @@
       "title": "إعداد إنترفيس السويتش يدوي",
       "goal": "توقف الـ auto negotiation وتظبّط الـ duplex والـ speed على G0/0/1، وتتأكد بالأمر.",
       "topology": "Host A —G0/0/1— Switch A",
+      "images": [
+        {
+          "src": "./netTopo/switch-host.webp",
+          "alt": "توبولوجي اللاب: Host A متوصل بمنفذ G0/0/1 في Switch A",
+          "w": 1320,
+          "h": 380
+        }
+      ],
       "steps": [
         {
           "text": "من الـ system view ادخل على الإنترفيس:",
@@ -38,6 +46,14 @@
       "title": "Hands on — شبكة LAN 1 و LAN 2 خلف سويتشين وراوتر",
       "goal": "شبكة فيها Switch 1 و Switch 2 و R1 وأربع أجهزة: LAN 1 على 1.1.1.0/24 و LAN 2 على 2.2.2.0/24. المطلوب: تسمية الراوتر، الوقت، IP لكل إنترفيس شغال، واختبار الوصول للـ default gateway من PC1 و PC4.",
       "topology": "PC1, PC2 → Switch 1 → R1 (GE 0/0/1) | R1 (GE 0/0/2) → Switch 2 → PC3, PC4",
+      "images": [
+        {
+          "src": "./netTopo/lan1-lan2.webp",
+          "alt": "توبولوجي اللاب: LAN 1 على 1.1.1.0/24 وLAN 2 على 2.2.2.0/24، راوتر R1 في النص، سويتش في كل لان، وPC1 وPC2 في LAN 1 وPC3 وPC4 في LAN 2",
+          "w": 1400,
+          "h": 770
+        }
+      ],
       "steps": [
         {
           "text": "سمّي الراوتر وظبّط الوقت والتايم زون (نفس أوامر Lab 3):",

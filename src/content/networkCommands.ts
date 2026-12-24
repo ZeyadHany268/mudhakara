@@ -13,10 +13,18 @@ export type NcStep = {
     cmds?: string[];
 };
 
+export type NcTopoImage = {
+    src: string;
+    alt: string;
+    w: number;
+    h: number;
+};
+
 export type NcExercise = {
     title: string;
     goal: string;
     topology?: string;
+    images?: NcTopoImage[];
     steps: NcStep[];
     notes?: string[];
 };

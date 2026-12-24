@@ -7,6 +7,14 @@
     {
       "title": "Topology 1 — تنقل الجهاز والـ connectivity",
       "goal": "راوترين متوصلين: غيّر الأسماء، الوقت والتاريخ، باسورد، idle timeout، header، عناوين الإنترفيسين، واختبر الـ ping.",
+      "images": [
+        {
+          "src": "./netTopo/r1-r3.webp",
+          "alt": "توبولوجي 1: راوتر R1 متوصل براوتر R3 على شبكة 10.0.13.0/24، R1 طرفه .1 وR3 طرفه .3",
+          "w": 1316,
+          "h": 331
+        }
+      ],
       "steps": [
         {
           "text": "الوقت والتايم زون والتحقق:",
@@ -55,6 +63,14 @@
     {
       "title": "Topology 2 — FTP",
       "goal": "R1 سيرفر و R2 كلاينت: تشغيل الخدمة، user بصلاحية 15، دخول من الكلاينت، تنزيل ملف باسم جديد ورفعه باسم تاني.",
+      "images": [
+        {
+          "src": "./netTopo/ftp-r1-r2.webp",
+          "alt": "توبولوجي 2: R1 متوصل بـ R2 على شبكة 10.0.12.0/24، منفذ G0/0/1 في الراوترين",
+          "w": 835,
+          "h": 200
+        }
+      ],
       "steps": [
         {
           "text": "الأساسيات على الاتنين:",
@@ -107,6 +123,14 @@
     {
       "title": "Topology 3 — Static + Default + Backup",
       "goal": "نفس سيناريو Lab 6 بالحرف: static routes، floating backup، default route، وbackup default، مع الاختبار بـ shutdown و tracert.",
+      "images": [
+        {
+          "src": "./netTopo/static-routes.webp",
+          "alt": "توبولوجي 3: R1 وR2 وR3، الوصلات 10.0.12.0/24 و10.0.23.0/24 و10.0.13.0/24، وكل راوتر عليه Loopback0",
+          "w": 988,
+          "h": 664
+        }
+      ],
       "steps": [
         {
           "text": "عناوين التلات راوترات (زي Lab 6 بالظبط):",
@@ -177,6 +201,14 @@
     {
       "title": "Topology 4 — OSPF single area",
       "goal": "نفس سيناريو Lab 7: router-ids 10.0.1.1 / 10.0.2.2 / 10.0.3.3، إعلان الشبكات في area 0، التحقق من الـ peer، وتغيير hello/dead.",
+      "images": [
+        {
+          "src": "./netTopo/ospf.webp",
+          "alt": "توبولوجي 4: R1 وR2 وR3 مع Loopback0 على كل راوتر وLoopback2 على 172.16.0.1/24 على R3",
+          "w": 900,
+          "h": 621
+        }
+      ],
       "steps": [
         {
           "text": "الأساسيات على R1 و R2 و R3 (زي Lab 7):",
