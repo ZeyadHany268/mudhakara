@@ -8,6 +8,10 @@ import { lessonForDeck } from '../lessons';
 import { arCount } from '../stats';
 import { bidi } from '../bidi';
 
+/* A row whose own title already carries its number ("Lab 3", "محاضرة 0") must not
+   also show a list index: two numbers for one row is the bug this replaces. */
+const NUMBERED = /^\s*(محاضرة|محاضرات|لاب|لابات|Lab|Lecture|Sheet|شيت|امتحان|Exam)\s*[\d٠-٩]/i;
+
 function honest(text: string) {
     return (
         <div className="honest">
@@ -78,9 +82,12 @@ export function OutlineSubjectPage({ subject }: { subject: OutlineSubject }) {
                     <h2>{group.label}</h2>
                     {group.note ? <p className="muted">{group.note}</p> : null}
                     <div className="list">
-                        {group.items.map((item) => (
+                        {group.items.map((item, gi) => (
                             <Link key={item.id} className="list-row" to={`/${subject.id}/doc/${item.id}`}>
-                                <span className="list-name">{item.title}</span>
+                                {NUMBERED.test(item.title) ? null : (
+                                    <span className="list-num">{String(gi + 1).padStart(2, '0')}</span>
+                                )}
+                                <span className="list-name">{bidi(item.title)}</span>
                                 <span className="list-detail">
                                     {lessonForDeck(subject.id, item.id)
                                         ? 'مشروح بالكامل'
