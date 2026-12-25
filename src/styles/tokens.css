@@ -126,3 +126,43 @@ html[data-theme='dark'] {
     --glass: rgba(255, 255, 255, 0.055);
     --glass-line: rgba(255, 255, 255, 0.12);
 }
+
+/* ---------- per-subject accents: light ---------- */
+html[data-theme='light'][data-subject='home'],
+html[data-theme='light'] [data-subject='home'] { --accent: #3A2FBE; --accent-2: #0E9F9F; --accent-soft: #E6E4FB; --accent-line: #C3BEF4; --on-accent: #FFFFFF; }
+html[data-theme='light'][data-subject='os'],
+html[data-theme='light'] [data-subject='os'] { --accent: #2F49E0; --accent-2: #00A6C0; --accent-soft: #E4E8FF; --accent-line: #BFC8FB; --on-accent: #FFFFFF; }
+html[data-theme='light'][data-subject='dsp'],
+html[data-theme='light'] [data-subject='dsp'] { --accent: #6D28D9; --accent-2: #DB2777; --accent-soft: #F0E6FE; --accent-line: #D8C2FA; --on-accent: #FFFFFF; }
+html[data-theme='light'][data-subject='report'],
+html[data-theme='light'] [data-subject='report'] { --accent: #A83609; --accent-2: #D97706; --accent-soft: #FCEBE0; --accent-line: #F4C9AC; --on-accent: #FFFFFF; }
+html[data-theme='light'][data-subject='database'],
+html[data-theme='light'] [data-subject='database'] { --accent: #0B655D; --accent-2: #15803D; --accent-soft: #DFF3EF; --accent-line: #AEDBD2; --on-accent: #FFFFFF; }
+html[data-theme='light'][data-subject='network'],
+html[data-theme='light'] [data-subject='network'] { --accent: #025C8F; --accent-2: #0891B2; --accent-soft: #E0EEF8; --accent-line: #B2D4EA; --on-accent: #FFFFFF; }
+html[data-theme='light'][data-subject='saad'],
+html[data-theme='light'] [data-subject='saad'] { --accent: #A80F34; --accent-2: #EA580C; --accent-soft: #FCE5EA; --accent-line: #F3BCC8; --on-accent: #FFFFFF; }
+html[data-theme='light'][data-subject='analysis'],
+html[data-theme='light'] [data-subject='analysis'] { --accent: #3F6A0B; --accent-2: #0D9488; --accent-soft: #EDF5DC; --accent-line: #CDE0A8; --on-accent: #FFFFFF; }
+html[data-theme='light'][data-subject='numerical'],
+html[data-theme='light'] [data-subject='numerical'] { --accent: #A31616; --accent-2: #A83609; --accent-soft: #FBE6E4; --accent-line: #F1BEBA; --on-accent: #FFFFFF; }
+
+/* ---------- per-subject accents: dark ---------- */
+html[data-theme='dark'][data-subject='home'],
+html[data-theme='dark'] [data-subject='home'] { --accent: #A78BFA; --accent-2: #5EEAD4; --accent-soft: rgba(167, 139, 250, 0.18); --accent-line: rgba(167, 139, 250, 0.42); --on-accent: #0B0B12; }
+html[data-theme='dark'][data-subject='os'],
+html[data-theme='dark'] [data-subject='os'] { --accent: #8AA0FF; --accent-2: #5EEAD4; --accent-soft: rgba(138, 160, 255, 0.18); --accent-line: rgba(138, 160, 255, 0.42); --on-accent: #0B0B12; }
+html[data-theme='dark'][data-subject='dsp'],
+html[data-theme='dark'] [data-subject='dsp'] { --accent: #C6A5FF; --accent-2: #FF9EDB; --accent-soft: rgba(198, 165, 255, 0.18); --accent-line: rgba(198, 165, 255, 0.42); --on-accent: #0B0B12; }
+html[data-theme='dark'][data-subject='report'],
+html[data-theme='dark'] [data-subject='report'] { --accent: #FFA45C; --accent-2: #FFD166; --accent-soft: rgba(255, 164, 92, 0.18); --accent-line: rgba(255, 164, 92, 0.42); --on-accent: #0B0B12; }
+html[data-theme='dark'][data-subject='database'],
+html[data-theme='dark'] [data-subject='database'] { --accent: #6EE7B7; --accent-2: #38BDF8; --accent-soft: rgba(110, 231, 183, 0.18); --accent-line: rgba(110, 231, 183, 0.42); --on-accent: #0B0B12; }
+html[data-theme='dark'][data-subject='network'],
+html[data-theme='dark'] [data-subject='network'] { --accent: #67D4FF; --accent-2: #A5B4FC; --accent-soft: rgba(103, 212, 255, 0.18); --accent-line: rgba(103, 212, 255, 0.42); --on-accent: #0B0B12; }
+html[data-theme='dark'][data-subject='saad'],
+html[data-theme='dark'] [data-subject='saad'] { --accent: #FF9EB5; --accent-2: #FFC46B; --accent-soft: rgba(255, 158, 181, 0.18); --accent-line: rgba(255, 158, 181, 0.42); --on-accent: #0B0B12; }
+html[data-theme='dark'][data-subject='analysis'],
+html[data-theme='dark'] [data-subject='analysis'] { --accent: #C6F06A; --accent-2: #5EEAD4; --accent-soft: rgba(198, 240, 106, 0.18); --accent-line: rgba(198, 240, 106, 0.42); --on-accent: #0B0B12; }
+html[data-theme='dark'][data-subject='numerical'],
+html[data-theme='dark'] [data-subject='numerical'] { --accent: #FF9A8E; --accent-2: #FFD479; --accent-soft: rgba(255, 154, 142, 0.18); --accent-line: rgba(255, 154, 142, 0.42); --on-accent: #0B0B12; }

@@ -59,7 +59,7 @@ export function Home() {
                     const progress = subjectProgress(subject, marks);
                     const pct = progress.total ? Math.round((progress.done / progress.total) * 100) : 0;
                     return (
-                        <Link key={subject.id} className="card" to={`/${subject.id}`}>
+                        <Link key={subject.id} className="card" data-subject={subject.id} to={`/${subject.id}`}>
                             <b>{subject.name}</b>
                             <span>{subject.nameEn}</span>
                             <span style={{ marginTop: 8 }}>{subjectSize(subject)}</span>

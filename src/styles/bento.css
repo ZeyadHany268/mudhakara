@@ -19,18 +19,24 @@ body {
     line-height: var(--lh-body);
     color: var(--ink);
     background:
-        radial-gradient(1100px 620px at 88% -8%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 62%),
-        radial-gradient(900px 560px at 6% 8%, color-mix(in oklab, var(--accent-2) 12%, transparent), transparent 58%),
+        radial-gradient(1100px 640px at 88% -8%, color-mix(in oklab, var(--accent) 30%, transparent), transparent 64%),
+        radial-gradient(900px 560px at 4% 6%, color-mix(in oklab, var(--accent-2) 22%, transparent), transparent 60%),
+        radial-gradient(760px 520px at 70% 46%, color-mix(in oklab, var(--lavender) 16%, transparent), transparent 66%),
+        radial-gradient(680px 480px at 18% 78%, color-mix(in oklab, var(--butter) 24%, transparent), transparent 64%),
         linear-gradient(180deg, var(--bg-1), var(--bg-2)) fixed;
+    background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }
 
 html[data-theme='dark'] body {
     background:
-        radial-gradient(1200px 700px at 86% -10%, rgba(139, 92, 246, 0.22), transparent 62%),
-        radial-gradient(900px 600px at 8% 10%, rgba(34, 211, 238, 0.14), transparent 60%),
+        radial-gradient(1200px 720px at 86% -10%, color-mix(in oklab, var(--accent) 34%, transparent), transparent 64%),
+        radial-gradient(900px 620px at 6% 8%, color-mix(in oklab, var(--accent-2) 22%, transparent), transparent 62%),
+        radial-gradient(820px 560px at 64% 52%, rgba(124, 58, 237, 0.18), transparent 68%),
+        radial-gradient(700px 520px at 12% 84%, rgba(236, 72, 153, 0.12), transparent 66%),
         linear-gradient(180deg, var(--bg-1), var(--bg-2)) fixed;
+    background-attachment: fixed;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -77,7 +83,7 @@ html[data-theme='dark'] :focus-visible {
     backdrop-filter: blur(18px) saturate(1.2);
     -webkit-backdrop-filter: blur(18px) saturate(1.2);
     border-bottom: 1px solid var(--line);
-    overflow-x: auto;
+    overflow: visible;
     scrollbar-width: none;
 }
 .nav::-webkit-scrollbar { display: none; }
@@ -490,7 +496,22 @@ table.data td { padding: 10px 12px; border-top: 1px solid var(--line-soft); colo
 .callout b { color: var(--ink); }
 .callout--warning { border-inline-start-color: var(--warn); background: var(--warn-soft); }
 .callout--warning b { color: var(--warn); }
-.lesson-callout { background: var(--gold-soft); border-color: color-mix(in oklab, var(--gold) 30%, transparent); }
+.lesson-callout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin: var(--s-4) 0;
+    padding: 14px 16px;
+    border-radius: var(--r-lg);
+    border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
+    background: color-mix(in oklab, var(--accent) 12%, var(--surface));
+}
+.lesson-callout > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 260px; }
+.lesson-callout > div > b { font-size: var(--fs-sm); color: var(--ink); }
+.lesson-callout > div > span { font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.7; }
+.lesson-callout .btn { flex: 0 0 auto; }
 
 /* ---------- buttons and pager ---------- */
 .btn {
@@ -510,7 +531,7 @@ table.data td { padding: 10px 12px; border-top: 1px solid var(--line-soft); colo
     transition: transform 0.16s var(--ease), border-color 0.16s var(--ease);
 }
 .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
-.btn--accent { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent); border: 0; }
+.btn--accent { background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 62%, var(--accent-2))); color: var(--on-accent); border: 0; }
 html[data-theme='dark'] .btn--accent { color: #0B0B12; }
 
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin: var(--s-6) 0 0; }
@@ -1082,4 +1103,94 @@ body.side-open .ask-btn { opacity: 0; pointer-events: none; }
 .side-progress span, .side-progress > div > span { transition: width .6s cubic-bezier(.22, .61, .36, 1); }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0ms !important; transition-duration: .001ms !important; }
+}
+
+/* ---------- colour layer: per-subject accent on every surface ---------- */
+.brand-mark {
+    background-image: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: var(--on-accent);
+    box-shadow: 0 8px 18px -12px color-mix(in oklab, var(--accent) 80%, transparent);
+}
+
+.card {
+    background-image: linear-gradient(158deg, color-mix(in oklab, var(--accent) 13%, transparent), transparent 58%);
+    border-color: color-mix(in oklab, var(--accent) 20%, var(--line));
+}
+.card:hover {
+    border-color: var(--accent-line);
+    box-shadow: 0 22px 46px -32px color-mix(in oklab, var(--accent) 70%, transparent);
+}
+
+.chip {
+    background: color-mix(in oklab, var(--accent) 9%, var(--surface));
+    border-color: color-mix(in oklab, var(--accent) 22%, var(--line));
+}
+.chip:hover { border-color: var(--accent); color: var(--ink); }
+
+.list-row {
+    background-image: linear-gradient(270deg, color-mix(in oklab, var(--accent) 10%, transparent), transparent 46%);
+    border-color: color-mix(in oklab, var(--accent) 16%, var(--line));
+}
+.list-num { color: var(--accent); }
+.list-row:hover { border-color: var(--accent-line); }
+
+.sec-label {
+    background: color-mix(in oklab, var(--accent) 14%, transparent);
+    color: var(--ink);
+    border: 1px solid color-mix(in oklab, var(--accent) 26%, transparent);
+}
+
+.page-head h1 { position: relative; padding-bottom: 10px; }
+.page-head h1::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: 0;
+    width: 68px;
+    height: 5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.stat b { color: var(--ink); }
+.stat {
+    background-image: linear-gradient(150deg, color-mix(in oklab, var(--accent) 12%, transparent), transparent 70%);
+    border-color: color-mix(in oklab, var(--accent) 20%, var(--line));
+}
+
+.side-item.is-current,
+.side-group .is-current {
+    background: color-mix(in oklab, var(--accent) 14%, transparent);
+    color: var(--ink);
+}
+
+.btn-primary, .ask-btn {
+    background-image: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 62%, var(--accent-2)));
+    color: var(--on-accent);
+    border-color: transparent;
+}
+
+.next-link, .is-next { border-color: var(--accent) !important; }
+
+html[data-theme='dark'] .card,
+html[data-theme='dark'] .stat,
+html[data-theme='dark'] .list-row,
+html[data-theme='dark'] .chip {
+    backdrop-filter: blur(14px) saturate(1.25);
+    -webkit-backdrop-filter: blur(14px) saturate(1.25);
+}
+
+/* the home grid: each subject card carries its own hue */
+.card[data-subject] {
+    background-image: linear-gradient(158deg, color-mix(in oklab, var(--accent) 20%, transparent), transparent 62%);
+    border-color: color-mix(in oklab, var(--accent) 30%, var(--line));
+}
+.card[data-subject]::before {
+    content: '';
+    display: block;
+    width: 46px;
+    height: 6px;
+    margin-bottom: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
 }

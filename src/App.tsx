@@ -283,6 +283,11 @@ export function App() {
     const [searchOpen, setSearchOpen] = React.useState(false);
     const { subject, node } = renderRoute(path);
 
+    /* The subject sets the page's accent, so every subject reads as its own colour. */
+    React.useEffect(() => {
+        document.documentElement.setAttribute('data-subject', subject ? subject.id : 'home');
+    }, [subject]);
+
     React.useEffect(() => {
         setSidebarOpen(false);
         const anchor = takePendingAnchor();
