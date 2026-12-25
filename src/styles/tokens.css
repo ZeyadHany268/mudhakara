@@ -6,8 +6,8 @@
     --font-disp: 'Alexandria', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    --fs-2xs: 0.68rem;
-    --fs-xs: 0.76rem;
+    --fs-2xs: 0.76rem;
+    --fs-xs: 0.8rem;
     --fs-sm: 0.85rem;
     --fs-md: 0.95rem;
     --fs-base: 1rem;

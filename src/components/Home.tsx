@@ -4,6 +4,7 @@ import { useProgress } from '../progress';
 import { Link } from '../router';
 import { subjectById, subjects, subjectSize } from '../subjects';
 import { arCount, lectureProgress, subjectProgress, totalSlides } from '../stats';
+import { bidi } from '../bidi';
 function Continue({ subject }: { subject?: Subject }) {
     const { last } = useProgress();
     if (!last) return null;
@@ -156,7 +157,7 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                     <div className="list">
                         <Link className="list-row" to={`/${subject.id}/labs-guide`}>
                             <span className="list-num">★</span>
-                            <span className="list-name">{subject.labsDoc.toc.titleAr}</span>
+                            <span className="list-name">{bidi(subject.labsDoc.toc.titleAr)}</span>
                             <span className="list-detail">{`${subject.labsDoc.toc.modules.length} ${arCount(subject.labsDoc.toc.modules.length, 'قسم', 'أقسام')}`}</span>
                             <span className="list-value">افتح ←</span>
                         </Link>
