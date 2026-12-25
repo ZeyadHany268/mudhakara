@@ -25,11 +25,10 @@ function isolateLatin(text: string, keyBase: string): React.ReactNode[] {
         const trail = run.slice(core.length);
         if (m.index > last) out.push(text.slice(last, m.index));
         if (core) {
-            out.push(
-                <span key={`${keyBase}-b${m.index}`} className="bidi-ltr">
-                    {core}
-                </span>,
-            );
+            /* Unicode isolates beat CSS isolates here: Chrome mis-places an
+               inline isolated span mid-line in RTL paragraphs, which drew the
+               English term on top of the Arabic word next to it. */
+            out.push(`\u2066${core}\u2069`);
         }
         if (trail) out.push(trail);
         last = m.index + run.length;

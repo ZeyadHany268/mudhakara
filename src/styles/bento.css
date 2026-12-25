@@ -318,7 +318,6 @@ html[data-theme='dark'] .brand-mark { color: #0B0B12; }
     font-family: var(--font-disp);
     font-size: var(--fs-hero);
     line-height: 1.15;
-    letter-spacing: -0.015em;
     font-weight: 700;
 }
 .page-head .sub,
@@ -341,7 +340,7 @@ html[data-theme='dark'] .brand-mark { color: #0B0B12; }
 /* ---------- content ---------- */
 .prose { max-width: var(--content-w); min-width: 0; }
 .prose p, .prose li { font-size: var(--fs-md); line-height: var(--lh-body); color: var(--ink-2); }
-.prose b, .prose strong { color: var(--ink); font-weight: 600; }
+.prose b, .prose strong { color: var(--ink); font-weight: 700; font-synthesis: none; }
 .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-line); }
 html[data-theme='dark'] .prose a { color: var(--mint); text-decoration-color: rgba(126, 240, 207, 0.4); }
 .prose h2 { font-family: var(--font-disp); font-size: var(--fs-2xl); line-height: 1.3; margin: var(--s-6) 0 var(--s-3); font-weight: 700; }
@@ -381,7 +380,7 @@ html[data-theme='dark'] .prose a { color: var(--mint); text-decoration-color: rg
 }
 .prose img, .prose figure img { max-width: 100%; height: auto; border-radius: var(--r-md); }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-5) 0; }
-.bidi-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.bidi-ltr { direction: ltr; unicode-bidi: isolate; display: inline; }
 
 /* ---------- sections ---------- */
 .section { margin: 0 0 var(--s-6); }
@@ -982,3 +981,32 @@ html.theme-switching, html.theme-switching * { transition: none !important; anim
     border-color: rgba(255, 255, 255, .16);
     color: #F6EFD6;
 }
+
+/* ---------- bidi and label fixes ---------- */
+.callout > b:first-child {
+    display: block;
+    margin-bottom: 6px;
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    color: var(--ink-3);
+    unicode-bidi: plaintext;
+}
+.chip { unicode-bidi: plaintext; }
+.prose li { unicode-bidi: isolate; }
+.lesson-callout > div > b { display: block; margin-bottom: 4px; }
+body.side-open .ask-btn { opacity: 0; pointer-events: none; }
+.page, .prose { padding-bottom: 96px; }
+
+/* ---------- steps: label and detail on their own rows ---------- */
+.steps { list-style: none; padding-inline-start: 0; }
+.steps > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+}
+.steps > li > .step-label { font-size: var(--fs-sm); font-weight: 700; color: var(--ink); }
+.steps > li > .step-detail { font-size: var(--fs-sm); color: var(--ink-2); }

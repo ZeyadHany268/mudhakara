@@ -5,6 +5,7 @@ import { BlockList } from '../components/Blocks';
 import { LessonBlock } from './LessonPage';
 import { rich } from './Blocks';
 import { Prose } from './Prose';
+import { bidi } from '../bidi';
 import { Link, scrollToId } from '../router';
 import { AskButton, blocksText } from './AskButton';
 
@@ -30,7 +31,7 @@ export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: She
 
             <div className="callout">
                 <b>المصدر</b>
-                {`${sheet.source} — ${sheet.covers}`}
+                {bidi(`${sheet.source} — ${sheet.covers}`)}
             </div>
 
 
@@ -104,7 +105,7 @@ export function LabPage({ subject, lab, task }: { subject: FullSubject; lab: Lab
 
             <div className="callout">
                 <b>المصدر</b>
-                {`${lab.source} — ${lab.goal}`}
+                {bidi(`${lab.source} — ${lab.goal}`)}
             </div>
 
             {!active && lab.introBlocks?.length ? (

@@ -2,7 +2,7 @@
    light = bento on paper, dark = bento on ink glass. */
 
 :root {
-    --font-ar: 'Alexandria', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+    --font-ar: 'IBM Plex Sans Arabic', 'Alexandria', 'Segoe UI', Tahoma, sans-serif;
     --font-disp: 'Alexandria', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 

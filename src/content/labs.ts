@@ -11,7 +11,7 @@ export const labs: Lab[] = [
         titleAr: 'لاب 1: البيئة والكيرنل — التنقل في الكود وإضافة أوامر للشل',
         titleEn: 'Lab 1: Environment + Kernel I',
         source: 'ملف Lab1.docx من فولدر [OS27] Lab 1 في الدرايف (النسخة الأصلية)',
-        goal: 'تشغيل بيئة FOS على Bochs، فهم مسار الإقلاع وبنية الكود، وإضافة أوامر جديدة للشل (ver وadd وfact)',
+        goal: 'تشغيل بيئة FOS على Bochs، فهم مسار الإقلاع وبنية الكود، وإضافة أوامر جديدة للشل (ver و add و fact)',
         language: 'C',
         tasks: [
             {
