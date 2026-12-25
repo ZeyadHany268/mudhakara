@@ -130,8 +130,15 @@ export function Navbar({
         const onDown = (event: MouseEvent) => {
             if (themeRef.current && !themeRef.current.contains(event.target as Node)) setThemeOpen(false);
         };
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setThemeOpen(false);
+        };
         document.addEventListener('mousedown', onDown);
-        return () => document.removeEventListener('mousedown', onDown);
+        document.addEventListener('keydown', onKey);
+        return () => {
+            document.removeEventListener('mousedown', onDown);
+            document.removeEventListener('keydown', onKey);
+        };
     }, [themeOpen]);
 
     React.useEffect(() => {
