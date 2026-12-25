@@ -9,6 +9,9 @@ import { osL04 } from './content/lessons/os-l04';
 import { osL05 } from './content/lessons/os-l05';
 import { osL06 } from './content/lessons/os-l06';
 import { osL07 } from './content/lessons/os-l07';
+import { saadL01 } from './content/lessons/saad-l01';
+import { saadL02 } from './content/lessons/saad-l02';
+import { saadL03 } from './content/lessons/saad-l03';
 
 function pick(list: Concept[], id: string): Concept {
     const found = list.find((concept) => concept.id === id);
@@ -44,6 +47,9 @@ export const lessons: Record<string, Lesson> = {
     'os/l06': osL06,
     'os/l07': osL07,
     'network/l01': networkL01,
+    'saad/l01': saadL01,
+    'saad/l02': saadL02,
+    'saad/l03': saadL03,
 };
 
 export function lessonFor(subjectId: string, slug: string): Lesson | undefined {
@@ -53,6 +59,9 @@ export function lessonFor(subjectId: string, slug: string): Lesson | undefined {
 /** Deck id -> lesson slug, so a file page can point at its written explanation. */
 export const lessonDeck: Record<string, string> = {
     'network/deck-1': 'l01',
+    'saad/deck-1': 'l01',
+    'saad/deck-2': 'l02',
+    'saad/deck-3': 'l03',
 };
 
 export function lessonForDeck(subjectId: string, itemId: string): Lesson | undefined {

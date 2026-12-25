@@ -150,8 +150,8 @@ const saadBase = otherSubjects.find((subject) => subject.id === 'saad');
 export const saadSubject: OutlineSubject = {
     ...(saadBase as OutlineSubjectBase),
     intro:
-        'SAAD: عشر محاضرات وعشر لابات (Git، Jira، Trello، Scrum، Refactoring) وامتحانات ميدتيرم. لابات 1 لـ 9 مشروحة بالكامل على ترتيب سلايدات الدكتور، وتحتها خريطة المحاضرات واللابات والامتحانات.',
-    status: 'لابات 1 لـ 9 مشروحة (Git من الأول لـ CI/CD، Trello، Jira، Working on Jira، Refactoring). لاب 10 لسه، وباقي المحاضرات والامتحانات بترتيب سلايداتها كلينكات.',
+        'SAAD: عشر محاضرات وعشر لابات (Git، Jira، Trello، Scrum، Refactoring) وامتحانات ميدتيرم. لابات 1 لـ 9 مشروحة بالكامل على ترتيب سلايدات الدكتور، ومحاضرات 1 لـ 3 مشروحة بالكامل كمان (Introduction to BA، Project Planning، Requirements Engineering I)، وتحتها خريطة المحاضرات واللابات والامتحانات.',
+    status: 'لابات 1 لـ 9 مشروحة (Git من الأول لـ CI/CD، Trello، Jira، Working on Jira، Refactoring)، ومحاضرات 1 و2 و3 مشروحة بالكامل بمفاهيمها وورقة مراجعة وكويز. لاب 10 وباقي المحاضرات لسه، والامتحانات بترتيب سلايداتها كلينكات.',
     labsDoc: { toc: saadLabsToc, load: loadSaadLabs },
     searchIndex: () => (saadBase ? outlineIndex(saadBase) : []),
 };

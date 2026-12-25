@@ -52,6 +52,8 @@ export type Lesson = {
     titleEn: string;
     /** Where the lesson comes from: file name and what part of it it covers. */
     source: string;
+    /** What the explanation was built from, when it is not the lecture file itself. */
+    builtFrom?: string;
     /** Anything the file contains that the lesson cannot read or cover, stated plainly. */
     sourceGaps?: string[];
     slides: number;

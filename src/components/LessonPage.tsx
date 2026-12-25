@@ -2,6 +2,7 @@ import React from 'react';
 import type { CalcBlock, Concept, ExampleBlock, FlowBlock, LBlock, Lesson, StepsBlock } from '../content/lesson-types';
 import type { Block } from '../content/types';
 import { BlockView, rich } from './Blocks';
+import { Flashcards } from './Flashcards';
 import { Link, scrollToId } from '../router';
 import { setLast } from '../progress';
 type SubjectRef = { id: string; name: string };
@@ -151,7 +152,7 @@ export function LessonPage({
                     <span>
                         حوالي <b>{lesson.minutes}</b> دقيقة
                     </span>
-                    <span>مبني على ملف المحاضرة كامل</span>
+                    <span>{lesson.builtFrom ?? 'مبني على ملف المحاضرة كامل'}</span>
                 </div>
             </header>
 
@@ -182,6 +183,16 @@ export function LessonPage({
                     </p>
                 </section>
             ))}
+
+            {lesson.review.test.length ? (
+                <section id="cards" className="section">
+                    <div className="section-rule" />
+                    <p className="sec-label">بطاقات</p>
+                    <h2>فلاش كاردز</h2>
+                    <p>بطاقة واحدة في المرة: السؤال قصادك، واقلبها تشوف الإجابة والسبب. لو مش عارف الإجابة على طول، ارجع للجزء اللي فوق قبل ما تكمل.</p>
+                    <Flashcards questions={lesson.review.test} />
+                </section>
+            ) : null}
 
             <section id="close" className="section">
                 <div className="section-rule" />
