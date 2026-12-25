@@ -1266,3 +1266,8 @@ html[data-theme='dark'] .chip {
     .list-detail { grid-column: 2; }
     .list-value { grid-column: 2; }
 }
+
+/* phones: the giant watermark number sits behind the chips and reads as a glitch */
+@media (max-width: 560px) {
+    .hb-ghost, .ghost { display: none; }
+}
