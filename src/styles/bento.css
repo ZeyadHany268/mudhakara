@@ -372,22 +372,25 @@ html[data-theme='dark'] .brand-mark { color: #0B0B12; }
 .prose b, .prose strong { color: var(--ink); font-weight: 700; font-synthesis: none; }
 .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-line); }
 /* buttons and pills are not prose links: they keep their own colour and no underline */
-.prose a.btn,
 .prose a.btn--accent,
 .prose a.ask-btn,
+.lesson-callout a.btn {
+    color: var(--on-accent);
+    text-decoration: none;
+}
+/* a plain pill keeps the page's ink: on an accent fill only the accent buttons go light */
+.prose a.btn,
 .prose a.chip,
 .prose a.card,
 .prose a.list-row,
-.prose a.next-link,
-.lesson-callout a.btn {
-    color: var(--on-accent);
+.prose a.next-link {
+    color: var(--ink);
     text-decoration: none;
 }
 .prose a.card,
 .prose a.list-row,
 .prose a.chip,
 .prose a.next-link { color: var(--ink); }
-html[data-theme='dark'] .prose a.btn,
 html[data-theme='dark'] .prose a.btn--accent,
 html[data-theme='dark'] .lesson-callout a.btn { color: #0B0B12; }
 html[data-theme='dark'] .prose a { color: var(--mint); text-decoration-color: rgba(126, 240, 207, 0.4); }

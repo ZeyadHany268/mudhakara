@@ -509,7 +509,9 @@ export function Sidebar({
                                         className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
                                         onClick={onClose}
                                     >
-                                        <span className="side-num">{pad2(i + 1)}</span>
+                                        {NUMBERED_TITLE.test(module.title) ? null : (
+                                            <span className="side-num">{pad2(i + 1)}</span>
+                                        )}
                                         <span className="side-txt" dir="auto">{module.title}</span>
                                     </Link>
                                 );
@@ -527,7 +529,9 @@ export function Sidebar({
                                             className={`side-link${inside ? ' is-active' : ''}`}
                                             onClick={onClose}
                                         >
-                                            <span className="side-num">{pad2(lab ? lab.num : n)}</span>
+                                            {NUMBERED_TITLE.test(lab ? lab.titleAr : guide!.title) ? null : (
+                                                <span className="side-num">{pad2(lab ? lab.num : n)}</span>
+                                            )}
                                             <span className="side-txt">{lab ? lab.titleAr : guide!.title}</span>
                                         </Link>
                                         {inside ? (
@@ -704,6 +708,10 @@ export function Sidebar({
         </aside>
     );
 }
+
+/* A row already numbered by its own title ("محاضرة 0", "Lab 3") must not also
+   carry a list index: two numbers for one row is what made SAAD read 01 محاضرة 0. */
+const NUMBERED_TITLE = /^\s*(محاضرة|محاضرات|لاب|لابات|Lab|Lecture|Sheet|شيت|امتحان|Exam)\s*[\d٠-٩]/i;
 
 export function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
     const [query, setQuery] = React.useState('');

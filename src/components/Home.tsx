@@ -149,7 +149,7 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                 </div>
             </header>
 
-            <p className="lead">{subject.intro}</p>
+            <p className="lead">{bidi(subject.intro)}</p>
             <Continue subject={subject} />
 
             {subject.labsDoc ? (
