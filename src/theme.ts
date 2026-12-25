@@ -11,16 +11,16 @@ export type ThemeInfo = {
 
 /** The six themes, in the order they appear in the switcher. */
 export const THEMES: ThemeInfo[] = [
-    { id: 'e', label: 'Spectrum Slate', dark: true, swatch: ['#7c5cff', '#22d3ee', '#a3e635', '#fbbf24'] },
-    { id: 'a', label: 'Midnight Glass', dark: true, swatch: ['#7c5cff', '#22d3ee', '#fbbf24', '#fb7185'] },
-    { id: 'c', label: 'Aurora Slate', dark: true, swatch: ['#14e0b0', '#ff4d9d', '#ffd479', '#5ee7c4'] },
-    { id: 'f', label: 'Studio Notebook', dark: false, swatch: ['#4f46e5', '#0d9488', '#d97706', '#e11d48'] },
-    { id: 'd', label: 'Study Deck', dark: false, swatch: ['#58cc02', '#1cb0f6', '#ce82ff', '#ffc800'] },
-    { id: 'b', label: 'Warm Paper', dark: false, swatch: ['#b4531f', '#4d6b3c', '#a16207', '#8c3f14'] },
+    { id: 'b', label: 'Warm Paper', dark: false, swatch: ['#b4531f', '#4a6440', '#fbe9a9'] },
+    { id: 'e', label: 'Spectrum Indigo', dark: true, swatch: ['#8b93ff', '#3ad2e0', '#f2c94c'] },
+    { id: 'a', label: 'Midnight Violet', dark: true, swatch: ['#9b83ff', '#3ad2ee', '#f2c94c'] },
+    { id: 'c', label: 'Aurora Mint', dark: true, swatch: ['#35dfbe', '#ff74ae', '#f2c94c'] },
+    { id: 'd', label: 'Study Deck', dark: false, swatch: ['#4e9c1f', '#2a7fb8', '#fbe9a9'] },
+    { id: 'f', label: 'Studio Plum', dark: false, swatch: ['#8b3a62', '#12796f', '#fbe9a9'] },
 ];
 
 const KEY = 'mudhakara.theme';
-const DEFAULT: ThemeName = 'e';
+const DEFAULT: ThemeName = 'b';
 const listeners = new Set<() => void>();
 
 function isName(value: string | null): value is ThemeName {

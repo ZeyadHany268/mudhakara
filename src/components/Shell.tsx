@@ -50,6 +50,61 @@ function IconPalette() {
     );
 }
 
+/** How far down the current page the reader is, for the bar under the navbar. */
+function useReadingProgress(): number {
+    const [pct, setPct] = React.useState(0);
+
+    React.useEffect(() => {
+        const measure = () => {
+            const pane = document.querySelector('.main') as HTMLElement | null;
+            const scrolled = pane ? pane.scrollTop : window.scrollY;
+            const total = pane ? pane.scrollHeight - pane.clientHeight : document.documentElement.scrollHeight - window.innerHeight;
+            setPct(total > 40 ? Math.min(100, Math.max(0, (scrolled / total) * 100)) : 0);
+        };
+        const pane = document.querySelector('.main') as HTMLElement | null;
+        const target: HTMLElement | Window = pane ?? window;
+        target.addEventListener('scroll', measure, { passive: true });
+        window.addEventListener('resize', measure);
+        window.addEventListener('hashchange', measure);
+        const timer = window.setTimeout(measure, 120);
+        measure();
+        return () => {
+            target.removeEventListener('scroll', measure);
+            window.removeEventListener('resize', measure);
+            window.removeEventListener('hashchange', measure);
+            window.clearTimeout(timer);
+        };
+    }, []);
+
+    return pct;
+}
+
+const TEXT_SIZES = [1, 1.07, 1.15];
+const SIZE_KEY = 'mudhakara.textsize';
+
+/** A+ cycles the reading size; the choice is remembered on this device. */
+function useTextSize(): [number, () => void] {
+    const [step, setStep] = React.useState(() => {
+        try {
+            const raw = Number(localStorage.getItem(SIZE_KEY));
+            return Number.isFinite(raw) && raw >= 0 && raw < TEXT_SIZES.length ? raw : 0;
+        } catch {
+            return 0;
+        }
+    });
+
+    React.useEffect(() => {
+        document.documentElement.style.setProperty('--fs-base', `${TEXT_SIZES[step]}rem`);
+        try {
+            localStorage.setItem(SIZE_KEY, String(step));
+        } catch {
+            /* ignore */
+        }
+    }, [step]);
+
+    return [step, () => setStep((value) => (value + 1) % TEXT_SIZES.length)];
+}
+
 export function Navbar({
     subject,
     onOpenSearch,
@@ -67,6 +122,8 @@ export function Navbar({
     const themeRef = React.useRef<HTMLDivElement>(null);
     const [open, setOpen] = React.useState(false);
     const ref = React.useRef<HTMLDivElement>(null);
+    const progress = useReadingProgress();
+    const [sizeStep, bumpSize] = useTextSize();
 
     React.useEffect(() => {
         if (!themeOpen) return;
@@ -95,6 +152,7 @@ export function Navbar({
 
     return (
         <header className="nav">
+            <span className="nav-progress" style={{ width: `${progress}%` }} aria-hidden="true" />
             <button
                 type="button"
                 className="nav-burger"
@@ -165,6 +223,15 @@ export function Navbar({
                 title="طباعة / PDF"
             >
                 <span>PDF</span>
+            </button>
+            <button
+                type="button"
+                className="nav-size"
+                onClick={bumpSize}
+                aria-label={`حجم الخط: ${Math.round(TEXT_SIZES[sizeStep] * 100)}٪`}
+                title="كبّر أو صغّر الخط"
+            >
+                A+
             </button>
             <div className="theme-wrap" ref={themeRef}>
                 <button

@@ -3,6 +3,7 @@ import type { Lecture } from '../content/types';
 import type { FullSubject } from '../site-types';
 import { BlockList } from '../components/Blocks';
 import { Quiz } from '../components/Quiz';
+import { Flashcards } from '../components/Flashcards';
 import { AskButton, blocksText } from './AskButton';
 import { SectionRecap } from '../components/SectionRecap';
 import { countDone, lectureKey, sectionKey, setLast, useProgress } from '../progress';
@@ -110,7 +111,10 @@ export function LecturePage({
 
     return (
         <article className="prose">
-            <header className="page-head">
+            <header className="book-hero">
+                <span className="ghost" aria-hidden="true">
+                    {lecture.num}
+                </span>
                 <div className="crumb">
                     <Link to={`/${subject.id}`}>{subject.name}</Link>
                     <span>/</span>
@@ -118,8 +122,9 @@ export function LecturePage({
                     <span>/</span>
                     <span>{`محاضرة ${lecture.num}`}</span>
                 </div>
+                <p className="kick">{`محاضرة ${lecture.num} · ${subject.name}`}</p>
                 <h1>{lecture.titleAr}</h1>
-                <p className="sub">{lecture.titleEn}</p>
+                <p className="en">{lecture.titleEn}</p>
                 <div className="page-meta">
                     <span>
                         <b>{lecture.visibleCount}</b> سلايد ظاهر من <b>{lecture.slideCount}</b>
@@ -166,6 +171,9 @@ export function LecturePage({
                 ))}
                 <button type="button" className="chip" onClick={() => scrollToId('review')}>
                     مراجعة
+                </button>
+                <button type="button" className="chip" onClick={() => scrollToId('flashcards')}>
+                    بطاقات
                 </button>
                 <button type="button" className="chip" onClick={() => scrollToId('quiz')}>
                     كويز
@@ -250,6 +258,14 @@ export function LecturePage({
                         <li key={i}>{question}</li>
                     ))}
                 </ol>
+            </section>
+
+            <section id="flashcards" className="section">
+                <div className="section-rule" />
+                <p className="sec-label">بطاقات</p>
+                <h2>فلاش كاردز</h2>
+                <p>بطاقة واحدة في المرة: السؤال قصادك، واقلبها تشوف الإجابة والسبب. لو مش عارف الإجابة على طول، ارجع للجزء اللي فوق قبل ما تكمل.</p>
+                <Flashcards questions={lecture.review.quiz} />
             </section>
 
             <section id="quiz" className="section">

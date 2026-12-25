@@ -77,7 +77,10 @@ export function LabPage({ subject, lab, task }: { subject: FullSubject; lab: Lab
     const shown = active ? [active] : lab.tasks;
     return (
         <article className="prose">
-            <header className="page-head">
+            <header className="book-hero">
+                <span className="ghost" aria-hidden="true">
+                    {lab.num}
+                </span>
                 <div className="crumb">
                     <Link to={`/${subject.id}`}>{subject.name}</Link>
                     <span>/</span>
@@ -85,16 +88,17 @@ export function LabPage({ subject, lab, task }: { subject: FullSubject; lab: Lab
                     <span>/</span>
                     <span>{`لاب ${lab.num}`}</span>
                 </div>
+                <p className="kick">{`لاب ${lab.num} · ${subject.name}`}</p>
                 <h1>{lab.titleAr}</h1>
-                <p className="sub">{lab.titleEn}</p>
-                <div className="sec-actions">
-                    <AskButton title={lab.titleAr} text={blocksText([lab.introBlocks, lab.goal])} label="اسأل عن اللاب" />
-                </div>
+                <p className="en">{lab.titleEn}</p>
                 <div className="page-meta">
                     <span>{lab.language}</span>
                     <span>
                         <b>{lab.tasks.length}</b> تاسكات
                     </span>
+                </div>
+                <div className="sec-actions">
+                    <AskButton title={lab.titleAr} text={blocksText([lab.introBlocks, lab.goal])} label="اسأل عن اللاب" />
                 </div>
             </header>
 

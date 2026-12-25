@@ -9,6 +9,7 @@ import './styles/ui.css';
 import './styles/handbook.css';
 import './styles/revision.css';
 import './styles/visual.css';
+import './styles/studybook.css';
 import './styles/print.css';
 import { registerServiceWorker } from './pwa';
 

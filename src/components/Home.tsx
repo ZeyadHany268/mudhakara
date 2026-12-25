@@ -26,8 +26,13 @@ export function Home() {
 
     return (
         <article className="prose">
-            <header className="page-head">
+            <header className="book-cover">
+                <span className="bits" aria-hidden="true">
+                    {subjects.map((item) => `${item.name} · ${item.nameEn} · `).join('').repeat(8)}
+                </span>
+                <p className="kick">مذكرة · شرح موادك من ملفاتك</p>
                 <h1>مذكرة</h1>
+                <p className="serif">Study Book</p>
                 <p className="sub">شرح موادك من ملفاتك — مكتوب بالعربي، مربوط بالسلايدات الأصلية.</p>
             </header>
 
