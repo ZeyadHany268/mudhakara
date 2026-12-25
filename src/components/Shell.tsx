@@ -8,6 +8,7 @@ import { driveFolderUrl, loadDocHits, searchHits, subjects } from '../subjects';
 import { subjectProgress } from '../stats';
 import { THEMES, useTheme } from '../theme';
 import { useInstallPrompt } from '../pwa';
+import { pad2 } from '../format';
 
 function IconInstall() {
     return (
@@ -379,7 +380,7 @@ export function Sidebar({
                                         className={`side-link${isActive(path, to, true) ? ' is-active' : ''}${done ? ' is-done' : ''}`}
                                         onClick={onClose}
                                     >
-                                        <span className="side-num">{lecture.num}</span>
+                                        <span className="side-num">{pad2(lecture.num)}</span>
                                         <span className="side-txt">{lecture.titleAr}</span>
                                         <span className="side-tick">✓</span>
                                     </Link>
@@ -434,7 +435,7 @@ export function Sidebar({
                                         className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
                                         onClick={onClose}
                                     >
-                                        <span className="side-num">{section.n}</span>
+                                        <span className="side-num">{pad2(section.n)}</span>
                                         <span className="side-txt" dir="auto">{section.titleEn || section.title}</span>
                                     </Link>
                                 );
@@ -456,7 +457,7 @@ export function Sidebar({
                                         className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
                                         onClick={onClose}
                                     >
-                                        <span className="side-num">{sheet.num}</span>
+                                        <span className="side-num">{pad2(sheet.num)}</span>
                                         <span className="side-txt">{sheet.titleAr}</span>
                                     </Link>
                                 );
@@ -508,7 +509,7 @@ export function Sidebar({
                                         className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
                                         onClick={onClose}
                                     >
-                                        <span className="side-num">{String(i + 1).padStart(2, '0')}</span>
+                                        <span className="side-num">{pad2(i + 1)}</span>
                                         <span className="side-txt" dir="auto">{module.title}</span>
                                     </Link>
                                 );
@@ -526,7 +527,7 @@ export function Sidebar({
                                             className={`side-link${inside ? ' is-active' : ''}`}
                                             onClick={onClose}
                                         >
-                                            <span className="side-num">{lab ? lab.num : n}</span>
+                                            <span className="side-num">{pad2(lab ? lab.num : n)}</span>
                                             <span className="side-txt">{lab ? lab.titleAr : guide!.title}</span>
                                         </Link>
                                         {inside ? (
@@ -548,7 +549,7 @@ export function Sidebar({
                                                                   className={`side-link${isActive(path, taskTo, true) ? ' is-active' : ''}`}
                                                                   onClick={onClose}
                                                               >
-                                                                  <span className="side-num">{task.n}</span>
+                                                                  <span className="side-num">{pad2(task.n)}</span>
                                                                   <span className="side-txt">{`تاسك ${task.n}`}</span>
                                                               </Link>
                                                           );

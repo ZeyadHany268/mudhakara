@@ -5,6 +5,7 @@ import { Link } from '../router';
 import { subjectById, subjects, subjectSize } from '../subjects';
 import { arCount, lectureProgress, subjectProgress, totalSlides } from '../stats';
 import { bidi } from '../bidi';
+import { pad2 } from '../format';
 function Continue({ subject }: { subject?: Subject }) {
     const { last } = useProgress();
     if (!last) return null;
@@ -207,7 +208,7 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                     const p = lectureProgress(subject.id, lecture, marks);
                     return (
                         <Link key={lecture.slug} className="list-row" to={`/${subject.id}/lecture/${lecture.slug}`}>
-                            <span className="list-num">{lecture.num}</span>
+                            <span className="list-num">{pad2(lecture.num)}</span>
                             <span className="list-name">{lecture.titleAr}</span>
                             <span className="list-detail">{`${lecture.visibleCount} سلايد`}</span>
                             <span className="list-value">
@@ -222,7 +223,7 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
             <div className="list">
                 {subject.sheets.map((sheet) => (
                     <Link key={sheet.slug} className="list-row" to={`/${subject.id}/sheet/${sheet.slug}`}>
-                        <span className="list-num">{sheet.num}</span>
+                        <span className="list-num">{pad2(sheet.num)}</span>
                         <span className="list-name">{sheet.titleAr}</span>
                         <span className="list-detail">{`${sheet.problems.length} ${arCount(sheet.problems.length, 'مسألة', 'مسائل')}`}</span>
                         <span className="list-value">حل ←</span>
@@ -297,7 +298,7 @@ export function LecturesIndex({ subject }: { subject: FullSubject }) {
                     const p = lectureProgress(subject.id, lecture, marks);
                     return (
                         <Link key={lecture.slug} className="list-row" to={`/${subject.id}/lecture/${lecture.slug}`}>
-                            <span className="list-num">{lecture.num}</span>
+                            <span className="list-num">{pad2(lecture.num)}</span>
                             <span className="list-name">{lecture.titleAr}</span>
                             <span className="list-detail">{lecture.titleEn}</span>
                             <span className="list-value">{p.complete ? 'خلصت ✓' : p.done ? `${p.done}/${p.total}` : `${lecture.minutes} د`}</span>
@@ -324,7 +325,7 @@ export function SheetsIndex({ subject }: { subject: FullSubject }) {
             <div className="list">
                 {subject.sheets.map((sheet) => (
                     <Link key={sheet.slug} className="list-row" to={`/${subject.id}/sheet/${sheet.slug}`}>
-                        <span className="list-num">{sheet.num}</span>
+                        <span className="list-num">{pad2(sheet.num)}</span>
                         <span className="list-name">{sheet.titleAr}</span>
                         <span className="list-detail">{sheet.titleEn}</span>
                         <span className="list-value">{`${sheet.problems.length} ${arCount(sheet.problems.length, 'مسألة', 'مسائل')}`}</span>
