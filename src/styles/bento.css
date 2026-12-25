@@ -737,9 +737,10 @@ html[data-theme='dark'] .rv-hero {
 .search-hit b { display: block; color: var(--ink); font-size: var(--fs-sm); }
 .search-hit span { display: block; color: var(--ink-3); font-size: var(--fs-2xs); }
 .fn-empty, .search-empty { padding: 20px; text-align: center; color: var(--ink-3); font-size: var(--fs-sm); }
-.cheat-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.cheat-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); table-layout: fixed; }
+.cheat-table td, .cheat-table th { min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
 .cheat-row { border-top: 1px solid var(--line-soft); }
-.cheat-cmd { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--accent); padding: 8px 10px; direction: ltr; text-align: left; }
+.cheat-cmd { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--accent); padding: 8px 10px; direction: ltr; text-align: left; overflow-wrap: anywhere; word-break: break-word; }
 
 /* outline pages */
 .outline-list { display: flex; flex-direction: column; gap: 8px; }
@@ -821,6 +822,19 @@ html[data-theme='dark'] .rv-hero {
     .nav-brand span:not(.brand-mark) { display: none; }
     .theme-btn { padding-inline: 8px; }
     .nav-search { padding-inline: 10px; }
+    .brand-text { display: none; }
+    .switcher-btn b { max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nav { min-width: 0; }
+    .switcher, .switcher-btn { min-width: 0; }
+    .nav { gap: 3px; padding-inline: 6px; }
+    .switcher-btn { padding-inline: 8px; }
+    .switcher-btn b { max-width: 76px; }
+    .nav-icon, .nav-burger, .nav-search { width: 32px; min-width: 32px; padding-inline: 0; }
+    .theme-wrap { min-width: 0; }
+    .theme-btn { width: auto; min-width: 40px; padding-inline: 5px; }
+    .theme-dots { gap: 2px; }
+    .theme-dot { width: 8px; height: 8px; }
+    .nav-spacer { min-width: 0; flex: 1 1 0; }
     .card-grid { grid-template-columns: minmax(0, 1fr); }
     .term-list { grid-template-columns: minmax(0, 1fr); }
     .fc-card, .fc-inner { min-height: 240px; }
@@ -954,7 +968,7 @@ html.theme-switching, html.theme-switching * { transition: none !important; anim
 .nc-stepbody, .nc-steptext, .nc-stepnum { font-size: var(--fs-sm); color: var(--ink-2); }
 .fn-count, .cheat-count, .fn-foot, .fn-banner { font-size: var(--fs-2xs); color: var(--ink-3); }
 .fn-banner { padding: 10px 12px; border-radius: var(--r-md); background: var(--accent-soft); color: var(--ink-2); }
-.cheat-fn { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink); }
+.cheat-fn { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink); overflow-wrap: anywhere; word-break: break-word; }
 .osm-ghead, .osm-gtitle, .osm-gnum { font-weight: 700; color: var(--ink); }
 .rail-list, .rail-actions { display: flex; flex-direction: column; gap: 6px; }
 .rail-pill, .rail-label, .rail-dot { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); }
