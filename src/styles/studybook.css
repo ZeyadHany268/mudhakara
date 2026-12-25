@@ -2260,13 +2260,11 @@ html[data-theme='e'] .side-link.is-active .side-num {
         display: grid !important;
     }
 
+    /* The sidebar keeps its place in the grid when it is collapsed: hiding it
+       with display:none moves the content into the zero-width first track and
+       squeezes the page. It stays laid out and is faded out instead. */
     .layout[data-side='hidden'] .side {
-        display: none !important;
-    }
-
-    .layout[data-side='shown'] .side {
-        display: block !important;
-        opacity: 1 !important;
-        pointer-events: auto !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
     }
 }
