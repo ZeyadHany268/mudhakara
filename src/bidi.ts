@@ -14,7 +14,10 @@ function isolateRuns(text: string): string {
     return text.replace(RUN, (run) => {
         const core = run.replace(TRAIL, '');
         if (!core) return run;
-        return `${LRI}${core}${PDI}${run.slice(core.length)}`;
+        /* a Latin run keeps Latin punctuation: an Arabic comma inside it turns
+           the separators into RTL neutrals and the words come out reversed */
+        const latin = core.replace(/،/g, ',').replace(/؛/g, ';');
+        return `${LRI}${latin}${PDI}${run.slice(core.length)}`;
     });
 }
 

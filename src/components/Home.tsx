@@ -9,6 +9,9 @@ import { pad2 } from '../format';
 function Continue({ subject }: { subject?: Subject }) {
     const { last } = useProgress();
     if (!last) return null;
+    /* a subject page offers the way back into that subject, not into whatever
+       was opened last: an OS lecture under a DSP banner is a wrong turn */
+    if (subject && !last.path.startsWith(`/${subject.id}/`) && last.path !== `/${subject.id}`) return null;
     return (
         <Link className="continue" to={last.path}>
             <b>كمّل من هنا</b>
@@ -61,7 +64,7 @@ export function Home() {
                     const progress = subjectProgress(subject, marks);
                     const pct = progress.total ? Math.round((progress.done / progress.total) * 100) : 0;
                     return (
-                        <Link key={subject.id} className="card" data-subject={subject.id} to={`/${subject.id}`}>
+                        <Link key={subject.id} className="card" data-subject={subject.id} data-glyph={subject.nameEn.slice(0, 1)} to={`/${subject.id}`}>
                             <b>{subject.name}</b>
                             <span>{subject.nameEn}</span>
                             <span style={{ marginTop: 8 }}>{subjectSize(subject)}</span>
@@ -192,7 +195,7 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                         </Link>
                         {subject.handbook ? (
                             <Link className="list-row" to={`/${subject.id}/handbook`}>
-                                <span className="list-num">م</span>
+                                <span className="list-num">★</span>
                                 <span className="list-name">{subject.handbook.toc.titleAr}</span>
                                 <span className="list-detail">{`${subject.handbook.toc.sections.length} قسم`}</span>
                                 <span className="list-value">افتح ←</span>
@@ -231,13 +234,14 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                 ))}
             </div>
 
-            <h2>اللابات</h2>
+            {subject.labs.length ? <h2>اللابات</h2> : null}
             {subject.id === 'os' ? (
                 <div className="callout callout--warning">
                     <b>Lab 5</b>
                     ملف لاب 5 مش موجود في فولدر المادة على الدرايف، فمش مكتوب هنا. باقي اللابات كلها موجودة بالترتيب.
                 </div>
             ) : null}
+            {subject.labs.length ? (
             <div className="list">
                 {subject.labs.map((lab) => (
                     <Link key={lab.slug} className="list-row" to={`/${subject.id}/lab/${lab.slug}`}>
@@ -248,6 +252,7 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                     </Link>
                 ))}
             </div>
+            ) : null}
 
             {subject.groups?.length ? (
                 <>
@@ -360,6 +365,7 @@ export function LabsIndex({ subject }: { subject: FullSubject }) {
                     ملف لاب 5 مش موجود في فولدر المادة على الدرايف، فمش مكتوب هنا. باقي اللابات كلها موجودة بالترتيب.
                 </div>
             ) : null}
+            {subject.labs.length ? (
             <div className="list">
                 {subject.labs.map((lab) => (
                     <Link key={lab.slug} className="list-row" to={`/${subject.id}/lab/${lab.slug}`}>
@@ -370,6 +376,7 @@ export function LabsIndex({ subject }: { subject: FullSubject }) {
                     </Link>
                 ))}
             </div>
+            ) : null}
         </article>
     );
 }

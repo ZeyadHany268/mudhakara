@@ -71,7 +71,7 @@ export function OutlineSubjectPage({ subject }: { subject: OutlineSubject }) {
                         <b>{bidi(subject.labsDoc.toc.titleAr)}</b>
                         <span>{bidi(`${subject.labsDoc.toc.modules.length} ${arCount(subject.labsDoc.toc.modules.length, 'قسم', 'أقسام')} — شرح كل لاب بأقسامه وترتيبه من سلايدات الدكتور.`)}</span>
                     </div>
-                    <Link className="btn btn--accent" to={`/${subject.id}/labs-guide`}>
+                    <Link className="btn btn--soft" to={`/${subject.id}/labs-guide`}>
                         افتح شرح اللابات
                     </Link>
                 </div>
@@ -161,7 +161,7 @@ export function OutlineDocPage({
                         <b>اللاب ده مشروح بالكامل</b>
                         <span>الشرح في قسم شرح اللابات، بأقسامه وترتيبه من سلايدات الدكتور. واللي تحت خريطة سلايدات ملف اللاب نفسه.</span>
                     </div>
-                    <Link className="btn btn--accent" to={`/${subject.id}/labs-guide/${labModule.slug}`}>
+                    <Link className="btn btn--soft" to={`/${subject.id}/labs-guide/${labModule.slug}`}>
                         افتح شرح اللاب
                     </Link>
                 </div>

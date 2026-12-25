@@ -190,7 +190,7 @@ html[data-theme='dark'] .brand-mark { color: #0B0B12; }
     font-weight: 700;
     cursor: pointer;
 }
-.switcher-btn b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.switcher-btn b { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .switcher-menu,
 .theme-pop {
     position: absolute;
@@ -457,9 +457,37 @@ html[data-theme='dark'] .sec-label { color: var(--mint); background: rgba(126, 2
 
 /* ---------- cards ---------- */
 .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--s-4); margin: var(--s-4) 0 var(--s-5); }
-/* seven subjects: the first card takes two cells so the last row is never a lone card */
+/* seven subjects: the first card takes two cells so the last row is never a lone card,
+   and its contents spread across both cells instead of hugging one edge */
 @media (min-width: 900px) {
-    .card-grid > .card:first-child { grid-column: span 2; }
+    .card-grid > .card:first-child {
+        grid-column: span 2;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px 24px;
+        padding: calc(var(--s-4) + 2px) calc(var(--s-4) + 6px);
+    }
+    .card-grid > .card:first-child::before { flex: 0 0 46px; margin-bottom: 0; align-self: center; }
+    .card-grid > .card:first-child b { font-size: var(--fs-xl); flex: 0 0 auto; }
+    .card-grid > .card:first-child span { flex: 0 0 auto; }
+    .card-grid > .card:first-child span:last-child { margin-inline-start: auto !important; color: var(--accent); font-weight: 600; }
+    /* the wide card carries its subject's initial as a watermark, so the space
+       beside the text is part of the design instead of a dead area */
+    .card-grid > .card:first-child { position: relative; overflow: hidden; }
+    .card-grid > .card:first-child::after {
+        content: attr(data-glyph);
+        position: absolute;
+        inset-inline-start: 14px;
+        bottom: -34px;
+        font-family: var(--font-disp);
+        font-size: 132px;
+        line-height: 1;
+        color: color-mix(in oklab, var(--accent) 18%, transparent);
+        pointer-events: none;
+        user-select: none;
+    }
 }
 .card {
     display: flex;
@@ -490,7 +518,7 @@ html[data-theme='dark'] .sec-label { color: var(--mint); background: rgba(126, 2
 }
 .list-row:hover { border-color: var(--accent-line); }
 .list-num { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
-.list-name { font-weight: 600; color: var(--ink); font-size: var(--fs-sm); }
+.list-name { font-weight: 600; color: var(--ink); font-size: var(--fs-sm); text-wrap: balance; }
 .list-detail { font-size: var(--fs-2xs); color: var(--ink-3); }
 .list-value { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
 
@@ -561,6 +589,20 @@ table.data td { padding: 10px 12px; border-top: 1px solid var(--line-soft); colo
 .lesson-callout > div > b { font-size: var(--fs-sm); color: var(--ink); }
 .lesson-callout > div > span { font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.7; }
 .lesson-callout .btn { flex: 0 0 auto; }
+/* the lab callout is an offer, not an alert: a soft accent pill instead of a solid fill,
+   so it never outweighs the content it sits above */
+.btn--soft {
+    background: color-mix(in oklab, var(--surface) 82%, transparent);
+    border: 1px solid color-mix(in oklab, var(--accent) 42%, var(--line));
+    color: color-mix(in oklab, var(--accent) 78%, var(--ink));
+}
+.btn--soft:hover { border-color: var(--accent); }
+[data-theme='dark'] .btn--soft {
+    background: color-mix(in oklab, var(--accent) 10%, transparent);
+    color: color-mix(in oklab, var(--accent) 88%, #ffffff);
+}
+/* and the callout itself is a quiet surface with an accent edge, not a red panel */
+.lesson-callout { background: var(--surface); border-color: var(--line); border-inline-start: 3px solid color-mix(in oklab, var(--accent) 55%, transparent); }
 
 /* ---------- buttons and pager ---------- */
 .btn {
@@ -1270,6 +1312,21 @@ html[data-theme='dark'] .chip {
     background-image: linear-gradient(158deg, color-mix(in oklab, var(--accent) 20%, transparent), transparent 62%);
     border-color: color-mix(in oklab, var(--accent) 30%, var(--line));
 }
+
+/* in dark the subject tints need to survive the near-black surface, or every card reads the same */
+html[data-theme='dark'] .card[data-subject] {
+    background-image:
+        radial-gradient(130% 100% at 100% 0%, color-mix(in oklab, var(--accent) 26%, transparent), transparent 68%),
+        linear-gradient(158deg, color-mix(in oklab, var(--accent) 15%, transparent), transparent 60%);
+    border-color: color-mix(in oklab, var(--accent) 34%, var(--line));
+}
+html[data-theme='dark'] .card[data-subject] span { color: color-mix(in oklab, var(--accent) 55%, #cfcbe0); }
+html[data-theme='dark'] .card[data-subject] b { color: #FBFAFF; }
+
+/* the stat cards sit between the hero and the grid: give them the accent too */
+.stat { border-color: color-mix(in oklab, var(--accent) 26%, var(--line)); }
+.stat b { color: color-mix(in oklab, var(--accent) 72%, var(--ink)); }
+
 .card[data-subject]::before {
     content: '';
     display: block;
@@ -1290,6 +1347,17 @@ html[data-theme='dark'] .chip {
     .continue b { font-size: var(--fs-md); }
     .continue span { flex: 0 0 auto; }
     .continue i { margin-top: 2px; }
+
+    /* the cover's marquee is texture at 1400 and stray words at 360 */
+    .book-cover .bits, .book-hero .bits { display: none; }
+
+    /* a table that scrolls inside its box says so with an edge shadow */
+    .prose table, .hb-body table, .hb table, .rv table, .lesson table, .section table, .osm-sec table {
+        box-shadow: inset -16px 0 14px -14px rgba(20, 20, 15, 0.38), inset 16px 0 14px -14px rgba(20, 20, 15, 0.38);
+    }
+    [data-theme='dark'] .prose table, [data-theme='dark'] .hb table, [data-theme='dark'] .osm-sec table {
+        box-shadow: inset -16px 0 14px -14px rgba(0, 0, 0, 0.75), inset 16px 0 14px -14px rgba(0, 0, 0, 0.75);
+    }
 
     /* a list row keeps its number beside the title, then wraps the meta below */
     .list-row {
