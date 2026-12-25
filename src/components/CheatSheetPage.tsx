@@ -2,6 +2,12 @@ import React from 'react';
 import type { GitCheatsheet } from '../content/gitCheatsheet';
 import { scrollToId } from '../router';
 
+/** The lab's own number, so a card never prints index 07 above a title that says Lab 9. */
+const labNo = (title: string, i: number) => {
+    const m = /^\s*Lab\s*(\d+)/i.exec(title);
+    return (m ? m[1] : String(i + 1)).padStart(2, '0');
+};
+
 /** Git cheat sheet for the SAAD labs: one card per lab, commands as they appear in that lab. */
 export function CheatSheetPage({ sheet }: { sheet: GitCheatsheet }) {
     const total = sheet.labs.reduce((n, lab) => n + lab.commands.length, 0);
@@ -21,7 +27,7 @@ export function CheatSheetPage({ sheet }: { sheet: GitCheatsheet }) {
                                 className="rv-jumpchip"
                                 onClick={() => scrollToId(`cheat-${lab.slug}`)}
                             >
-                                <b>{String(i + 1).padStart(2, '0')}</b> {lab.title.replace(/^Lab \d+ – /, '')}
+                                <b>{labNo(lab.title, i)}</b> {lab.title.replace(/^Lab \d+ – /, '')}
                             </button>
                         ))}
                     </nav>
@@ -35,7 +41,7 @@ export function CheatSheetPage({ sheet }: { sheet: GitCheatsheet }) {
             {sheet.labs.map((lab, i) => (
                 <section className="osm-group" id={`cheat-${lab.slug}`} key={lab.slug}>
                     <div className="osm-ghead">
-                        <span className="osm-gnum">{String(i + 1).padStart(2, '0')}</span>
+                        <span className="osm-gnum">{labNo(lab.title, i)}</span>
                         <h2 className="osm-gtitle">{lab.title}</h2>
                     </div>
                     <div className="cheat-table">

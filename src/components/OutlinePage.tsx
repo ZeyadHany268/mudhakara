@@ -63,7 +63,7 @@ export function OutlineSubjectPage({ subject }: { subject: OutlineSubject }) {
                 </div>
             </div>
 
-            {honest(subject.status)}
+            {subject.status ? honest(subject.status) : null}
 
             {subject.labsDoc ? (
                 <div className="lesson-callout">
@@ -71,7 +71,7 @@ export function OutlineSubjectPage({ subject }: { subject: OutlineSubject }) {
                         <b>{bidi(subject.labsDoc.toc.titleAr)}</b>
                         <span>{bidi(`${subject.labsDoc.toc.modules.length} ${arCount(subject.labsDoc.toc.modules.length, 'قسم', 'أقسام')} — شرح كل لاب بأقسامه وترتيبه من سلايدات الدكتور.`)}</span>
                     </div>
-                    <Link className="btn btn--soft" to={`/${subject.id}/labs-guide`}>
+                    <Link className="btn btn--accent" to={`/${subject.id}/labs-guide`}>
                         افتح شرح اللابات
                     </Link>
                 </div>

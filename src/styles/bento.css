@@ -385,7 +385,7 @@ html[data-theme='dark'] .brand-mark { color: #0B0B12; }
 /* buttons and pills are not prose links: they keep their own colour and no underline */
 .prose a.btn--accent,
 .prose a.ask-btn,
-.lesson-callout a.btn {
+.lesson-callout a.btn--accent {
     color: var(--on-accent);
     text-decoration: none;
 }
@@ -402,8 +402,11 @@ html[data-theme='dark'] .brand-mark { color: #0B0B12; }
 .prose a.list-row,
 .prose a.chip,
 .prose a.next-link { color: var(--ink); }
-html[data-theme='dark'] .prose a.btn--accent,
-html[data-theme='dark'] .lesson-callout a.btn { color: #0B0B12; }
+/* an accent button always wears on-accent, whatever the plain-pill rule says below */
+.prose a.btn.btn--accent,
+.lesson-callout a.btn.btn--accent,
+html[data-theme='dark'] .prose a.btn.btn--accent,
+html[data-theme='dark'] .lesson-callout a.btn.btn--accent { color: var(--on-accent); }
 html[data-theme='dark'] .prose a { color: var(--mint); text-decoration-color: rgba(126, 240, 207, 0.4); }
 .prose h2 { font-family: var(--font-disp); font-size: var(--fs-2xl); line-height: 1.3; margin: var(--s-6) 0 var(--s-3); font-weight: 700; }
 .prose h3 { font-size: var(--fs-xl); margin: var(--s-5) 0 var(--s-2); font-weight: 700; }
@@ -1387,4 +1390,53 @@ html[data-theme='dark'] .card[data-subject] b { color: #FBFAFF; }
 /* phones: the giant watermark number sits behind the chips and reads as a glitch */
 @media (max-width: 560px) {
     .hb-ghost, .ghost { display: none; }
+}
+
+/* ---------- the honest status block on home: a card, not a wall of prose ---------- */
+.home-status {
+    margin: var(--s-5) 0 var(--s-4);
+    padding: var(--s-4) calc(var(--s-4) + 2px);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgba(28, 26, 20, .05), 0 10px 30px -24px rgba(28, 26, 20, .45);
+}
+[data-theme='dark'] .home-status { box-shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 12px 34px -26px rgba(0,0,0,.9); }
+.home-status-label {
+    margin: 0 0 10px;
+    font-family: var(--font-ar);
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    color: var(--ink-3);
+}
+.home-status ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.home-status li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line-soft);
+}
+.home-status li:first-child { border-top: 0; padding-top: 2px; }
+.home-status li b {
+    font-size: var(--fs-sm);
+    color: var(--ink);
+    font-weight: 700;
+    white-space: nowrap;
+}
+.home-status li b::before {
+    content: '';
+    display: inline-block;
+    width: 7px; height: 7px;
+    margin-inline-end: 8px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    vertical-align: middle;
+}
+.home-status li span { font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.75; }
+.home-status li.is-pending b { color: var(--ink-2); }
+.home-status li.is-pending b::before { background: var(--line); }
+@media (max-width: 560px) {
+    .home-status li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .home-status li b { white-space: normal; }
 }

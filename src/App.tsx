@@ -140,8 +140,14 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
             };
         }
         if (section === 'lectures') return { subject, node: <LecturesIndex subject={subject} /> };
-        if (section === 'sheets') return { subject, node: <SheetsIndex subject={subject} /> };
-        if (section === 'labs') return { subject, node: <LabsIndex subject={subject} /> };
+        if (section === 'sheets') {
+            const has = subject.kind === 'full' && subject.sheets.length > 0;
+            return { subject, node: has ? <SheetsIndex subject={subject} /> : <NotFound /> };
+        }
+        if (section === 'labs') {
+            const has = subject.kind === 'full' && subject.labs.length > 0;
+            return { subject, node: has ? <LabsIndex subject={subject} /> : <NotFound /> };
+        }
         if (section === 'lecture' && slug) {
             const lesson = lessonFor(subject.id, slug);
             if (lesson) {

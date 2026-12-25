@@ -82,20 +82,31 @@ export function Home() {
                 })}
             </div>
 
-            <h2>الوضع بصراحة</h2>
-            <p>
-                <b>نظام التشغيل</b> مكتوب بالكامل: 10 محاضرات جزء جزء، و7 شيتات محلولة، و8 لابات خطوة خطوة، وحزمة مراجعة وكويز في آخر كل
-                محاضرة. و<b>معالجة الإشارات الرقمية</b> فيها 9 محاضرات، ومذكرة العملي، والمراجعة السريعة، وصفحة العملي بالتاسكات من 1 لـ 7.
-            </p>
-            <p>
-                و<b>كتابة التقارير</b> (8 محاضرات) و<b>قواعد البيانات</b> (10 محاضرات) الشرح المكتوب فيهم كامل سلايد بسلايد. و<b>تحليل
-                وتصميم النظم</b> و<b>شبكات الحاسب</b> اتعمل لهم شرح اللابات من 1 لـ 9، ومعاهم خريطة كاملة من ملفاتك: كل محاضرة وكل لاب بعدد
-                سلايداته وعنوان كل سلايد ولينك الملف على الدرايف.
-            </p>
-            <p>
-                اللي لسه: المحاضرات المكتوبة لتحليل وتصميم النظم وشبكات الحاسب، و<b>الحساب العددي</b> اللي عنده الخريطة بس. ودي الحقيقة من
-                غير تجميل.
-            </p>
+            <section className="home-status">
+                <p className="home-status-label">الوضع بصراحة</p>
+                <ul>
+                    <li>
+                        <b>نظام التشغيل</b>
+                        <span>{bidi('مكتوب بالكامل: 10 محاضرات جزء جزء، و7 شيتات محلولة، و8 لابات خطوة خطوة، وحزمة مراجعة وكويز في آخر كل محاضرة.')}</span>
+                    </li>
+                    <li>
+                        <b>معالجة الإشارات الرقمية</b>
+                        <span>{bidi('9 محاضرات، ومذكرة العملي، والمراجعة السريعة، وصفحة العملي بالتاسكات من 1 لـ 7.')}</span>
+                    </li>
+                    <li>
+                        <b>كتابة التقارير وقواعد البيانات</b>
+                        <span>{bidi('الشرح المكتوب فيهم كامل سلايد بسلايد: 8 محاضرات و10 محاضرات.')}</span>
+                    </li>
+                    <li>
+                        <b>تحليل وتصميم النظم وشبكات الحاسب</b>
+                        <span>{bidi('شرح اللابات من 1 لـ 9، وخريطة كاملة من ملفاتك: كل محاضرة وكل لاب بعدد سلايداته وعنوان كل سلايد ولينك الملف على الدرايف.')}</span>
+                    </li>
+                    <li className="is-pending">
+                        <b>اللي لسه</b>
+                        <span>{bidi('المحاضرات المكتوبة لتحليل وتصميم النظم وشبكات الحاسب، والحساب العددي اللي عنده الخريطة بس. ودي الحقيقة من غير تجميل.')}</span>
+                    </li>
+                </ul>
+            </section>
 
             <p className="footer-note">
                 المحتوى كله مبني على ملفات المواد بتاعتك. السلايدات المخفية مش مشروحة. التقدم بيتحفظ على الجهاز اللي بتفتح منه بس.
@@ -175,7 +186,7 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                     <div className="list">
                         <Link className="list-row" to={`/${subject.id}/modules`}>
                             <span className="list-num">★</span>
-                            <span className="list-name">{subject.modules.toc.titleAr}</span>
+                            <span className="list-name">{bidi(subject.modules.toc.titleAr)}</span>
                             <span className="list-detail">{`${subject.modules.toc.modules.length} ${arCount(subject.modules.toc.modules.length, 'قسم', 'أقسام')}`}</span>
                             <span className="list-value">افتح ←</span>
                         </Link>
@@ -196,7 +207,7 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                         {subject.handbook ? (
                             <Link className="list-row" to={`/${subject.id}/handbook`}>
                                 <span className="list-num">★</span>
-                                <span className="list-name">{subject.handbook.toc.titleAr}</span>
+                                <span className="list-name">{bidi(subject.handbook.toc.titleAr)}</span>
                                 <span className="list-detail">{`${subject.handbook.toc.sections.length} قسم`}</span>
                                 <span className="list-value">افتح ←</span>
                             </Link>
@@ -212,7 +223,7 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                     return (
                         <Link key={lecture.slug} className="list-row" to={`/${subject.id}/lecture/${lecture.slug}`}>
                             <span className="list-num">{pad2(lecture.num)}</span>
-                            <span className="list-name">{lecture.titleAr}</span>
+                            <span className="list-name">{bidi(lecture.titleAr)}</span>
                             <span className="list-detail">{`${lecture.visibleCount} سلايد`}</span>
                             <span className="list-value">
                                 {p.complete ? 'خلصت ✓' : p.done ? `${p.done}/${p.total}` : `${lecture.minutes} د`}
@@ -223,16 +234,16 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
             </div>
 
             {subject.sheets.length ? <h2>الشيتات</h2> : null}
-            <div className="list">
+            {subject.sheets.length ? <div className="list">
                 {subject.sheets.map((sheet) => (
                     <Link key={sheet.slug} className="list-row" to={`/${subject.id}/sheet/${sheet.slug}`}>
                         <span className="list-num">{pad2(sheet.num)}</span>
-                        <span className="list-name">{sheet.titleAr}</span>
+                        <span className="list-name">{bidi(sheet.titleAr)}</span>
                         <span className="list-detail">{`${sheet.problems.length} ${arCount(sheet.problems.length, 'مسألة', 'مسائل')}`}</span>
                         <span className="list-value">حل ←</span>
                     </Link>
                 ))}
-            </div>
+            </div> : null}
 
             {subject.labs.length ? <h2>اللابات</h2> : null}
             {subject.id === 'os' ? (
@@ -246,7 +257,7 @@ export function FullSubjectHome({ subject }: { subject: FullSubject }) {
                 {subject.labs.map((lab) => (
                     <Link key={lab.slug} className="list-row" to={`/${subject.id}/lab/${lab.slug}`}>
                         <span className="list-num">{lab.num}</span>
-                        <span className="list-name">{lab.titleAr}</span>
+                        <span className="list-name">{bidi(lab.titleAr)}</span>
                         <span className="list-detail">{lab.language}</span>
                         <span className="list-value">فتح ←</span>
                     </Link>
@@ -304,7 +315,7 @@ export function LecturesIndex({ subject }: { subject: FullSubject }) {
                     return (
                         <Link key={lecture.slug} className="list-row" to={`/${subject.id}/lecture/${lecture.slug}`}>
                             <span className="list-num">{pad2(lecture.num)}</span>
-                            <span className="list-name">{lecture.titleAr}</span>
+                            <span className="list-name">{bidi(lecture.titleAr)}</span>
                             <span className="list-detail">{lecture.titleEn}</span>
                             <span className="list-value">{p.complete ? 'خلصت ✓' : p.done ? `${p.done}/${p.total}` : `${lecture.minutes} د`}</span>
                         </Link>
@@ -331,7 +342,7 @@ export function SheetsIndex({ subject }: { subject: FullSubject }) {
                 {subject.sheets.map((sheet) => (
                     <Link key={sheet.slug} className="list-row" to={`/${subject.id}/sheet/${sheet.slug}`}>
                         <span className="list-num">{pad2(sheet.num)}</span>
-                        <span className="list-name">{sheet.titleAr}</span>
+                        <span className="list-name">{bidi(sheet.titleAr)}</span>
                         <span className="list-detail">{sheet.titleEn}</span>
                         <span className="list-value">{`${sheet.problems.length} ${arCount(sheet.problems.length, 'مسألة', 'مسائل')}`}</span>
                     </Link>
@@ -370,7 +381,7 @@ export function LabsIndex({ subject }: { subject: FullSubject }) {
                 {subject.labs.map((lab) => (
                     <Link key={lab.slug} className="list-row" to={`/${subject.id}/lab/${lab.slug}`}>
                         <span className="list-num">{lab.num}</span>
-                        <span className="list-name">{lab.titleAr}</span>
+                        <span className="list-name">{bidi(lab.titleAr)}</span>
                         <span className="list-detail">{lab.titleEn}</span>
                         <span className="list-value">{lab.language}</span>
                     </Link>

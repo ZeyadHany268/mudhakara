@@ -44,5 +44,8 @@ export function bidi(text: string): string {
         last = m.index + group.length;
     }
     out.push(isolateRuns(text.slice(last)));
-    return out.join('');
+    /* an Arabic prefix written with a tatweel ("والـ", "لـ") belongs to the run it
+       introduces: glue it with a no-break space so the row never wraps with the
+       Latin fragment alone on the next line */
+    return out.join('').replace(/\u0640[ ]+(?=\u2066)/g, '\u0640\u00A0');
 }
