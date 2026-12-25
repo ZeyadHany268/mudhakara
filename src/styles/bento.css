@@ -191,6 +191,11 @@ html[data-theme='dark'] .brand-mark { color: #0B0B12; }
     cursor: pointer;
 }
 .switcher-btn b { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sw-short { display: none; }
+@media (max-width: 560px) {
+    .sw-full { display: none; }
+    .sw-short { display: inline-block; }
+}
 .switcher-menu,
 .theme-pop {
     position: absolute;
@@ -1162,7 +1167,8 @@ html.theme-switching, html.theme-switching * { transition: none !important; anim
 /* ---------- bidi and label fixes ---------- */
 .callout > b:first-child {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 10px;
+    line-height: 1.4;
     font-size: var(--fs-2xs);
     font-weight: 700;
     color: var(--ink-3);

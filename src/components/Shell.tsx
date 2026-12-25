@@ -186,7 +186,8 @@ export function Navbar({
                     aria-haspopup="menu"
                     onClick={() => setOpen((v) => !v)}
                 >
-                    <b>{subject.name}</b>
+                    <b className="sw-full">{subject.name}</b>
+                    <b className="sw-short">{subject.name.split(' ')[0]}</b>
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
                         <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
@@ -509,10 +510,10 @@ export function Sidebar({
                                         className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
                                         onClick={onClose}
                                     >
-                                        {NUMBERED_TITLE.test(module.title) ? null : (
-                                            <span className="side-num">{pad2(i + 1)}</span>
-                                        )}
-                                        <span className="side-txt" dir="auto">{module.title}</span>
+                                        <span className="side-num">
+                                            {splitNumber(module.title).n ?? pad2(i + 1)}
+                                        </span>
+                                        <span className="side-txt" dir="auto">{splitNumber(module.title).text}</span>
                                     </Link>
                                 );
                             })}
@@ -529,10 +530,10 @@ export function Sidebar({
                                             className={`side-link${inside ? ' is-active' : ''}`}
                                             onClick={onClose}
                                         >
-                                            {NUMBERED_TITLE.test(lab ? lab.titleAr : guide!.title) ? null : (
-                                                <span className="side-num">{pad2(lab ? lab.num : n)}</span>
-                                            )}
-                                            <span className="side-txt">{lab ? lab.titleAr : guide!.title}</span>
+                                            <span className="side-num">
+                                                {splitNumber(lab ? lab.titleAr : guide!.title).n ?? pad2(lab ? lab.num : n)}
+                                            </span>
+                                            <span className="side-txt">{splitNumber(lab ? lab.titleAr : guide!.title).text}</span>
                                         </Link>
                                         {inside ? (
                                             <div className="side-sub">
@@ -650,8 +651,8 @@ export function Sidebar({
                                         className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
                                         onClick={onClose}
                                     >
-                                        <span className="side-num">{String(gi + 1).padStart(2, '0')}</span>
-                                        <span className="side-txt" dir="auto">{group.title}</span>
+                                        <span className="side-num">{splitNumber(group.title).n ?? String(gi + 1).padStart(2, '0')}</span>
+                                        <span className="side-txt" dir="auto">{splitNumber(group.title).text}</span>
                                     </Link>
                                 );
                             })}
@@ -712,6 +713,19 @@ export function Sidebar({
 /* A row already numbered by its own title ("محاضرة 0", "Lab 3") must not also
    carry a list index: two numbers for one row is what made SAAD read 01 محاضرة 0. */
 const NUMBERED_TITLE = /^\s*(محاضرة|محاضرات|لاب|لابات|Lab|Lecture|Sheet|شيت|امتحان|Exam)\s*[\d٠-٩]/i;
+/* titles carry bidi control marks: strip them before asking whether the title numbers itself */
+const hasOwnNumber = (title: string) => NUMBERED_TITLE.test(title.replace(/[\u200e\u200f\u2066-\u2069]/g, ''));
+
+/* A row carries one number. When the title already numbers itself ("Lab 3 – X",
+   "محاضرة 0"), that number is the row's number: the title keeps the words, the
+   badge keeps the digit, and nothing prints twice. */
+const SELF_NUMBER = /^\s*(?:Lab|Lecture|Sheet|محاضرة|محاضرات|لاب|لابات|شيت|امتحان|Exam)\s*(\d+)\s*(?:[–—:-]\s*)?(.*)$/i;
+function splitNumber(title: string): { n: string | null; text: string } {
+    const clean = title.replace(/[\u200e\u200f\u2066-\u2069]/g, '').trim();
+    const m = SELF_NUMBER.exec(clean);
+    if (!m) return { n: null, text: title };
+    return { n: m[1], text: m[2] || title };
+}
 
 export function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
     const [query, setQuery] = React.useState('');
