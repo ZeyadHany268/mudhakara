@@ -29,12 +29,15 @@ body {
     text-rendering: optimizeLegibility;
 }
 
+/* Dark glows are built from the accent mixed into near-black, not from a light
+   accent at low alpha: alpha over black only greys the page, a darker colour
+   keeps the hue and stays a glow. */
 html[data-theme='dark'] body {
     background:
-        radial-gradient(1200px 720px at 86% -10%, color-mix(in oklab, var(--accent) 34%, transparent), transparent 64%),
-        radial-gradient(900px 620px at 6% 8%, color-mix(in oklab, var(--accent-2) 22%, transparent), transparent 62%),
-        radial-gradient(820px 560px at 64% 52%, rgba(124, 58, 237, 0.18), transparent 68%),
-        radial-gradient(700px 520px at 12% 84%, rgba(236, 72, 153, 0.12), transparent 66%),
+        radial-gradient(1200px 720px at 86% -10%, color-mix(in oklab, var(--accent) 30%, #0B0B14), transparent 66%),
+        radial-gradient(900px 620px at 6% 8%, color-mix(in oklab, var(--accent-2) 24%, #0B0B14), transparent 64%),
+        radial-gradient(820px 560px at 64% 52%, color-mix(in oklab, var(--accent) 18%, #0B0B14), transparent 70%),
+        radial-gradient(700px 520px at 12% 84%, color-mix(in oklab, var(--accent-2) 14%, #0B0B14), transparent 68%),
         linear-gradient(180deg, var(--bg-1), var(--bg-2)) fixed;
     background-attachment: fixed;
 }
