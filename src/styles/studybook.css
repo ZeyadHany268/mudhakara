@@ -2211,3 +2211,43 @@ html[data-theme='c'] .side-link.is-active .side-num {
 html[data-theme='e'] .side-link.is-active .side-num {
     color: #ccd0ff !important;
 }
+
+/* Drawer open/closed, stated both ways so no fallback can leave it translated,
+   with physical sides next to the logical one for older engines. */
+@media (max-width: 1080px) {
+    .side {
+        inset-inline-start: 0;
+        right: 0;
+        left: auto;
+        transform: translateX(102%);
+    }
+
+    .side[data-open='true'] {
+        transform: none !important;
+    }
+
+    .side[data-open='false'] {
+        transform: translateX(102%) !important;
+    }
+}
+
+/* Deterministic drawer: snap instead of slide. The transition left the panel at
+   its closed transform in some engines (and in every headless capture), which
+   read as "backdrop on, drawer missing". A visible drawer beats a moving one. */
+@media (max-width: 1080px) {
+    .side {
+        transition: none !important;
+    }
+
+    .side[data-open='true'] {
+        transform: none !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+
+    .side[data-open='false'] {
+        transform: translateX(102%) !important;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
