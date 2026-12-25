@@ -2251,3 +2251,22 @@ html[data-theme='e'] .side-link.is-active .side-num {
         pointer-events: none;
     }
 }
+
+/* Above the drawer breakpoint the sidebar is a column, and it must be reachable
+   from the top bar like everywhere else: the burger was hidden there, so a
+   collapsed column could not be brought back. One control, every width. */
+@media (min-width: 1081px) {
+    .nav-burger {
+        display: grid !important;
+    }
+
+    .layout[data-side='hidden'] .side {
+        display: none !important;
+    }
+
+    .layout[data-side='shown'] .side {
+        display: block !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+}
