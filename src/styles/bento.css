@@ -799,7 +799,17 @@ html[data-theme='dark'] .rv-hero {
 .outline-list { display: flex; flex-direction: column; gap: 8px; }
 .outline-row { display: flex; gap: 12px; align-items: baseline; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
 .outline-n { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
-.outline-t { font-weight: 600; color: var(--ink); }
+.outline-t { flex: 1 1 auto; min-width: 0; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+
+/* a markdown table can be wider than a phone: scroll the table, not the page */
+.prose table, .hb-body table, .hb table, .rv-body table, .rv table, .lesson table, .section table, .nc-page table, .ne-page table, .osm-sec table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+.prose table::-webkit-scrollbar, .hb-body table::-webkit-scrollbar, .rv-body table::-webkit-scrollbar { height: 10px; }
+.prose table::-webkit-scrollbar-thumb, .hb-body table::-webkit-scrollbar-thumb, .rv-body table::-webkit-scrollbar-thumb { background: var(--accent-line); border-radius: 999px; }
 
 /* search modal */
 .search-modal { position: fixed; inset: 0; z-index: 120; display: grid; place-items: start center; padding-top: 12vh; background: rgba(10, 10, 14, 0.55); backdrop-filter: blur(6px); }
