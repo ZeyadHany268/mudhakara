@@ -6,6 +6,7 @@ import { Link } from '../router';
 import { driveUrl } from '../subjects';
 import { lessonForDeck } from '../lessons';
 import { arCount } from '../stats';
+import { bidi } from '../bidi';
 
 function honest(text: string) {
     return (
@@ -41,7 +42,7 @@ export function OutlineSubjectPage({ subject }: { subject: OutlineSubject }) {
                 </div>
             </header>
 
-            <p className="lead">{subject.intro}</p>
+            <p className="lead">{bidi(subject.intro)}</p>
 
             <div className="stat-row">
                 <div className="stat">

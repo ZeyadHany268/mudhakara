@@ -7,5 +7,5 @@ const PDI = '\u2069';
  * reordered by the RTL paragraph direction.
  */
 export function bidi(text: string): string {
-    return text.replace(/[A-Za-z][A-Za-z0-9_.+#/:-]*/g, (run) => `${LRI}${run}${PDI}`);
+    return text.replace(/[A-Za-z][A-Za-z0-9_.+#/:-]*[.!?]?/g, (run) => `${LRI}${run}${PDI}`);
 }
