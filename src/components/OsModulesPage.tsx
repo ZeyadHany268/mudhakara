@@ -1,5 +1,6 @@
 import React from 'react';
 import type { OsModules } from '../content/osModules-types';
+import { bidi } from '../bidi';
 import { rich } from './Blocks';
 import { HbBlockView } from './HandbookPage';
 import { Link } from '../router';
@@ -40,7 +41,7 @@ export function OsModulesPage({ modules, subjectId, only }: { modules: OsModules
                 <div className="hb-hero-body">
                     <div className="hb-kicker">{modules.titleEn}</div>
                     <h1 className="hb-title">{modules.titleAr}</h1>
-                    <p className="hb-source">{modules.intro}</p>
+                    <p className="hb-source">{bidi(modules.intro)}</p>
                     <nav className="rv-jump" aria-label="أقسام الشرح">
                         {modules.modules.map((m, i) => {
                             const to = jump(m.slug);
