@@ -61,7 +61,7 @@ html[data-theme='dark'] :focus-visible {
 
 .skip-link {
     position: absolute;
-    inset-inline-start: -9999px;
+    inset-inline-start: 8px;
     top: 8px;
     z-index: 300;
     padding: 10px 16px;
@@ -69,8 +69,17 @@ html[data-theme='dark'] :focus-visible {
     background: var(--ink);
     color: var(--bg-1);
     font-weight: 600;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
 }
-.skip-link:focus { inset-inline-start: 8px; }
+.skip-link:focus {
+    width: auto;
+    height: auto;
+    clip-path: none;
+}
 
 /* ---------- top bar ---------- */
 .nav {
@@ -628,7 +637,7 @@ html[data-theme='dark'] .btn--accent { color: #0B0B12; }
 .flow, .steps { display: flex; flex-direction: column; gap: 8px; margin: var(--s-4) 0; }
 .flow-row, .step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .flow-label, .step-label { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); }
-.flow-detail, .step-detail { font-size: var(--fs-sm); color: var(--ink-2); }
+.flow-detail, .step-detail { font-size: var(--fs-sm); color: var(--ink-2); overflow-wrap: break-word; }
 .stop-range { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
 
 .eq { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; direction: ltr; font-family: var(--font-mono); font-size: var(--fs-sm); padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line-soft); margin: var(--s-3) 0; overflow-x: auto; }
@@ -726,7 +735,11 @@ html[data-theme='dark'] .rv-hero {
 .hb-code::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.06); border-radius: 999px; }
 .hb-code::-webkit-scrollbar-thumb { background: var(--accent-line); border-radius: 999px; }
 .hb-code-bar { height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
-.hb-code pre { margin: 0; padding: 14px; overflow: visible; color: var(--code-ink); }
+.main h1, .main h2, .main h3, .main h4 { overflow-wrap: break-word; }
+/* phones: a clipped code block must not widen the page into a sideways pan */
+@media (max-width: 560px) { .page { overflow-x: clip; } }
+.main pre { overflow-x: auto; max-width: 100%; }
+.main .hb-code pre { margin: 0; padding: 14px; overflow: visible; color: var(--code-ink); }
 .hb-toc, .hb-cards, .fn-notes, .nc-steps, .ne-tags { display: flex; flex-direction: column; gap: 8px; }
 .hb-tocitem { display: flex; gap: 10px; align-items: baseline; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .hb-tocnum, .fn-labnum, .nc-stepnum, .rv-lnum, .rv-taskn, .hb-gridnum { font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
