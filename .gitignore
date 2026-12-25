@@ -1,3 +1,6 @@
 node_modules
 dist
 .DS_Store
+
+# preview build output for the temporary preview repo
+preview-dist/
