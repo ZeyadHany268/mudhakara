@@ -815,8 +815,12 @@ html[data-theme='dark'] .rv-hero {
 }
 
 @media (max-width: 560px) {
-    .nav { gap: 6px; padding-inline: 8px; }
-    .nav-search span { display: none; }
+    .nav { gap: 4px; padding-inline: 8px; }
+    .nav-search span, .nav-search kbd { display: none; }
+    .nav-print, .nav-size, .nav-install, .nav-subject { display: none; }
+    .nav-brand span:not(.brand-mark) { display: none; }
+    .theme-btn { padding-inline: 8px; }
+    .nav-search { padding-inline: 10px; }
     .card-grid { grid-template-columns: minmax(0, 1fr); }
     .term-list { grid-template-columns: minmax(0, 1fr); }
     .fc-card, .fc-inner { min-height: 240px; }

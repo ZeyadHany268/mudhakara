@@ -338,10 +338,11 @@ export function App() {
                 onToggleSidebar={toggleSidebar}
                 sidebarHidden={collapsed}
             />
+            <a className="skip-link" href="#main">تخطَّ إلى المحتوى</a>
             <div className="layout" data-side={collapsed ? 'hidden' : 'shown'}>
                 <Sidebar subject={subject} path={path} open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
                 {sidebarOpen ? <div className="backdrop" onClick={() => setSidebarOpen(false)} /> : null}
-                <main className="main">
+                <main className="main" id="main" tabIndex={-1}>
                     <div className="page">{node}</div>
                 </main>
             </div>
