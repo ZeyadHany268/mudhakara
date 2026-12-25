@@ -291,6 +291,12 @@ html[data-theme='dark'] .brand-mark { color: #0B0B12; }
     border-radius: 999px;
     font-size: var(--fs-xs);
     color: var(--ink-2);
+    max-width: 100%;
+    min-height: 36px;
+    padding: 6px 12px;
+    line-height: 1.5;
+    white-space: normal;
+    text-align: center;
 }
 .side-group { display: flex; flex-direction: column; gap: 2px; margin-bottom: var(--s-4); }
 .side-label {

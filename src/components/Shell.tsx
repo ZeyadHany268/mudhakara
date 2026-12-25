@@ -187,7 +187,7 @@ export function Navbar({
                     onClick={() => setOpen((v) => !v)}
                 >
                     <b className="sw-full">{subject.name}</b>
-                    <b className="sw-short">{subject.name.split(' ')[0]}</b>
+                    <b className="sw-short">{shortName(subject)}</b>
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
                         <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
@@ -510,9 +510,9 @@ export function Sidebar({
                                         className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
                                         onClick={onClose}
                                     >
-                                        <span className="side-num">
-                                            {splitNumber(module.title).n ?? pad2(i + 1)}
-                                        </span>
+                                        {splitNumber(module.title).n ? (
+                                            <span className="side-num">{pad2(Number(splitNumber(module.title).n))}</span>
+                                        ) : null}
                                         <span className="side-txt" dir="auto">{splitNumber(module.title).text}</span>
                                     </Link>
                                 );
@@ -530,9 +530,11 @@ export function Sidebar({
                                             className={`side-link${inside ? ' is-active' : ''}`}
                                             onClick={onClose}
                                         >
-                                            <span className="side-num">
-                                                {splitNumber(lab ? lab.titleAr : guide!.title).n ?? pad2(lab ? lab.num : n)}
-                                            </span>
+                                            {splitNumber(lab ? lab.titleAr : guide!.title).n ? (
+                                                <span className="side-num">
+                                                    {pad2(Number(splitNumber(lab ? lab.titleAr : guide!.title).n))}
+                                                </span>
+                                            ) : null}
                                             <span className="side-txt">{splitNumber(lab ? lab.titleAr : guide!.title).text}</span>
                                         </Link>
                                         {inside ? (
@@ -651,7 +653,9 @@ export function Sidebar({
                                         className={`side-link${isActive(path, to, true) ? ' is-active' : ''}`}
                                         onClick={onClose}
                                     >
-                                        <span className="side-num">{splitNumber(group.title).n ?? String(gi + 1).padStart(2, '0')}</span>
+                                        {splitNumber(group.title).n ? (
+                                            <span className="side-num">{pad2(Number(splitNumber(group.title).n))}</span>
+                                        ) : null}
                                         <span className="side-txt" dir="auto">{splitNumber(group.title).text}</span>
                                     </Link>
                                 );
@@ -712,6 +716,22 @@ export function Sidebar({
 
 /* A row already numbered by its own title ("محاضرة 0", "Lab 3") must not also
    carry a list index: two numbers for one row is what made SAAD read 01 محاضرة 0. */
+/* the phone chip needs a label that is short AND tells the subjects apart:
+   two of them start with «تحليل», so the first word is not enough */
+const SHORT_NAME: Record<string, string> = {
+    os: 'تشغيل',
+    network: 'شبكات',
+    dsp: 'DSP',
+    database: 'داتا',
+    saad: 'SAAD',
+    report: 'تقرير',
+    analysis: 'نظم',
+    numerical: 'عددي',
+};
+function shortName(subject: { id: string; name: string }): string {
+    return SHORT_NAME[subject.id] ?? subject.name.split(' ')[0];
+}
+
 const NUMBERED_TITLE = /^\s*(محاضرة|محاضرات|لاب|لابات|Lab|Lecture|Sheet|شيت|امتحان|Exam)\s*[\d٠-٩]/i;
 /* titles carry bidi control marks: strip them before asking whether the title numbers itself */
 const hasOwnNumber = (title: string) => NUMBERED_TITLE.test(title.replace(/[\u200e\u200f\u2066-\u2069]/g, ''));
