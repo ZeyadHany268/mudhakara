@@ -8,7 +8,7 @@ import { AskButton } from './AskButton';
 function Hero({ revision }: { revision: Revision }) {
     return (
         <header className="hb-hero rv-hero">
-            <span className="hb-ghost">EXAM</span>
+            <span className="hb-ghost" aria-hidden="true">EXAM</span>
             <div className="hb-hero-body">
                 <div className="hb-kicker">{revision.titleEn}</div>
                 <h1 className="hb-title">{revision.titleAr}</h1>

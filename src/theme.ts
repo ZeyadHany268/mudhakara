@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type ThemeName = 'a' | 'b' | 'c' | 'd' | 'e' | 'f';
+export type ThemeName = 'light' | 'dark';
 
 export type ThemeInfo = {
     id: ThemeName;
@@ -11,16 +11,20 @@ export type ThemeInfo = {
 
 /** The six themes, in the order they appear in the switcher. */
 export const THEMES: ThemeInfo[] = [
-    { id: 'b', label: 'Warm Paper', dark: false, swatch: ['#b4531f', '#4a6440', '#fbe9a9'] },
-    { id: 'e', label: 'Spectrum Indigo', dark: true, swatch: ['#8b93ff', '#3ad2e0', '#f2c94c'] },
-    { id: 'a', label: 'Midnight Violet', dark: true, swatch: ['#9b83ff', '#3ad2ee', '#f2c94c'] },
-    { id: 'c', label: 'Aurora Mint', dark: true, swatch: ['#35dfbe', '#ff74ae', '#f2c94c'] },
-    { id: 'd', label: 'Study Deck', dark: false, swatch: ['#4e9c1f', '#2a7fb8', '#fbe9a9'] },
-    { id: 'f', label: 'Studio Plum', dark: false, swatch: ['#8b3a62', '#12796f', '#fbe9a9'] },
+    { id: 'light', label: 'نهاري', dark: false, swatch: ['#D4FF5A', '#93B4FB', '#FBE78A'] },
+    { id: 'dark', label: 'ليلي', dark: true, swatch: ['#B9A6FF', '#7EF0CF', '#FFD479'] },
 ];
 
 const KEY = 'mudhakara.theme';
-const DEFAULT: ThemeName = 'b';
+function systemPrefers(): ThemeName {
+    try {
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    } catch {
+        return 'light';
+    }
+}
+
+const DEFAULT: ThemeName = systemPrefers();
 const listeners = new Set<() => void>();
 
 function isName(value: string | null): value is ThemeName {
@@ -62,8 +66,15 @@ export function setTheme(next: ThemeName) {
     } catch {
         /* ignore */
     }
+    /* Switching themes must not animate: the old palette would blend into the
+       new one for a frame and read as washed-out text. One class, one frame. */
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
     apply();
     listeners.forEach((fn) => fn());
+    window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => root.classList.remove('theme-switching'));
+    });
 }
 
 export function useTheme() {

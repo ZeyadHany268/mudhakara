@@ -21,7 +21,7 @@ function Chips({ active }: { active: number }) {
 function Hero({ section, index }: { section: HbSection; index: number }) {
     return (
         <header className="hb-hero">
-            <span className="hb-ghost">{section.n}</span>
+            <span className="hb-ghost" aria-hidden="true">{section.n}</span>
             <div className="hb-hero-body">
                 <div className="hb-kicker">{`SECTION ${section.n}`}</div>
                 <h1 className="hb-title" dir="auto">
@@ -250,7 +250,7 @@ export function HandbookIndex({ subject, handbook }: { subject: FullSubject; han
     return (
         <article className="hb">
             <header className="hb-hero hb-hero--index">
-                <span className="hb-ghost">DSP</span>
+                <span className="hb-ghost" aria-hidden="true">DSP</span>
                 <div className="hb-hero-body">
                     <div className="hb-kicker">DSP PRACTICAL HANDBOOK</div>
                     <h1 className="hb-title">{handbook.titleAr}</h1>

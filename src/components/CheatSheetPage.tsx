@@ -8,7 +8,7 @@ export function CheatSheetPage({ sheet }: { sheet: GitCheatsheet }) {
     return (
         <article className="hb">
             <header className="hb-hero">
-                <span className="hb-ghost">GIT</span>
+                <span className="hb-ghost" aria-hidden="true">GIT</span>
                 <div className="hb-hero-body">
                     <div className="hb-kicker">{sheet.titleEn}</div>
                     <h1 className="hb-title">{sheet.titleAr}</h1>

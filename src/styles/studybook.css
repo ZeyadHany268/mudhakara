@@ -2268,3 +2268,12 @@ html[data-theme='e'] .side-link.is-active .side-num {
         pointer-events: none !important;
     }
 }
+
+/* One frame with no transitions, applied by the theme switcher. */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+    transition: none !important;
+    animation-duration: 0s !important;
+}

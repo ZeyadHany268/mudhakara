@@ -36,7 +36,7 @@ export function OsModulesPage({ modules, subjectId, only }: { modules: OsModules
     return (
         <article className="hb">
             <header className="hb-hero">
-                <span className="hb-ghost">{ghost(modules.titleEn)}</span>
+                <span className="hb-ghost" aria-hidden="true">{ghost(modules.titleEn)}</span>
                 <div className="hb-hero-body">
                     <div className="hb-kicker">{modules.titleEn}</div>
                     <h1 className="hb-title">{modules.titleAr}</h1>

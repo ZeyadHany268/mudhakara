@@ -132,7 +132,7 @@ export function NetworkExamsPage({ subjectId }: { subjectId: string }) {
     return (
         <article className="hb fn-page nc-page ne-page">
             <header className="hb-hero">
-                <span className="hb-ghost">NET</span>
+                <span className="hb-ghost" aria-hidden="true">NET</span>
                 <div className="hb-hero-body">
                     <div className="hb-kicker">{doc.titleEn}</div>
                     <h1 className="hb-title">{doc.titleAr}</h1>
