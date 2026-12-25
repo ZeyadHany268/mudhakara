@@ -15,7 +15,7 @@ function honest(text: string) {
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 8v5M12 16.5v.5" strokeLinecap="round" />
             </svg>
-            <span>{text}</span>
+            <span>{bidi(text)}</span>
         </div>
     );
 }
@@ -65,7 +65,7 @@ export function OutlineSubjectPage({ subject }: { subject: OutlineSubject }) {
                 <div className="lesson-callout">
                     <div>
                         <b>{bidi(subject.labsDoc.toc.titleAr)}</b>
-                        <span>{`${subject.labsDoc.toc.modules.length} ${arCount(subject.labsDoc.toc.modules.length, 'قسم', 'أقسام')} — شرح كل لاب بأقسامه وترتيبه من سلايدات الدكتور.`}</span>
+                        <span>{bidi(`${subject.labsDoc.toc.modules.length} ${arCount(subject.labsDoc.toc.modules.length, 'قسم', 'أقسام')} — شرح كل لاب بأقسامه وترتيبه من سلايدات الدكتور.`)}</span>
                     </div>
                     <Link className="btn btn--accent" to={`/${subject.id}/labs-guide`}>
                         افتح شرح اللابات

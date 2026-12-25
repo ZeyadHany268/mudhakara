@@ -3,22 +3,43 @@ const PDI = '\u2069';
 
 /**
  * A run of Latin letters/digits and the punctuation that travels with them.
- * Arabic letters are deliberately absent: they end the run, so an Arabic
- * sentence keeps its own direction between two English terms.
+ * Brackets are deliberately absent: a bracket belongs to the sentence, not to
+ * the run, and is handled by isolateParens below.
  */
-const RUN = /[A-Za-z0-9][A-Za-z0-9 .,:;،؛?=+\-*/()[\]{}<>_%#&|~^$@!'"×÷→←≥≤]*/g;
+const RUN = /[A-Za-z0-9][A-Za-z0-9 .,:;،؛?=+\-*/[\]{}<>_%#&|~^$@!'"×÷→←≥≤]*/g;
 const TRAIL = /[ ]+$/;
+const PAREN_GROUP = /\(([^()]*)\)/g;
+
+function isolateRuns(text: string): string {
+    return text.replace(RUN, (run) => {
+        const core = run.replace(TRAIL, '');
+        if (!core) return run;
+        return `${LRI}${core}${PDI}${run.slice(core.length)}`;
+    });
+}
 
 /**
  * Wraps every Latin or numeric run in a bidi isolate, so English terms,
  * identifiers, ranges ("1 لـ 9") and the brackets around them keep their own
  * order inside an Arabic sentence instead of being reordered by the RTL
  * paragraph direction.
+ *
+ * A parenthetical group holding Latin text is isolated whole, brackets
+ * included: inside an isolate the brackets keep their own shape, while a
+ * bracket left in the RTL paragraph is mirrored and lands on the wrong side of
+ * its content.
  */
 export function bidi(text: string): string {
-    return text.replace(RUN, (run) => {
-        const core = run.replace(TRAIL, '');
-        if (!core) return run;
-        return `${LRI}${core}${PDI}${run.slice(core.length)}`;
-    });
+    const out: string[] = [];
+    let last = 0;
+    const re = new RegExp(PAREN_GROUP.source, 'g');
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(text)) !== null) {
+        out.push(isolateRuns(text.slice(last, m.index)));
+        const group = m[0];
+        out.push(/[A-Za-z0-9]/.test(m[1]) ? `${LRI}${isolateRuns(group)}${PDI}` : isolateRuns(group));
+        last = m.index + group.length;
+    }
+    out.push(isolateRuns(text.slice(last)));
+    return out.join('');
 }
