@@ -688,17 +688,31 @@ html[data-theme='dark'] .rv-hero {
 .ne-paper img, .nc-topoimg img { max-width: 100%; height: auto; border-radius: 8px; }
 .ne-zoomclose { position: fixed; top: 14px; inset-inline-start: 14px; z-index: 200; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
 .fn-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     width: 100%;
     min-height: 46px;
-    padding: 0 16px;
+    padding: 0 14px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--surface);
     color: var(--ink);
+}
+.fn-filter input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 10px 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
     font-family: inherit;
     font-size: var(--fs-sm);
+    outline: none;
 }
-.fn-filter:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent); }
+.fn-filter input::placeholder { color: var(--ink-3); opacity: 1; }
+.fn-filter .fn-count { flex: 0 0 auto; font-size: var(--fs-2xs); color: var(--ink-3); white-space: nowrap; }
+.fn-filter:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent); }
 .search-input {
     display: flex;
     align-items: center;
@@ -1017,3 +1031,37 @@ body.side-open .ask-btn { opacity: 0; pointer-events: none; }
     color: var(--ink);
 }
 .steps > li > .step-detail { flex: 1 1 12ch; min-width: 0; font-size: var(--fs-sm); color: var(--ink-2); }
+
+/* ---------- motion (A3): entrance, hover, progress ---------- */
+@keyframes bento-rise {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes bento-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .prose > .page-head { animation: bento-fade .35s ease-out both; }
+    .prose > .lead, .prose > .sub, .prose > .page-meta { animation: bento-rise .5s cubic-bezier(.22, .61, .36, 1) both; animation-delay: 40ms; }
+    .prose > .section, .prose > .card, .prose > .list, .prose > .chips,
+    .prose > .stat-row, .prose > .term-list, .prose > .pager, .prose > .book-hero {
+        animation: bento-rise .55s cubic-bezier(.22, .61, .36, 1) both;
+    }
+    .prose > :nth-child(2) { animation-delay: 60ms; }
+    .prose > :nth-child(3) { animation-delay: 110ms; }
+    .prose > :nth-child(4) { animation-delay: 160ms; }
+    .prose > :nth-child(5) { animation-delay: 210ms; }
+    .prose > :nth-child(6) { animation-delay: 250ms; }
+    .prose > :nth-child(n + 7) { animation-delay: 280ms; }
+}
+.card, .list-row, .chip, .btn, .side a, .tile, .mini-card, .pager-link {
+    transition: transform .22s cubic-bezier(.22, .61, .36, 1), box-shadow .22s ease, border-color .22s ease, background-color .18s ease, color .18s ease;
+}
+.list-row:hover, .tile:hover, .mini-card:hover { transform: translateY(-2px); }
+.chip:hover { transform: translateY(-1px); }
+.btn:active, .chip:active, .list-row:active { transform: translateY(0) scale(.995); }
+.side-progress span, .side-progress > div > span { transition: width .6s cubic-bezier(.22, .61, .36, 1); }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0ms !important; transition-duration: .001ms !important; }
+}
