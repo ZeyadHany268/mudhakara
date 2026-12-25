@@ -348,6 +348,25 @@ html[data-theme='dark'] .brand-mark { color: #0B0B12; }
 .prose p, .prose li { font-size: var(--fs-md); line-height: var(--lh-body); color: var(--ink-2); }
 .prose b, .prose strong { color: var(--ink); font-weight: 700; font-synthesis: none; }
 .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-line); }
+/* buttons and pills are not prose links: they keep their own colour and no underline */
+.prose a.btn,
+.prose a.btn--accent,
+.prose a.ask-btn,
+.prose a.chip,
+.prose a.card,
+.prose a.list-row,
+.prose a.next-link,
+.lesson-callout a.btn {
+    color: var(--on-accent);
+    text-decoration: none;
+}
+.prose a.card,
+.prose a.list-row,
+.prose a.chip,
+.prose a.next-link { color: var(--ink); }
+html[data-theme='dark'] .prose a.btn,
+html[data-theme='dark'] .prose a.btn--accent,
+html[data-theme='dark'] .lesson-callout a.btn { color: #0B0B12; }
 html[data-theme='dark'] .prose a { color: var(--mint); text-decoration-color: rgba(126, 240, 207, 0.4); }
 .prose h2 { font-family: var(--font-disp); font-size: var(--fs-2xl); line-height: 1.3; margin: var(--s-6) 0 var(--s-3); font-weight: 700; }
 .prose h3 { font-size: var(--fs-xl); margin: var(--s-5) 0 var(--s-2); font-weight: 700; }
