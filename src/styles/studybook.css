@@ -1935,3 +1935,241 @@ table.data th,
 .lesson table.data th {
     color: color-mix(in oklab, var(--on-soft) 78%, var(--ink)) !important;
 }
+
+/* ================= legibility pass ================= */
+
+/* Theme a still carried the old aurora palette from visual.css, which loads
+   after tokens.css and therefore won. Put it back on the same ink paper as the
+   other two night themes so text, cards and the sidebar agree with each other. */
+html[data-theme='a'] {
+    --bg: #15141a;
+    --paper: #15141a;
+    --surface: #211f29;
+    --surface-2: #1c1b23;
+    --surface-3: #2b2833;
+    --ink: #f1ece4;
+    --ink-2: #bdb6c8;
+    --ink-3: #8d8799;
+    --line: #33303d;
+    --line-soft: #26242e;
+    --accent: #a58cff;
+    --accent-deep: #6b4ff0;
+    --accent-2: #46d6ef;
+    --accent-soft: rgba(165, 140, 255, 0.18);
+    --accent-line: rgba(165, 140, 255, 0.46);
+    --glass: rgba(33, 31, 41, 0.72);
+    --glass-line: #33303d;
+    --on-accent: #12111a;
+    --on-soft: var(--accent);
+}
+
+/* The aurora wash under the page was the "colour bleed": it tinted whatever sat
+   on top of it and made every contrast pair depend on scroll position. */
+body {
+    background-image: none !important;
+}
+
+/* Ink that sits on a wash: mix it toward the page ink so it darkens on paper
+   and lightens on ink, instead of trusting one accent to work in both. */
+.fix-label,
+.callout > b,
+.callout b,
+div.example > span,
+.example span,
+.example strong span,
+.example .bidi-ltr,
+.calc-answer span,
+.calc-answer .bidi-ltr {
+    color: color-mix(in oklab, var(--example, var(--accent-2)) 46%, var(--ink)) !important;
+}
+
+.fix > .fix-label,
+.fix-label {
+    color: color-mix(in oklab, var(--warn) 58%, var(--ink)) !important;
+}
+
+.card-grid > * > span,
+.card-grid > a.card > span {
+    color: color-mix(in oklab, var(--accent) 58%, var(--ink)) !important;
+}
+
+.chip.is-done,
+.chip.is-done:hover {
+    color: var(--on-accent) !important;
+}
+
+/* ================= responsive + zoom hardening ================= */
+
+/* A zoomed desktop is just a narrower viewport: everything below is width based,
+   and the drawer uses dvh so mobile browser chrome cannot clip it. */
+@media (max-width: 1080px) {
+    .layout,
+    .layout[data-side='hidden'] {
+        height: calc(100dvh - var(--nav-h));
+    }
+
+    .side {
+        top: var(--nav-h);
+        bottom: 0;
+        height: auto;
+        max-height: calc(100dvh - var(--nav-h));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: calc(var(--s-8) + env(safe-area-inset-bottom, 0px));
+        z-index: 45;
+    }
+
+    .backdrop {
+        top: var(--nav-h);
+        z-index: 44;
+    }
+
+    body.side-open {
+        overflow: hidden;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-search,
+    .nav-icon,
+    .theme-btn,
+    .nav-burger,
+    .nav-size {
+        height: 40px;
+        min-width: 40px;
+    }
+
+    .switcher-btn {
+        min-height: 40px;
+    }
+
+    .chip {
+        height: 40px;
+        padding-inline: 14px;
+    }
+
+    .side-link {
+        min-height: 40px;
+        padding-block: 8px;
+    }
+
+    .side-sub .side-link {
+        min-height: 36px;
+    }
+
+    .nav {
+        gap: 6px;
+        padding-inline: 10px;
+    }
+
+    .ask-btn {
+        height: 44px;
+        min-width: 44px;
+    }
+}
+
+@media (max-width: 430px) {
+    /* The bar cannot hold six controls at 360px: keep them on one line and let
+       the row scroll sideways rather than pushing the burger off screen. */
+    .nav {
+        gap: 5px;
+        padding-inline: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav > * {
+        flex: 0 0 auto;
+    }
+
+    .switcher-btn {
+        max-width: 118px;
+    }
+
+    .brand-mark {
+        flex: 0 0 auto;
+    }
+
+    .main {
+        padding-inline: 12px;
+    }
+
+    .table-wrap .scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* The home cover is printed ink: it must stay ink in every theme, because the
+   text on it is fixed cream. */
+html[data-theme] .book-cover,
+.book-cover {
+    background: linear-gradient(158deg, #24222c 0%, #16151c 62%, #101017 100%) !important;
+    color: #f6f1e8;
+}
+
+/* Flashcard back: the small label and the reason lost their contrast to
+   opacity, not to the palette. */
+.fc-back small,
+.fc-back .fc-why {
+    opacity: 1 !important;
+}
+
+/* Touch targets: the brand and the drawer's own links were the last small ones. */
+@media (max-width: 768px) {
+    .brand {
+        min-height: 40px;
+        min-width: 40px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .side-drive,
+    .side-foot a,
+    .side-group a {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+    }
+}
+
+/* The drawer must be a sheet, not a window: the old rule made .side transparent
+   so the page showed straight through it once it overlapped the content. */
+@media (max-width: 1080px) {
+    .side {
+        background: var(--paper) !important;
+        box-shadow: -24px 0 60px -28px rgba(0, 0, 0, 0.55) !important;
+        z-index: 47;
+    }
+
+    .backdrop {
+        display: block;
+        z-index: 46;
+        background: rgba(10, 9, 14, 0.55) !important;
+        -webkit-backdrop-filter: blur(2px);
+        backdrop-filter: blur(2px);
+    }
+}
+
+@media (max-width: 430px) {
+    /* last few pixels: the switcher was pushing the theme button past the edge */
+    .nav {
+        gap: 4px;
+    }
+
+    .switcher-btn {
+        max-width: 104px;
+        padding-inline: 8px;
+    }
+
+    .switcher-btn b {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}

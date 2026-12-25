@@ -293,6 +293,21 @@ export function App() {
         scrollPaneTop();
     }, [path]);
 
+    /* The drawer covers the page on small screens: freeze the page behind it and
+       let Escape close it, the way a real sheet behaves. */
+    React.useEffect(() => {
+        document.body.classList.toggle('side-open', sidebarOpen);
+        if (!sidebarOpen) return () => document.body.classList.remove('side-open');
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setSidebarOpen(false);
+        };
+        window.addEventListener('keydown', onKey);
+        return () => {
+            window.removeEventListener('keydown', onKey);
+            document.body.classList.remove('side-open');
+        };
+    }, [sidebarOpen]);
+
     React.useEffect(() => {
         const isTyping = (target: EventTarget | null) => {
             const el = target as HTMLElement | null;
