@@ -57,14 +57,16 @@ html[data-theme='f'] {
     --surface-2: #f1eadd;
     --surface-3: #e8dfce;
     --ink: #17151c;
-    --ink-2: #4a4553;
-    --ink-3: #8a8377;
+    --ink-2: #443f4d;
+    --ink-3: #5f5847;
     --line: #e4dac9;
     --line-soft: #efe7d8;
     --nav-bg: rgba(246, 241, 232, 0.84);
     --code-bg: #17151c;
     --code-ink: #ede8de;
     --accent-ink: #ffffff;
+    --on-accent: #ffffff;
+    --on-soft: var(--accent-deep);
     --shadow-1: 0 4px 0 var(--line);
     --shadow-2: 0 22px 48px -28px rgba(60, 44, 20, 0.4);
     --glass: rgba(255, 255, 255, 0.7);
@@ -113,6 +115,8 @@ html[data-theme='e'] {
     --code-bg: #0f0e13;
     --code-ink: #ede8de;
     --accent-ink: #ffffff;
+    --on-accent: #12111a;
+    --on-soft: var(--accent);
     --shadow-1: 0 4px 0 var(--line);
     --shadow-2: 0 22px 48px -26px rgba(0, 0, 0, 0.75);
     --glass: rgba(33, 31, 41, 0.72);
@@ -152,6 +156,7 @@ html[data-theme='b'] {
 
 /* Study Deck — leaf green on cream */
 html[data-theme='d'] {
+    --on-accent: #0f2208;
     --accent: #4e9c1f;
     --accent-deep: #3a7714;
     --accent-2: #2a7fb8;

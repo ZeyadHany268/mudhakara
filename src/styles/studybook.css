@@ -1732,3 +1732,98 @@ html[data-theme] .recap,
         padding: 18px 16px;
     }
 }
+
+/* ---------- contrast pass ---------- */
+html[data-theme] .sec-label,
+html[data-theme] .section .sec-label,
+html[data-theme] .lesson .concept .sec-label {
+    background: var(--accent) !important;
+    color: #ffffff !important;
+    font-size: 11px !important;
+    box-shadow: 0 4px 0 var(--accent-deep) !important;
+}
+
+.book-hero .en {
+    font-size: clamp(19px, 2.2vw, 26px);
+    opacity: 1;
+}
+
+.book-hero .crumb {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.book-hero .kick {
+    opacity: 1;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.book-hero .en {
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+/* ---------- text on filled accents ---------- */
+.sec-label,
+.chip.is-done,
+.btn,
+.quiz-n,
+.brand-mark,
+.fc-back,
+.book-hero,
+.book-hero h1,
+.book-hero .en,
+.book-hero .kick,
+.book-hero .crumb {
+    color: var(--on-accent) !important;
+}
+
+.fc-back .fc-a,
+.fc-back .fc-why,
+.fc-back small {
+    color: var(--on-accent);
+}
+
+.book-hero .page-meta > span {
+    background: color-mix(in oklab, var(--on-accent) 14%, transparent);
+    border-color: color-mix(in oklab, var(--on-accent) 26%, transparent);
+    color: var(--on-accent);
+}
+
+.book-hero .page-meta b,
+.book-hero .crumb a:hover {
+    color: var(--on-accent);
+}
+
+/* text that sits on the soft accent wash keeps its contrast in the night themes */
+.side-link.is-active,
+.side-link.is-active .side-num,
+table.data th,
+.lesson table.data th,
+.term b,
+.eq-sym bdi,
+.stat b,
+.step-label,
+.flow-label,
+.stop-range,
+.page-meta b,
+.crumb a:hover,
+.switcher-item.is-current b {
+    color: var(--on-soft);
+}
+
+.side-link.is-active {
+    color: var(--on-soft) !important;
+}
+
+/* headings always carry the ink colour, never a clipped gradient */
+.section h2,
+.section h3,
+.section h4,
+.concept h2,
+.prose > h2,
+.prose h3,
+.hb-section h2 {
+    color: var(--ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    background-image: none !important;
+}
