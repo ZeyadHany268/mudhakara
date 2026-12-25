@@ -334,6 +334,14 @@ html[data-theme='dark'] .brand-mark { color: #0B0B12; }
 }
 .page-head .sub,
 .page-head p.sub { margin: 0; color: var(--ink-2); font-size: var(--fs-md); }
+
+/* the English line under an Arabic title ends on the same edge as the title */
+.page-head .sub, .page-head p.sub, .book-hero .en, .book-hero .sub, .book-cover .en {
+    text-align: right;
+}
+
+/* the home page keeps its wider canvas for the subject grid */
+.page:has(> .prose-home), .prose.prose-home { max-width: 980px; }
 .page-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .page-meta > span,
 .page-meta > a {

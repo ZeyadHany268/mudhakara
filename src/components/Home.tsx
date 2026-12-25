@@ -27,7 +27,7 @@ export function Home() {
     const slides = subjects.reduce((sum, subject) => sum + totalSlides(subject), 0);
 
     return (
-        <article className="prose">
+        <article className="prose prose-home">
             <header className="book-cover">
                 <span className="bits" aria-hidden="true">
                     {subjects.map((item) => `${item.name} · ${item.nameEn} · `).join('').repeat(8)}
