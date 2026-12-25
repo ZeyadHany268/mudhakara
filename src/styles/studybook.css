@@ -1738,7 +1738,7 @@ html[data-theme] .sec-label,
 html[data-theme] .section .sec-label,
 html[data-theme] .lesson .concept .sec-label {
     background: var(--accent) !important;
-    color: #ffffff !important;
+    color: var(--on-accent) !important;
     font-size: 11px !important;
     box-shadow: 0 4px 0 var(--accent-deep) !important;
 }
@@ -1826,4 +1826,112 @@ table.data th,
     color: var(--ink) !important;
     -webkit-text-fill-color: currentColor !important;
     background-image: none !important;
+}
+
+/* ---------- handbook · revision · functions · cheatsheet on the same paper ---------- */
+.hb-hero,
+.rv-hero {
+    background: var(--accent) !important;
+    color: var(--on-accent) !important;
+    border-radius: 30px !important;
+    box-shadow: 0 8px 0 var(--accent-deep) !important;
+}
+
+.hb-title,
+.hb-hero .hb-title,
+.rv-hero .hb-title {
+    color: var(--on-accent) !important;
+    -webkit-text-fill-color: var(--on-accent) !important;
+    background-image: none !important;
+    font-family: var(--font-disp-ar) !important;
+}
+
+.hb-kicker,
+.hb-chip,
+.hb-source {
+    color: var(--on-accent) !important;
+    border-color: color-mix(in oklab, var(--on-accent) 30%, transparent) !important;
+    background: color-mix(in oklab, var(--on-accent) 12%, transparent) !important;
+    letter-spacing: normal !important;
+}
+
+.hb-chip.is-on {
+    background: var(--on-accent) !important;
+    color: var(--accent) !important;
+}
+
+.hb-ghost {
+    -webkit-text-stroke-color: color-mix(in oklab, var(--on-accent) 24%, transparent) !important;
+    color: transparent !important;
+}
+
+.hb-tocitem,
+.rv-law,
+.fn-card,
+.nc-card,
+.ne-card,
+.hb-note,
+.rv-note {
+    background: var(--surface) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 4px 0 var(--line) !important;
+}
+
+.hb-tocnum,
+.fn-labnum,
+.nc-stepnum,
+.rv-lnum,
+.rv-taskn {
+    background: var(--accent) !important;
+    color: var(--on-accent) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 0 var(--accent-deep) !important;
+}
+
+.hb-jumpchip,
+.rv-jumpchip,
+.ne-tag,
+.fn-tag {
+    background: var(--surface) !important;
+    color: var(--ink-2) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 0 var(--line) !important;
+}
+
+.hb-jumpchip.is-on,
+.rv-jumpchip.is-on {
+    background: var(--accent) !important;
+    color: var(--on-accent) !important;
+    border-color: var(--accent) !important;
+}
+
+.hb-h2::before,
+.hb-h3::before,
+.rv-h2::before {
+    background: var(--accent) !important;
+}
+
+.hb-h2,
+.hb-h3,
+.rv-h2,
+.fn-name,
+.nc-title,
+.ne-title {
+    font-family: var(--font-disp-ar) !important;
+    color: var(--ink) !important;
+}
+
+.fn-banner {
+    background: var(--accent-soft) !important;
+    border: 1px solid var(--accent-line) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 4px 0 var(--line) !important;
+}
+
+/* table header labels: a touch more contrast in every theme */
+table.data th,
+.lesson table.data th {
+    color: color-mix(in oklab, var(--on-soft) 78%, var(--ink)) !important;
 }
