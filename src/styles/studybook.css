@@ -2173,3 +2173,41 @@ html[data-theme] .book-cover,
         white-space: nowrap;
     }
 }
+
+/* The active sidebar row kept painting with the warm-paper wash in the night
+   themes: whatever resolved it there, these rules settle it per theme. */
+html[data-theme='a'] .side-link.is-active,
+html[data-theme='a'] .side-link.is-active .side-num,
+html[data-theme='c'] .side-link.is-active,
+html[data-theme='c'] .side-link.is-active .side-num,
+html[data-theme='e'] .side-link.is-active,
+html[data-theme='e'] .side-link.is-active .side-num {
+    box-shadow: inset 0 0 0 1.5px var(--accent-line) !important;
+}
+
+html[data-theme='a'] .side-link.is-active {
+    background: rgba(165, 140, 255, 0.18) !important;
+    color: #ded5ff !important;
+}
+
+html[data-theme='c'] .side-link.is-active {
+    background: rgba(53, 223, 190, 0.16) !important;
+    color: #8cf2df !important;
+}
+
+html[data-theme='e'] .side-link.is-active {
+    background: rgba(139, 147, 255, 0.18) !important;
+    color: #ccd0ff !important;
+}
+
+html[data-theme='a'] .side-link.is-active .side-num {
+    color: #ded5ff !important;
+}
+
+html[data-theme='c'] .side-link.is-active .side-num {
+    color: #8cf2df !important;
+}
+
+html[data-theme='e'] .side-link.is-active .side-num {
+    color: #ccd0ff !important;
+}
