@@ -570,16 +570,13 @@
     unicode-bidi: isolate;
 }
 
-/* every map line takes its base direction from its own first strong character,
-   so a Latin line and an Arabic line can sit in the same card without either
-   one flipping */
+/* inline labels follow their own text, so a Latin label inside an Arabic card
+   never flips. Block lines keep the card's RTL alignment; their Latin-only text
+   is wrapped in .sum-ltr above. */
 .sum-node b,
 .sum-node em,
-.sum-node .sum-items li,
 .sum-hub b,
-.sum-hub p,
 .sum-arcnode b,
-.sum-arcnode em,
-.sum-arcnote {
+.sum-arcnode em {
     unicode-bidi: plaintext;
 }
