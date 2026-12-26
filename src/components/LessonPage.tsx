@@ -121,11 +121,13 @@ export function LessonPage({
     lesson,
     back,
     reviewHref,
+    summaryHref,
 }: {
     subject: SubjectRef;
     lesson: Lesson;
     back: { href: string; label: string };
     reviewHref?: string;
+    summaryHref?: string;
 }) {
     const path = `/${subject.id}/lesson/${lesson.slug}`;
 
@@ -157,6 +159,18 @@ export function LessonPage({
             </header>
 
             <p className="lead">{rich(lesson.intro)}</p>
+
+            {summaryHref ? (
+                <div className="lesson-callout">
+                    <div>
+                        <b>ملخص سريع للمحاضرة</b>
+                        <span>صفحة واحدة: الفكرة الكبيرة، النقاط، خريطة المفاهيم، واختبر نفسك — تتقري في أقل من دقيقة.</span>
+                    </div>
+                    <Link className="btn btn--accent" to={summaryHref}>
+                        افتح الملخص
+                    </Link>
+                </div>
+            ) : null}
 
             <nav className="chips" aria-label="مفاهيم المحاضرة">
                 {lesson.concepts.map((concept, i) => (
@@ -216,9 +230,9 @@ export function LessonPage({
                     <span>رجوع</span>
                     <b>{back.label}</b>
                 </Link>
-                <Link className="pager-link is-next" to={reviewHref ?? `/${subject.id}/lesson/${lesson.slug}/review`}>
+                <Link className="pager-link is-next" to={summaryHref ?? reviewHref ?? `/${subject.id}/lesson/${lesson.slug}/review`}>
                     <span>بعد ما تخلص</span>
-                    <b>ورقة المراجعة الكاملة</b>
+                    <b>{summaryHref ? 'الملخص السريع' : 'ورقة المراجعة الكاملة'}</b>
                 </Link>
             </nav>
         </article>

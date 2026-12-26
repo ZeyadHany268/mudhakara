@@ -4,6 +4,8 @@ import { LecturePage } from './components/LecturePage';
 import { OutlineDocPage, OutlineSubjectPage } from './components/OutlinePage';
 import { LabPage, SheetPage } from './components/SheetPage';
 import { LessonPage, ReviewPage } from './components/LessonPage';
+import { SummaryPage } from './components/SummaryPage';
+import { summaryFor } from './content/saadSummary';
 import { HandbookIndex, HandbookSectionPage } from './components/HandbookPage';
 import { RevisionPage } from './components/RevisionPage';
 import { OsModulesPage } from './components/OsModulesPage';
@@ -152,17 +154,21 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
             const lesson = lessonFor(subject.id, slug);
             if (lesson) {
                 const back = { href: `/${subject.id}/lectures`, label: 'كل المحاضرات' };
+                const summary = summaryFor(subject.id, lesson.slug);
                 return {
                     subject,
                     node:
                         extra === 'review' ? (
                             <ReviewPage subject={subject} lesson={lesson} />
+                        ) : extra === 'summary' && summary ? (
+                            <SummaryPage subject={subject} summary={summary} />
                         ) : (
                             <LessonPage
                                 subject={subject}
                                 lesson={lesson}
                                 back={back}
                                 reviewHref={`/${subject.id}/lecture/${lesson.slug}/review`}
+                                summaryHref={summary ? `/${subject.id}/lecture/${lesson.slug}/summary` : undefined}
                             />
                         ),
                 };
@@ -236,17 +242,23 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
         if (!lesson) return { subject, node: <NotFound /> };
         const deckId = Object.keys(lessonDeck).find((key) => key === `${subject.id}/${lessonDeck[key]}` && lessonDeck[key] === value);
         const itemId = deckId ? deckId.split('/')[1] : '';
+        const summary = summaryFor(subject.id, lesson.slug);
         return {
             subject,
-            node: extra === 'review' ? (
-                <ReviewPage subject={subject} lesson={lesson} />
-            ) : (
-                <LessonPage
-                    subject={subject}
-                    lesson={lesson}
-                    back={{ href: `/${subject.id}/doc/${itemId}`, label: `محاضرة ${lesson.num}` }}
-                />
-            ),
+            node:
+                extra === 'review' ? (
+                    <ReviewPage subject={subject} lesson={lesson} />
+                ) : extra === 'summary' && summary ? (
+                    <SummaryPage subject={subject} summary={summary} />
+                ) : (
+                    <LessonPage
+                        subject={subject}
+                        lesson={lesson}
+                        back={{ href: `/${subject.id}/doc/${itemId}`, label: `محاضرة ${lesson.num}` }}
+                        reviewHref={`/${subject.id}/lecture/${lesson.slug}/review`}
+                        summaryHref={summary ? `/${subject.id}/lecture/${lesson.slug}/summary` : undefined}
+                    />
+                ),
         };
     }
     if (section === 'g' && value) {

@@ -1,0 +1,529 @@
+/* ==========================================================================
+   Quick summary: one page per lecture. Four fixed slots and a self-test.
+   Reads only tokens from tokens.css, so both themes come for free.
+   ========================================================================== */
+
+.sum .rv-layer {
+    margin-top: var(--s-7);
+    scroll-margin-top: 80px;
+    min-width: 0;
+}
+
+.sum .rv-lhead {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: var(--s-3);
+}
+
+.sum .rv-lnum {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.sum .rv-h2 {
+    font-family: 'Noto Kufi Arabic', var(--font-disp);
+    font-size: var(--fs-xl);
+    font-weight: 800;
+    margin: 0;
+    color: var(--ink);
+}
+
+.sum .rv-note {
+    margin: 0 0 var(--s-4);
+    font-size: var(--fs-sm);
+    color: var(--ink-3);
+    line-height: 1.75;
+}
+
+/* ---------- 00: the big idea ---------- */
+.sum-idea {
+    margin: 0;
+    padding: 16px 18px;
+    border: 1px solid color-mix(in oklab, var(--accent) 26%, var(--line));
+    border-inline-start: 4px solid color-mix(in oklab, var(--accent) 70%, transparent);
+    border-radius: var(--r-lg);
+    background: linear-gradient(150deg, color-mix(in oklab, var(--accent) 10%, var(--surface)), var(--surface));
+    color: var(--ink);
+    font-size: var(--fs-lg);
+    line-height: 1.7;
+    font-weight: 500;
+}
+
+.sum-idea strong {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+/* ---------- 01: the points ---------- */
+.sum-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.sum-points li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    margin: 0;
+    padding: 10px 14px;
+    border-top: 1px solid var(--line-soft);
+    font-size: var(--fs-md);
+    line-height: 1.7;
+    color: var(--ink-2);
+}
+
+.sum-points li:first-child {
+    border-top: 0;
+}
+
+.sum-pnum {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: color-mix(in oklab, var(--accent) 80%, var(--ink));
+}
+
+.sum-points strong {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+/* ---------- 02: the map ---------- */
+.sum-map {
+    margin: 0;
+    min-width: 0;
+}
+
+.sum-hub {
+    position: relative;
+    padding: 14px 16px;
+    border: 1px solid color-mix(in oklab, var(--accent) 38%, var(--line));
+    border-radius: var(--r-lg);
+    background: linear-gradient(150deg, color-mix(in oklab, var(--accent) 16%, var(--surface)), var(--surface));
+    text-align: center;
+}
+
+.sum-hub > span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: color-mix(in oklab, var(--accent) 70%, var(--ink));
+}
+
+.sum-hub > b {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--font-disp);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.sum-hub > p {
+    margin-top: 3px;
+    font-size: var(--fs-xs);
+    color: var(--ink-2);
+    line-height: 1.7;
+}
+
+.sum-branches {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 26px 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+}
+
+/* trunk down from the hub, then a rail, then a drop into every branch */
+.sum-branches::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline-start: 50%;
+    width: 2px;
+    height: 13px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-line));
+}
+
+.sum-branches::after {
+    content: '';
+    position: absolute;
+    top: 13px;
+    inset-inline-start: 28px;
+    inset-inline-end: 28px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent-line);
+}
+
+.sum-branch {
+    position: relative;
+    margin: 0;
+    min-width: 0;
+}
+
+.sum-branch::before {
+    content: '';
+    position: absolute;
+    top: -13px;
+    inset-inline-start: 24px;
+    width: 2px;
+    height: 13px;
+    background: var(--accent-line);
+}
+
+.sum-node {
+    height: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+}
+
+.sum-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: color-mix(in oklab, var(--accent) 80%, var(--ink));
+}
+
+.sum-node > b {
+    display: block;
+    margin-top: 1px;
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.45;
+}
+
+.sum-node > em {
+    display: block;
+    margin-top: 1px;
+    font-style: normal;
+    font-size: var(--fs-2xs);
+    color: var(--ink-3);
+}
+
+.sum-items {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sum-items li {
+    position: relative;
+    margin: 0;
+    padding-inline-start: 12px;
+    font-size: var(--fs-xs);
+    line-height: 1.65;
+    color: var(--ink-2);
+}
+
+.sum-items li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.72em;
+    width: 5px;
+    height: 1px;
+    background: var(--accent-line);
+}
+
+/* where the lecture sits: the chain of lectures around it */
+.sum-arc {
+    margin-top: var(--s-5);
+    padding: 12px 14px;
+    border: 1px dashed var(--line);
+    border-radius: var(--r-lg);
+}
+
+.sum-arcnote {
+    margin-bottom: 10px;
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+    line-height: 1.7;
+}
+
+.sum-arcrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.sum-arcnode {
+    flex: 1 1 150px;
+    min-width: 0;
+    padding: 8px 11px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+}
+
+.sum-arcnode.is-here {
+    border-color: color-mix(in oklab, var(--accent) 55%, var(--line));
+    background: color-mix(in oklab, var(--accent) 10%, var(--surface));
+}
+
+.sum-arcnum {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: color-mix(in oklab, var(--accent) 80%, var(--ink));
+}
+
+.sum-arcnode > b {
+    display: block;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.sum-arcnode > em {
+    display: block;
+    font-style: normal;
+    font-size: 11px;
+    color: var(--ink-3);
+    line-height: 1.6;
+}
+
+.sum-arcsep {
+    display: flex;
+    align-items: center;
+    color: var(--accent-line);
+}
+
+/* ---------- 03: what makes it stick ---------- */
+.sum-stick {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.sum-card {
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+}
+
+.sum-card--warn {
+    border-inline-start: 3px solid var(--warn);
+    background: var(--warn-soft);
+}
+
+.sum-ctitle {
+    display: block;
+    margin-bottom: 8px;
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    color: var(--ink-3);
+}
+
+.sum-card--warn .sum-ctitle {
+    color: var(--warn);
+}
+
+.sum-cbody {
+    font-size: var(--fs-sm);
+    line-height: 1.8;
+    color: var(--ink-2);
+}
+
+.sum-cbody strong {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.sum-contrasts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sum-contrasts li {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--line-soft);
+}
+
+.sum-contrasts li:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.sum-cpair {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    font-size: var(--fs-sm);
+    color: var(--ink);
+}
+
+.sum-cpair b {
+    font-weight: 700;
+}
+
+.sum-cpair i {
+    font-style: normal;
+    color: color-mix(in oklab, var(--accent) 75%, var(--ink));
+}
+
+.sum-cline {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--fs-2xs);
+    color: var(--ink-3);
+    line-height: 1.7;
+}
+
+/* ---------- questions and the self-test ---------- */
+.sum-qa {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sum-qa .qa {
+    padding: 9px 11px;
+    border-radius: var(--r-md);
+}
+
+.sum-qa .qa summary {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.sum-qa .qa[open] summary {
+    color: color-mix(in oklab, var(--accent) 70%, var(--ink));
+}
+
+.sum-qa .qa p {
+    margin-top: 6px;
+    font-size: var(--fs-xs);
+    line-height: 1.75;
+    color: var(--ink-2);
+}
+
+.sum-qa--quiz .qa summary {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 2px 0;
+}
+
+.sum-qnum {
+    flex: 0 0 auto;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: color-mix(in oklab, var(--accent) 80%, var(--ink));
+}
+
+/* ---------- the link on the SAAD index ---------- */
+.sum-indexlinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+.sum-indexlinks .btn {
+    min-height: 38px;
+    font-size: var(--fs-xs);
+}
+
+/* ---------- narrow: the map turns into a spine, the grid into one column ---------- */
+@media (max-width: 720px) {
+    .sum-branches {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 10px 0 0;
+        gap: 12px;
+    }
+
+    .sum-branches::before {
+        inset-inline-start: 9px;
+        top: 0;
+        height: 10px;
+    }
+
+    .sum-branches::after {
+        top: 10px;
+        bottom: 26px;
+        inset-inline-start: 9px;
+        inset-inline-end: auto;
+        width: 2px;
+        height: auto;
+        border-radius: 2px;
+    }
+
+    .sum-branch {
+        padding-inline-start: 26px;
+    }
+
+    .sum-branch::before {
+        top: 20px;
+        inset-inline-start: 9px;
+        width: 17px;
+        height: 2px;
+    }
+
+    .sum-stick {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sum-arcsep {
+        justify-content: center;
+        width: 100%;
+        height: 14px;
+    }
+
+    .sum-arcsep svg {
+        transform: rotate(-90deg);
+    }
+}
+
+@media (max-width: 420px) {
+    .sum-idea {
+        font-size: var(--fs-md);
+        padding: 14px 15px;
+    }
+
+    .sum-points li {
+        padding: 9px 12px;
+        font-size: var(--fs-sm);
+    }
+
+    .sum-arcnode {
+        flex: 1 1 100%;
+    }
+}

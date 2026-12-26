@@ -4,6 +4,7 @@ import { App } from './App';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/bento.css';
+import './styles/summary.css';
 import './styles/print.css';
 import { registerServiceWorker } from './pwa';
 

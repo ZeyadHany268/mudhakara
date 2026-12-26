@@ -5,6 +5,7 @@ import { deckKey, useProgress } from '../progress';
 import { Link } from '../router';
 import { driveUrl } from '../subjects';
 import { lessonForDeck } from '../lessons';
+import { summariesFor } from '../content/saadSummary';
 import { arCount } from '../stats';
 import { bidi } from '../bidi';
 
@@ -74,6 +75,26 @@ export function OutlineSubjectPage({ subject }: { subject: OutlineSubject }) {
                     <Link className="btn btn--accent" to={`/${subject.id}/labs-guide`}>
                         افتح شرح اللابات
                     </Link>
+                </div>
+            ) : null}
+
+            {summariesFor(subject.id).length ? (
+                <div className="lesson-callout">
+                    <div>
+                        <b>ملخصات سريعة</b>
+                        <span>صفحة واحدة لكل محاضرة: الفكرة الكبيرة، النقاط، خريطة المفاهيم، واختبر نفسك.</span>
+                    </div>
+                    <div className="sum-indexlinks">
+                        {summariesFor(subject.id).map((summary) => (
+                            <Link
+                                key={summary.slug}
+                                className="btn btn--soft"
+                                to={`/${subject.id}/lecture/${summary.slug}/summary`}
+                            >
+                                {`ملخص محاضرة ${summary.num}`}
+                            </Link>
+                        ))}
+                    </div>
                 </div>
             ) : null}
 
