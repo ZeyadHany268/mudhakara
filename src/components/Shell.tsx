@@ -6,7 +6,7 @@ import { lessonForDeck } from '../lessons';
 import { isActive, Link, navigate, navigateTo } from '../router';
 import { driveFolderUrl, loadDocHits, searchHits, subjects } from '../subjects';
 import { subjectProgress } from '../stats';
-import { THEMES, useTheme } from '../theme';
+import { useTheme } from '../theme';
 import { useInstallPrompt } from '../pwa';
 import { pad2 } from '../format';
 
@@ -119,28 +119,10 @@ export function Navbar({
 }) {
     const { theme, setTheme } = useTheme();
     const { canInstall, install } = useInstallPrompt();
-    const [themeOpen, setThemeOpen] = React.useState(false);
-    const themeRef = React.useRef<HTMLDivElement>(null);
     const [open, setOpen] = React.useState(false);
     const ref = React.useRef<HTMLDivElement>(null);
     const progress = useReadingProgress();
     const [sizeStep, bumpSize] = useTextSize();
-
-    React.useEffect(() => {
-        if (!themeOpen) return;
-        const onDown = (event: MouseEvent) => {
-            if (themeRef.current && !themeRef.current.contains(event.target as Node)) setThemeOpen(false);
-        };
-        const onKey = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') setThemeOpen(false);
-        };
-        document.addEventListener('mousedown', onDown);
-        document.addEventListener('keydown', onKey);
-        return () => {
-            document.removeEventListener('mousedown', onDown);
-            document.removeEventListener('keydown', onKey);
-        };
-    }, [themeOpen]);
 
     React.useEffect(() => {
         if (!open) return;
@@ -242,47 +224,17 @@ export function Navbar({
             >
                 A+
             </button>
-            <div className="theme-wrap" ref={themeRef}>
-                <button
-                    type="button"
-                    className="nav-icon theme-btn"
-                    onClick={() => setThemeOpen((v) => !v)}
-                    aria-label="بدّل شكل الموقع"
-                    aria-expanded={themeOpen}
-                >
-                    <span className="theme-dots">
-                        {(THEMES.find((item) => item.id === theme)?.swatch ?? []).map((color) => (
-                            <span key={color} className="theme-dot" style={{ background: color }} />
-                        ))}
-                    </span>
-                </button>
-                {themeOpen ? (
-                    <div className="theme-pop" role="menu">
-                        <p className="theme-pop-title">شكل الموقع</p>
-                        {THEMES.map((item) => (
-                            <button
-                                key={item.id}
-                                type="button"
-                                role="menuitemradio"
-                                aria-checked={item.id === theme}
-                                className="theme-opt"
-                                onClick={() => {
-                                    setTheme(item.id);
-                                    setThemeOpen(false);
-                                }}
-                            >
-                                <span className="theme-dots">
-                                    {item.swatch.map((color) => (
-                                        <span key={color} className="theme-dot" style={{ background: color }} />
-                                    ))}
-                                </span>
-                                <span className="theme-name">{item.label}</span>
-                                {item.id === theme ? <span className="theme-tick">✓</span> : null}
-                            </button>
-                        ))}
-                    </div>
-                ) : null}
-            </div>
+            <button
+                type="button"
+                className="nav-icon theme-btn"
+                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                aria-label={theme === 'dark' ? 'الوضع الليلي — اضغط للنهاري' : 'الوضع النهاري — اضغط لليلي'}
+                title={theme === 'dark' ? 'الوضع الليلي' : 'الوضع النهاري'}
+                aria-pressed={theme === 'dark'}
+                data-mode={theme}
+            >
+                {theme === 'dark' ? <MoonGlyph /> : <SunGlyph />}
+            </button>
         </header>
     );
 }
@@ -871,5 +823,23 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
                 </div>
             </div>
         </div>
+    );
+}
+
+/** Sun while the page is light, moon while it is dark: the icon shows the mode you are in. */
+function SunGlyph() {
+    return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.1" />
+            <path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5" />
+        </svg>
+    );
+}
+
+function MoonGlyph() {
+    return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z" />
+        </svg>
     );
 }
