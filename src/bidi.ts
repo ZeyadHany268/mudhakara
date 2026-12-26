@@ -10,14 +10,22 @@ const RUN = /[A-Za-z0-9][A-Za-z0-9 .,:;،؛?=+\-*/[\]{}<>_%#&|~^$@!'"×÷→←�
 const TRAIL = /[ ]+$/;
 const PAREN_GROUP = /\(([^()]*)\)/g;
 
+const TRAIL_AR = /[،؛]+$/;
+
 function isolateRuns(text: string): string {
     return text.replace(RUN, (run) => {
-        const core = run.replace(TRAIL, '');
+        const body = run.replace(TRAIL, '');
+        if (!body) return run;
+        /* an Arabic comma or semicolon that closes the run belongs to the Arabic
+           sentence, not to the Latin text: keep it outside the isolate so it keeps
+           its own shape ("من 1 لـ 9، وخريطة", not "9,") */
+        const tail = (TRAIL_AR.exec(body) || [''])[0];
+        const core = body.slice(0, body.length - tail.length);
         if (!core) return run;
         /* a Latin run keeps Latin punctuation: an Arabic comma inside it turns
            the separators into RTL neutrals and the words come out reversed */
         const latin = core.replace(/،/g, ',').replace(/؛/g, ';');
-        return `${LRI}${latin}${PDI}${run.slice(core.length)}`;
+        return `${LRI}${latin}${PDI}${tail}${run.slice(body.length)}`;
     });
 }
 
