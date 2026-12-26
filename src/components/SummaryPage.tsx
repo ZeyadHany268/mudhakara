@@ -10,6 +10,22 @@ import { Link, scrollToId } from '../router';
  * tokens in both modes, and reflows instead of shrinking on a phone.
  */
 
+const ARABIC = /[\u0600-\u06FF]/;
+
+/**
+ * Text inside the map and the other dense cards. A line with no Arabic letters
+ * gets its own LTR base direction, so separators like · and : keep their place
+ * and no Latin word can be reordered or split by the RTL card around it.
+ */
+function sumText(text: string): React.ReactNode {
+    if (ARABIC.test(text) || text.includes('**') || text.includes('`')) return rich(text);
+    return (
+        <span className="sum-ltr" dir="ltr">
+            {text}
+        </span>
+    );
+}
+
 /** A full subject keeps its lectures under /lecture, an outline subject under /lesson. */
 function lectureBase(subject: Subject): string {
     return `/${subject.id}/${subject.kind === 'full' ? 'lecture' : 'lesson'}`;
@@ -71,12 +87,12 @@ function Branch({ branch }: { branch: SumBranch }) {
         <li className="sum-branch">
             <div className="sum-node">
                 <span className="sum-tag">{branch.tag}</span>
-                <b>{rich(branch.title)}</b>
-                <em>{rich(branch.sub)}</em>
+                <b>{sumText(branch.title)}</b>
+                <em>{sumText(branch.sub)}</em>
                 {branch.items?.length ? (
                     <ul className="sum-items">
                         {branch.items.map((item, i) => (
-                            <li key={i}>{rich(item)}</li>
+                            <li key={i}>{sumText(item)}</li>
                         ))}
                     </ul>
                 ) : null}
@@ -93,8 +109,8 @@ function Map({ summary }: { summary: LectureSummary }) {
             <figure className="sum-map">
                 <div className="sum-hub">
                     <span>{hub.label}</span>
-                    <b>{rich(hub.title)}</b>
-                    <p>{rich(hub.sub)}</p>
+                    <b>{sumText(hub.title)}</b>
+                    <p>{sumText(hub.sub)}</p>
                 </div>
                 <ul className="sum-branches">
                     {branches.map((branch) => (
@@ -104,7 +120,7 @@ function Map({ summary }: { summary: LectureSummary }) {
             </figure>
 
             <div className="sum-arc">
-                <p className="sum-arcnote">{rich(note)}</p>
+                <p className="sum-arcnote">{sumText(note)}</p>
                 <div className="sum-arcrow">
                     {nodes.map((node, i) => (
                         <React.Fragment key={node.num}>
@@ -124,8 +140,8 @@ function Map({ summary }: { summary: LectureSummary }) {
                             ) : null}
                             <span className={`sum-arcnode${node.here ? ' is-here' : ''}`}>
                                 <span className="sum-arcnum">{node.num}</span>
-                                <b>{rich(node.title)}</b>
-                                <em>{rich(node.note)}</em>
+                                <b>{sumText(node.title)}</b>
+                                <em>{sumText(node.note)}</em>
                             </span>
                         </React.Fragment>
                     ))}
@@ -172,9 +188,9 @@ export function SummaryPage({ subject, summary }: { subject: Subject; summary: L
                             {summary.stick.contrasts.map((row) => (
                                 <li key={`${row.a}-${row.b}`}>
                                     <span className="sum-cpair">
-                                        <b>{rich(row.a)}</b>
+                                        <b>{sumText(row.a)}</b>
                                         <i>≠</i>
-                                        <b>{rich(row.b)}</b>
+                                        <b>{sumText(row.b)}</b>
                                     </span>
                                     <span className="sum-cline">{rich(row.line)}</span>
                                 </li>
@@ -198,7 +214,7 @@ export function SummaryPage({ subject, summary }: { subject: Subject; summary: L
                             {summary.stick.questions.map((qa, i) => (
                                 <details className="qa" key={i}>
                                     <summary>{rich(qa.q)}</summary>
-                                    <p>{rich(qa.a)}</p>
+                                    <p>{sumText(qa.a)}</p>
                                 </details>
                             ))}
                         </div>
@@ -216,7 +232,7 @@ export function SummaryPage({ subject, summary }: { subject: Subject; summary: L
                                 <span className="sum-qnum">{String(i + 1).padStart(2, '0')}</span>
                                 {rich(qa.q)}
                             </summary>
-                            <p>{rich(qa.a)}</p>
+                            <p>{sumText(qa.a)}</p>
                         </details>
                     ))}
                 </div>

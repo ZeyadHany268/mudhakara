@@ -4,9 +4,12 @@ import { Diagram } from '../Diagrams';
 
 /**
  * A run of Latin letters/digits and the punctuation that travels with them.
- * Arabic letters are deliberately absent: they end the run.
+ * Arabic letters end the run, and so does Arabic punctuation (، ؛): a comma that
+ * belongs to the Arabic sentence must not be pulled inside a Latin isolate,
+ * where it lands on the wrong side of the English term and splits the word
+ * after it.
  */
-const LTR_RUN = /[A-Za-z0-9][A-Za-z0-9 .,:;،؛?=+\-*/()[\]{}<>_%#&|~^$@!'"×÷→←≥≤α-ωΑ-Ω]*/g;
+const LTR_RUN = /[A-Za-z0-9][A-Za-z0-9 .,:;?=+\-*/()[\]{}<>_%#&|~^$@!'"×÷→←≥≤α-ωΑ-Ω]*/g;
 const RUN_TRAIL = /[ ]+$/;
 
 /**

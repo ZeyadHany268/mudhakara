@@ -562,3 +562,24 @@
         flex: 1 1 100%;
     }
 }
+
+
+/* ---------- bidi safety ---------- */
+/* a Latin-only line keeps its own direction inside an RTL card */
+.sum-ltr {
+    unicode-bidi: isolate;
+}
+
+/* every map line takes its base direction from its own first strong character,
+   so a Latin line and an Arabic line can sit in the same card without either
+   one flipping */
+.sum-node b,
+.sum-node em,
+.sum-node .sum-items li,
+.sum-hub b,
+.sum-hub p,
+.sum-arcnode b,
+.sum-arcnode em,
+.sum-arcnote {
+    unicode-bidi: plaintext;
+}
