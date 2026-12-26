@@ -79,8 +79,8 @@ export function OutlineSubjectPage({ subject }: { subject: OutlineSubject }) {
             ) : null}
 
             {summariesFor(subject.id).length ? (
-                <div className="lesson-callout">
-                    <div>
+                <div className="sum-index">
+                    <div className="sum-indexhead">
                         <b>ملخصات سريعة</b>
                         <span>صفحة واحدة لكل محاضرة: الفكرة الكبيرة، النقاط، خريطة المفاهيم، واختبر نفسك.</span>
                     </div>

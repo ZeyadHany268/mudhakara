@@ -451,11 +451,44 @@
 }
 
 /* ---------- the link on the SAAD index ---------- */
+/* the index card is its own row, so the lecture pills keep their own width */
+.sum-index {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin: var(--s-4) 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid color-mix(in oklab, var(--accent) 55%, transparent);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+}
+
+.sum-indexhead {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.sum-indexhead b {
+    font-size: var(--fs-sm);
+    color: var(--ink);
+}
+
+.sum-indexhead span {
+    font-size: var(--fs-xs);
+    color: var(--ink-2);
+    line-height: 1.7;
+}
+
 .sum-indexlinks {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    flex: 0 0 auto;
 }
 
 .sum-indexlinks .btn {
