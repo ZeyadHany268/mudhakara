@@ -50,17 +50,16 @@ const l01: LectureSummary = {
     bigIdea:
         'النظام بيتعمل في دورة حياة **SDLC** من التخطيط للصيانة، وكل مرحلة فيها بتجاوب سؤال مختلف. الـ **Business Analyst** بيفهم المشكلة، والـ **System Analyst** بيحلها بالتكنولوجيا.',
     points: [
-        '**SDLC** = منهجية تقليدية لتطوير وصيانة واستبدال نظم المعلومات، خمس مراحل بالترتيب.',
+        '**SDLC** = منهجية تقليدية لتطوير وصيانة واستبدال نظم المعلومات، خمس مراحل.',
         '**Planning**: ليه هنبني النظام وإزاي، وناتجه **Project Plan**.',
-        '**Feasibility Study** جوا التخطيط: 8 خطوات تخلص بـ **Formal System Proposal**، وأربع أنواع: Economic, Technical, Operational, Schedule.',
+        '**Feasibility** جوا التخطيط: 8 خطوات تخلص بـ **Formal System Proposal**، وأربع أنواع: Economic, Technical, Operational, Schedule.',
         '**Analysis**: النظام المفروض يعمل إيه (**What**) — وناتجه المتطلبات.',
         '**Design**: هيعمل الشغل ده إزاي (**How**)، و**Logical** قبل **Physical**.',
-        '**Implementation**: Code, Validate, Install, Support — الاختبار جواها مش مرحلة لوحدها.',
-        '**Maintenance**: مش آخر مرحلة وخلاص، الدورة بتتكرر: إصلاح وتحسين.',
-        '**Business Analysis** = فهم مشكلة المؤسسة واقتراح حل يحقق قيمة؛ والـ **BA** بيجيب الـ **Actual needs** مش اللي على السطح.',
-        '**System Analyst** بيستخدم التكنولوجيا نفسها لحل مشكلة الأعمال، وموجود في الخمس مراحل.',
-        '**BACCM** ستة مفاهيم: Change, Need, Solution, Stakeholder, Value, Context — و**Stakeholder** أي حد ليه مصلحة في المشروع.',
-        '**CASE Tools** وظايفها ستة وقلبها **Central Repository**، و**Outsourcing** تسليم شغل IT لشركة برّه بخمسة أسباب.',
+        '**Implementation**: Code, Validate, Install, Support — والاختبار جواها.',
+        '**Maintenance**: الدورة بتتكرر، إصلاح وتحسين.',
+        '**BA** بيفهم مشكلة المؤسسة ويجيب الـ **Actual needs** مش اللي على السطح، و**SA** بيحلها بالتكنولوجيا في الخمس مراحل.',
+        '**BACCM**: Change, Need, Solution, Stakeholder, Value, Context.',
+        '**CASE Tools** ست وظايف وقلبها **Central Repository**، و**Outsourcing** تسليم شغل IT لشركة برّه.',
     ],
     map: {
         hub: { label: 'L01', title: 'Business Analysis & SDLC', sub: 'المادة بتبدأ هنا: النظام بيتعمل إزاي، ومين بيفهم المشكلة' },
@@ -81,13 +80,13 @@ const l01: LectureSummary = {
                 tag: '03',
                 title: 'Analysis ≠ Design',
                 sub: 'سؤالين مختلفين',
-                items: ['Analysis: What', 'Design: How — Logical ثم Physical'],
+                items: ['Analysis: What · Design: How'],
             },
             {
                 tag: '04',
                 title: 'BA → SA',
                 sub: 'يفهم، وبعدين يحل',
-                items: ['BA: احتياج الأعمال', 'SA: الحل بالتكنولوجيا في الخمس مراحل'],
+                items: ['BA: الاحتياج · SA: الحل بالتكنولوجيا'],
             },
             {
                 tag: '05',
@@ -99,7 +98,7 @@ const l01: LectureSummary = {
                 tag: '06',
                 title: 'CASE + Outsourcing',
                 sub: 'أدوات الشغل ومين ينفذه',
-                items: ['6 وظايف، قلبها Central Repository', 'Outsourcing: 5 أسباب'],
+                items: ['CASE: 6 وظايف، قلبها Repository', 'Outsourcing: 5 أسباب'],
             },
         ],
     },
@@ -119,9 +118,9 @@ const l01: LectureSummary = {
             { a: 'Economic', b: 'Technical', line: 'الفلوس · إمكانية التكنولوجيا' },
         ],
         analogy:
-            '**SDLC** زي بناء عمارة: ميزانية وترخيص (**Planning**)، وبعدها تحدد الشقة عايزة كام أوضة (**Analysis**)، وبعدها الرسومات (**Design**)، وبعدها البناء (**Implementation**)، وبعدها سباكة وكهربا كل ما حاجة تبوظ (**Maintenance**). ودراسة الجدوى = قبل ما تحفر الأساس: هل نقدر نبني أصلًا؟',
+            '**SDLC** زي بناء عمارة: ميزانية وترخيص (**Planning**)، أوض الشقة (**Analysis**)، الرسومات (**Design**)، البناء (**Implementation**)، وسباكة وكهربا بعد السكن (**Maintenance**). ودراسة الجدوى = قبل ما تحفر الأساس: هل نقدر نبني أصلًا؟',
         mistake:
-            'أشهر غلطة: يحسبوا **Testing** مرحلة سادسة لوحدها، والصيانة آخر مرحلة بتقفل. الصح: الاختبار جوه **Implementation**، والصيانة بتعيد الدورة كلها.',
+            'أشهر غلطة: **Testing** مرحلة سادسة لوحدها، والصيانة آخر مرحلة بتقفل. الصح: الاختبار جوه **Implementation**، والصيانة بتعيد الدورة.',
         questions: [
             { q: 'إيه الفرق بين Analysis وDesign؟', a: 'Analysis بيقول النظام المفروض يعمل إيه (What)، وDesign بيقول هيعمله إزاي (How).' },
             { q: 'ليه دراسة الجدوى بتتعمل قبل التصميم؟', a: 'عشان تحدد المشكلة وحدودها وتقرر إذا كان المشروع يستاهل أصلًا قبل ما تصرف وقت وتكلفة على حل.' },
