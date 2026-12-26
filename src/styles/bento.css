@@ -965,6 +965,12 @@ html[data-theme='dark'] .rv-hero {
     .nav-burger { display: inline-flex; }
 }
 
+/* the install pill is the widest optional item in the bar: it goes before the
+   bar starts pushing the theme button off the edge around 640px */
+@media (max-width: 700px) {
+    .nav-install { display: none; }
+}
+
 @media (max-width: 820px) {
     .pager { grid-template-columns: minmax(0, 1fr); }
     .brand-text { display: none; }

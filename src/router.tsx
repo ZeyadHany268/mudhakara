@@ -75,8 +75,18 @@ export function isActive(path: string, to: string, exact = false): boolean {
     return path === to || path.startsWith(`${to}/`);
 }
 
+/**
+ * The element that actually scrolls the page content, or null when the window
+ * does. `.main` exists on every page but does not scroll on its own: returning
+ * it blindly left every jump and the reading-progress bar reading a scrollTop
+ * that never moves.
+ */
 export function contentPane(): HTMLElement | null {
-    return document.querySelector('.main');
+    const pane = document.querySelector('.main') as HTMLElement | null;
+    if (!pane) return null;
+    const overflowY = window.getComputedStyle(pane).overflowY;
+    const scrolls = /(auto|scroll|overlay)/.test(overflowY) && pane.scrollHeight > pane.clientHeight + 1;
+    return scrolls ? pane : null;
 }
 
 export function scrollToId(id: string) {
@@ -84,7 +94,9 @@ export function scrollToId(id: string) {
     const pane = contentPane();
     if (!el) return;
     if (!pane) {
-        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 76, behavior: 'smooth' });
+        const nav = document.querySelector('.nav') as HTMLElement | null;
+        const offset = (nav?.getBoundingClientRect().height ?? 72) + 12;
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
         return;
     }
     const top = el.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop - 20;

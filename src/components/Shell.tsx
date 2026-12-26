@@ -3,7 +3,7 @@ import type { SourceGroup, Subject } from '../site-types';
 import type { Lab } from '../content/types';
 import { lectureKey, useProgress } from '../progress';
 import { lessonForDeck } from '../lessons';
-import { isActive, Link, navigate, navigateTo } from '../router';
+import { contentPane, isActive, Link, navigate, navigateTo } from '../router';
 import { driveFolderUrl, loadDocHits, searchHits, subjects } from '../subjects';
 import { subjectProgress } from '../stats';
 import { useTheme } from '../theme';
@@ -57,13 +57,12 @@ function useReadingProgress(): number {
 
     React.useEffect(() => {
         const measure = () => {
-            const pane = document.querySelector('.main') as HTMLElement | null;
+            const pane = contentPane();
             const scrolled = pane ? pane.scrollTop : window.scrollY;
             const total = pane ? pane.scrollHeight - pane.clientHeight : document.documentElement.scrollHeight - window.innerHeight;
             setPct(total > 40 ? Math.min(100, Math.max(0, (scrolled / total) * 100)) : 0);
         };
-        const pane = document.querySelector('.main') as HTMLElement | null;
-        const target: HTMLElement | Window = pane ?? window;
+        const target: HTMLElement | Window = contentPane() ?? window;
         target.addEventListener('scroll', measure, { passive: true });
         window.addEventListener('resize', measure);
         window.addEventListener('hashchange', measure);

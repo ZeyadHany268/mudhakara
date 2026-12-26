@@ -7,7 +7,7 @@ import { Flashcards } from '../components/Flashcards';
 import { AskButton, blocksText } from './AskButton';
 import { SectionRecap } from '../components/SectionRecap';
 import { countDone, lectureKey, sectionKey, setLast, useProgress } from '../progress';
-import { Link, navigate, scrollToId } from '../router';
+import { Link, contentPane, navigate, scrollToId } from '../router';
 
 
 /** Sticky section rail: where you are in a long lecture, and a way back to any section. */
@@ -16,8 +16,7 @@ function SectionRail({ sections }: { sections: { id: string; label: string; titl
     const [open, setOpen] = React.useState(false);
 
     React.useEffect(() => {
-        const pane = document.querySelector('.main') as HTMLElement | null;
-        const target: HTMLElement | Window = pane ?? window;
+        const target: HTMLElement | Window = contentPane() ?? window;
         const onScroll = () => {
             let active = sections[0]?.id ?? '';
             sections.forEach((section) => {
