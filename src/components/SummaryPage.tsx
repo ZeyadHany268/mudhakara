@@ -19,9 +19,12 @@ const ARABIC = /[\u0600-\u06FF]/;
  */
 function sumText(text: string): React.ReactNode {
     if (ARABIC.test(text) || text.includes('**') || text.includes('`')) return rich(text);
+    /* keep the · separator on the line of the word before it, so a wrapped
+       line never opens with a lone dot */
+    const kept = text.replace(/ · /g, '\u00A0· ');
     return (
         <span className="sum-ltr" dir="ltr">
-            {text}
+            {kept}
         </span>
     );
 }
