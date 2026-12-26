@@ -89,7 +89,7 @@ export function OutlineSubjectPage({ subject }: { subject: OutlineSubject }) {
                             <Link
                                 key={summary.slug}
                                 className="btn btn--soft"
-                                to={`/${subject.id}/lecture/${summary.slug}/summary`}
+                                to={`/${subject.id}/lesson/${summary.slug}/summary`}
                             >
                                 {`ملخص محاضرة ${summary.num}`}
                             </Link>

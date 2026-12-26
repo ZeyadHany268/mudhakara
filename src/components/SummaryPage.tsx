@@ -10,6 +10,11 @@ import { Link, scrollToId } from '../router';
  * tokens in both modes, and reflows instead of shrinking on a phone.
  */
 
+/** A full subject keeps its lectures under /lecture, an outline subject under /lesson. */
+function lectureBase(subject: Subject): string {
+    return `/${subject.id}/${subject.kind === 'full' ? 'lecture' : 'lesson'}`;
+}
+
 function Hero({ subject, summary }: { subject: Subject; summary: LectureSummary }) {
     return (
         <header className="hb-hero rv-hero">
@@ -40,10 +45,10 @@ function Hero({ subject, summary }: { subject: Subject; summary: LectureSummary 
                     </button>
                 </nav>
                 <div className="sec-actions">
-                    <Link className="btn btn--soft" to={`/${subject.id}/lecture/${summary.slug}`}>
+                    <Link className="btn btn--soft" to={`${lectureBase(subject)}/${summary.slug}`}>
                         الشرح الكامل
                     </Link>
-                    <Link className="btn btn--soft" to={`/${subject.id}/lecture/${summary.slug}/review`}>
+                    <Link className="btn btn--soft" to={`${lectureBase(subject)}/${summary.slug}/review`}>
                         ورقة المراجعة الكاملة
                     </Link>
                 </div>
@@ -218,11 +223,11 @@ export function SummaryPage({ subject, summary }: { subject: Subject; summary: L
             </section>
 
             <nav className="pager">
-                <Link className="pager-link" to={`/${subject.id}/lecture/${summary.slug}`}>
+                <Link className="pager-link" to={`${lectureBase(subject)}/${summary.slug}`}>
                     <span>رجوع</span>
                     <b>الشرح الكامل</b>
                 </Link>
-                <Link className="pager-link is-next" to={`/${subject.id}/lecture/${summary.slug}/review`}>
+                <Link className="pager-link is-next" to={`${lectureBase(subject)}/${summary.slug}/review`}>
                     <span>محتاج أعمق؟</span>
                     <b>ورقة المراجعة الكاملة</b>
                 </Link>

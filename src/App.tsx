@@ -255,8 +255,7 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
                         subject={subject}
                         lesson={lesson}
                         back={{ href: `/${subject.id}/doc/${itemId}`, label: `محاضرة ${lesson.num}` }}
-                        reviewHref={`/${subject.id}/lecture/${lesson.slug}/review`}
-                        summaryHref={summary ? `/${subject.id}/lecture/${lesson.slug}/summary` : undefined}
+                        summaryHref={summary ? `/${subject.id}/lesson/${lesson.slug}/summary` : undefined}
                     />
                 ),
         };
