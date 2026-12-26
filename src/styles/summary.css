@@ -459,6 +459,7 @@
 }
 
 .sum-indexlinks .btn {
+    flex: 0 0 auto;
     min-height: 38px;
     font-size: var(--fs-xs);
 }
