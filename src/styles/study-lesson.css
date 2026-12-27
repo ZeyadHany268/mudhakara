@@ -545,6 +545,31 @@
         font-size: 18px;
     }
 
+    /* a table keeps readable cells on a phone: it scrolls inside its own box,
+       and the row label (first column) stays pinned at the edge you read from,
+       instead of every cell being squeezed into two words per line */
+    .st-sec-body .table-wrap .scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .st-sec-body table.data {
+        min-width: 560px;
+    }
+
+    .st-sec-body table.data th:first-child,
+    .st-sec-body table.data td:first-child {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 2;
+        background: var(--surface);
+        border-inline-end: 1px solid var(--line);
+    }
+
+    .st-sec-body table.data th:first-child {
+        background: var(--surface-2);
+    }
+
     /* a plate keeps its type size on a phone: the figure scrolls inside its own
        box instead of shrinking to unreadable labels */
     .st-fig {
