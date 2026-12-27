@@ -49,7 +49,7 @@ function TocList({ lesson, active }: { lesson: Lesson; active: string }) {
                 );
             })}
             <p className="st-rail-foot">
-                {lesson.concepts.length} أقسام · حوالي {lesson.minutes} دقيقة · اقفز لأي جزء من هنا.
+                {lesson.concepts.length} قسم · حوالي {lesson.minutes} دقيقة · اقفز لأي جزء من هنا.
             </p>
         </>
     );
@@ -155,7 +155,7 @@ export function StudyLesson({
                             <b>{lesson.parts?.length ?? 0}</b> أجزاء
                         </span>
                         <span>
-                            <b>{lesson.concepts.length}</b> أقسام
+                            <b>{lesson.concepts.length}</b> قسم
                         </span>
                         <span>
                             حوالي <b>{lesson.minutes}</b> دقيقة

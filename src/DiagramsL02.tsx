@@ -99,17 +99,31 @@ function Arrow({
             </defs>
             <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={1.3} strokeDasharray={dash ? '4 4' : undefined} markerEnd={`url(#${id})`} />
             {label ? (
-                <text
-                    x={(x1 + x2) / 2}
-                    y={(y1 + y2) / 2 + labelDy}
-                    textAnchor="middle"
-                    fontSize={10.5}
-                    fill={INK3}
-                    fontFamily={FONT}
-                    style={{ unicodeBidi: 'plaintext' }}
-                >
-                    {label}
-                </text>
+                Math.abs(x1 - x2) < 4 ? (
+                    <text
+                        x={(x1 + x2) / 2 + 9}
+                        y={(y1 + y2) / 2 + 3}
+                        textAnchor="start"
+                        fontSize={10.5}
+                        fill={INK3}
+                        fontFamily={FONT}
+                        style={{ unicodeBidi: 'plaintext' }}
+                    >
+                        {label}
+                    </text>
+                ) : (
+                    <text
+                        x={(x1 + x2) / 2}
+                        y={(y1 + y2) / 2 + labelDy}
+                        textAnchor="middle"
+                        fontSize={10.5}
+                        fill={INK3}
+                        fontFamily={FONT}
+                        style={{ unicodeBidi: 'plaintext' }}
+                    >
+                        {label}
+                    </text>
+                )
             ) : null}
         </g>
     );
