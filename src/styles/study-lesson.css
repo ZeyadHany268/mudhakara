@@ -544,4 +544,15 @@
     .st-part h2 {
         font-size: 18px;
     }
+
+    /* a plate keeps its type size on a phone: the figure scrolls inside its own
+       box instead of shrinking to unreadable labels */
+    .st-fig {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .st-fig svg {
+        min-width: 540px;
+    }
 }

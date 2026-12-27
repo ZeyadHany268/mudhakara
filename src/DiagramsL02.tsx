@@ -102,7 +102,7 @@ function Arrow({
                 Math.abs(x1 - x2) < 4 ? (
                     <text
                         x={(x1 + x2) / 2 + 9}
-                        y={(y1 + y2) / 2 + 3}
+                        y={(y1 + y2) / 2 + 3 + labelDy - 3}
                         textAnchor="start"
                         fontSize={10.5}
                         fill={INK3}
@@ -223,7 +223,7 @@ export function L02States7() {
             <Arrow x1={448} y1={114} x2={448} y2={254} label="swap out" />
             <Arrow x1={392} y1={276} x2={238} y2={276} label="الـ event جهز" labelDy={-4} />
             <Arrow x1={175} y1={254} x2={175} y2={114} label="swap in" />
-            <Arrow x1={212} y1={114} x2={212} y2={254} dash color={CORAL} label="swap out" />
+            <Arrow x1={244} y1={114} x2={244} y2={254} dash color={CORAL} label="swap out" labelDy={22} />
             <Txt x={16} y={344} t="المتقطع الأحمر: طلوع على الديسك · وفي كمان Running → Ready/Suspended و New → Ready/Suspended (نادرين)" size={10} anchor="start" />
         </Frame>
     );
