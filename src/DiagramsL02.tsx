@@ -155,7 +155,16 @@ function Txt({ x, y, t, size = 11, fill = INK3, anchor = 'middle', mono, weight 
     const rtl = /[\u0600-\u06FF]/.test(t);
     const a = rtl ? (anchor === 'start' ? 'end' : anchor === 'end' ? 'start' : 'middle') : anchor;
     return (
-        <text x={x} y={y} fontSize={size} fill={fill} textAnchor={a} fontFamily={mono ? MONO : FONT} fontWeight={weight} style={{ unicodeBidi: 'plaintext' }}>
+        <text
+            x={x}
+            y={y}
+            fontSize={size}
+            fill={fill}
+            textAnchor={a}
+            fontFamily={mono ? MONO : FONT}
+            fontWeight={weight}
+            style={{ unicodeBidi: 'plaintext', direction: rtl ? 'rtl' : 'ltr' }}
+        >
             {t}
         </text>
     );
