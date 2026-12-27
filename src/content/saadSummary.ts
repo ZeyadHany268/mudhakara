@@ -144,9 +144,204 @@ const l01: LectureSummary = {
     ],
 };
 
+const l02: LectureSummary = {
+    slug: 'l02',
+    num: '2',
+    titleAr: 'تخطيط المشروع: التسعير، الخطة، الجدولة، والمسار الحرج',
+    titleEn: 'Lecture 2 — Project Planning',
+    bigIdea:
+        'التخطيط = تقسم المشروع مهام، تسعّرها، وتحدد مين بيعملها وإمتى. والـ **Critical Path** هو اللي بيحكم: أطول مسار في الـ **Activity Network**، ومدته هي أقصر وقت المشروع يخلص فيه.',
+    points: [
+        '**Project Planning** = تقسيم المشروع لأجزاء، توزيعها على الفريق، وتوقع المشاكل قبل ما تحصل؛ وناتجه **Project Plan**.',
+        'التخطيط تلات مراحل: **Proposal** قبل الاتفاق، **Startup** بعده، و**Development** أثناء التنفيذ.',
+        '**Software Pricing** مش تكلفة + مكسب؛ خمسة عوامل: Contractual Terms, Cost Estimate Uncertainty, Financial Health, Market Opportunity, Requirements Volatility.',
+        '**Underpricing** لدخول سوق جديد أو الحفاظ على الفريق، و**Overpricing** للعقد الثابت وتغطية المخاطر.',
+        '**Plan-driven**: خطة مفصلة قبل التنفيذ؛ الـ **Project Plan** 7 عناصر، وخمس خطط مكملة (Configuration, Deployment, Maintenance, Quality, Validation).',
+        'التخطيط دايري: خطة → تنفيذ → متابعة → تعديل؛ والافتراضات واقعية، والـ **Contingency** احتياطي جاهز، والـ **Risk Mitigation** إجراءات لما الخطر يظهر.',
+        '**Scheduling** = المهام + مين بيعملها + إمتى؛ خطواته: قسّم، وازي، وقلّل الـ **Dependencies**.',
+        'مشاكل الجدولة الأربعة: التقدير صعب، الإنتاجية مش بتزيد بعدد الناس، زيادة الناس بتأخر المتأخر، والمفاجآت بتحصل.',
+        'الـ **Activity** ليها Duration وEffort وDeadline ونهاية محددة؛ والـ **Milestone** نقطة قياس، والـ **Deliverable** حاجة بتتسلم.',
+        '**Bar Chart** بيوضح المدة، و**Activity Network** بيوضح الاعتماد؛ والـ **Slack** سماح للمهام اللي بره المسار الحرج.',
+        'تقدير الوقت: **Most Likely** 50 يوم، **Optimistic** 43، **Pessimistic** 59؛ و**PERT** معادلته TE=(O+4M+P)/6 ≈ 50.33.',
+    ],
+    map: {
+        hub: { label: 'L02', title: 'Project Planning', sub: 'بعد ما المشروع يتوافق عليه: تسعير، خطة، جدولة، وأقصر وقت يخلص فيه' },
+        branches: [
+            {
+                tag: '01',
+                title: 'Pricing',
+                sub: 'تسعير البرمجيات',
+                items: ['5 عوامل بتغيّر السعر', 'Underpricing · Overpricing'],
+            },
+            {
+                tag: '02',
+                title: 'Project Plan',
+                sub: 'الخطة نفسها',
+                items: ['7 عناصر + 5 خطط مكملة', 'Plan-driven مقابل Agile'],
+            },
+            {
+                tag: '03',
+                title: 'Planning process',
+                sub: 'عملية التخطيط',
+                items: ['دايري: خطة → متابعة → تعديل', 'Assumptions · Contingency'],
+            },
+            {
+                tag: '04',
+                title: 'Scheduling',
+                sub: 'الجدولة ومشاكلها',
+                items: ['قسّم · وازي · قلّل Dependencies', '4 مشاكل: تقدير · ناس · مفاجآت'],
+            },
+            {
+                tag: '05',
+                title: 'Critical Path',
+                sub: 'القلب بتاع المحاضرة',
+                items: ['أطول مسار = مدة المشروع', 'Slack: سماح اللي بره'],
+            },
+            {
+                tag: '06',
+                title: 'Time estimation',
+                sub: 'PERT',
+                items: ['O 43 · M 50 · P 59', 'TE=(O+4M+P)/6 ≈ 50.33'],
+            },
+        ],
+    },
+    arc: {
+        note: 'المحاضرة دي بتاخد مرحلة **Planning** من محاضرة 1 وتفصّلها: خطة وجدول ومسار حرج.',
+        nodes: [
+            { num: 'L01', title: 'الأساس', note: 'المفاهيم ومراحل SDLC' },
+            { num: 'L02', title: 'بتفصّل Planning', note: 'تسعير، خطة، جدولة، Critical Path', here: true },
+            { num: 'L03', title: 'بتفصّل Analysis', note: 'المتطلبات وأنواعها' },
+        ],
+    },
+    stick: {
+        contrasts: [
+            { a: 'Duration', b: 'Effort', line: 'وقت على الساعة · مجهود ناس (Person-Days)' },
+            { a: 'Milestone', b: 'Deliverable', line: 'نقطة قياس تقدم · حاجة بتتسلم' },
+            { a: 'Bar Chart', b: 'Activity Network', line: 'المهام مقابل الوقت · الاعتماد بين المهام' },
+            { a: 'Plan-driven', b: 'Agile', line: 'خطة مفصلة من الأول · تعديل مستمر' },
+        ],
+        analogy:
+            '**Critical Path** زي أطول طريق في رحلة ليها فروع: لو الطريق ده اتزحم، الوصول كله بيتأخر، والباقي عنده وقت سماح يتحرك فيه. وعشان كده بنحسب الوقت على المسار الحرج بس.',
+        mistake:
+            'أشهر غلطة: تفتكر **Critical Path** هو أقصر مسار، أو المسار اللي فيه أكبر عدد مهام. الصح: أطول مسار بالوقت، ومدته هي مدة المشروع. وغلطة تانية: تزوّد ناس على مشروع متأخر، فبيتأخر أكتر.',
+        questions: [
+            { q: 'ليه الـ Critical Path بيحدد مدة المشروع؟', a: 'لأنه أطول مسار بالوقت، والمشروع مش بيخلص غير لما كل المسارات تخلص.' },
+            { q: 'إيه الفرق بين Duration وEffort؟', a: 'Duration وقت تقويمي للمهمة، وEffort مجهود الناس (Person-Days) = عدد الأشخاص × عدد الأيام.' },
+            { q: 'عايز تختصر مدة المشروع، تختصر أنهي مهام؟', a: 'المهام اللي على الـ Critical Path؛ تقصير مهمة بره المسار مش بيقصّر المشروع.' },
+            { q: 'إيه اللي يخلي الشركة تسعّر أقل من تكلفتها؟', a: 'تدخل سوق جديد، أو تحافظ على فريقها، أو حالتها المالية محتاجة Cash Flow (Underpricing).' },
+            { q: 'إيه الفرق بين Contingency وRisk Mitigation؟', a: 'Contingency احتياطي محجوز مقدمًا في الخطة، وMitigation إجراءات بتتعمل لما الخطر يظهر.' },
+        ],
+    },
+    quiz: [
+        { q: 'مراحل التخطيط التلاتة؟', a: 'Proposal Planning، Project Startup Planning، Development Planning.' },
+        { q: 'العوامل الخمسة اللي تأثر على سعر البرمجيات؟', a: 'Contractual Terms, Cost Estimate Uncertainty, Financial Health, Market Opportunity, Requirements Volatility.' },
+        { q: 'عناصر Project Plan السبعة؟', a: 'Introduction, Project Organization, Risk Analysis, Resources, Work Breakdown, Project Schedule, Monitoring and Reporting.' },
+        { q: 'مشاكل الجدولة الأربعة؟', a: 'صعوبة التقدير، الإنتاجية مش بتزيد بعدد الناس، زيادة الناس بتأخر المشروع، والمفاجآت بتحصل.' },
+        { q: 'المسار الحرج في مثال المحاضرة؟', a: 'T4 → T8 → T10 → T12، بمدته 10+25+15+10 = 60 يوم.' },
+    ],
+};
+
+const l03: LectureSummary = {
+    slug: 'l03',
+    num: '3',
+    titleAr: 'هندسة المتطلبات (١): الأنواع، الـ FR والـ NFR، والـ Elicitation',
+    titleEn: 'Lecture 3 — Requirements Engineering I',
+    bigIdea:
+        'الـ **Requirement** مش وظيفة بس: ممكن يكون هدف، أو احتياج، أو وظيفة، أو طريقة انتقال. وأهم تقسيمة: **Functional** (بيعمل إيه) و**Non-Functional** (بيشتغل بكفاءة إيه).',
+    points: [
+        'الـ **Requirement** ممكن يكون وظيفة أو خاصية أو قاعدة أو مستوى جودة، ولازم يكون واضح ومحدد.',
+        'التصنيف أربعة أنواع: **Business** (ليه)، **Stakeholder** (محتاج إيه)، **Solution** (السيستم يعمل إيه)، **Transition** (إزاي ننتقل).',
+        '**Solution** بتنقسم **FR** (What) و**NFR** (How well).',
+        'المتطلب الغامض مشكلة (المستخدم والمبرمج يفهموه بطريقتين)، والحل **3Cs**: Clear, Complete, Consistent.',
+        'أنواع الـ **FR** تسعة: Authentication, Authorization, Data Processing, UI/UX, Reporting, Integration, Transactions, Errors, Backup.',
+        '**Functional Decomposition** بتقسّم الوظيفة الكبيرة لمهام، والـ **WBS** بتنظم التقسيم ده في هيكل شغل.',
+        'الـ **NFR** لازم يكون **Verifiable** بمقياس؛ لو مش قابل للقياس فهو **Goal** مش Requirement. وتلات أنواع: Product, Organizational, External.',
+        'مقاييس الـ **NFR**: سرعة، حجم، سهولة، اعتمادية، إتاحة؛ و**FURPS** خمسة، و**FURPS+** بيضيف أربع فئات.',
+        '**Perfect Technology**: لو الشرط فضل موجود والتكنولوجيا مثالية يبقى **NFR**؛ ولو مش محتاجها يبقى **FR**.',
+        '**Elicitation** = تجمع المتطلبات من الـ Stakeholders: List وMap وMatrix، و**Mind Map**، و**Persona** مقابل **Proto-Persona**.',
+    ],
+    map: {
+        hub: { label: 'L03', title: 'Requirements Engineering', sub: 'مرحلة Analysis بتبدأ هنا: المتطلب إيه أنواعه، وإزاي نجمعه صح' },
+        branches: [
+            {
+                tag: '01',
+                title: 'Classification',
+                sub: 'أربعة أنواع',
+                items: ['Business · Stakeholder · Solution · Transition', 'Solution = FR + NFR'],
+            },
+            {
+                tag: '02',
+                title: 'Functional',
+                sub: 'السيستم بيعمل إيه',
+                items: ['9 أنواع للـ FR', 'Decomposition + WBS'],
+            },
+            {
+                tag: '03',
+                title: 'Non-Functional',
+                sub: 'بيشتغل بكفاءة إيه',
+                items: ['Verifiable مش Goal', 'Product · Organizational · External'],
+            },
+            {
+                tag: '04',
+                title: 'FURPS +',
+                sub: 'مقياس ومصطلح',
+                items: ['FURPS: 5 · FURPS+: 4', 'Perfect Technology: FR أم NFR'],
+            },
+            {
+                tag: '05',
+                title: 'Elicitation',
+                sub: 'من الـ Stakeholders',
+                items: ['List · Map · Matrix', 'Mind Map'],
+            },
+            {
+                tag: '06',
+                title: 'Persona',
+                sub: 'مين المستخدم',
+                items: ['Persona: بحث حقيقي', 'Proto-Persona: أقل دقة'],
+            },
+        ],
+    },
+    arc: {
+        note: 'المحاضرة دي أول واحدة جوه مرحلة **Analysis**؛ ومحاضرة 4 بتكمّل نفس الموضوع.',
+        nodes: [
+            { num: 'L01', title: 'الأساس', note: 'المفاهيم ومراحل SDLC' },
+            { num: 'L02', title: 'بتفصّل Planning', note: 'تسعير، خطة، جدولة' },
+            { num: 'L03', title: 'بتفصّل Analysis', note: 'المتطلبات وأنواعها', here: true },
+        ],
+    },
+    stick: {
+        contrasts: [
+            { a: 'Functional', b: 'Non-Functional', line: 'بيعمل إيه · بيشتغل بكفاءة إيه' },
+            { a: 'Business', b: 'Stakeholder', line: 'هدف المؤسسة · احتياج طرف معين' },
+            { a: 'Goal', b: 'Verifiable NFR', line: 'كلام عام · مقياس تقدر تختبره' },
+            { a: 'Persona', b: 'Proto-Persona', line: 'بحث مستخدمين · معلومات محدودة' },
+        ],
+        analogy:
+            'المتطلبات زي مواصفات شقة قبل التسليم: عدد الأوض ووظايفها (**Functional**)، والمساحة والضوء والتهوية (**NFR**). لو كتبت «الشقة حلوة» من غير مقاس، مش هتعرف تسلم ولا تستلم.',
+        mistake:
+            'أشهر غلطة: تكتب الـ **NFR** كلام عام («سهل الاستخدام»، «سريع») من غير رقم. الصح مقياس: بعد 4 ساعات تدريب، متوسط الأخطاء ما يزيدش عن 2 في الساعة.',
+        questions: [
+            { q: 'إيه الفرق بين Business وStakeholder Requirement؟', a: 'Business هدف المؤسسة (ليه المشروع)، وStakeholder احتياج شخص أو جهة معينة (محتاج إيه).' },
+            { q: 'إمتى المتطلب يبقى NFR مش FR؟', a: 'لو بيحدد جودة أو قيد مش وظيفة، أو لو الشرط فضل موجود والتكنولوجيا مثالية.' },
+            { q: 'عايز تحوّل متطلب وظيفي لوظيفة آمنة، تعمل إيه؟', a: 'تضيف شرط أمان بمقياس: البيانات متخزنة مشفرة، ومحدش يوصلها غير الموظفين المصرح لهم.' },
+            { q: 'إيه اللي يخلي المتطلب Transition؟', a: 'إنه مؤقت وموجود بس عشان الانتقال: تدريب، ترحيل بيانات، أو تشغيل النظامين مع بعض.' },
+            { q: 'إيه الفرق بين Persona وProto-Persona؟', a: 'Persona مبنية على بحث مستخدمين حقيقي، وProto-Persona بمعلومات محدودة: أسرع وأقل دقة.' },
+        ],
+    },
+    quiz: [
+        { q: 'أنواع المتطلبات الأربعة؟', a: 'Business, Stakeholder, Solution, Transition.' },
+        { q: 'الـ 3Cs؟', a: 'Clear, Complete, Consistent.' },
+        { q: 'أنواع الـ NFR التلاتة؟', a: 'Product, Organizational, External.' },
+        { q: 'FURPS؟', a: 'Functionality, Usability, Reliability, Performance, Supportability.' },
+        { q: 'مثال متطلب Transition؟', a: 'ترحيل بيانات المرضى من النظام القديم للجديد قبل التشغيل، أو تدريب الموظفين على النظام.' },
+    ],
+};
+
 /** Keyed by `${subjectId}/${lectureSlug}`, so any subject can carry summaries. */
 const summaries: Record<string, LectureSummary> = {
     'saad/l01': l01,
+    'saad/l02': l02,
+    'saad/l03': l03,
 };
 
 export function summaryFor(subjectId: string, slug: string): LectureSummary | undefined {
