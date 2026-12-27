@@ -349,7 +349,9 @@ html[data-theme='dark'] .brand-mark { color: #0B0B12; }
     margin: 0 0 6px;
     font-family: var(--font-disp);
     font-size: var(--fs-hero);
-    line-height: 1.15;
+    /* Arabic display type needs the extra leading: at 1.15 the marks of a
+       second line sit on the first one's letters. */
+    line-height: 1.32;
     font-weight: 700;
 }
 .page-head .sub,

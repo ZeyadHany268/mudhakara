@@ -41,7 +41,7 @@ function Hero({ subject, summary }: { subject: Subject; summary: LectureSummary 
                 {`L${summary.num}`}
             </span>
             <div className="hb-hero-body">
-                <div className="hb-kicker">{`SAAD · LECTURE ${summary.num} · ملخص سريع`}</div>
+                <div className="hb-kicker">{`${subject.id.toUpperCase()} · LECTURE ${summary.num} · ملخص سريع`}</div>
                 <h1 className="hb-title">{summary.titleAr}</h1>
                 <p className="hb-source">
                     الفكرة الكبيرة، النقاط اللي تهم، خريطة المفاهيم، واللي يثبتها — صفحة واحدة تتقري في أقل من دقيقة.

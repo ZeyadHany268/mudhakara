@@ -337,11 +337,111 @@ const l03: LectureSummary = {
     ],
 };
 
+/** OS lecture 2: same four slots, filled from the lecture's own order. */
+const osL02: LectureSummary = {
+    slug: 'l02',
+    num: '2',
+    titleAr: 'إدارة العمليات: الحالات والتبديل والأقفال',
+    titleEn: 'Lecture 2 — Process, Switch & Locks',
+    bigIdea:
+        'الـ **Process** كيان ليه حالة و**PCB**، والـ **CPU** بتتنقل بينه وبين غيره بـ **switch** بيمر على **PIC** و**IDT** و**trap frame**. والتبديل ده نفسه هو اللي بيخلق المشكلة: عمليتين على نفس البيانات بيدّوا نتيجة غلط — والحل **critical section** و**lock** بتعليمة **atomic**.',
+    points: [
+        'الـ **OS** بيدير العملية بخمس أدوار: احتكار الـ **processor**، التبديل، الموارد، **protection by default**، والـ **sharing** — والحماية والمشاركة مع بعض (زي **spell checker** واحد لـ **Word** و**Excel**).',
+        '**Process** = **data structure** للـ **abstractions** + **program in execution** + **instance** من برنامج شغال؛ والـ **address space** = **code** + **global data** + **heap** + **stack**.',
+        'الـ **PCB** خمس أجزاء: **general**، **scheduling** (فيه الـ **TCB**)، **memory**، **I/O & files**، **statistics** — وفي **FOS** هي `struct proc`.',
+        '**5-State**: **New**، **Ready**، **Running**، **Blocked**، **Exit**؛ والطوابير **queue** (**first come, first out**)، والـ **blocked** طابور لكل **event**.',
+        '**Running → Ready** من غير علم العملية (وقت خلص أو **preemption**)، و**Running → Blocked** بقرارها. والـ **New → Ready** محدودة بعدد.',
+        'الـ **CPU** أسرع من الـ **I/O** ← الكل **blocked** والـ **processor** **idle**، والعدد محدود ← **7-State** بيضيف **Blocked/Suspended** و**Ready/Suspended** بـ **swap** على الديسك، والتمن إن الديسك أبطأ من الـ **memory** بـ 100 ألف لـ مليون مرة.',
+        'تلات أسباب للـ **switch**: **system call**، **interrupt**، **exception**. و**PIC** بيختار مين يعدي (**mask** + **priority encoder**) ويبعت الرقم، والـ **CPU** بيقرا الـ **handler** من الـ **IDT** (256 entry × 8 bytes، مكانه **IDTR**).',
+        'الهاردوير بيعمل **push** للـ **SS/SP/IP/flags** ويغيّر الـ **stack** من الـ **TSS**، والـ **OS** بيكمّل باقي الـ **registers**، والرجوع بـ **iret** — والمجموع **trap frame**.',
+        '**Context** حاجة تانية: قيم الـ **registers** وقت الـ **context switch** (كيرنل ← كيرنل)، والـ **EIP** بيتحفظ أوتوماتيك كـ **return address**.',
+        'حساب الوقت: أي وقت بتخدم فيه حد تاني مش على العملية — **interrupt** و**system call** مش عليها، والـ **exception** عليها.',
+        '**Interleaving** ← **non-determinism** ← الـ **bug** ممكن يظهر مرة وما يتكررش ← لازم **design** صح من الأول. الإيداع: **1000+** أو **2000+** بدل **3000+**.',
+        '**Critical section** + **lock**: **acquire** قبلها و**release** بعدها. **Disable interrupts** شغال بس من الكيرنل وعلى **single processor** ومش **real-time**؛ و**Exchange** **atomic** وشغال من اليوزر وعلى **multiprocessor** بس عيبه **busy waiting**.',
+    ],
+    map: {
+        hub: { label: 'L02', title: 'Process, Switch & Locks', sub: 'من العملية ككيان، للتبديل بالهاردوير، للمشكلة اللي التبديل بيخلقها' },
+        branches: [
+            {
+                tag: '01',
+                title: 'OS role',
+                sub: 'خمس أدوار',
+                items: ['احتكار · تبديل · موارد', 'حماية + مشاركة مع بعض'],
+            },
+            {
+                tag: '02',
+                title: 'Process & PCB',
+                sub: 'الكيان وسجله',
+                items: ['code · global · heap · stack', 'PCB: عام · جدولة · ذاكرة · I/O · إحصاء'],
+            },
+            {
+                tag: '03',
+                title: '5-State',
+                sub: 'الحالات والطوابير',
+                items: ['New · Ready · Running · Blocked · Exit', 'Ready واحدة، وBlocked طابور لكل event'],
+            },
+            {
+                tag: '04',
+                title: '7-State',
+                sub: 'لما الـ CPU يقعد فاضي',
+                items: ['Blocked/Suspended · Ready/Suspended', 'التمن: وقت الديسك'],
+            },
+            {
+                tag: '05',
+                title: 'Switch',
+                sub: 'إزاي بيحصل',
+                items: ['PIC → IDT → handler', 'trap frame مقابل context'],
+            },
+            {
+                tag: '06',
+                title: 'Concurrency & Lock',
+                sub: 'المشكلة والحل',
+                items: ['interleaving · non-determinism', 'critical section + lock atomic'],
+            },
+        ],
+    },
+    arc: {
+        note: 'المحاضرة دي هي اللي بتفتح ملف التزامن والأقفال. اللي بعدها بيدخل الذاكرة الوهمية — وهي امتداد طبيعي للـ **suspend** اللي شوفناه هنا.',
+        nodes: [
+            { num: 'L01', title: 'الأساس', note: 'OS، الـ modes، والـ process' },
+            { num: 'L02', title: 'الحالات والتبديل والأقفال', note: 'المحاضرة دي', here: true },
+            { num: 'L03', title: 'الذاكرة الوهمية', note: 'الـ swap وترقيم الذاكرة' },
+        ],
+    },
+    stick: {
+        contrasts: [
+            { a: 'Trap frame', b: 'Context', line: 'حالة الـ user عند الدخول · حالة الكيرنل عند التبديل' },
+            { a: 'Running → Ready', b: 'Running → Blocked', line: 'من غير علمها (وقت أو preemption) · بقرارها هي' },
+            { a: '5-State', b: '7-State', line: 'وصف التنفيذ · حل ضغط الـ memory' },
+            { a: 'Disable interrupts', b: 'Exchange', line: 'كيرنل و single processor · يوزر و multiprocessor، بس busy waiting' },
+        ],
+        analogy:
+            'المحاضرة زي مطبخ واحد (**CPU**) وأوردرات كتير: اللي بيتطبخ **Running**، اللي مستني دوره **Ready**، واللي مستني مقادير توصل **Blocked**. ولما المطبخ يفضل فاضي والكل مستني، بتحط أوردرات التلاجة (**suspend**) وتفتح مكان لأوردر جديد. والقفل زي مفتاح أوضة واحدة: **acquire** تقفله و**release** تسيبه — وممنوع تقفل المبنى كله عشان أوضة.',
+        mistake:
+            'أشهر غلطة: تفتكر **disable interrupts** حل كامل. هو شغال من الـ **kernel** وعلى **single processor** بس، وبيقفل المبنى كله عشان أوضة واحدة — والبديل الصح تعليمة **atomic** زي **exchange**.',
+        questions: [
+            { q: 'ليه الهاردوير هو اللي بيعمل push للـ IP والـ flags؟', a: 'لأنه أسرع، والأهم إن الـ OS كود — وأول ما يشتغل الـ IP بتاعه بيتغيّر، فمش هيعرف يحفظ القديم.' },
+            { q: 'إيه الفرق بين Trap frame وContext؟', a: 'الـ trap frame قيم الـ registers وقت الـ user mode (دخول للكيرنل)، والـ context قيمها وقت الـ kernel mode (وقت التبديل بين عمليتين).' },
+            { q: 'مين له أولوية: اللي blocked في الـ memory ولا اللي ready/suspended على الديسك؟', a: 'اللي في الـ memory، لأن اللي على الديسك هيكلف وقت قراءة — إلا لو اللي في الـ suspend أعلى في الـ priority.' },
+            { q: 'ليه وقت الـ system call مش بيتحسب على العملية؟', a: 'لأنها بتخدمها هي، ومش معقول تتحاسب على وقت خدمة نفسها — وكمان الـ interrupts لازم تبقى شغالة جواها.' },
+            { q: 'إزاي أبعت parameters لـ function جوه الكيرنل؟', a: 'عبر الـ registers (أسرع)، أو الـ memory، أو الـ stack — والكيرنل لازم يعمل validate للعناوين قبل ما يستخدمها.' },
+        ],
+    },
+    quiz: [
+        { q: 'الـ address space بيتكوّن من إيه؟', a: 'code، global data، heap، stack.' },
+        { q: 'أجزاء الـ PCB الخمسة؟', a: 'general info، scheduling info (TCB)، memory info، I/O & files info، statistics.' },
+        { q: 'إيه الحالتين الزيادة في 7-State؟', a: 'Blocked/Suspended و Ready/Suspended — عمليات مركونة على الديسك.' },
+        { q: 'الـ IDT كام entry وحجمها كام وفين مكانها؟', a: '256 entry، كل واحدة 8 bytes، ومكانها في register اسمه IDTR.' },
+        { q: 'مزايا وعيوب Exchange؟', a: 'شغال من اليوزر وعلى multiprocessor ومش محتاج interrupts؛ عيبه busy waiting ومينفعش غير في critical section قصيرة.' },
+    ],
+};
+
 /** Keyed by `${subjectId}/${lectureSlug}`, so any subject can carry summaries. */
 const summaries: Record<string, LectureSummary> = {
     'saad/l01': l01,
     'saad/l02': l02,
     'saad/l03': l03,
+    'os/l02': osL02,
 };
 
 export function summaryFor(subjectId: string, slug: string): LectureSummary | undefined {
