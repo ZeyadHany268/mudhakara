@@ -149,8 +149,13 @@ function Curve({ d, label, at, dash, color = INK2 }: { d: string; label?: string
 }
 
 function Txt({ x, y, t, size = 11, fill = INK3, anchor = 'middle', mono, weight }: { x: number; y: number; t: string; size?: number; fill?: string; anchor?: 'start' | 'middle' | 'end'; mono?: boolean; weight?: number }) {
+    /* text-anchor is measured along the inline direction, so on an Arabic run
+       "start" is the right edge and "end" the left one. Flip them, or every
+       label placed at a corner runs off the plate. */
+    const rtl = /[\u0600-\u06FF]/.test(t);
+    const a = rtl ? (anchor === 'start' ? 'end' : anchor === 'end' ? 'start' : 'middle') : anchor;
     return (
-        <text x={x} y={y} fontSize={size} fill={fill} textAnchor={anchor} fontFamily={mono ? MONO : FONT} fontWeight={weight} style={{ unicodeBidi: 'plaintext' }}>
+        <text x={x} y={y} fontSize={size} fill={fill} textAnchor={a} fontFamily={mono ? MONO : FONT} fontWeight={weight} style={{ unicodeBidi: 'plaintext' }}>
             {t}
         </text>
     );
