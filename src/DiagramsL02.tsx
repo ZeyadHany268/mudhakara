@@ -188,30 +188,29 @@ export function L02States5() {
 export function L02States7() {
     return (
         <Frame h={352} label="حالات العملية السبعة ونقلها للديسك">
-            <rect x={8} y={30} width={624} height={124} rx={12} fill={SOFT} stroke={LINE} strokeDasharray="5 5" />
-            <Txt x={620} y={22} t="في الـ memory" size={10.5} anchor="end" mono />
-            <rect x={8} y={206} width={624} height={124} rx={12} fill="none" stroke={LINE} strokeDasharray="5 5" />
-            <Txt x={620} y={350} t="على الديسك — suspended" size={10.5} anchor="end" mono />
+            <rect x={8} y={34} width={624} height={120} rx={12} fill={SOFT} stroke={LINE} strokeDasharray="5 5" />
+            <Txt x={20} y={54} t="في الـ memory" size={10} anchor="start" mono />
+            <rect x={8} y={206} width={624} height={118} rx={12} fill="none" stroke={LINE} strokeDasharray="5 5" />
+            <Txt x={20} y={226} t="على الديسك (suspended)" size={10} anchor="start" mono />
 
-            <Box x={22} y={62} w={78} h={42} label="New" mono />
-            <Box x={132} y={62} w={86} h={42} label="Ready" mono fill={ACC_SOFT} stroke={ACC_LINE} />
-            <Box x={262} y={62} w={96} h={42} label="Running" mono fill={ACC_SOFT} stroke={ACC_LINE} />
-            <Box x={400} y={62} w={96} h={42} label="Blocked" mono />
-            <Box x={532} y={62} w={84} h={42} label="Exit" mono />
+            <Box x={22} y={72} w={78} h={42} label="New" mono />
+            <Box x={132} y={72} w={86} h={42} label="Ready" mono fill={ACC_SOFT} stroke={ACC_LINE} />
+            <Box x={262} y={72} w={96} h={42} label="Running" mono fill={ACC_SOFT} stroke={ACC_LINE} />
+            <Box x={400} y={72} w={96} h={42} label="Blocked" mono />
+            <Box x={532} y={72} w={84} h={42} label="Exit" mono />
 
-            <Box x={112} y={250} w={126} h={44} label="Ready/Suspended" mono size={11.5} />
-            <Box x={392} y={250} w={140} h={44} label="Blocked/Suspended" mono size={11.5} />
+            <Box x={112} y={254} w={126} h={44} label="Ready/Suspended" mono size={11.5} />
+            <Box x={392} y={254} w={140} h={44} label="Blocked/Suspended" mono size={11.5} />
 
-            <Arrow x1={100} y1={83} x2={132} y2={83} />
-            <Arrow x1={218} y1={83} x2={262} y2={83} />
-            <Arrow x1={358} y1={83} x2={400} y2={83} />
-            <Arrow x1={496} y1={83} x2={532} y2={83} />
-            <Arrow x1={448} y1={104} x2={448} y2={250} label="swap out" labelDy={-3} />
-            <Arrow x1={392} y1={272} x2={238} y2={272} label="الـ event جهز" labelDy={-4} />
-            <Arrow x1={175} y1={250} x2={175} y2={104} label="swap in" labelDy={-3} />
-            <Curve d="M 196 104 C 196 150, 176 170, 176 196 C 176 218, 178 236, 178 250" dash color={CORAL} />
-            <Curve d="M 60 104 C 60 200, 96 232, 112 250" dash color={CORAL} />
-            <Txt x={310} y={196} t="الخط الأحمر المتقطع: طلوع على الديسك" size={10.5} />
+            <Arrow x1={100} y1={93} x2={132} y2={93} />
+            <Arrow x1={218} y1={93} x2={262} y2={93} />
+            <Arrow x1={358} y1={93} x2={400} y2={93} />
+            <Arrow x1={496} y1={93} x2={532} y2={93} />
+            <Arrow x1={448} y1={114} x2={448} y2={254} label="swap out" />
+            <Arrow x1={392} y1={276} x2={238} y2={276} label="الـ event جهز" labelDy={-4} />
+            <Arrow x1={175} y1={254} x2={175} y2={114} label="swap in" />
+            <Arrow x1={212} y1={114} x2={212} y2={254} dash color={CORAL} label="swap out" />
+            <Txt x={16} y={344} t="المتقطع الأحمر: طلوع على الديسك · وفي كمان Running → Ready/Suspended و New → Ready/Suspended (نادرين)" size={10} anchor="start" />
         </Frame>
     );
 }
@@ -360,7 +359,7 @@ export function L02LockExchange() {
     const rh = 38;
     return (
         <Frame h={y0 + rows.length * rh + 34} label="الـ exchange خطوة بخطوة">
-            <Txt x={604} y={26} t="الخطوة" size={10} anchor="end" mono />
+            <Txt x={604} y={26} t="الخطوة" size={10} anchor="start" mono />
             <Txt x={470} y={26} t="P1" size={10} anchor="middle" mono />
             <Txt x={348} y={26} t="lock" size={10} anchor="middle" mono />
             <Txt x={196} y={26} t="P2" size={10} anchor="middle" mono />
