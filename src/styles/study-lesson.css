@@ -7,6 +7,10 @@
     max-width: 1084px;
 }
 
+.prose.st-lesson {
+    max-width: none;
+}
+
 .st-lesson {
     --st-body: 15.5px;
     --st-lead: 17.5px;

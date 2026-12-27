@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Concept, LBlock, Lesson } from '../content/lesson-types';
 import { rich } from './Blocks';
+import { Diagram } from '../Diagrams';
 import { LessonBlock, LessonPage } from './LessonPage';
 import { Flashcards } from './Flashcards';
 import { Link, scrollToId } from '../router';
@@ -113,7 +114,7 @@ export function StudyLesson({
                     <div className="st-fig-top">
                         <span className="st-fig-num">{`شكل ${String(n).padStart(2, '0')}`}</span>
                     </div>
-                    <LessonBlock block={block} />
+                    <Diagram id={block.id} data={block.data} />
                     {block.caption ? <figcaption>{rich(block.caption)}</figcaption> : null}
                 </figure>
             );
@@ -133,7 +134,7 @@ export function StudyLesson({
     );
 
     return (
-        <div className="st-lesson">
+        <div className="prose st-lesson">
             <div className="st-body">
                 <header className="st-hero">
                     <span className="st-ghost" aria-hidden="true">
