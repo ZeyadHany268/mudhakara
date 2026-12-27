@@ -31,7 +31,15 @@ export type DiagramId =
     | 'l02-trap-entry'
     | 'l02-printf'
     | 'l02-context'
-    | 'l02-lock-exchange';
+    | 'l02-lock-exchange'
+    | 'l03-virtphys'
+    | 'l03-paging-map'
+    | 'l03-free-frames'
+    | 'l03-seg-layout'
+    | 'l03-placement'
+    | 'l03-fault'
+    | 'l03-locality'
+    | 'l03-translate';
 
 export type Block =
     | { k: 'p'; t: string }

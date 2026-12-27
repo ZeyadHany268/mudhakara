@@ -10,6 +10,16 @@ import {
     L02Switch,
     L02TrapEntry,
 } from './DiagramsL02';
+import {
+    L03Fault,
+    L03FreeFrames,
+    L03Locality,
+    L03PagingMap,
+    L03Placement,
+    L03SegLayout,
+    L03Translate,
+    L03VirtPhys,
+} from './DiagramsL03';
 
 const INK = 'var(--ds-ink)';
 const INK2 = 'var(--ds-ink-2)';
@@ -470,6 +480,22 @@ export function Diagram({ id, data }: { id: DiagramId; data?: any }) {
             return <L02Context />;
         case 'l02-lock-exchange':
             return <L02LockExchange />;
+        case 'l03-virtphys':
+            return <L03VirtPhys />;
+        case 'l03-paging-map':
+            return <L03PagingMap />;
+        case 'l03-free-frames':
+            return <L03FreeFrames />;
+        case 'l03-seg-layout':
+            return <L03SegLayout />;
+        case 'l03-placement':
+            return <L03Placement />;
+        case 'l03-fault':
+            return <L03Fault />;
+        case 'l03-locality':
+            return <L03Locality />;
+        case 'l03-translate':
+            return <L03Translate />;
         case 'bankers':
             return <PageTable data={data} />;
         default:
