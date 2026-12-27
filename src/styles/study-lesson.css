@@ -545,29 +545,83 @@
         font-size: 18px;
     }
 
-    /* a table keeps readable cells on a phone: it scrolls inside its own box,
-       and the row label (first column) stays pinned at the edge you read from,
-       instead of every cell being squeezed into two words per line */
+    /* On a phone each table row becomes its own block: the row label sits on
+       its own line as a small heading, then every remaining cell is a
+       label/value line under it. Nothing is clipped and nothing scrolls
+       sideways, so a row reads top to bottom at 360. Desktop is untouched. */
     .st-sec-body .table-wrap .scroll {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: none;
     }
 
     .st-sec-body table.data {
-        min-width: 560px;
+        display: block;
+        width: 100%;
+        min-width: 0;
     }
 
-    .st-sec-body table.data th:first-child,
-    .st-sec-body table.data td:first-child {
-        position: sticky;
-        inset-inline-start: 0;
-        z-index: 2;
+    .st-sec-body table.data thead {
+        display: none;
+    }
+
+    .st-sec-body table.data tbody {
+        display: block;
+    }
+
+    .st-sec-body table.data tbody tr,
+    .st-sec-body table.data tbody tr:nth-child(even) {
+        display: block;
         background: var(--surface);
-        border-inline-end: 1px solid var(--line);
+        box-shadow: 0 0 0 1.5px var(--line);
+        border-radius: 14px;
+        padding: 13px 15px 15px;
+        margin: 0 0 10px;
     }
 
-    .st-sec-body table.data th:first-child {
-        background: var(--surface-2);
+    .st-sec-body table.data tbody tr:hover td {
+        background: transparent;
+    }
+
+    .st-sec-body table.data td {
+        display: block;
+        width: auto;
+        padding: 0;
+        border: 0;
+        color: var(--ink-2);
+        line-height: 1.8;
+    }
+
+    .st-sec-body table.data td:first-child {
+        font-weight: 700;
+        color: var(--ink);
+        font-size: 14px;
+        line-height: 1.6;
+        padding-bottom: 8px;
+        margin-bottom: 4px;
+        border-bottom: 1px dashed var(--line);
+    }
+
+    .st-sec-body table.data td:not(:first-child) {
+        margin-top: 11px;
+    }
+
+    .st-sec-body table.data td:not(:first-child)::before {
+        content: attr(data-label);
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent-deep);
+        margin-bottom: 3px;
+    }
+
+    .st-sec-body table.data td:not(:first-child):empty::before {
+        display: none;
     }
 
     /* a plate keeps its type size on a phone: the figure scrolls inside its own

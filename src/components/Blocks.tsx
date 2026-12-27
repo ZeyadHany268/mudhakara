@@ -136,7 +136,9 @@ export function BlockView({ block }: { block: Block }) {
                                 {block.rows.map((row, i) => (
                                     <tr key={i}>
                                         {row.map((cell, j) => (
-                                            <td key={j}>{rich(cell)}</td>
+                                            <td key={j} data-label={block.head[j] ?? ''}>
+                                                {rich(cell)}
+                                            </td>
                                         ))}
                                     </tr>
                                 ))}
