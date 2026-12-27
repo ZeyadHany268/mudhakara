@@ -3,7 +3,8 @@ import { Home, FullSubjectHome, GroupIndex, LabsIndex, LecturesIndex, NotFound, 
 import { LecturePage } from './components/LecturePage';
 import { OutlineDocPage, OutlineSubjectPage } from './components/OutlinePage';
 import { LabPage, SheetPage } from './components/SheetPage';
-import { LessonPage, ReviewPage } from './components/LessonPage';
+import { ReviewPage } from './components/LessonPage';
+import { LessonView } from './components/StudyLesson';
 import { SummaryPage } from './components/SummaryPage';
 import { summaryFor } from './content/saadSummary';
 import { HandbookIndex, HandbookSectionPage } from './components/HandbookPage';
@@ -163,7 +164,7 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
                         ) : extra === 'summary' && summary ? (
                             <SummaryPage subject={subject} summary={summary} />
                         ) : (
-                            <LessonPage
+                            <LessonView
                                 subject={subject}
                                 lesson={lesson}
                                 back={back}
@@ -251,7 +252,7 @@ function renderRoute(path: string): { subject: Subject; node: React.ReactNode } 
                 ) : extra === 'summary' && summary ? (
                     <SummaryPage subject={subject} summary={summary} />
                 ) : (
-                    <LessonPage
+                    <LessonView
                         subject={subject}
                         lesson={lesson}
                         back={{ href: `/${subject.id}/doc/${itemId}`, label: `محاضرة ${lesson.num}` }}

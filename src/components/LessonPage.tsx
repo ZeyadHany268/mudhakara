@@ -92,6 +92,13 @@ function Steps({ block }: { block: StepsBlock }) {
 }
 
 export function LessonBlock({ block }: { block: LBlock }) {
+    if (block.k === 'stress')
+        return (
+            <div className="st-stress">
+                <span>{block.label ?? 'الدكتور شدد على'}</span>
+                {rich(block.t)}
+            </div>
+        );
     if (block.k === 'flow') return <Flow block={block} />;
     if (block.k === 'calc') return <Calc block={block} />;
     if (block.k === 'stage') return <h3 className="stage-h">{rich(block.t)}</h3>;

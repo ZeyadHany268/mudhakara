@@ -23,7 +23,15 @@ export type DiagramId =
     | 'sync-hw'
     | 'thread-cs'
     | 'multi-cpu'
-    | 'lab-thread';
+    | 'lab-thread'
+    | 'l02-states5'
+    | 'l02-states7'
+    | 'l02-switch'
+    | 'l02-pic-idt'
+    | 'l02-trap-entry'
+    | 'l02-printf'
+    | 'l02-context'
+    | 'l02-lock-exchange';
 
 export type Block =
     | { k: 'p'; t: string }

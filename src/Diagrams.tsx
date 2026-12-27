@@ -1,5 +1,15 @@
 import React from 'react';
 import type { DiagramId } from './content/types';
+import {
+    L02Context,
+    L02LockExchange,
+    L02PicIdt,
+    L02Printf,
+    L02States5,
+    L02States7,
+    L02Switch,
+    L02TrapEntry,
+} from './DiagramsL02';
 
 const INK = 'var(--ds-ink)';
 const INK2 = 'var(--ds-ink-2)';
@@ -444,6 +454,22 @@ export function Diagram({ id, data }: { id: DiagramId; data?: any }) {
             return <MultiCpu data={data} />;
         case 'lab-thread':
             return <LabThread />;
+        case 'l02-states5':
+            return <L02States5 />;
+        case 'l02-states7':
+            return <L02States7 />;
+        case 'l02-switch':
+            return <L02Switch />;
+        case 'l02-pic-idt':
+            return <L02PicIdt />;
+        case 'l02-trap-entry':
+            return <L02TrapEntry />;
+        case 'l02-printf':
+            return <L02Printf />;
+        case 'l02-context':
+            return <L02Context />;
+        case 'l02-lock-exchange':
+            return <L02LockExchange />;
         case 'bankers':
             return <PageTable data={data} />;
         default:

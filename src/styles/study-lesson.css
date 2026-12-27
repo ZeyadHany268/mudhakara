@@ -1,0 +1,541 @@
+/* ---------- OS lecture 2: the study layout ----------
+   One lecture page read as a book: a hero, a contents rail, part banners, and
+   sections whose heading scale tells you where you are (part > section > sub).
+   Everything here hangs off .st-lesson, so no other page changes. */
+
+.page:has(> .st-lesson) {
+    max-width: 1084px;
+}
+
+.st-lesson {
+    --st-body: 15.5px;
+    --st-lead: 17.5px;
+    --st-gap: 18px;
+}
+
+/* ---------- hero ---------- */
+.st-hero {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--r-xl);
+    background:
+        radial-gradient(120% 140% at 100% 0%, var(--accent-soft) 0%, transparent 58%),
+        var(--surface);
+    padding: clamp(18px, 2.4vw, 28px);
+    margin-bottom: var(--s-4);
+    box-shadow: var(--shadow-2);
+}
+
+.st-hero .st-ghost {
+    position: absolute;
+    inset-inline-end: 8px;
+    top: -28px;
+    font-family: var(--font-disp);
+    font-weight: 800;
+    font-size: clamp(120px, 16vw, 190px);
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: color-mix(in oklab, var(--accent) 16%, transparent);
+    pointer-events: none;
+    user-select: none;
+}
+
+.st-hero .crumb {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.st-hero .st-kick {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--accent) 70%, var(--ink));
+}
+
+.st-hero h1 {
+    position: relative;
+    margin: 8px 0 6px;
+    font-family: var(--font-disp);
+    font-weight: 700;
+    font-size: clamp(27px, 3.4vw, 40px);
+    line-height: 1.24;
+    color: var(--ink);
+}
+
+.st-hero .st-en {
+    position: relative;
+    margin: 0;
+    direction: ltr;
+    text-align: start;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-3);
+}
+
+.st-hero .page-meta {
+    position: relative;
+    margin-top: 14px;
+}
+
+.st-hero .st-hero-lead {
+    position: relative;
+    margin: 16px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: var(--st-lead);
+    line-height: 1.95;
+    color: var(--ink-2);
+    max-width: 74ch;
+}
+
+/* ---------- the contents rail ---------- */
+.st-rail {
+    display: none;
+}
+
+.st-toc {
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    padding: 10px 14px;
+    margin: var(--s-4) 0;
+}
+
+.st-toc > summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.st-toc > summary::-webkit-details-marker {
+    display: none;
+}
+
+.st-toc > summary::after {
+    content: '+';
+    margin-inline-start: auto;
+    color: var(--ink-3);
+}
+
+.st-toc[open] > summary::after {
+    content: '−';
+}
+
+.st-rail-head,
+.st-toc .st-rail-head {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 10px;
+}
+
+.st-rail-part {
+    font-family: var(--font-disp);
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--ink);
+    margin: 14px 0 4px;
+    display: flex;
+    gap: 7px;
+    align-items: baseline;
+}
+
+.st-rail-part i {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: color-mix(in oklab, var(--accent) 72%, var(--ink));
+}
+
+.st-rail-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.st-rail-link {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    padding: 5px 8px 5px 0;
+    border-radius: 8px;
+    color: var(--ink-2);
+    font-size: 12.5px;
+    line-height: 1.5;
+    border-inline-start: 2px solid transparent;
+    padding-inline-start: 9px;
+    text-decoration: none;
+    transition: color 0.15s var(--ease), border-color 0.15s var(--ease), background 0.15s var(--ease);
+}
+
+.st-rail-link b {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-3);
+    min-width: 16px;
+}
+
+.st-rail-link:hover {
+    color: var(--ink);
+    background: var(--surface-2);
+}
+
+.st-rail-link.is-here {
+    color: var(--ink);
+    font-weight: 600;
+    border-inline-start-color: var(--accent);
+    background: color-mix(in oklab, var(--accent) 9%, transparent);
+}
+
+.st-rail-link.is-here b {
+    color: color-mix(in oklab, var(--accent) 78%, var(--ink));
+}
+
+.st-rail-foot {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    line-height: 1.7;
+}
+
+@media (min-width: 1260px) {
+    .st-lesson {
+        display: grid;
+        grid-template-columns: minmax(0, 760px) 232px;
+        gap: 44px;
+        justify-content: center;
+        align-items: start;
+    }
+
+    .st-body {
+        grid-column: 1;
+        grid-row: 1;
+        min-width: 0;
+    }
+
+    .st-rail {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        position: sticky;
+        top: 24px;
+        max-height: calc(100vh - 60px);
+        overflow-y: auto;
+        padding: 4px 0 20px;
+        border-inline-start: 1px solid var(--line-soft);
+        padding-inline-start: 14px;
+        scrollbar-width: thin;
+    }
+
+    .st-toc {
+        display: none;
+    }
+}
+
+/* ---------- part banner ---------- */
+.st-part {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 44px 0 16px;
+    padding-top: 16px;
+    border-top: 2px solid var(--ink);
+}
+
+.st-part:first-of-type {
+    margin-top: 26px;
+}
+
+.st-part .st-part-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--on-accent);
+    background: var(--ink);
+    border-radius: 999px;
+    padding: 6px 11px;
+    white-space: nowrap;
+}
+
+.st-part h2 {
+    margin: 0;
+    font-family: var(--font-disp);
+    font-weight: 700;
+    font-size: clamp(19px, 2vw, 23px);
+    color: var(--ink);
+    line-height: 1.3;
+}
+
+.st-part .st-part-sub {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    letter-spacing: 0.02em;
+}
+
+/* ---------- a section ---------- */
+.st-sec {
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    margin: 0 0 var(--st-gap);
+    overflow: hidden;
+    scroll-margin-top: 16px;
+}
+
+.st-sec-head {
+    padding: 16px 20px 14px;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+}
+
+.st-sec-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1;
+    color: color-mix(in oklab, var(--accent) 80%, var(--ink));
+    background: color-mix(in oklab, var(--accent) 14%, transparent);
+    border: 1px solid var(--accent-line);
+    border-radius: 10px;
+    padding: 7px 8px;
+    margin-top: 4px;
+}
+
+.st-sec h2 {
+    margin: 0;
+    font-family: var(--font-disp);
+    font-weight: 700;
+    font-size: clamp(22px, 2.5vw, 29px);
+    line-height: 1.28;
+    color: var(--ink);
+}
+
+.st-sec-sub {
+    margin: 5px 0 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-3);
+}
+
+.st-sec-body {
+    padding: 6px 20px 18px;
+    counter-reset: sub;
+}
+
+/* the lead line of a section: one size up from the body, with an accent edge */
+.st-lead {
+    margin: 12px 0 4px;
+    padding-inline-start: 13px;
+    border-inline-start: 3px solid var(--accent-line);
+    font-size: var(--st-lead);
+    line-height: 1.9;
+    color: var(--ink-2);
+    font-weight: 500;
+}
+
+.st-sec-body p,
+.st-sec-body li {
+    font-size: var(--st-body);
+    line-height: 1.95;
+    color: var(--ink-2);
+}
+
+.st-sec-body p {
+    margin: 10px 0;
+    max-width: 72ch;
+}
+
+.st-sec-body ul,
+.st-sec-body ol {
+    margin: 10px 0;
+    padding-inline-start: 22px;
+}
+
+.st-sec-body li {
+    margin: 5px 0;
+}
+
+.st-sec-body li::marker {
+    color: color-mix(in oklab, var(--accent) 70%, var(--ink));
+}
+
+/* sub-headings: numbered by the browser, so the level is visible without hand work */
+.st-sec-body h3.stage-h {
+    counter-increment: sub;
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 26px 0 8px;
+    font-family: var(--font-disp);
+    font-weight: 700;
+    font-size: 19px;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+.st-sec-body h3.stage-h::before {
+    content: counter(sub, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: color-mix(in oklab, var(--accent) 74%, var(--ink));
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 3px 6px;
+    transform: translateY(-2px);
+}
+
+.st-sec-body h3.stage-h::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    margin-inline-start: 4px;
+}
+
+/* the doctor's emphasis: a gold panel, the same gold the site uses for keys */
+.st-stress {
+    margin: 16px 0;
+    padding: 13px 16px 14px;
+    border-radius: var(--r-lg);
+    background: var(--gold-soft);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--gold) 30%, transparent);
+    font-size: var(--st-body);
+    line-height: 1.9;
+    color: var(--ink);
+}
+
+.st-stress > span {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--gold) 70%, var(--ink));
+}
+
+/* figures: a plate with a number, a caption and a themed SVG */
+.st-fig {
+    margin: 18px 0;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surface-2);
+    padding: 12px 14px 10px;
+}
+
+.st-fig .st-fig-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.st-fig .st-fig-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 8px;
+    background: var(--surface);
+}
+
+.st-fig svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.st-fig figcaption {
+    margin-top: 8px;
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: var(--ink-3);
+}
+
+/* tables inside a section keep the site's data table, with air around them */
+.st-sec-body .table-wrap {
+    margin: 16px 0;
+}
+
+.st-sec-body .table-wrap figcaption {
+    font-size: 12px;
+}
+
+/* the takeaway card keeps its gold, one size calmer than the body */
+.st-sec .fix {
+    margin: 16px 0 4px;
+    font-size: 14.5px;
+    line-height: 1.85;
+}
+
+/* ---------- closing blocks ---------- */
+.st-close {
+    margin-top: 30px;
+}
+
+.st-lesson .section {
+    margin: 0 0 var(--st-gap);
+}
+
+@media (max-width: 720px) {
+    .st-hero {
+        border-radius: var(--r-lg);
+        padding: 16px 15px 14px;
+    }
+
+    .st-hero .st-ghost {
+        display: none;
+    }
+
+    .st-sec-head {
+        padding: 14px 14px 12px;
+        gap: 9px;
+    }
+
+    .st-sec-body {
+        padding: 4px 14px 14px;
+    }
+
+    .st-sec h2 {
+        font-size: 21px;
+    }
+
+    .st-part {
+        margin-top: 30px;
+        gap: 10px;
+    }
+
+    .st-part h2 {
+        font-size: 18px;
+    }
+}

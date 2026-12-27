@@ -15,9 +15,17 @@ export const osL02: Lesson = {
     minutes: 45,
     intro:
         'المحاضرة دي هي اللي بتخلي الـ **Process** كلام حقيقي: بتعرّفها، وبتقول الـ **OS** بيديرها إزاي، وبتمشي معاها من أول ما تتخلق لحد ما تموت. بعد كده بتفتح الكابوت وتوريك الـ **switch** بيحصل إزاي بالهاردوير خطوة بخطوة، وفي الآخر بتوصل لحاجة مش بديهية: إن التبديل نفسه هو اللي بيخلق مشكلة — عمليتين على نفس البيانات بيدّوا نتيجة غلط، والحل **Critical Section** و**Lock** مبني على تعليمة **Atomic** من الهاردوير.',
+    parts: [
+        { id: 'foundation', num: 'الجزء الأول', title: 'الأساس: العملية والـ PCB', sub: 'المفاهيم اللي المحاضرة مبنية عليها' },
+        { id: 'states', num: 'الجزء التاني', title: 'حالات العملية: من 5 لـ 7', sub: 'الطوابير والانتقالات وليه الـ CPU بيقعد فاضي' },
+        { id: 'switch', num: 'الجزء التالت', title: 'الـ Switch من user لـ kernel', sub: 'PIC و IDT و trap frame و context switch' },
+        { id: 'concurrency', num: 'الجزء الرابع', title: 'التزامن والأقفال', sub: 'non-determinism و critical section و atomic' },
+    ],
     concepts: [
         {
             id: 'recap',
+            part: 'foundation',
+            lead: 'المحاضرة دي مبنية على أربع مفاهيم من المحاضرة الأولى — لو مش ثابتين في دماغك، الباقي كله هيبقى حفظ.',
             title: 'Recap: من المحاضرة الأولى',
             subtitle: 'المفاهيم اللي المحاضرة دي مبنية عليها',
             blocks: [
@@ -41,6 +49,8 @@ export const osL02: Lesson = {
         },
         {
             id: 'role',
+            part: 'foundation',
+            lead: 'الـ **OS** بيدير العملية بخمس أدوار في نفس الوقت — وبعضها بيتعارض، وده اللي بيخلي الإدارة صعبة.',
             title: 'دور الـ OS في إدارة العمليات',
             subtitle: 'خمس حاجات لازم يعملهم مع بعض',
             blocks: [
@@ -65,6 +75,8 @@ export const osL02: Lesson = {
         },
         {
             id: 'what',
+            part: 'foundation',
+            lead: 'قبل الحالات والتبديل: يعني إيه **process** أصلًا، وإيه اللي جواها.',
             title: 'يعني إيه Process؟',
             subtitle: 'تلات تعريفات، وأربع حاجات جواها',
             blocks: [
@@ -97,6 +109,8 @@ export const osL02: Lesson = {
         },
         {
             id: 'pcb',
+            part: 'foundation',
+            lead: 'لو الـ **process** بقت **data structure**، فالـ **PCB** هي الجدول ده: كل اللي الـ **kernel** محتاج يعرفه عنها في مكان واحد.',
             title: 'جوه الـ PCB',
             subtitle: 'اللي الـ OS عايز يعرفه عن كل عملية',
             blocks: [
@@ -121,6 +135,8 @@ export const osL02: Lesson = {
         },
         {
             id: 'five',
+            part: 'states',
+            lead: 'خمس حالات بتوصف رحلة العملية من أول ما تتخلق لحد ما تخرج — وكل حالة ليها طابور.',
             title: '5-State Model',
             subtitle: 'خمس حالات، والطوابير اللي بينقل بينها',
             blocks: [
@@ -136,6 +152,7 @@ export const osL02: Lesson = {
                         ['**Exit**', 'خلصت — بس معلوماتها بتفضل موجودة في الـ **memory** شوية، عشان لو حابب تشوف **stats** عنها (أداؤها كان عامل إيه، مشاكل قابلتها) قبل ما تتشال خالص.'],
                     ],
                 },
+                { k: 'fig', id: 'l02-states5', caption: 'الخمس حالات والانتقالات بينها. المتقطع = انتقال بيحصل من غير إرادة العملية (time slice أو preemption).' },
                 { k: 'stage', t: 'الانتقالات' },
                 {
                     k: 'table',
@@ -163,6 +180,8 @@ export const osL02: Lesson = {
         },
         {
             id: 'seven',
+            part: 'states',
+            lead: 'نفس النموذج، بس بحالتين زيادة على الديسك — والسبب إن الـ **CPU** أسرع من الـ **I/O**.',
             title: '7-State Model',
             subtitle: 'الحالتين الزيادة، والتمن اللي بتدفعه',
             blocks: [
@@ -175,9 +194,11 @@ export const osL02: Lesson = {
                         ['**Ready/Suspended**', 'جاهزة تدخل على الـ **processor**، بس مركونة في الـ **secondary memory** (الديسك). فلازم تتحمّل في الـ **memory** الأول، وبعدها تبقى **ready**.'],
                     ],
                 },
+                { k: 'fig', id: 'l02-states7', caption: 'الحالتين الزيادة على الديسك، والانتقالات اللي بتوصل لهم — كل خط أحمر متقطع معناه قراءة أو كتابة على الديسك.' },
                 { k: 'stage', t: 'الضريبة (overhead) اللي الدكتور شدد عليها' },
                 { k: 'p', t: 'التعامل مع الديسك مكلف: الـ **disk access** بيساوي تقريبًا من **100,000** لـ **1,000,000** مرة أبطأ من الـ **memory access**. يعني إنت بتدفع وقت كبير مقابل إنك تـ**manage** الـ **resources** وتستغل الـ **processor**.' },
                 { k: 'p', t: 'وملاحظة تانية: الكتابة على الديسك على مساحة متصلة مرة واحدة أسرع من الكتابة على أماكن متفرقة.' },
+                { k: 'stress', label: 'الدكتور شدد على', t: 'الرقم ده: **disk access** أبطأ من **memory access** بحوالي **100,000** لـ **1,000,000** مرة. عشان كده الـ **suspend** حل بس بتمن كبير، والأولوية دايمًا للي في الـ **memory**.' },
                 { k: 'stage', t: 'الانتقالات الجديدة' },
                 {
                     k: 'table',
@@ -198,6 +219,8 @@ export const osL02: Lesson = {
         },
         {
             id: 'reasons',
+            part: 'switch',
+            lead: 'البرنامج بيدخل الـ **kernel** من تلات أبواب بس، وكلهم بيمروا على نفس المسار.',
             title: 'Dual-Mode Switching',
             subtitle: 'امتى بندخل الكيرنل، وكام thread عند الكيرنل',
             blocks: [
@@ -211,7 +234,7 @@ export const osL02: Lesson = {
                         ['**Exception**', 'حصل خطأ أو حالة استثنائية، فبتروح للـ **kernel mode** وهو يتصرف: يا إما يهاندل ويرجع، يا إما يـ**terminate** الـ **process**.'],
                     ],
                 },
-                { k: 'fig', id: 'dual-mode', caption: 'التبديل محكوم ومحدد المداخل: من user للـ kernel بالـ system call أو الـ interrupt أو الـ exception، والرجوع بالـ iret.' },
+                { k: 'fig', id: 'l02-switch', caption: 'التلات أبواب للكيرنل (system call، interrupt، exception) والرجوع بـ iret — التبديل محكوم ومحدد المداخل.' },
                 { k: 'stage', t: 'تلات موديلات للتبديل' },
                 { k: 'p', t: 'وأنت في الـ **user mode** شغال على **thread**: الـ **CPU registers** والـ **stack** بتوعك عند اليوزر. أول ما تعمل **switch** للـ **kernel**، هتروح تنفّذ كود عند الـ **kernel** خاص بيه. فيه تلات موديلات لده:' },
                 {
@@ -230,10 +253,13 @@ export const osL02: Lesson = {
         },
         {
             id: 'pic',
+            part: 'switch',
+            lead: 'من لحظة ما الحدث يحصل لحد ما الـ **CPU** يعرف ينفّذ أنهي كود: دايرة **PIC** وجدول **IDT**.',
             title: 'إزاي الـ Switch بيحصل؟ PIC ثم IDT',
             subtitle: 'من المصدر لحد الـ handler',
             blocks: [
                 { k: 'p', t: 'أيًا كان مصدر الـ **switch** — **system call** ولا **interrupt** ولا **exception** — كله بيدخل على **circuit** اسمها **PIC** (**Programmable Interrupt Controller**)، ودي دايرة هاردوير.' },
+                { k: 'fig', id: 'l02-pic-idt', caption: 'المسار من المصدر لحد الـ handler: الـ PIC بيختار ويبعت رقم، والـ CPU بيقرا من الـ IDT اللي الـ OS مالكها.' },
                 { k: 'stage', t: 'دور الـ PIC' },
                 {
                     k: 'steps',
@@ -269,6 +295,8 @@ export const osL02: Lesson = {
         },
         {
             id: 'entry',
+            part: 'switch',
+            lead: 'اللحظة اللي الـ **CPU** بيسيب فيها كودك ويروح للـ **kernel** — مين بيحفظ إيه، وبالترتيب.',
             title: 'Interrupt Entry Mechanism',
             subtitle: 'السويتش نفسه، خطوة بخطوة',
             blocks: [
@@ -284,8 +312,10 @@ export const osL02: Lesson = {
                         ['الرجوع', 'الهاردوير + الـ **OS**', 'الـ **OS** بيرجّع قيم الـ **registers** القديمة، وبعدين ينفّذ **interrupt return** (**iret**) — وهي **assembly instruction** بتعمل **switch** من **kernel** لـ **user** وترجّع الـ **IP** والـ **stack** (الهاردوير هو اللي جابهم، فهو اللي يرجّعهم).'],
                     ],
                 },
+                { k: 'fig', id: 'l02-trap-entry', caption: 'اللي بيتحفظ على الـ kernel stack وبالترتيب: الهاردوير بيحفظ SS و SP و IP و flags، والـ OS بيكمّل باقي الـ registers — والمجموع هو الـ trap frame.' },
                 { k: 'note', title: 'سؤال جه في المحاضرة: ليه الهاردوير هو اللي بيعمل push، مش الـ OS؟', t: 'أولًا لأنه أسرع. وتانيًا — والأهم: الـ **OS** عبارة عن كود، ومعنى إنه يشتغل إن الـ **IP** بتاعه هو اللي بيتغيّر (الـ **IP** في الآخر **register** شايل الـ **instruction** اللي عليها الدور). فهو مش هيقدر يعمل **push** للـ **IP** القديم لأنه هيغيّره. علشان كده لازم ده يتم بالهاردوير.' },
-                { k: 'stage', t: 'نرجع فين بعد ما نخلص؟' },
+                                { k: 'stress', label: 'ليه الهاردوير هو اللي بيحفظ؟', t: 'لأنه أسرع، والأهم إن الـ **OS** لسه كود ما اشتغلش — وأول ما يشتغل بيتغيّر الـ **IP** بتاعه، فمش هيقدر يحفظ الـ **IP** القديم بنفسه.' },
+{ k: 'stage', t: 'نرجع فين بعد ما نخلص؟' },
                 {
                     k: 'table',
                     head: ['اللي حصل', 'نرجع على فين'],
@@ -302,6 +332,8 @@ export const osL02: Lesson = {
         },
         {
             id: 'printf',
+            part: 'switch',
+            lead: 'كل اللي فات في مثال واحد: من **printf** لحد ما البرنامج يرجع يكمل.',
             title: 'مثال كامل: من printf لحد الرجوع',
             subtitle: 'كل اللي فوق في مثال واحد',
             blocks: [
@@ -317,6 +349,7 @@ export const osL02: Lesson = {
                         { label: '6. الرجوع', detail: 'خلصت الـ **function** ← يرجع للـ **handler** ← يرجّع قيم الـ **registers** من تحت الـ **stack** ← ينفّذ **interrupt return** ← الـ **IP** والـ **stack** يرجعوا مكانهم ← بقيت في الـ **user mode** تاني.' },
                     ],
                 },
+                { k: 'fig', id: 'l02-printf', caption: 'نفس المسار على مثال printf: خمس خطوات جوه الكيرنل، والرجوع بـ iret لنفس المكان اللي بعده.' },
                 { k: 'stage', t: 'تلات أسئلة مهمة جدًا' },
                 {
                     k: 'table',
@@ -344,10 +377,13 @@ export const osL02: Lesson = {
         },
         {
             id: 'handler',
+            part: 'switch',
+            lead: 'الـ **handler** بيقرر مين اللي هيتحاسب على الوقت — والفرق بين خدمة نفسك وخدمة حد تاني.',
             title: 'Trap Handler وحساب الوقت',
             subtitle: 'مين بيتحاسب على الوقت',
             blocks: [
                 { k: 'p', t: 'الـ **trap handler** بيعمل **push** لباقي الـ **registers** (الـ **trap frame**)، وبعدين بينادي **function** اسمها **trap**، وأول حاجة بتعملها إنها توقف الـ **clock** (الـ **clock** اللي كان بيعدّ على البرنامج وهو شغال في الـ **user**). بعد كده بتشوف اللي جايلي من فوق واحد من تلات (وأحيانًا أربعة):' },
+                { k: 'stage', t: 'أربع حالات بيدخل بيهم الـ trap' },
                 {
                     k: 'table',
                     head: ['اللي جاي', 'بيتعمل إيه', 'الوقت بيتحسب على مين'],
@@ -365,6 +401,8 @@ export const osL02: Lesson = {
         },
         {
             id: 'context',
+            part: 'switch',
+            lead: 'لما نسيب العملية نفسها ونروح لواحدة تانية: الـ **context** هو اللي بيتسيف زيادة عن الـ **trap frame**.',
             title: 'Context Switch من process لـ process',
             subtitle: 'اللي بيحصل لما نسيب العملية نفسها',
             blocks: [
@@ -379,6 +417,7 @@ export const osL02: Lesson = {
                         { label: '5. الـ iret', detail: 'أنفّذ **iret** ← أروح على كود و**process 2 stack**، و**process 1** حاجاتها متسيفة على الـ **stack** بتاعها.' },
                     ],
                 },
+                { k: 'fig', id: 'l02-context', caption: 'الـ context switch: الـ trap frame بيحفظ حالة اليوزر، والـ context بيحفظ حالة الكيرنل، والاتنين على نفس الـ stack.' },
                 { k: 'stage', t: 'الفرق بين Trap Frame و Context (سؤال بيتكرر)' },
                 {
                     k: 'table',
@@ -397,6 +436,8 @@ export const osL02: Lesson = {
         },
         {
             id: 'concurrency',
+            part: 'concurrency',
+            lead: 'المشكلة مش في السرعة — في الترتيب: نفس الخطوات بترتيب مختلف بتدي نتيجة غلط.',
             title: 'Concurrency و Non-determinism',
             subtitle: 'لما التبديل نفسه يبقى المشكلة',
             blocks: [
@@ -405,7 +446,8 @@ export const osL02: Lesson = {
                 { k: 'p', t: 'يعني إيه؟ مفيش ترتيب معين للتشغيل — مش زي ما **Windows** يقول "لازم أشغّل **Word** قبل **Excel**". والـ **switching** مش بيتم في أوقات معروفة: مش هعرف "كمان نص ساعة هعمل **switch**".' },
                 { k: 'p', t: 'تخيّل عندك تلات **threads**: ممكن يشتغلوا بأي ترتيب — عدد **possibilities** التشغيل لا نهائي. وكل مرة تشغّلهم مش هيشتغلوا بنفس الـ **pattern**: مرة كل واحد على **processor** فاشتغلوا **in parallel**، ومرة بيبدلوا على نفس الـ **processor**، ومرة **switches** قليلة بسبب إن في برامج تانية أو حاجات **higher priority**.' },
                 { k: 'note', title: 'ليه ده مشكلة كبيرة؟', t: 'لأن الـ **bug** ممكن تظهر في تشغيلة معينة وتقعد لحد آخر الترم ما تعرفش تجيبها تاني — لأن الـ **scenario** اللي حصل ما حصلش تاني. وعشان كده لازم تتأكد من الـ **design** من الأول، مش تستنى تجرب وتشوف وتصلح بعدين — ده اللي الدكتور أكد عليه.' },
-                { k: 'key', t: 'القاعدة: أي **shared resource** — سواء **hardware** أو **software** — بيتـ**access** من أكتر من مصدر، اتأكد تمامًا إنه هيعمل مشكلة، سواء أنت عارف إزاي أو مش قادر تتخيلها.' },
+                                { k: 'stress', label: 'الدكتور أكد', t: 'الـ **design** لازم يبقى صح من الأول: **bug** التزامن ممكن يظهر مرة واحدة وما يتكررش تاني، فمفيش "هجرب وأصلح" هينقذك.' },
+{ k: 'key', t: 'القاعدة: أي **shared resource** — سواء **hardware** أو **software** — بيتـ**access** من أكتر من مصدر، اتأكد تمامًا إنه هيعمل مشكلة، سواء أنت عارف إزاي أو مش قادر تتخيلها.' },
                 { k: 'stage', t: 'مثال 1: الإيداع في الحساب' },
                 { k: 'p', t: 'ده كود بيعمل **deposit** في **ATM**. أنت وأخوك معاكم كرتين منفصلين على نفس الحساب: أنت بتودع **1000** وهو بيودع **2000**. الكود بيعمل تلات خطوات: يجيب الحساب ← يزوّد الـ **balance** ← يخزّن الحساب تاني.' },
                 { k: 'p', t: 'لو الاتنين اشتغلوا **concurrently** على الحساب، النتيجة ممكن تبقى **1000+** أو **2000+** أو **3000+**، والصح **3000+**.' },
@@ -427,11 +469,14 @@ export const osL02: Lesson = {
         },
         {
             id: 'critical',
+            part: 'concurrency',
+            lead: 'الحل مش في السرعة، في التنظيم: المنطقة اللي بتلمس الشيرد تتنفّذ لوحدها.',
             title: 'Critical Section والقفل والمفتاح',
             subtitle: 'الحل: تنفيذ متسلسل على المنطقة الحساسة',
             blocks: [
                 { k: 'p', t: 'بما إن المشكلة **non-deterministic** وما تعرفش بالظبط إيه اللي هيحصل، يبقى المنطقة اللي بتتعامل مع الـ **shared resource** لازم تشتغل **sequentially**. المنطقة دي اسمها **critical section**: لازم تتنفّذ لوحدها على بعضها — ما ينفعش حد يخش معايا وأنا جوه، ولا أنا أخرج قبل ما أخلص.' },
-                { k: 'p', t: 'يعني: أي **shared resource** يقابلك ← اعمل عليه **lock** ومفتاح. والقاعدة الأساسية: مشكلة أساسية في أي **global resource** (هاردوير أو سوفتوير) ← الحل **design correct by design**.' },
+                                { k: 'stress', label: 'القاعدة اللي قالها', t: 'أي **global resource** — هاردوير أو سوفتوير — الحل فيه **design correct by design**، مش معالجة بعد ما المشكلة تحصل.' },
+{ k: 'p', t: 'يعني: أي **shared resource** يقابلك ← اعمل عليه **lock** ومفتاح. والقاعدة الأساسية: مشكلة أساسية في أي **global resource** (هاردوير أو سوفتوير) ← الحل **design correct by design**.' },
                 { k: 'stage', t: 'فكرة القفل والمفتاح' },
                 {
                     k: 'steps',
@@ -449,13 +494,16 @@ export const osL02: Lesson = {
         },
         {
             id: 'lock1',
+            part: 'concurrency',
+            lead: 'أبسط قفل: اقفل الـ **interrupts** — شغال، بس بتمن كبير.',
             title: 'الحل الأول: Disable Interrupts',
             subtitle: 'أبسط طريقة، وتلات مشاكل',
             blocks: [
                 { k: 'p', t: 'أبسط طريقة: **acquire** = اقفل الـ **interrupts**، و**release** = افتح الـ **interrupts**.' },
                 { k: 'stage', t: 'ليه ده شغال؟' },
                 { k: 'p', t: 'لأن المشكلة الأصلية إن حصل **switch** وأنا لما بقفل الـ **interrupts** قبل الـ **critical section**، مفيش حد هيعرف يخرّجني من جوه: لا **interrupt**، لا **call**، لا **system call**، ولا أي حاجة. مفيش حد هيقدر ياخد مني الـ **processor** لحد ما أخلص المنطقة دي وأخرج وأعمل **enable** تاني.' },
-                { k: 'stage', t: 'مشاكل الحل ده (تلات مشاكل)' },
+                                { k: 'stress', label: 'الخلاصة قبل التفاصيل', t: 'الحل ده بيقفل الـ **interrupts** على الـ **processor** اللي أنت عليه بس، ومينفعش يتعمل من اليوزر أصلًا — فهو حل ضيّق مش حل عام.' },
+{ k: 'stage', t: 'مشاكل الحل ده (تلات مشاكل)' },
                 {
                     k: 'table',
                     head: ['المشكلة', 'التفصيل'],
@@ -471,6 +519,8 @@ export const osL02: Lesson = {
         },
         {
             id: 'lock2',
+            part: 'concurrency',
+            lead: 'القفل الحقيقي محتاج تعليمة واحدة **atomic** من الهاردوير — والتمن هو الـ **busy waiting**.',
             title: 'الحل التاني: Exchange من الهاردوير',
             subtitle: 'تعليمة atomic، ومثال بالترتيب',
             blocks: [
@@ -490,6 +540,7 @@ export const osL02: Lesson = {
                 { k: 'code', t: 'int lock = 0;                  /* global: 0 open, 1 taken */\n\nvoid acquire(void) {\n    int mine = 1;\n    while (1) {\n        int old = exchange(&lock, mine);  /* atomic: swap mine with lock */\n        if (old == 0) return;             /* we got it */\n        /* else: someone inside -> spin */\n    }\n}\n\nvoid release(void) {\n    lock = 0;                     /* single store is atomic */\n}', caption: 'الشكل المنطقي للـ acquire و release بالـ exchange.' },
                 { k: 'stage', t: 'مثال عملي بالترتيب' },
                 { k: 'p', t: '**P1** و**P2** الاتنين عملوا **exchange** في نفس الوقت تقريبًا — واحد بس هيتنفّذ. افترض إن **P2** هو اللي اتنفّذ: بقى الـ **lock = 1**، واللي رجع لـ **P2 = 0** ← فـ **P2** داخل الـ **critical section**. بعدها **P1** تعمل **exchange**: تبدّل **1** مع **1** (الـ **lock** بقى **1** برضه)، ورجع لها **1** — مش بصفر ← فتفضل في **busy waiting while loop** لحد ما **P2** تخرج وتحط صفر.' },
+                { k: 'fig', id: 'l02-lock-exchange', caption: 'الـ exchange خطوة بخطوة: P2 كسب القفل الأول فدخل، وP1 فضل يلف لحد ما الـ release حصل.' },
                 { k: 'stage', t: 'المزايا والعيوب' },
                 {
                     k: 'table',
