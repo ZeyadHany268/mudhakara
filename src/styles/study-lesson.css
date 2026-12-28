@@ -666,3 +666,20 @@ html,
 .main {
     scroll-padding-top: calc(var(--nav-h) + 14px);
 }
+
+/* Every content line is a sentence in its own right: the handbook, the lab
+   guides and the review sheets mix Arabic with English terms the same way the
+   lecture pages do, so they get the same per-line direction. */
+.hb-p,
+.hb-card-title,
+.hb-qtext,
+.rv-lawop,
+.rv-flawop,
+.rv-lhead,
+.opt-body,
+.prose p,
+.prose li,
+.data td,
+.data th {
+    unicode-bidi: plaintext;
+}
