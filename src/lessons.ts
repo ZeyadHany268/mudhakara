@@ -9,6 +9,7 @@ import { osL04 } from './content/lessons/os-l04';
 import { osL05 } from './content/lessons/os-l05';
 import { osL06 } from './content/lessons/os-l06';
 import { osL07 } from './content/lessons/os-l07';
+import { osL08 } from './content/lessons/os-l08';
 import { saadL01 } from './content/lessons/saad-l01';
 import { saadL02 } from './content/lessons/saad-l02';
 import { saadL03 } from './content/lessons/saad-l03';
@@ -46,6 +47,7 @@ export const lessons: Record<string, Lesson> = {
     'os/l05': osL05,
     'os/l06': osL06,
     'os/l07': osL07,
+    'os/l08': osL08,
     'network/l01': networkL01,
     'saad/l01': saadL01,
     'saad/l02': saadL02,
