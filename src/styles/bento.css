@@ -381,7 +381,7 @@ html[data-theme='dark'] .brand-mark { color: #0B0B12; }
 
 /* ---------- content ---------- */
 .prose { max-width: var(--content-w); min-width: 0; }
-.prose p, .prose li { font-size: var(--fs-md); line-height: var(--lh-body); color: var(--ink-2); }
+.prose p, .prose li { font-size: 1.0625rem; line-height: 1.9; color: var(--ink-2); }
 .prose b, .prose strong { color: var(--ink); font-weight: 700; font-synthesis: none; }
 .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-line); }
 /* buttons and pills are not prose links: they keep their own colour and no underline */

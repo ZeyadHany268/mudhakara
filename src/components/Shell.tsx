@@ -95,7 +95,7 @@ function useTextSize(): [number, () => void] {
     });
 
     React.useEffect(() => {
-        document.documentElement.style.setProperty('--fs-base', `${TEXT_SIZES[step]}rem`);
+        document.documentElement.style.setProperty('--fs-scale', String(TEXT_SIZES[step]));
         try {
             localStorage.setItem(SIZE_KEY, String(step));
         } catch {

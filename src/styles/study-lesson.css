@@ -12,8 +12,8 @@
 }
 
 .st-lesson {
-    --st-body: 15.5px;
-    --st-lead: 17.5px;
+    --st-body: 1.0625rem;
+    --st-lead: 1.1875rem;
     --st-gap: 18px;
 }
 
@@ -64,7 +64,7 @@
     margin: 8px 0 6px;
     font-family: var(--font-disp);
     font-weight: 700;
-    font-size: clamp(27px, 3.4vw, 40px);
+    font-size: clamp(1.6875rem, 1.15rem + 2vw, 2.5rem);
     line-height: 1.24;
     color: var(--ink);
 }
@@ -294,7 +294,7 @@
     margin: 0;
     font-family: var(--font-disp);
     font-weight: 700;
-    font-size: clamp(19px, 2vw, 23px);
+    font-size: clamp(1.1875rem, 0.95rem + 0.7vw, 1.4375rem);
     color: var(--ink);
     line-height: 1.3;
 }
@@ -344,7 +344,7 @@
     margin: 0;
     font-family: var(--font-disp);
     font-weight: 700;
-    font-size: clamp(22px, 2.5vw, 29px);
+    font-size: clamp(1.375rem, 1.05rem + 1vw, 1.8125rem);
     line-height: 1.28;
     color: var(--ink);
 }
@@ -375,7 +375,7 @@
 .st-sec-body p,
 .st-sec-body li {
     font-size: var(--st-body);
-    line-height: 1.95;
+    line-height: 1.9;
     color: var(--ink-2);
 }
 
@@ -407,7 +407,7 @@
     margin: 26px 0 8px;
     font-family: var(--font-disp);
     font-weight: 700;
-    font-size: 19px;
+    font-size: 1.1875rem;
     line-height: 1.4;
     color: var(--ink);
 }
@@ -719,4 +719,54 @@ li::marker {
     .st-lesson {
         grid-template-columns: minmax(0, 760px) minmax(0, 232px);
     }
+}
+
+/* ---------- the drawer branch ----------
+   Below the sidebar breakpoint the sidebar is out of the grid entirely, so the
+   reading column owns the full width in every sidebar state - shown, hidden or
+   open. Nothing here may size itself to its content: a narrow window, a browser
+   zoom step and a display scale can each land the viewport in this branch, and
+   the column must hold at every one of them. */
+@media (max-width: 1180px) {
+    .layout,
+    .layout[data-side='shown'],
+    .layout[data-side='hidden'] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .side {
+        position: fixed;
+        inset-block: var(--nav-h) 0;
+        inset-inline-start: 0;
+        inset-inline-end: auto;
+        width: min(320px, 88vw);
+        max-width: 100%;
+        height: auto;
+    }
+
+    .side[data-open='false'] {
+        transform: translateX(102%);
+    }
+
+    .main {
+        inline-size: 100%;
+        min-inline-size: 0;
+        padding-inline: clamp(12px, 3vw, 22px);
+    }
+
+    .page,
+    .st-lesson,
+    .st-body {
+        inline-size: 100%;
+        max-inline-size: 100%;
+        min-inline-size: 0;
+    }
+}
+
+/* the handbook and lab-guide body read at the same default size as a lecture */
+.hb-p,
+.hb-card-body,
+.hb-qbody {
+    font-size: 1.0625rem;
+    line-height: 1.9;
 }

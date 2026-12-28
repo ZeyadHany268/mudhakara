@@ -9,8 +9,11 @@
     --fs-2xs: 0.76rem;
     --fs-xs: 0.8rem;
     --fs-sm: 0.85rem;
-    --fs-md: 0.95rem;
+    --fs-md: 1rem;
     --fs-base: 1rem;
+    /* the reading-size control multiplies this; every rem size follows it */
+    --fs-scale: 1;
+    font-size: calc(1rem * var(--fs-scale));
     --fs-lg: 1.1rem;
     --fs-xl: 1.3rem;
     --fs-2xl: clamp(1.4rem, 1.1rem + 1vw, 1.8rem);
