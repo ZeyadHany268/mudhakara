@@ -1240,3 +1240,152 @@ table.data tbody td:first-child {
     backdrop-filter: blur(14px) saturate(140%);
     box-shadow: var(--shadow-2);
 }
+
+
+/* ============================================================
+   DARK — every content type keeps its own hue
+   In dark the surface tokens are translucent white, so mixing a hue into
+   them returns grey and every block looks the same. Each content type
+   therefore carries its own tinted surface, a matching edge bar and a
+   label chip in the same hue, taken from the dark half of the palette:
+   the types are told apart by colour, not by a shade of grey.
+   ============================================================ */
+
+html[data-theme='dark'] :is(.keyline, .callout, .example, .st-stress, .calc, .flow) {
+    --tile: var(--dt);
+    --tile-line: var(--de);
+    background: var(--dt);
+    border-color: var(--de);
+    border-inline-start: 4px solid var(--de);
+    box-shadow: none;
+}
+
+/* the surface and its edge, one pair per content type */
+html[data-theme='dark'] .keyline {
+    --dt: #14453F;
+    --de: #3E9E8B;
+}
+
+html[data-theme='dark'] .callout {
+    --dt: #1B3352;
+    --de: #4A7CB5;
+}
+
+html[data-theme='dark'] .callout--warning {
+    --dt: #4E2530;
+    --de: #C25C72;
+}
+
+html[data-theme='dark'] .st-stress {
+    --dt: #453718;
+    --de: #B08A2C;
+}
+
+html[data-theme='dark'] .example {
+    --dt: #30254F;
+    --de: #8A6FCF;
+}
+
+html[data-theme='dark'] .calc {
+    --dt: #12403F;
+    --de: #3E9B96;
+}
+
+html[data-theme='dark'] .flow {
+    --dt: #1B3352;
+    --de: #4A7CB5;
+}
+
+/* the label of each block, in the same hue as its surface */
+html[data-theme='dark'] :is(.callout > b, .example > span, .st-stress > span, .calc .calc-k, .st-sec-body .keyline::before, .prose .keyline::before) {
+    display: inline-block;
+    width: fit-content;
+    padding: 3px 11px;
+    border-radius: 999px;
+}
+
+html[data-theme='dark'] .st-sec-body .keyline::before,
+html[data-theme='dark'] .prose .keyline::before {
+    background: #1F6156;
+    color: #BFF7E6;
+}
+
+html[data-theme='dark'] .callout > b {
+    background: #244A73;
+    color: #CFE7FF;
+}
+
+html[data-theme='dark'] .callout--warning > b {
+    background: #6B303C;
+    color: #FFD3DD;
+}
+
+html[data-theme='dark'] .st-stress > span {
+    background: #5C4A1B;
+    color: #FFE9B0;
+}
+
+html[data-theme='dark'] .example > span {
+    background: #3F316E;
+    color: #DCCFFF;
+}
+
+html[data-theme='dark'] .calc .calc-k {
+    background: #1B555A;
+    color: #C4F0EF;
+}
+
+/* steps keep the periwinkle thread, and the number is the anchor */
+html[data-theme='dark'] :is(.st-sec-body .steps > li::before, .st-sec-body .flow-steps > li::before) {
+    background: #356496;
+    color: #EAF4FF;
+    border-color: #3F6E9E;
+}
+
+html[data-theme='dark'] :is(.st-sec-body .steps > li::after, .st-sec-body .flow-steps > li::after) {
+    background: #2A4260;
+}
+
+/* the card a section lives on: neutral, only enough accent to belong */
+html[data-theme='dark'] .st-sec {
+    background: color-mix(in oklab, var(--accent) 7%, #0D0E14);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* figures, tables and code stay neutral so they never compete with the blocks */
+html[data-theme='dark'] :is(.st-fig, .table-wrap, .code-block, .figure) {
+    background: #12131A;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme='dark'] table.data thead th {
+    background: color-mix(in oklab, var(--accent) 18%, #16171F);
+    color: #F4F3F7;
+}
+
+html[data-theme='dark'] table.data tbody tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* the takeaway line keeps the butter hue the doctor's emphasis uses */
+html[data-theme='dark'] .st-sec-body .fix {
+    background: #453718;
+    border-color: #B08A2C;
+}
+
+html[data-theme='dark'] .st-sec-body .fix .fix-label {
+    color: #FFE9B0;
+}
+
+/* the "اسأل" pill: in dark its label inherited the mint prose-link colour while its fill is the
+   subject's mint accent, so the words vanished and it read as an empty teal pill.
+   Give the label the fill's own contrast colour (--on-accent is near-black in dark). */
+html[data-theme='dark'] .prose a.ask-btn,
+html[data-theme='dark'] a.ask-btn {
+    color: var(--on-accent);
+    text-decoration: none;
+}
+
+html[data-theme='dark'] .ask-btn .ask-glyph {
+    color: #FFFFFF;
+}
