@@ -8,7 +8,7 @@ import { AskButton, blocksText } from './AskButton';
 import { SectionRecap } from '../components/SectionRecap';
 import { countDone, lectureKey, sectionKey, setLast, useProgress } from '../progress';
 import { Link, contentPane, navigate, scrollToId } from '../router';
-import { BlockLegend, RailShow, RailToggle, ReadingProgress, useRailOpen, useReadingProgress } from './ReadingRail';
+import { BlockLegend, FocusButton, RailShow, RailToggle, ReadingProgress, useFocusMode, useRailOpen, useReadingProgress } from './ReadingRail';
 
 
 /** Sticky section rail: where you are in a long lecture, and a way back to any section. */
@@ -155,7 +155,9 @@ export function LecturePage({
     const { marks, toggle } = useProgress();
     const rail = useRailOpen();
     const bodyRef = React.useRef<HTMLElement | null>(null);
+    const rootRef = React.useRef<HTMLDivElement | null>(null);
     const readPct = useReadingProgress(bodyRef);
+    const focus = useFocusMode(rootRef);
     const path = `/${subject.id}/lecture/${lecture.slug}`;
     const keys = lecture.sections.map((section) => sectionKey(subject.id, lecture.slug, section.id));
     const doneCount = countDone(marks, keys);
@@ -180,7 +182,12 @@ export function LecturePage({
     }, [next, prev, subject.id]);
 
     return (
-        <div className="lecture-wrap" data-rail={rail.open ? 'on' : 'off'}>
+        <div
+            className="lecture-wrap"
+            data-rail={rail.open ? 'on' : 'off'}
+            data-focus={focus.on ? 'on' : 'off'}
+            ref={rootRef}
+        >
         <article className="prose" ref={bodyRef}>
             <header className="book-hero">
                 <span className="ghost" aria-hidden="true">
@@ -212,6 +219,7 @@ export function LecturePage({
                         </span>
                     ) : null}
                 </div>
+                <FocusButton on={focus.on} onToggle={focus.toggle} />
                 <BlockLegend />
             </header>
 

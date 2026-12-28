@@ -117,3 +117,66 @@ export function BlockLegend() {
         </div>
     );
 }
+
+/**
+ * Focus mode: the explanation on its own, the way F11 would leave it. The page
+ * cannot press F11, so the button asks the browser for fullscreen on the
+ * lecture itself, from its own click. Escape and every other way out reset it
+ * because the state is read back from the document, never assumed.
+ */
+export function useFocusMode(ref: React.RefObject<HTMLElement | null>) {
+    const [native, setNative] = React.useState(false);
+    const [fallback, setFallback] = React.useState(false);
+
+    React.useEffect(() => {
+        const sync = () => setNative(Boolean(document.fullscreenElement));
+        document.addEventListener('fullscreenchange', sync);
+        sync();
+        return () => document.removeEventListener('fullscreenchange', sync);
+    }, []);
+
+    React.useEffect(() => {
+        if (!fallback) return;
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setFallback(false);
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [fallback]);
+
+    const toggle = React.useCallback(() => {
+        const el = ref.current;
+        if (!el) return;
+        if (document.fullscreenElement) {
+            void document.exitFullscreen().catch(() => undefined);
+            return;
+        }
+        if (fallback) {
+            setFallback(false);
+            return;
+        }
+        const request = el.requestFullscreen?.bind(el);
+        if (!request) {
+            setFallback(true);
+            return;
+        }
+        request().catch(() => setFallback(true));
+    }, [fallback, ref]);
+
+    return { on: native || fallback, fallback, toggle };
+}
+
+export function FocusButton({ on, onToggle }: { on: boolean; onToggle: () => void }) {
+    return (
+        <button
+            type="button"
+            className="focus-btn"
+            onClick={onToggle}
+            aria-pressed={on}
+            title={on ? 'خروج من ملء الشاشة' : 'الشرح على الشاشة كلها'}
+        >
+            <span aria-hidden="true">{on ? '⤡' : '⛶'}</span>
+            {on ? 'خروج من ملء الشاشة' : 'ملء الشاشة'}
+        </button>
+    );
+}

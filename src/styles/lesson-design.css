@@ -1100,8 +1100,9 @@ table.data tbody td:first-child {
    the same rule the site already uses for its sidebar. The contents fold
    into the inline list instead. */
 @media (max-width: 1259px) {
-    .st-lesson,
-    .lecture-wrap {
+    .prose.st-lesson,
+    .lecture-wrap,
+    .st-lesson[data-rail='off'] {
         grid-template-columns: minmax(0, 1fr);
         gap: 0;
     }
@@ -1145,4 +1146,97 @@ table.data tbody td:first-child {
     .rail-toggle {
         display: none !important;
     }
+}
+
+
+/* ============================================================
+   FOCUS MODE — the explanation on the whole screen
+   ============================================================ */
+
+.st-hero,
+.book-hero {
+    position: relative;
+}
+
+.focus-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 16px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: var(--font-ar);
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color 0.16s var(--ease), color 0.16s var(--ease), background 0.16s var(--ease);
+}
+
+.focus-btn:hover {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--ink);
+}
+
+.focus-btn span {
+    font-size: 13px;
+    line-height: 1;
+}
+
+/* fullscreen: the lecture owns the screen, chrome is not part of the element */
+.st-lesson:fullscreen,
+.lecture-wrap:fullscreen,
+.st-lesson[data-focus='on'],
+.lecture-wrap[data-focus='on'] {
+    background: var(--bg-1);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    max-width: none;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 28px clamp(16px, 5vw, 72px) 72px;
+}
+
+.st-lesson:fullscreen .st-body,
+.lecture-wrap:fullscreen > .prose,
+.st-lesson[data-focus='on'] .st-body,
+.lecture-wrap[data-focus='on'] > .prose {
+    max-width: 860px;
+    margin-inline: auto;
+}
+
+.st-lesson:fullscreen .st-rail,
+.lecture-wrap:fullscreen .lecture-panel,
+.st-lesson[data-focus='on'] .st-rail,
+.lecture-wrap[data-focus='on'] .lecture-panel,
+.st-lesson:fullscreen .rail-show,
+.lecture-wrap:fullscreen .rail-show,
+.st-lesson[data-focus='on'] .rail-show,
+.lecture-wrap[data-focus='on'] .rail-show {
+    display: none !important;
+}
+
+/* the fallback overlay sits above the site chrome */
+.st-lesson[data-focus='on'],
+.lecture-wrap[data-focus='on'] {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+}
+
+.st-lesson:fullscreen .focus-btn,
+.lecture-wrap:fullscreen .focus-btn,
+.st-lesson[data-focus='on'] .focus-btn,
+.lecture-wrap[data-focus='on'] .focus-btn {
+    position: fixed;
+    inset-inline-start: 18px;
+    top: 18px;
+    z-index: 210;
+    margin: 0;
+    background: var(--glass);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: var(--shadow-2);
 }

@@ -6,7 +6,7 @@ import { LessonBlock, LessonPage } from './LessonPage';
 import { Flashcards } from './Flashcards';
 import { Link, scrollToId } from '../router';
 import { setLast } from '../progress';
-import { BlockLegend, RailShow, RailToggle, ReadingProgress, useRailOpen, useReadingProgress } from './ReadingRail';
+import { BlockLegend, FocusButton, RailShow, RailToggle, ReadingProgress, useFocusMode, useRailOpen, useReadingProgress } from './ReadingRail';
 
 type SubjectRef = { id: string; name: string };
 
@@ -73,7 +73,9 @@ export function StudyLesson({
     const [active, setActive] = React.useState(lesson.concepts[0]?.id ?? '');
     const rail = useRailOpen();
     const bodyRef = React.useRef<HTMLDivElement | null>(null);
+    const rootRef = React.useRef<HTMLDivElement | null>(null);
     const pct = useReadingProgress(bodyRef);
+    const focus = useFocusMode(rootRef);
 
     React.useEffect(() => {
         setLast({ path, title: lesson.titleAr, sub: subject.name, at: Date.now() });
@@ -138,7 +140,12 @@ export function StudyLesson({
     );
 
     return (
-        <div className="prose st-lesson" data-rail={rail.open ? 'on' : 'off'}>
+        <div
+            className="prose st-lesson"
+            data-rail={rail.open ? 'on' : 'off'}
+            data-focus={focus.on ? 'on' : 'off'}
+            ref={rootRef}
+        >
             <div className="st-body" ref={bodyRef}>
                 <header className="st-hero">
                     <span className="st-ghost" aria-hidden="true">
@@ -167,6 +174,7 @@ export function StudyLesson({
                         <span>{lesson.builtFrom ?? 'مبني على ملف المحاضرة كامل'}</span>
                     </div>
                     <p className="st-hero-lead">{rich(lesson.intro)}</p>
+                    <FocusButton on={focus.on} onToggle={focus.toggle} />
                     <BlockLegend />
                 </header>
 
