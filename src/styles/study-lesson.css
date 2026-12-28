@@ -643,3 +643,19 @@
         min-width: 540px;
     }
 }
+
+/* ---------- captions and labelled lines ----------
+   A caption or an equation label is a sentence, not a figure: it takes its own
+   direction from its first strong character. Without this a caption under a
+   figure inherits LTR from the figure box and an Arabic caption reads backwards. */
+figcaption,
+.eq-name,
+.hb-card-body,
+.hb-qbody,
+.calc-do,
+.eq-line,
+.st-lead,
+.st-sec-sub,
+.term .ar {
+    unicode-bidi: plaintext !important;
+}
