@@ -12,8 +12,8 @@
 }
 
 .st-lesson {
-    --st-body: 1.0625rem;
-    --st-lead: 1.1875rem;
+    --st-body: 1.125rem;
+    --st-lead: 1.25rem;
     --st-gap: 18px;
 }
 
@@ -767,6 +767,6 @@ li::marker {
 .hb-p,
 .hb-card-body,
 .hb-qbody {
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     line-height: 1.9;
 }
