@@ -1095,7 +1095,7 @@ html.theme-switching, html.theme-switching * { transition: none !important; anim
 .opt-body { font-size: var(--fs-sm); color: var(--ink-2); }
 
 /* ---------- lesson extras ---------- */
-.calc-do, .eq-line, .eq-syms { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--ink-2); direction: ltr; text-align: left; }
+.calc-do, .eq-line, .eq-syms { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--ink-2); unicode-bidi: plaintext; text-align: start; }
 .flow-steps { display: flex; flex-direction: column; gap: 6px; }
 .fc-done { font-family: var(--font-mono); font-size: 10.5px; color: var(--good); }
 

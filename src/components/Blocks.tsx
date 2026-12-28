@@ -26,7 +26,11 @@ function isolateLatin(text: string, keyBase: string): React.ReactNode[] {
         const run = m[0];
         const core = run.replace(RUN_TRAIL, '');
         const trail = run.slice(core.length);
-        if (m.index > last) out.push(text.slice(last, m.index));
+        if (m.index > last) {
+            /* "و Segmentation": the conjunction belongs to the term it introduces,
+               so it never breaks onto a line of its own or sits on the wrong side */
+            out.push(text.slice(last, m.index).replace(/(^|[\s])(و|أو|ثم|ثمّ)[ ]+$/, '$1$2\u00A0'));
+        }
         if (core) {
             /* Unicode isolates beat CSS isolates here: Chrome mis-places an
                inline isolated span mid-line in RTL paragraphs, which drew the

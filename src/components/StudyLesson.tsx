@@ -26,7 +26,7 @@ function TocList({ lesson, active }: { lesson: Lesson; active: string }) {
                     <div key={part.id}>
                         <p className="st-rail-part">
                             <i>{part.num}</i>
-                            {part.title}
+                            {rich(part.title)}
                         </p>
                         <ul className="st-rail-list">
                             {items.map((c) => {
@@ -39,7 +39,7 @@ function TocList({ lesson, active }: { lesson: Lesson; active: string }) {
                                             onClick={() => scrollToId(`c-${c.id}`)}
                                         >
                                             <b>{String(n).padStart(2, '0')}</b>
-                                            <span>{c.title}</span>
+                                            <span>{rich(c.title)}</span>
                                         </button>
                                     </li>
                                 );
@@ -148,7 +148,7 @@ export function StudyLesson({
                         <span>الشرح</span>
                     </div>
                     <p className="st-kick">{`محاضرة ${lesson.num} · شرح منظم`}</p>
-                    <h1>{lesson.titleAr}</h1>
+                    <h1>{rich(lesson.titleAr)}</h1>
                     <p className="st-en">{lesson.titleEn}</p>
                     <div className="page-meta">
                         <span>
@@ -190,8 +190,8 @@ export function StudyLesson({
                             <div className="st-part">
                                 <span className="st-part-num">{part.num}</span>
                                 <div>
-                                    <h2>{part.title}</h2>
-                                    {part.sub ? <p className="st-part-sub">{part.sub}</p> : null}
+                                    <h2>{rich(part.title)}</h2>
+                                    {part.sub ? <p className="st-part-sub">{rich(part.sub)}</p> : null}
                                 </div>
                             </div>
                             {items.map((concept) => {
@@ -201,7 +201,7 @@ export function StudyLesson({
                                         <div className="st-sec-head">
                                             <span className="st-sec-num">{String(n).padStart(2, '0')}</span>
                                             <div>
-                                                <h2>{concept.title}</h2>
+                                                <h2>{rich(concept.title)}</h2>
                                                 {concept.subtitle ? <p className="st-sec-sub">{rich(concept.subtitle)}</p> : null}
                                             </div>
                                         </div>

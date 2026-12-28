@@ -57,3 +57,15 @@ export function bidi(text: string): string {
        Latin fragment alone on the next line */
     return out.join('').replace(/\u0640[ ]+(?=\u2066)/g, '\u0640\u00A0');
 }
+
+const ARABIC = /[\u0600-\u06FF]/;
+
+/**
+ * The direction a string should be laid out in. `dir="auto"` looks only at the
+ * first strong character, so a mostly-Arabic title that opens with an English
+ * term ("Recap: الأقفال") flips the whole line to LTR and the sentence reads
+ * backwards. Any Arabic letter means the line is Arabic.
+ */
+export function dirOf(text: string): 'rtl' | 'ltr' {
+    return ARABIC.test(text) ? 'rtl' : 'ltr';
+}

@@ -9,6 +9,7 @@ import { subjectProgress } from '../stats';
 import { useTheme } from '../theme';
 import { useInstallPrompt } from '../pwa';
 import { pad2 } from '../format';
+import { dirOf } from '../bidi';
 
 function IconInstall() {
     return (
@@ -352,7 +353,7 @@ export function Sidebar({
                                 onClick={onClose}
                             >
                                 <span className="side-num">★</span>
-                                <span className="side-txt" dir="auto">{subject.modules.toc.titleAr}</span>
+                                <span className="side-txt" dir={dirOf(subject.modules.toc.titleAr)}>{subject.modules.toc.titleAr}</span>
                             </Link>
                         </div>
                         ) : null}
@@ -388,7 +389,7 @@ export function Sidebar({
                                         onClick={onClose}
                                     >
                                         <span className="side-num">{pad2(section.n)}</span>
-                                        <span className="side-txt" dir="auto">{section.titleEn || section.title}</span>
+                                        <span className="side-txt" dir={dirOf(section.titleEn || section.title)}>{section.titleEn || section.title}</span>
                                     </Link>
                                 );
                             })}
@@ -464,7 +465,7 @@ export function Sidebar({
                                         {splitNumber(module.title).n ? (
                                             <span className="side-num">{pad2(Number(splitNumber(module.title).n))}</span>
                                         ) : null}
-                                        <span className="side-txt" dir="auto">{splitNumber(module.title).text}</span>
+                                        <span className="side-txt" dir={dirOf(splitNumber(module.title).text)}>{splitNumber(module.title).text}</span>
                                     </Link>
                                 );
                             })}
@@ -607,7 +608,7 @@ export function Sidebar({
                                         {splitNumber(group.title).n ? (
                                             <span className="side-num">{pad2(Number(splitNumber(group.title).n))}</span>
                                         ) : null}
-                                        <span className="side-txt" dir="auto">{splitNumber(group.title).text}</span>
+                                        <span className="side-txt" dir={dirOf(splitNumber(group.title).text)}>{splitNumber(group.title).text}</span>
                                     </Link>
                                 );
                             })}
