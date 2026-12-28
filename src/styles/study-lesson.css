@@ -659,3 +659,10 @@ figcaption,
 .term .ar {
     unicode-bidi: plaintext !important;
 }
+
+/* A jump to a section lands under the sticky bar otherwise: the scroller keeps
+   the heading clear of the bar. */
+html,
+.main {
+    scroll-padding-top: calc(var(--nav-h) + 14px);
+}
