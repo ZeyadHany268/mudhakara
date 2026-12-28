@@ -24,7 +24,10 @@ function isolateLatin(text: string, keyBase: string): React.ReactNode[] {
     let m: RegExpExecArray | null;
     while ((m = re.exec(text)) !== null) {
         const run = m[0];
-        const core = run.replace(RUN_TRAIL, '');
+        /* a full stop that ends the sentence is Arabic sentence punctuation, not
+           part of the English term: left inside the isolate it is drawn at the
+           term's right edge and swallows the word that follows it */
+        const core = run.replace(RUN_TRAIL, '').replace(/[.]+$/, '');
         const trail = run.slice(core.length);
         if (m.index > last) {
             /* "و Segmentation": the conjunction belongs to the term it introduces,

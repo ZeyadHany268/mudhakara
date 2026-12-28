@@ -683,3 +683,10 @@ html,
 .data th {
     unicode-bidi: plaintext;
 }
+
+/* A list marker is "1." not ".1": in an RTL list the neutral full stop is drawn
+   on the wrong side of the digit unless the marker carries its own direction. */
+li::marker {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
