@@ -6,6 +6,7 @@ import { LessonBlock, LessonPage } from './LessonPage';
 import { Flashcards } from './Flashcards';
 import { Link, scrollToId } from '../router';
 import { setLast } from '../progress';
+import { BlockLegend, RailShow, RailToggle, ReadingProgress, useRailOpen, useReadingProgress } from './ReadingRail';
 
 type SubjectRef = { id: string; name: string };
 
@@ -70,6 +71,9 @@ export function StudyLesson({
 }) {
     const path = `/${subject.id}/lesson/${lesson.slug}`;
     const [active, setActive] = React.useState(lesson.concepts[0]?.id ?? '');
+    const rail = useRailOpen();
+    const bodyRef = React.useRef<HTMLDivElement | null>(null);
+    const pct = useReadingProgress(bodyRef);
 
     React.useEffect(() => {
         setLast({ path, title: lesson.titleAr, sub: subject.name, at: Date.now() });
@@ -134,8 +138,8 @@ export function StudyLesson({
     );
 
     return (
-        <div className="prose st-lesson">
-            <div className="st-body">
+        <div className="prose st-lesson" data-rail={rail.open ? 'on' : 'off'}>
+            <div className="st-body" ref={bodyRef}>
                 <header className="st-hero">
                     <span className="st-ghost" aria-hidden="true">
                         {lesson.num.padStart(2, '0')}
@@ -163,6 +167,7 @@ export function StudyLesson({
                         <span>{lesson.builtFrom ?? 'مبني على ملف المحاضرة كامل'}</span>
                     </div>
                     <p className="st-hero-lead">{rich(lesson.intro)}</p>
+                    <BlockLegend />
                 </header>
 
                 {summaryHref ? (
@@ -252,8 +257,11 @@ export function StudyLesson({
             </div>
 
             <nav className="st-rail" aria-label="محتويات المحاضرة">
+                <ReadingProgress pct={pct} />
                 <TocList lesson={lesson} active={active} />
+                <RailToggle open={rail.open} onToggle={rail.toggle} />
             </nav>
+            {rail.open ? null : <RailShow onToggle={rail.toggle} />}
         </div>
     );
 }

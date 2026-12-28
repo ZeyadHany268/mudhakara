@@ -8,6 +8,7 @@ import { AskButton, blocksText } from './AskButton';
 import { SectionRecap } from '../components/SectionRecap';
 import { countDone, lectureKey, sectionKey, setLast, useProgress } from '../progress';
 import { Link, contentPane, navigate, scrollToId } from '../router';
+import { BlockLegend, RailShow, RailToggle, ReadingProgress, useRailOpen, useReadingProgress } from './ReadingRail';
 
 
 /** Sticky section rail: where you are in a long lecture, and a way back to any section. */
@@ -73,6 +74,73 @@ function SectionRail({ sections }: { sections: { id: string; label: string; titl
     );
 }
 
+/** The contents panel: where you are, how far you have read, and the way to fold it away. */
+function LecturePanel({
+    sections,
+    open,
+    onToggle,
+    pct,
+}: {
+    sections: { id: string; label: string; title: string }[];
+    open: boolean;
+    onToggle: () => void;
+    pct: number;
+}) {
+    const [current, setCurrent] = React.useState(sections[0]?.id ?? '');
+
+    React.useEffect(() => {
+        const target: HTMLElement | Window = contentPane() ?? window;
+        const onScroll = () => {
+            let active = sections[0]?.id ?? '';
+            sections.forEach((section) => {
+                const el = document.getElementById(`s-${section.id}`);
+                if (!el) return;
+                if (el.getBoundingClientRect().top < 160) active = section.id;
+            });
+            setCurrent(active);
+        };
+        target.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        return () => target.removeEventListener('scroll', onScroll);
+    }, [sections]);
+
+    return (
+        <nav className="lecture-panel" aria-label="محتويات المحاضرة">
+            <ReadingProgress pct={pct} />
+            <p className="st-rail-head">في الصفحة</p>
+            <ul className="st-rail-list">
+                {sections.map((section) => (
+                    <li key={section.id}>
+                        <button
+                            type="button"
+                            className={`st-rail-link${current === section.id ? ' is-here' : ''}`}
+                            onClick={() => scrollToId(`s-${section.id}`)}
+                        >
+                            <b>{section.label.replace(/^الجزء /, '')}</b>
+                            <span>{section.title}</span>
+                        </button>
+                    </li>
+                ))}
+            </ul>
+            <div className="st-rail-foot">
+                <button type="button" className="st-rail-link" onClick={() => scrollToId('review')}>
+                    <b>+</b>
+                    <span>حزمة المراجعة</span>
+                </button>
+                <button type="button" className="st-rail-link" onClick={() => scrollToId('flashcards')}>
+                    <b>+</b>
+                    <span>فلاش كاردز</span>
+                </button>
+                <button type="button" className="st-rail-link" onClick={() => scrollToId('quiz')}>
+                    <b>+</b>
+                    <span>كويز</span>
+                </button>
+            </div>
+            <RailToggle open={open} onToggle={onToggle} />
+        </nav>
+    );
+}
+
 export function LecturePage({
     subject,
     lecture,
@@ -85,6 +153,9 @@ export function LecturePage({
     next?: Lecture;
 }) {
     const { marks, toggle } = useProgress();
+    const rail = useRailOpen();
+    const bodyRef = React.useRef<HTMLElement | null>(null);
+    const readPct = useReadingProgress(bodyRef);
     const path = `/${subject.id}/lecture/${lecture.slug}`;
     const keys = lecture.sections.map((section) => sectionKey(subject.id, lecture.slug, section.id));
     const doneCount = countDone(marks, keys);
@@ -109,7 +180,8 @@ export function LecturePage({
     }, [next, prev, subject.id]);
 
     return (
-        <article className="prose">
+        <div className="lecture-wrap" data-rail={rail.open ? 'on' : 'off'}>
+        <article className="prose" ref={bodyRef}>
             <header className="book-hero">
                 <span className="ghost" aria-hidden="true">
                     {lecture.num}
@@ -140,6 +212,7 @@ export function LecturePage({
                         </span>
                     ) : null}
                 </div>
+                <BlockLegend />
             </header>
 
             <div className="progress-card">
@@ -318,5 +391,17 @@ export function LecturePage({
                 }))}
             />
         </article>
+            <LecturePanel
+                sections={lecture.sections.map((section) => ({
+                    id: section.id,
+                    label: section.label,
+                    title: section.title,
+                }))}
+                open={rail.open}
+                onToggle={rail.toggle}
+                pct={readPct}
+            />
+            {rail.open ? null : <RailShow onToggle={rail.toggle} />}
+        </div>
     );
 }
