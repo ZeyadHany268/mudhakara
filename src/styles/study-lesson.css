@@ -690,3 +690,33 @@ li::marker {
     direction: ltr;
     unicode-bidi: isolate;
 }
+
+/* ---------- the shell holds at any zoom and pixel ratio ----------
+   Nothing in the page chain is allowed to size itself to its content. A
+   container that shrinks to fit can collapse to a sliver when Chrome rounds a
+   fractional viewport - which is what browser zoom and a second display's own
+   scaling produce. Every level gets an explicit inline size instead. */
+.layout,
+.main,
+.page,
+.st-lesson,
+.st-body {
+    inline-size: 100%;
+    max-inline-size: 100%;
+}
+
+.layout,
+.main,
+.page,
+.st-lesson,
+.st-body,
+.st-rail {
+    min-inline-size: 0;
+}
+
+/* the reading grid keeps its rail inside the container at every width */
+@media (min-width: 1260px) {
+    .st-lesson {
+        grid-template-columns: minmax(0, 760px) minmax(0, 232px);
+    }
+}
