@@ -701,7 +701,9 @@ html[data-theme='dark'] .btn--accent { color: #0B0B12; }
 .flow-detail, .step-detail { font-size: var(--fs-sm); color: var(--ink-2); overflow-wrap: break-word; }
 .stop-range { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
 
-.eq { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; direction: ltr; font-family: var(--font-mono); font-size: var(--fs-sm); padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line-soft); margin: var(--s-3) 0; overflow-x: auto; }
+.eq { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; direction: rtl; font-family: var(--font-mono); font-size: var(--fs-sm); padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line-soft); margin: var(--s-3) 0; overflow-x: auto; }
+/* the label is Arabic and reads right to left; the formula beside it keeps its own order */
+.eq-formula, .eq-sym { direction: ltr; unicode-bidi: isolate; }
 .eq-name { font-family: var(--font-ar); color: var(--ink-3); font-size: var(--fs-xs); }
 .eq-sym, .eq-formula { color: var(--ink); }
 .term-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin: var(--s-3) 0; }
