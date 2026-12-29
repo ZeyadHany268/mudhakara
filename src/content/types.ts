@@ -114,6 +114,8 @@ export type Sheet = {
         answer: string;
         /** Optional blocks shown inside the answer box (tables, traces). */
         answerBlocks?: Block[];
+        /** The trap in this question, shown in its own callout after the answer. */
+        trap?: string;
     }[];
 };
 

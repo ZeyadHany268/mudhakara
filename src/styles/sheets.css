@@ -1,0 +1,451 @@
+/* ============================================================
+   SHEET PAGES — a solved sheet read under exam pressure.
+   One question = one card. Inside the card the eye is led in a fixed order:
+   the question, the given data, the method, the numbered working, the answer
+   he takes away, and the trap. Each of those is a different weight and a
+   different surface, so nothing has to be hunted for in a paragraph.
+   ============================================================ */
+
+.sh-page {
+    --sh-radius: 24px;
+    --sh-pad: clamp(18px, 2.4vw, 30px);
+    max-width: 980px;
+}
+
+/* ---------- hero ---------- */
+.sh-hero {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 26px;
+    padding: var(--sh-pad);
+    border: 1px solid var(--accent-line);
+    border-radius: 28px;
+    background:
+        radial-gradient(120% 150% at 96% 0%, color-mix(in oklab, var(--accent) 24%, transparent) 0%, transparent 58%),
+        radial-gradient(90% 120% at 0% 100%, color-mix(in oklab, var(--accent-2) 18%, transparent) 0%, transparent 62%),
+        var(--surface);
+    box-shadow: var(--shadow-2);
+}
+
+.sh-ghost {
+    position: absolute;
+    inset-inline-start: 18px;
+    inset-block-start: -26px;
+    font-size: clamp(96px, 14vw, 168px);
+    font-weight: 800;
+    line-height: 1;
+    color: color-mix(in oklab, var(--accent) 13%, transparent);
+    pointer-events: none;
+}
+
+.sh-hero h1 {
+    position: relative;
+    margin: 10px 0 4px;
+    font-size: clamp(26px, 3.4vw, 40px);
+    line-height: 1.25;
+    color: var(--ink);
+}
+
+.sh-en {
+    margin: 0 0 14px;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+}
+
+.sh-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.sh-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: 1px solid var(--accent-line);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--accent) 14%, var(--surface));
+    font-size: 0.85rem;
+    color: var(--ink);
+}
+
+.sh-pill b {
+    font-size: 1rem;
+}
+
+.sh-pill-soft {
+    background: color-mix(in oklab, var(--surface) 60%, transparent);
+    border-color: var(--line);
+    color: var(--ink-2);
+    font-weight: 500;
+}
+
+.sh-source {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--ink-3);
+}
+
+/* ---------- the question list ---------- */
+.sh-toc {
+    position: sticky;
+    top: 8px;
+    z-index: 5;
+    margin-bottom: 34px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: color-mix(in oklab, var(--surface) 88%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-1, 0 6px 18px rgba(0, 0, 0, 0.08));
+}
+
+.sh-toc-title {
+    margin: 0 0 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+}
+
+.sh-toc ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sh-toc-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.sh-toc-item:hover {
+    border-color: var(--accent-line);
+    color: var(--ink);
+    transform: translateY(-1px);
+}
+
+.sh-toc-item.is-on {
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: var(--accent-ink, #fff);
+}
+
+.sh-toc-num {
+    display: inline-flex;
+    min-width: 22px;
+    height: 22px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: color-mix(in oklab, var(--accent) 18%, transparent);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.sh-toc-item.is-on .sh-toc-num {
+    background: rgba(255, 255, 255, 0.24);
+    color: inherit;
+}
+
+.sh-toc-label {
+    font-weight: 600;
+}
+
+/* ---------- one question ---------- */
+.sh-q {
+    position: relative;
+    margin-bottom: 40px;
+    padding: var(--sh-pad);
+    border: 1px solid var(--line);
+    border-radius: var(--sh-radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-1, 0 8px 22px rgba(0, 0, 0, 0.07));
+    scroll-margin-top: 120px;
+}
+
+/* a hue per card, cycling, so the eye can tell one question from the next */
+.sh-q:nth-of-type(6n + 1) { --sh-hue: var(--mint); }
+.sh-q:nth-of-type(6n + 2) { --sh-hue: var(--periwinkle); }
+.sh-q:nth-of-type(6n + 3) { --sh-hue: var(--lavender); }
+.sh-q:nth-of-type(6n + 4) { --sh-hue: var(--butter); }
+.sh-q:nth-of-type(6n + 5) { --sh-hue: var(--mint); }
+.sh-q:nth-of-type(6n + 6) { --sh-hue: var(--periwinkle); }
+
+.sh-q::before {
+    content: '';
+    position: absolute;
+    inset-inline: 26px;
+    inset-block-start: 0;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, var(--sh-hue, var(--accent)), transparent);
+}
+
+.sh-q-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.sh-q-num {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: linear-gradient(140deg, var(--sh-hue, var(--accent)), color-mix(in oklab, var(--sh-hue, var(--accent)) 55%, var(--accent-2)));
+    color: var(--accent-ink, #fff);
+    font-size: 1.15rem;
+    font-weight: 800;
+    box-shadow: 0 6px 16px color-mix(in oklab, var(--sh-hue, var(--accent)) 32%, transparent);
+}
+
+.sh-q-head h2 {
+    margin: 0;
+    font-size: clamp(20px, 2.2vw, 26px);
+    line-height: 1.2;
+    color: var(--ink);
+}
+
+/* the small panel label used before every part of the solution */
+.sh-label {
+    margin: 0 0 8px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+}
+
+/* ---------- question text ---------- */
+.sh-question {
+    margin-bottom: 16px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: color-mix(in oklab, var(--surface) 55%, var(--bg-1, var(--surface)));
+}
+
+.sh-question .prose,
+.sh-question p {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.95;
+    color: var(--ink);
+    font-weight: 500;
+}
+
+/* ---------- given data ---------- */
+.sh-given {
+    margin-bottom: 16px;
+    padding: 16px 18px;
+    border: 1px dashed color-mix(in oklab, var(--accent) 45%, var(--line));
+    border-radius: 16px;
+    background: color-mix(in oklab, var(--accent) 7%, var(--surface));
+}
+
+.sh-given .sh-label {
+    color: color-mix(in oklab, var(--accent) 70%, var(--ink));
+}
+
+/* ---------- the method ---------- */
+.sh-idea {
+    margin-bottom: 18px;
+    padding: 14px 18px;
+    border-inline-start: 4px solid color-mix(in oklab, var(--periwinkle) 70%, var(--line));
+    border-radius: 4px 16px 16px 4px;
+    background: color-mix(in oklab, var(--periwinkle) 10%, var(--surface));
+}
+
+.sh-idea p:last-child {
+    margin: 0;
+    font-size: 0.97rem;
+    line-height: 1.85;
+    color: var(--ink);
+}
+
+/* ---------- numbered working ---------- */
+.sh-steps-wrap {
+    margin-bottom: 18px;
+}
+
+.sh-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+}
+
+.sh-steps > li {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--surface) 65%, var(--bg-1, var(--surface)));
+}
+
+.sh-step-num {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: color-mix(in oklab, var(--periwinkle) 22%, var(--surface));
+    color: color-mix(in oklab, var(--periwinkle) 55%, var(--ink));
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.sh-step-body {
+    font-size: 0.97rem;
+    line-height: 1.9;
+    color: var(--ink);
+}
+
+.sh-step-body code,
+.sh-step-body .code {
+    font-size: 0.9em;
+}
+
+/* ---------- the answer to take away ---------- */
+.sh-answer {
+    margin-bottom: 14px;
+    padding: 18px 20px;
+    border: 1px solid color-mix(in oklab, var(--accent) 40%, var(--line));
+    border-radius: 18px;
+    background:
+        radial-gradient(120% 140% at 100% 0%, color-mix(in oklab, var(--accent) 26%, transparent) 0%, transparent 60%),
+        linear-gradient(135deg, color-mix(in oklab, var(--accent) 16%, var(--surface)), color-mix(in oklab, var(--accent-2) 14%, var(--surface)));
+    box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 30%, transparent);
+}
+
+.sh-answer-label {
+    display: inline-flex;
+    margin: 0 0 10px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--accent) 78%, var(--surface));
+    color: var(--accent-ink, #fff);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.sh-answer .prose,
+.sh-answer p {
+    margin: 0;
+    font-size: 1.06rem;
+    font-weight: 600;
+    line-height: 1.95;
+    color: var(--ink);
+}
+
+/* ---------- the trap ---------- */
+.sh-trap {
+    padding: 14px 18px;
+    border: 1px solid color-mix(in oklab, var(--coral) 48%, var(--line));
+    border-radius: 16px;
+    background: color-mix(in oklab, var(--coral) 12%, var(--surface));
+}
+
+.sh-trap-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 6px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: color-mix(in oklab, var(--coral) 70%, var(--ink));
+}
+
+.sh-trap-label::before {
+    content: '!';
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--coral) 80%, var(--surface));
+    color: var(--accent-ink, #fff);
+    font-size: 0.7rem;
+}
+
+.sh-trap p:last-child {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--ink);
+}
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 640px) {
+    .sh-q {
+        padding: 16px 14px;
+        border-radius: 18px;
+    }
+
+    .sh-q-head {
+        gap: 10px;
+    }
+
+    .sh-q-num {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        font-size: 1rem;
+    }
+
+    .sh-steps > li {
+        grid-template-columns: 24px 1fr;
+        gap: 9px;
+    }
+
+    .sh-step-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+        font-size: 0.74rem;
+    }
+}
+
+@media print {
+    .sh-toc {
+        position: static;
+        backdrop-filter: none;
+    }
+
+    .sh-q {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+}

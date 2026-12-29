@@ -7,6 +7,7 @@ import './styles/bento.css';
 import './styles/summary.css';
 import './styles/study-lesson.css';
 import './styles/lesson-design.css';
+import './styles/sheets.css';
 import './styles/print.css';
 import { registerServiceWorker } from './pwa';
 

@@ -9,10 +9,36 @@ import { bidi } from '../bidi';
 import { Link, scrollToId } from '../router';
 import { AskButton, blocksText } from './AskButton';
 
+/**
+ * A sheet page is read under exam pressure: one question at a time, the data
+ * first, then the working, then the answer he is meant to walk away with.
+ * Every one of those is its own panel, and the traps get a callout of their own
+ * so they are never buried inside a paragraph.
+ */
 export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: Sheet }) {
+    const [active, setActive] = React.useState<number | null>(null);
+
+    React.useEffect(() => {
+        const onScroll = () => {
+            let current: number | null = null;
+            for (const p of sheet.problems) {
+                const el = document.getElementById(`p-${p.n}`);
+                if (!el) continue;
+                if (el.getBoundingClientRect().top < 160) current = p.n;
+            }
+            setActive(current);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, [sheet]);
+
     return (
-        <article className="prose">
-            <header className="page-head">
+        <article className="prose sh-page">
+            <header className="sh-hero">
+                <span className="sh-ghost" aria-hidden="true">
+                    {sheet.num}
+                </span>
                 <div className="crumb">
                     <Link to={`/${subject.id}`}>{subject.name}</Link>
                     <span>/</span>
@@ -21,44 +47,82 @@ export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: She
                     <span>{`شيت ${sheet.num}`}</span>
                 </div>
                 <h1>{sheet.titleAr}</h1>
-                <p className="sub">{sheet.titleEn}</p>
-                <div className="page-meta">
-                    <span>
+                <p className="sh-en">{sheet.titleEn}</p>
+                <div className="sh-meta">
+                    <span className="sh-pill">
                         <b>{sheet.problems.length}</b> مسألة محلولة
                     </span>
+                    <span className="sh-pill sh-pill-soft">{sheet.covers}</span>
                 </div>
+                <p className="sh-source">{bidi(sheet.source)}</p>
             </header>
 
-            <div className="callout">
-                <b>المصدر</b>
-                {bidi(`${sheet.source} — ${sheet.covers}`)}
-            </div>
-
-
-            <nav className="chips" aria-label="مسائل الشيت">
-                {sheet.problems.map((p) => (
-                    <button key={p.n} type="button" className="chip" onClick={() => scrollToId(`p-${p.n}`)}>
-                        {`مسألة ${p.n}`}
-                    </button>
-                ))}
+            <nav className="sh-toc" aria-label="مسائل الشيت">
+                <p className="sh-toc-title">مسائل الشيت</p>
+                <ol>
+                    {sheet.problems.map((p) => (
+                        <li key={p.n}>
+                            <button
+                                type="button"
+                                className={`sh-toc-item${active === p.n ? ' is-on' : ''}`}
+                                onClick={() => scrollToId(`p-${p.n}`)}
+                            >
+                                <span className="sh-toc-num">{p.n}</span>
+                                <span className="sh-toc-label">مسألة {p.n}</span>
+                            </button>
+                        </li>
+                    ))}
+                </ol>
             </nav>
 
             {sheet.problems.map((p) => (
-                <section id={`p-${p.n}`} className="section" key={p.n}>
-                    <h2>{`مسألة ${p.n}`}</h2>
-                    <Prose text={p.q} />
-                    {p.qBlocks && <BlockList blocks={p.qBlocks} />}
-                    <p className="idea">{rich(`الفكرة: ${p.idea}`)}</p>
-                    <ol>
-                        {p.steps.map((step, i) => (
-                            <li key={i}>{rich(step)}</li>
-                        ))}
-                    </ol>
-                    <div className="callout">
-                        <b>الإجابة</b>
+                <section id={`p-${p.n}`} className="sh-q" key={p.n}>
+                    <div className="sh-q-head">
+                        <span className="sh-q-num">{p.n}</span>
+                        <h2>مسألة {p.n}</h2>
+                    </div>
+
+                    <div className="sh-question">
+                        <p className="sh-label">السؤال</p>
+                        <Prose text={p.q} />
+                    </div>
+
+                    {p.qBlocks?.length ? (
+                        <div className="sh-given">
+                            <p className="sh-label">المعطيات</p>
+                            <BlockList blocks={p.qBlocks} />
+                        </div>
+                    ) : null}
+
+                    <div className="sh-idea">
+                        <p className="sh-label">الطريقة</p>
+                        <p>{rich(p.idea)}</p>
+                    </div>
+
+                    <div className="sh-steps-wrap">
+                        <p className="sh-label">الحل خطوة بخطوة</p>
+                        <ol className="sh-steps">
+                            {p.steps.map((step, i) => (
+                                <li key={i}>
+                                    <span className="sh-step-num">{i + 1}</span>
+                                    <span className="sh-step-body">{rich(step)}</span>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+
+                    <div className="sh-answer">
+                        <p className="sh-answer-label">الإجابة النهائية</p>
                         <Prose text={p.answer} />
                         {p.answerBlocks && <BlockList blocks={p.answerBlocks} />}
                     </div>
+
+                    {p.trap ? (
+                        <div className="sh-trap">
+                            <p className="sh-trap-label">خد بالك</p>
+                            <p>{rich(p.trap)}</p>
+                        </div>
+                    ) : null}
                 </section>
             ))}
 
