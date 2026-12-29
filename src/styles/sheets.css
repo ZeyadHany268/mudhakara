@@ -507,11 +507,13 @@
 
 .sh-col {
     grid-column: 1;
+    grid-row: 1;
     min-width: 0;
 }
 
 .sh-rail {
     grid-column: 2;
+    grid-row: 1;
     position: sticky;
     top: 8px;
     align-self: start;
