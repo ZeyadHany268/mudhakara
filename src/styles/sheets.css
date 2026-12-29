@@ -646,7 +646,7 @@
     letter-spacing: 0.04em;
     /* the header wraps instead of widening the table past the panel */
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
 }
 
 .sh-answer table.data tbody td,
