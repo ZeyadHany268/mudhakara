@@ -142,6 +142,11 @@ export const S5: Sheet = {
 };
 
 import { S6 } from './sheetsS6';
+import { S6_THIRD } from './sheetsS6b';
+
+/** Section three of sheet 6 (semaphore traces and monitors) lived in sheetsS6b and was never
+ *  wired into the sheet, so the page showed only the first 15 questions. */
+export const S6Full: Sheet = { ...S6, problems: [...S6.problems, ...S6_THIRD] };
 export { S6 };
 
 export const S7: Sheet = {
@@ -291,4 +296,4 @@ export const S7: Sheet = {
         ],
 };
 
-export const sheetsC: Sheet[] = [S5, S6, S7];
+export const sheetsC: Sheet[] = [S5, S6Full, S7];
