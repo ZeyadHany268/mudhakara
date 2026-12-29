@@ -139,7 +139,8 @@ function SheetPageNew({ subject, sheet }: { subject: FullSubject; sheet: Sheet }
                     </span>
                     <span className="sh-pill">شيت {sheet.num}</span>
                 </div>
-                <p className="sh-source">{bidi(`${sheet.source} — ${sheet.covers}`)}</p>
+                <p className="sh-covers">{bidi(sheet.covers)}</p>
+                <SourceLine source={sheet.source} />
             </header>
 
             <nav className="sh-toc" aria-label="مسائل الشيت">
