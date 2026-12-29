@@ -80,6 +80,23 @@ function LegacySheet({ subject, sheet }: { subject: FullSubject; sheet: Sheet })
     );
 }
 
+
+/**
+ * The source line mixes an Arabic sentence with a Latin file name and folder.
+ * Each Latin piece gets its own bdi isolate, brackets included, so the file
+ * name keeps its own order instead of being reordered by the RTL sentence.
+ */
+function SourceLine({ source }: { source: string }) {
+    const parts = /^ملف\s+(.+?)\s+من فولدر\s+(.+?)\s+في الدرايف$/.exec(source);
+    if (!parts) return <p className="sh-source">{bidi(source)}</p>;
+    return (
+        <p className="sh-source">
+            ملف <bdi dir="ltr" className="sh-ltr">{parts[1]}</bdi> من فولدر{' '}
+            <bdi dir="ltr" className="sh-ltr">{parts[2]}</bdi> في الدرايف
+        </p>
+    );
+}
+
 export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: Sheet }) {
     // The new layout is approved on sheet 1 only until he has seen it.
     if (sheet.num !== '1') return <LegacySheet subject={subject} sheet={sheet} />;
@@ -107,9 +124,6 @@ function SheetPageNew({ subject, sheet }: { subject: FullSubject; sheet: Sheet }
     return (
         <article className="prose sh-page">
             <header className="sh-hero">
-                <span className="sh-ghost" aria-hidden="true">
-                    {sheet.num}
-                </span>
                 <div className="crumb">
                     <Link to={`/${subject.id}`}>{subject.name}</Link>
                     <span>/</span>
@@ -123,9 +137,10 @@ function SheetPageNew({ subject, sheet }: { subject: FullSubject; sheet: Sheet }
                     <span className="sh-pill">
                         <b>{sheet.problems.length}</b> مسألة محلولة
                     </span>
-                    <span className="sh-pill sh-pill-soft">{sheet.covers}</span>
+                    <span className="sh-pill">شيت {sheet.num}</span>
                 </div>
-                <p className="sh-source">{bidi(sheet.source)}</p>
+                <p className="sh-covers">{bidi(sheet.covers)}</p>
+                <SourceLine source={sheet.source} />
             </header>
 
             <nav className="sh-toc" aria-label="مسائل الشيت">

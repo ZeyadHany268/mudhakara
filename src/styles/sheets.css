@@ -27,17 +27,6 @@
     box-shadow: var(--shadow-2);
 }
 
-.sh-ghost {
-    position: absolute;
-    inset-inline-start: 18px;
-    inset-block-start: -26px;
-    font-size: clamp(96px, 14vw, 168px);
-    font-weight: 800;
-    line-height: 1;
-    color: color-mix(in oklab, var(--accent) 13%, transparent);
-    pointer-events: none;
-}
-
 .sh-hero h1 {
     position: relative;
     margin: 10px 0 4px;
@@ -81,6 +70,18 @@
     border-color: var(--line);
     color: var(--ink-2);
     font-weight: 500;
+}
+
+.sh-covers {
+    margin: 0 0 10px;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--ink-2);
+}
+
+.sh-ltr {
+    unicode-bidi: isolate;
+    direction: ltr;
 }
 
 .sh-source {
