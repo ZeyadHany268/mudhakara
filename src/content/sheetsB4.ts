@@ -813,6 +813,79 @@ export const S4: Sheet = {
             ],
             "trap": "خلي بالك: الـ exponential average مش بيحسب متوسط كل الـ bursts، هو بياخد آخر burst بوزن α والباقي كله متجمّع في التقدير السابق. علشان كده لما الـ burst يبقى 13، التقدير بيطير بسرعة، بينما الـ simple average بيفضل قريب من 6.",
             "q": "احسب التقدير بالـ exponential averaging (α = 0.8) والـ simple average لكل burst، وارسمهم مع الـ actual."
+        },
+        {
+            "n": 12,
+            "qEn": "Q4: MLFQ\nIn the following three diagrams, job A's, job B's and job C's cpu and I/O requirements are shown. The arrival time for the jobs is 0. Priority (A) is greater than priority (B) which is greater than priority of C.\nA) Calculate the time at which each job will finish if simple time sharing is used.\nB) Calculate the time at which each job will finish if Multilevel Feedback Queues are used where q1 is 3, q2 is 4 and q3 is 4. I/O durations must be maintained.",
+            "qWant": "احسب وقت إنهاء التلات شغلان: (A) بالـ simple time sharing، و(B) بـ MLFQ بـ q1 = 3 و q2 = 4 و q3 = 4، مع الحفاظ على أزمنة الـ I/O.",
+            "qGiven": [
+                "Job A: CPU 2, then I/O 2, then CPU 2  (total CPU = 4)",
+                "Job B: CPU 4, then I/O 4, then CPU 4  (total CPU = 8)",
+                "Job C: CPU 6, then I/O 6, then CPU 6  (total CPU = 12)",
+                "All three arrive at time 0",
+                "Priority: A > B > C",
+                "Part B: MLFQ with q1 = 3, q2 = 4, q3 = 4, I/O durations unchanged"
+            ],
+            "idea": "الشغلان بتسيب المعالج لما تروح I/O وترجع تاني. كل رجوع بتدخل بيه الطابور من جديد، والـ MLFQ بتحاسبها على الشريحة اللي خدتها. المفتاح إنك تمشي على الزمن وتشوف مين موجود في كل لحظة.",
+            "steps": [
+                "t = 0: التلاتة موجودين. المستوى الأول: C (6)، B (4)، A (2) بالأولوية A ثم B ثم C، والـ q1 = 3.",
+                "A بتاخد المعالج 0-2 (محتاجة 2 بس) وتخلص الـ CPU الأول وتروح I/O من 2 لـ 4.",
+                "B بتاخد 2-5 (3 من 4)، فبيفضل لها 1 وتنزل للمستوى التاني. C بتاخد 5-8 (3 من 6).",
+                "عند 8: A رجعت من الـ I/O (عند 4) وهي في المستوى الأول، فبتاخد 8-10 (محتاجة 2) وتخلص خالص عند 10.",
+                "B عندها 1 متبقي في المستوى التاني ⇒ 10-11 وتخلص الـ CPU الأول، وتروح I/O من 11 لـ 15.",
+                "C بتاخد 11-14 (3 من 3 المتبقية) وتخلص الـ CPU الأول عند 14، وتروح I/O من 14 لـ 20.",
+                "14-15: مفيش حد جاهز ⇒ المعالج idle لمدة 1.",
+                "B ترجع عند 15 بدفعة CPU جديدة (4) ⇒ 15-18 (3)، وبعدين 18-19 (1) ⇒ B تخلص خالص عند 19.",
+                "19-20: مفيش حد جاهز ⇒ idle لمدة 1.",
+                "C ترجع عند 20 بدفعة CPU جديدة (6) ⇒ 20-23 (3)، و23-26 (3) ⇒ C تخلص خالص عند 26.",
+                "(A) في الـ simple time sharing بنفس الشريحة (3) والكل بنفس الأولوية، الترتيب بيطلع نفسه هنا لأن الشغلان بترجع من الـ I/O بنفس الترتيب: A 10، B 19، C 26."
+            ],
+            "answer": "B) MLFQ (q1 = 3، q2 = 4، q3 = 4): A تخلص عند 10، B عند 19، C عند 26.\nA) Simple time sharing (q = 3، أولوية متساوية): نفس الأزمنة — A 10، B 19، C 26.",
+            "answerBlocks": [
+                {
+                    "k": "code",
+                    "t": "time   0    2    5    8   10   11   14 15   18   19 20   23   26\nCPU    A    B    C    A    B    C   id   B    B   id   C    C\n\nA: CPU 0-2 | I/O 2-4  | CPU 8-10   -> finish 10\nB: CPU 2-5 | 1 left at level 2 -> 10-11 | I/O 11-15 | CPU 15-19 -> finish 19\nC: CPU 5-8 | 11-14 | I/O 14-20 | CPU 20-26                     -> finish 26",
+                    "caption": "Execution pattern"
+                },
+                {
+                    "k": "table",
+                    "head": [
+                        "Job",
+                        "CPU bursts",
+                        "I/O windows",
+                        "Finish"
+                    ],
+                    "rows": [
+                        [
+                            "A",
+                            "2 + 2",
+                            "2-4",
+                            "10"
+                        ],
+                        [
+                            "B",
+                            "4 + 4",
+                            "11-15",
+                            "19"
+                        ],
+                        [
+                            "C",
+                            "6 + 6",
+                            "14-20",
+                            "26"
+                        ]
+                    ],
+                    "ltr": true
+                },
+                {
+                    "k": "note",
+                    "title": "ملاحظة على الشيت",
+                    "t": "الشيت حلّ الجزء (B) MLFQ بس، والجزء (A) simple time sharing مالوش حل مكتوب. الحل فوق للجزء (A) مشتق بنفس الشريحة (q = 3) وبأولوية متساوية، وطلع بنفس أزمنة الإنهاء.",
+                    "tone": "warning"
+                }
+            ],
+            "trap": "خلي بالك من الـ idle: لما الشغلان كلها تكون في الـ I/O، المعالج بيقف ومحدش بياخد وقته. كمان الشغلان اللي بترجع من الـ I/O بترجع للمستوى الأول تاني، وده اللي بيخلي A تخلص قبل B و C رغم إن CPU بتاعها أقل.",
+            "q": "احسب وقت إنهاء التلات شغلان: (A) بالـ simple time sharing، و(B) بـ MLFQ بـ q1 = 3 و q2 = 4 و q3 = 4، مع الحفاظ على أزمنة الـ I/O."
         }
     ]
 };
