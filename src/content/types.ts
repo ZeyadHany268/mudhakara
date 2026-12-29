@@ -107,6 +107,12 @@ export type Sheet = {
     problems: {
         n: number;
         q: string;
+        /** The question exactly as it stands in the sheet, in English. */
+        qEn?: string;
+        /** What the question is asking for, in one or two lines of Egyptian Arabic. */
+        qWant?: string;
+        /** The given data and values, itemised, in English. */
+        qGiven?: string[];
         /** Optional blocks shown right after the question (code, tables). */
         qBlocks?: Block[];
         idea: string;

@@ -107,18 +107,25 @@ function SheetPageNew({ subject, sheet }: { subject: FullSubject; sheet: Sheet }
     const [active, setActive] = React.useState<number | null>(null);
 
     React.useEffect(() => {
+        // The reading pane is its own scroll container, so the listener goes on
+        // whatever element actually scrolls, not on the window.
+        const scroller = document.querySelector('.main');
         const onScroll = () => {
             let current: number | null = null;
             for (const p of sheet.problems) {
                 const el = document.getElementById(`p-${p.n}`);
                 if (!el) continue;
-                if (el.getBoundingClientRect().top < 160) current = p.n;
+                if (el.getBoundingClientRect().top < 180) current = p.n;
             }
             setActive(current);
         };
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
+        scroller?.addEventListener('scroll', onScroll, { passive: true });
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            scroller?.removeEventListener('scroll', onScroll);
+        };
     }, [sheet]);
 
     return (
@@ -143,74 +150,95 @@ function SheetPageNew({ subject, sheet }: { subject: FullSubject; sheet: Sheet }
                 <SourceLine source={sheet.source} />
             </header>
 
-            <nav className="sh-toc" aria-label="مسائل الشيت">
-                <p className="sh-toc-title">مسائل الشيت</p>
-                <ol>
+            <div className="sh-body">
+                <nav className="sh-rail" aria-label="مسائل الشيت">
+                    <p className="sh-rail-title">مسائل الشيت</p>
+                    <ol>
+                        {sheet.problems.map((p) => (
+                            <li key={p.n}>
+                                <button
+                                    type="button"
+                                    className={`sh-rail-item${active === p.n ? ' is-on' : ''}`}
+                                    onClick={() => scrollToId(`p-${p.n}`)}
+                                >
+                                    <span className="sh-rail-num">{p.n}</span>
+                                    <span className="sh-rail-label">مسألة {p.n}</span>
+                                </button>
+                            </li>
+                        ))}
+                    </ol>
+                </nav>
+
+                <div className="sh-col">
                     {sheet.problems.map((p) => (
-                        <li key={p.n}>
-                            <button
-                                type="button"
-                                className={`sh-toc-item${active === p.n ? ' is-on' : ''}`}
-                                onClick={() => scrollToId(`p-${p.n}`)}
-                            >
-                                <span className="sh-toc-num">{p.n}</span>
-                                <span className="sh-toc-label">مسألة {p.n}</span>
-                            </button>
-                        </li>
+                        <section id={`p-${p.n}`} className="sh-q" key={p.n}>
+                            <div className="sh-q-head">
+                                <span className="sh-q-num">{p.n}</span>
+                                <h2>مسألة {p.n}</h2>
+                            </div>
+
+                            <div className={`sh-question${p.qEn ? ' is-en' : ''}`} dir={p.qEn ? 'ltr' : undefined}>
+                                <p className="sh-label">السؤال</p>
+                                <Prose text={p.qEn ?? p.q} />
+                            </div>
+
+                            {p.qWant ? (
+                                <div className="sh-want" dir="rtl">
+                                    <p className="sh-label">المطلوب</p>
+                                    <p>{rich(p.qWant)}</p>
+                                </div>
+                            ) : null}
+
+                            {p.qGiven?.length || p.qBlocks?.length ? (
+                                <div
+                                    className={`sh-given${p.qGiven?.length ? ' is-en' : ''}`}
+                                    dir={p.qGiven?.length ? 'ltr' : undefined}
+                                >
+                                    <p className="sh-label">المعطى</p>
+                                    {p.qGiven?.length ? (
+                                        <ul className="sh-given-list">
+                                            {p.qGiven.map((g, gi) => (
+                                                <li key={gi}>{rich(g)}</li>
+                                            ))}
+                                        </ul>
+                                    ) : null}
+                                    {p.qBlocks?.length ? <BlockList blocks={p.qBlocks} /> : null}
+                                </div>
+                            ) : null}
+
+                            <div className="sh-idea" dir="ltr">
+                                <p className="sh-label">Approach</p>
+                                <p>{rich(p.idea)}</p>
+                            </div>
+
+                            <div className="sh-steps-wrap" dir="ltr">
+                                <p className="sh-label">Step-by-step solution</p>
+                                <ol className="sh-steps">
+                                    {p.steps.map((step, i) => (
+                                        <li key={i}>
+                                            <span className="sh-step-num">{i + 1}</span>
+                                            <span className="sh-step-body">{rich(step)}</span>
+                                        </li>
+                                    ))}
+                                </ol>
+                            </div>
+
+                            <div className="sh-answer" dir="ltr">
+                                <p className="sh-answer-label">Final answer</p>
+                                <Prose text={p.answer} />
+                                {p.answerBlocks && <BlockList blocks={p.answerBlocks} />}
+                            </div>
+
+                            {p.trap ? (
+                                <div className="sh-trap" dir="rtl">
+                                    <p className="sh-trap-label">خد بالك</p>
+                                    <p>{rich(p.trap)}</p>
+                                </div>
+                            ) : null}
+                        </section>
                     ))}
-                </ol>
-            </nav>
-
-            {sheet.problems.map((p) => (
-                <section id={`p-${p.n}`} className="sh-q" key={p.n}>
-                    <div className="sh-q-head">
-                        <span className="sh-q-num">{p.n}</span>
-                        <h2>مسألة {p.n}</h2>
-                    </div>
-
-                    <div className="sh-question">
-                        <p className="sh-label">السؤال</p>
-                        <Prose text={p.q} />
-                    </div>
-
-                    {p.qBlocks?.length ? (
-                        <div className="sh-given">
-                            <p className="sh-label">المعطيات</p>
-                            <BlockList blocks={p.qBlocks} />
-                        </div>
-                    ) : null}
-
-                    <div className="sh-idea" dir="ltr">
-                        <p className="sh-label">Approach</p>
-                        <p>{rich(p.idea)}</p>
-                    </div>
-
-                    <div className="sh-steps-wrap" dir="ltr">
-                        <p className="sh-label">Step-by-step solution</p>
-                        <ol className="sh-steps">
-                            {p.steps.map((step, i) => (
-                                <li key={i}>
-                                    <span className="sh-step-num">{i + 1}</span>
-                                    <span className="sh-step-body">{rich(step)}</span>
-                                </li>
-                            ))}
-                        </ol>
-                    </div>
-
-                    <div className="sh-answer" dir="ltr">
-                        <p className="sh-answer-label">Final answer</p>
-                        <Prose text={p.answer} />
-                        {p.answerBlocks && <BlockList blocks={p.answerBlocks} />}
-                    </div>
-
-                    {p.trap ? (
-                        <div className="sh-trap" dir="rtl">
-                            <p className="sh-trap-label">خد بالك</p>
-                            <p>{rich(p.trap)}</p>
-                        </div>
-                    ) : null}
-                </section>
-            ))}
+                </div>
+            </div>
 
             <nav className="pager">
                 <Link className="pager-link" to={`/${subject.id}/sheets`}>
@@ -222,6 +250,7 @@ function SheetPageNew({ subject, sheet }: { subject: FullSubject; sheet: Sheet }
         </article>
     );
 }
+
 
 export function LabPage({ subject, lab, task }: { subject: FullSubject; lab: Lab; task?: string }) {
     const active = lab.tasks.find((item) => String(item.n) === task) ?? null;

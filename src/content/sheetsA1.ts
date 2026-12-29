@@ -10,6 +10,17 @@ export const S1: Sheet = {
     "problems": [
         {
             "n": 1,
+            "qEn": "In a system using Buddy System with initial memory size of 16 MB. Consider the following sequence of memory allocation/de-allocation. For each allocation request, indicate whether it's granted or not? If granted, what's the start address of this allocation?",
+            "qWant": "كل طلب: هل ينجح ولا يترفض؟ ولو نجح، إيه عنوان البداية بالميجا؟",
+            "qGiven": [
+                "Initial memory size: 16 MB",
+                "Requests, in order:",
+                "1. Allocate 7 MB of Process A",
+                "2. Allocate 1 MB of Process B",
+                "3. Allocate 5 MB of Process C",
+                "4. De-allocate Process A",
+                "5. Allocate 3 MB of Process D"
+            ],
             "q": "المعطى:\nنظام **Buddy System** بيبدأ بـ 16 ميجا.\nالطلبات اللي جت بالترتيب: تخصيص 7 ميجا لعملية A، وبعدها تخصيص 1 ميجا لعملية B، وبعدها تخصيص 5 ميجا لعملية C، وبعدها تحرير العملية A، وبعدها تخصيص 3 ميجا لعملية D.\n\nالمطلوب:\nكل طلب بيتقبل ولا لأ؟ ولو اتقبل، إيه عنوان البداية بتاعه؟",
             "idea": "**Buddy System** splits memory into power-of-two blocks. Each request takes the smallest block that fits, and a freed block merges with its own buddy only.",
             "steps": [
@@ -63,6 +74,14 @@ export const S1: Sheet = {
         },
         {
             "n": 2,
+            "qEn": "Consider a paged logical address space (composed of 32 pages of 2 Kbytes each) mapped into a 1-Mbyte physical memory space.",
+            "qWant": "شكل العنوان المنطقي، وطول وعرض جدول الصفحات، وإيه اللي يحصل فيه لو الذاكرة الفيزيائية اتقللت للنص.",
+            "qGiven": [
+                "Logical address space: 32 pages",
+                "Page size: 2 KB",
+                "Physical memory: 1 MB",
+                "Asked: 1. format of the logical address  2. length and width of the page table, disregarding the access-rights bits  3. effect on the page table if the physical memory is reduced by half"
+            ],
             "q": "المعطى:\nمساحة العناوين المنطقية فيها 32 صفحة، وكل صفحة 2 كيلو، ومربوطة بذاكرة فيزيائية 1 ميجا.\n\nالمطلوب:\n(1) شكل العنوان المنطقي.\n(2) طول **page table** وعرضه، من غير بتات الصلاحيات.\n(3) لو الذاكرة الفيزيائية اتقللت للنص، إيه اللي يحصل في الجدول؟",
             "idea": "The number of pages sets the **page number** bits, the page size sets the **offset** bits, and the physical memory size sets the **frame number** bits.",
             "steps": [
@@ -77,6 +96,15 @@ export const S1: Sheet = {
         },
         {
             "n": 3,
+            "qEn": "A system using paging has a user 1 with the shown page table. If the page size is 4 Kbytes, what is the minimum possible main memory size? What is the physical address for user 1 address (10111100001010)2? - use your minimum main memory size. If a second user has a user address of 14 bits and shares with user 1 the user 1 page 3, what is its page table? The free frame list is (112, 100, 45, 102, 2, 13, 33, 98, 63, 62, 61). You may use decimal numbers inside your page table only.",
+            "qWant": "أقل حجم ممكن للذاكرة الرئيسية، والعنوان الفيزيائي لعنوان المستخدم الأول، وجدول صفحات المستخدم التاني.",
+            "qGiven": [
+                "Page size: 4 KB",
+                "User 1 page table (page -> frame): 0 -> 20, 1 -> 30, 2 -> 40, 3 -> 15, 4 -> 17, 5 -> 31, 6 -> 127, 7 -> 101",
+                "User 1 address: 10111100001010",
+                "Second user: 14-bit address, shares user 1 page 3",
+                "Free frame list: 112, 100, 45, 102, 2, 13, 33, 98, 63, 62, 61"
+            ],
             "q": "المعطى:\nنظام أقصى رقم إطار فيه 127، وحجم الصفحة 4 كيلو.\nعنوان منطقي معطى: 101 1111 0000 1010.\nوفيه مستخدم تاني عنده عنوان 14 بت، وعايز يشارك المستخدم الأول في صفحة.\n\nالمطلوب:\nأقل حجم ممكن للذاكرة الرئيسية، والعنوان الفيزيائي، وجدول صفحات المستخدم التاني.",
             "idea": "The maximum frame number fixes the minimum number of frames. The page size gives the offset bits, and what is left splits into page number and frame number.",
             "steps": [
@@ -114,6 +142,15 @@ export const S1: Sheet = {
         },
         {
             "n": 4,
+            "qEn": "In a system using a virtual paging, the page size is 4 KB, the process virtual memory size is 32 KB and the physical memory (RAM) size is 1 MB. Process A has the following page table:",
+            "qWant": "العنوان الفيزيائي المقابل للعنوان الوهمي، وجدول صفحات العملية B.",
+            "qGiven": [
+                "Page size: 4 KB",
+                "Process virtual memory: 32 KB",
+                "Physical memory: 1 MB",
+                "Process A page table (page -> frame): 0 -> 10, 1 -> 20, 2 -> 30, 3 -> 40",
+                "Asked: 1. physical address for virtual address (000 0100 0000 0000)2  2. free frame list (50, 60, 70, 80), allocation from the list head, process B is 6 KB, completely loaded, shares process A page 0 -> construct process B page table"
+            ],
             "q": "المعطى:\nنظام **virtual paging**: الصفحة 4 كيلو، ومساحة العملية الوهمية 32 كيلو، والذاكرة الفيزيائية 1 ميجا.\nجدول صفحات العملية A: الصفحة 0 على الإطار 10، والصفحة 1 على 20، والصفحة 2 على 30، والصفحة 3 على 40.\nقائمة الفريمات الحرة: 50، 60، 70، 80، والتخصيص بيبدأ من أولها.\n\nالمطلوب:\n(1) العنوان الفيزيائي اللي يقابل العنوان الوهمي 000 0100 0000 0000.\n(2) العملية B حجمها 6 كيلو وبتتحمّل كاملة، وبتشارك A في صفحتها رقم 0 — اعمل جدول صفحات B.",
             "idea": "The page number comes from the leading bits of the address (8 pages -> 3 bits) and the offset from the rest. Physical address = frame number x page size + offset.",
             "steps": [
@@ -146,6 +183,15 @@ export const S1: Sheet = {
         },
         {
             "n": 5,
+            "qEn": "A system using paging. The page size is 4 Kbytes. Its main memory is 1 Mbytes. User 1 requested 14 Kbytes. His page table is shown.",
+            "qWant": "عدد الفريمات، ونوع التجزئة وحجمها، والعنوان الفيزيائي للعنوان المنطقي، وجدول صفحات المستخدم 2.",
+            "qGiven": [
+                "Page size: 4 KB",
+                "Main memory: 1 MB",
+                "User 1 requested: 14 KB",
+                "User 1 page table (page -> frame): 0 -> 31, 1 -> 12, 2 -> 60, 3 -> 4",
+                "Asked: i) number of page frames  ii) type and size of the fragmentation  iii) physical address for logical address 01010101010111  iv) user 2 page table, 16 KB, shares user 1 page 2, all other page frames are free"
+            ],
             "q": "المعطى:\nنظام بيستخدم **paging**، وحجم الصفحة 4 كيلو، والذاكرة الرئيسية 1 ميجا.\nالمستخدم 1 طلب 14 كيلو، وجدول صفحاته: 0→31، و1→12، و2→60، و3→4.\n\nالمطلوب:\n(i) عدد الفريمات.\n(ii) نوع التجزئة اللي حصلت، وحجمها.\n(iii) العنوان الفيزيائي اللي يقابل العنوان المنطقي 01010101010111.\n(iv) جدول صفحات المستخدم 2، اللي بيشارك المستخدم 1 في صفحته رقم 2، وحجمه 16 كيلو، وباقي الفريمات حرة.",
             "idea": "Memory / page size = number of frames. If the requested size is not a multiple of the page size, the extra is reserved and never used: **internal fragmentation**.",
             "steps": [
@@ -182,6 +228,14 @@ export const S1: Sheet = {
         },
         {
             "n": 6,
+            "qEn": "7.12. Consider a memory-management system based on paging. The total size of the physical memory is 2 GB, laid out over pages of size 8 KB. The logical address space of each process has been limited to 256 MB.",
+            "qWant": "عدد بتات العنوان الفيزيائي، وبتات رقم الإطار والإزاحة، وعدد الفريمات، وشكل العنوان المنطقي.",
+            "qGiven": [
+                "Physical memory: 2 GB",
+                "Page size: 8 KB",
+                "Logical address space per process: 256 MB",
+                "Asked: a) total bits in the physical address  b) bits for page replacement and bits for page frame number  c) number of page frames  d) logical address layout"
+            ],
             "q": "المعطى:\nنظام **paging**، الذاكرة الفيزيائية 2 جيجا ومقسّمة على صفحات 8 كيلو، ومساحة العناوين المنطقية لكل عملية 256 ميجا بس.\n\nالمطلوب:\n(a) عدد بتات العنوان الفيزيائي.\n(b) عدد بتات رقم الإطار، وعدد بتات الـ **offset**.\n(c) عدد الفريمات.\n(d) شكل العنوان المنطقي.",
             "idea": "Everything is a power of two: bits = log2(size), and frame number = memory / page size.",
             "steps": [
@@ -195,6 +249,13 @@ export const S1: Sheet = {
         },
         {
             "n": 7,
+            "qEn": "7.13. Write the binary translation of the logical address 0011000000110011 under the following hypothetical memory management schemes, and explain your answer: a. A paging system with a 512-address page size, using a page table in which the frame number happens to be half of the page number.",
+            "qWant": "الترجمة الثنائية للعنوان، مع شرح كل خطوة.",
+            "qGiven": [
+                "Logical address: 0011000000110011",
+                "Page size: 512 addresses",
+                "Frame number = half of the page number"
+            ],
             "q": "المعطى:\nعنوان منطقي: 0011000000110011.\nنظام **paging**، وحجم الصفحة فيه 512 عنوان، وجدول الصفحات رقم الإطار فيه بيطلع نص رقم الصفحة بالظبط.\n\nالمطلوب:\nالترجمة الثنائية للعنوان، مع شرح كل خطوة.",
             "idea": "Page size 512 = 2^9 -> offset 9 bits, and the page number is the remaining bits. The frame number here is not a division of the page number: the problem states it is simply half of it.",
             "steps": [
@@ -242,6 +303,15 @@ export const S1: Sheet = {
         },
         {
             "n": 8,
+            "qEn": "Consider a simple segmentation system that has the following segment table. For each of the following logical addresses (seg#, offset), determine the physical address or indicate if a segment fault occurs.",
+            "qWant": "العنوان الفيزيائي لكل عنوان منطقي أو segment fault، وأقل عدد بتات ممكن للإزاحة.",
+            "qGiven": [
+                "Segment table (segment -> start, length in bytes): 0 -> 660, 248  |  1 -> 1752, 422  |  2 -> 222, 198  |  3 -> 996, 604",
+                "1. 0, 198?   a) 660  b) 858  c) 446  d) Segment fault",
+                "2. 2, 156?   a) 198  b) 222  c) 378  d) Segment fault",
+                "3. 1, 530?   a) 2282  b) 1752  c) 952  d) Segment fault",
+                "4. Min possible number of bits for the offset field?   a) 10  b) 32  c) 11  d) 12  e) 8  f) None"
+            ],
             "q": "المعطى:\nنظام **segmentation** بسيط، وجدول المقاطع: المقطع 0 بدايته 660 وطوله 248، والمقطع 1 بدايته 1752 وطوله 422، والمقطع 2 بدايته 222 وطوله 198، والمقطع 3 بدايته 996 وطوله 604.\n\nالمطلوب:\nلكل عنوان منطقي (رقم المقطع، الإزاحة): العنوان الفيزيائي، أو **segment fault** لو العنوان مش قانوني.",
             "idea": "Physical address = segment base + offset, valid only while offset < segment length. If offset >= length -> **segment fault**.",
             "steps": [
@@ -255,6 +325,13 @@ export const S1: Sheet = {
         },
         {
             "n": 9,
+            "qEn": "For the shown segment table (segment #, start address and length), show a view of the logical and physical memory (assume this is one user). Are the 2 logical addresses (0101000111) and (1010001111) legal?! If so, obtain the corresponding physical address?!",
+            "qWant": "شكل الذاكرة المنطقية والفيزيائية، وهل العنوانين قانونيين، ولو أيوه إيه العنوان الفيزيائي.",
+            "qGiven": [
+                "Segment table (segment -> start, length): 0 -> 1024, 512  |  1 -> 0, 128  |  2 -> 256, 512  |  3 -> 2048, 2048",
+                "Logical addresses: 0101000111 and 1010001111",
+                "One user"
+            ],
             "q": "المعطى:\nجدول المقاطع: المقطع 0 بدايته 1024 وطوله 512، والمقطع 1 بدايته 0 وطوله 128، والمقطع 2 بدايته 256 وطوله 512، والمقطع 3 بدايته 2048 وطوله 2048.\nوعنوانين منطقيين: 0101000111 و1010001111.\n\nالمطلوب:\nشكل الذاكرة المنطقية والفيزيائية. وهل العنوانين قانونيين؟ ولو أيوه، إيه العنوان الفيزيائي؟",
             "idea": "The segment number comes from the number of segments and the offset from the largest segment, then the offset is checked against the segment length.",
             "steps": [
@@ -301,6 +378,13 @@ export const S1: Sheet = {
         },
         {
             "n": 10,
+            "qEn": "7.13. Write the binary translation of the logical address 0011000000110011 under the following hypothetical memory management schemes, and explain your answer: b. A segmentation system with a 2K-address maximum segment size, using a segment table in which bases happen to be regularly placed at real addresses: segment # + 20 + offset + 4,096.",
+            "qWant": "الترجمة الثنائية للعنوان، مع شرح كل خطوة.",
+            "qGiven": [
+                "Logical address: 0011000000110011",
+                "Maximum segment size: 2K addresses",
+                "Bases placed at: segment # + 20 + offset + 4,096"
+            ],
             "q": "المعطى:\nعنوان منطقي: 0011000000110011.\nنظام **segmentation**، وأقصى حجم مقطع فيه 2048 عنوان، وجدول المقاطع بيحط القواعد على عناوين حقيقية منتظمة بالصيغة اللي تحت.\n\nالمطلوب:\nالترجمة الثنائية للعنوان، مع شرح كل خطوة.",
             "idea": "Maximum segment size 2048 = 2^11 -> offset 11 bits, and the segment number is the remaining bits. Physical address = segment base + offset.",
             "steps": [
@@ -355,6 +439,14 @@ export const S1: Sheet = {
         },
         {
             "n": 11,
+            "qEn": "7.6. This diagram shows an example of memory configuration under dynamic partitioning, after a number of placement and swapping-out operations have been carried out. Addresses go from left to right; gray areas indicate blocks occupied by processes; white areas indicate free memory blocks. The last process placed is 2 Mbytes and is marked with an X. Only one process was swapped out after that.",
+            "qWant": "أكبر حجم للعملية اللي اتخرجت، وحجم البلوك الفاضي قبل ما X يقسّمه، ومكان الطلب الجديد في الأربع خوارزميات.",
+            "qGiven": [
+                "Memory strip, left to right: # | 4M | # | 1M | X 2M | 5M | # | 8M | # | 2M | # | 4M | # | 3M | #",
+                "Gray blocks are occupied, white blocks are free",
+                "Last process placed: 2 MB (X), only one process swapped out after that",
+                "Asked: a) maximum size of the swapped-out process  b) size of the free block just before X partitioned it  c) intervals for a new 3 MB request under best-fit, first-fit, next-fit, worst-fit"
+            ],
             "q": "المعطى:\nالشكل بيمثل ذاكرة مقسّمة **dynamic partitioning** بعد عمليات تحميل وإخراج. العناوين من الشمال لليمين، والرمادي محجوز والأبيض فاضي.\nآخر عملية اتحطت حجمها 2 ميجا ومعلّمة بـ X، وبعدها عملية واحدة بس خرجت من الذاكرة.\n\nالمطلوب:\n(a) أكبر حجم ممكن للعملية اللي خرجت.\n(b) حجم البلوك الفاضي قبل ما X يقسّمه.\n(c) لو جه طلب جديد 3 ميجا، هيتحط فين مع **best-fit** و**first-fit** و**next-fit** و**worst-fit**؟",
             "idea": "Each algorithm picks a different free block: **best-fit** the smallest that fits, **first-fit** the first from the left, **next-fit** the first after the last allocation, and **worst-fit** the largest.",
             "steps": [
@@ -410,6 +502,12 @@ export const S1: Sheet = {
         },
         {
             "n": 12,
+            "qEn": "Fill the following table by YES/NO?",
+            "qWant": "املأ الجدول بـ YES/NO للتلات صفوف، للـ Paging والـ Segmentation.",
+            "qGiven": [
+                "Method: Paging vs Segmentation",
+                "Rows: Support overall process protection?  |  Need compaction?  |  Number of loaded processes is fixed?"
+            ],
             "q": "المعطى:\nجدول فيه تلات أسئلة على طريقتين لإدارة الذاكرة: **Paging** و**Segmentation**.\n\nالمطلوب:\nجاوب بـ نعم/لأ: هل الطريقة بتدعم حماية العملية ككل؟ هل محتاجة **compaction**؟ هل عدد العمليات المحمّلة ثابت؟",
             "idea": "**Paging** splits a process into scattered pages, so it needs no compaction but does not protect the process as a whole. **Segmentation** keeps each segment as one entity, so it protects the process but needs compaction.",
             "steps": [
