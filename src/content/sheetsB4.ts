@@ -22,12 +22,12 @@ export const S4: Sheet = {
                 "iii) Round robin is better than FCFS in terms of response time",
                 "Choices: a) i only   b) i and iii only   c) ii and iii only   d) i, ii and iii"
             ],
-            "idea": "كل عبارة تتحقق لوحدها: هل السياسة دي ممكن تسيب عملية مستنية للأبد؟ وهل بتقصّر زمن الاستجابة؟",
+            "idea": "Check each statement on its own: can this policy leave a process waiting forever, and does it shorten response time?",
             "steps": [
-                "العبارة (i): SRT بيختار دايمًا الأقصر المتبقي، فالعملية الطويلة ممكن كل ما توصل عملية أقصر منها تتأجل، وتفضل مستنية من غير حد أقصى للانتظار. صح.",
-                "العبارة (ii): أي استباق بيسمح للجديد أو للأقصر إنه ياخد المعالج قبل اللي مستني، فمفيش ضمان إن كل عملية هتوصل لدورها في وقت محدود. صح.",
-                "العبارة (iii): FCFS بيخلي العملية اللي جاية الأول تاخد المعالج لحد ما تخلص، فالعملية القصيرة اللي جاية بعد عملية طويلة تستنى الطويلة كلها. RR بيدّي كل عملية شريحة صغيرة بالدور، فالعملية القصيرة تبدأ وتخلص في أول أو تاني شريحة. صح.",
-                "التلاتة صح ⇒ الاختيار d."
+                "(i) SRT always picks the shortest remaining time, so a long job can be pushed back every time a shorter one arrives. True.",
+                "(ii) Any preemption lets a new or shorter job take the CPU ahead of a waiting one, so no process is guaranteed to reach its turn in bounded time. True.",
+                "(iii) FCFS runs a job to completion, so a short job behind a long one waits for the whole long job. RR gives each process a small slice in turn, so a short job starts and finishes in its first or second slice. True.",
+                "All three are true, so the answer is d."
             ],
             "answer": "d) i, ii and iii",
             "trap": "خلي بالك: RR مش أحسن من FCFS في كل حاجة، هو أحسن في زمن الاستجابة بس. لو السؤال عن turnaround أو overhead في تبديل الـ context، الإجابة بتتغير.",
@@ -44,14 +44,14 @@ export const S4: Sheet = {
                 "iii) small jobs arriving late",
                 "iv) large jobs arriving late"
             ],
-            "idea": "الأولوية بتزيد لما الـ service time يكبر، وبتقل لما الـ waiting time يكبر. يعني السياسة دي بتحب الشغل الكبير اللي لسه جاي، وبتعاقب الشغل الصغير اللي مستني كتير.",
+            "idea": "Priority rises with service time and falls with waiting time, so the policy likes big jobs that have just arrived and punishes small jobs that have waited long.",
             "steps": [
-                "service time كبير + waiting time صغير ⇒ النسبة أكبر ما يمكن ⇒ أعلى أولوية. ده (i) large jobs arriving early.",
-                "service time صغير + waiting time كبير ⇒ النسبة أصغر ما يمكن ⇒ أقل أولوية. ده (iii) small jobs arriving late.",
-                "باقي الحالتين في النص: (ii) small arriving early عندها service صغير و waiting صغير، و(iv) large arriving late عندها service كبير و waiting كبير. مين فيهم أعلى بيتحدد بالأرقام نفسها، مش بشكل النوع.",
-                "لو الـ service والـ waiting بيكبروا بنفس النسبة، (iv) أعلى من (ii)، لأن البسط بيكبر أسرع من المقام في الكسر. ولو الشغل الصغير جدًا مستني قليل جدًا، (ii) ممكن تطلع فوق (iv)."
+                "Large service time with a small wait gives the biggest ratio, so (i) large jobs arriving early ranks first.",
+                "Small service time with a large wait gives the smallest ratio, so (iii) small jobs arriving late ranks last.",
+                "(ii) small arriving early and (iv) large arriving late sit in the middle; which one wins depends on the actual numbers, not on the type.",
+                "If service and waiting grow together, (iv) beats (ii) because the numerator grows faster than the denominator."
             ],
-            "answer": "الترتيب: i) large jobs arriving early  >  iv) large jobs arriving late  >  ii) small jobs arriving early  >  iii) small jobs arriving late.\nالحالتين في النص (ii و iv) بيتحددوا بالأرقام: السياسة بتفضّل الـ service الكبير مع الـ waiting الصغير، وبتعاقب الـ waiting الكبير مع الـ service الصغير.",
+            "answer": "i) large jobs arriving early  >  iv) large jobs arriving late  >  ii) small jobs arriving early  >  iii) small jobs arriving late.\nThe two middle cases depend on the numbers: the policy rewards a large service time with a small wait and punishes a large wait with a small service time.",
             "trap": "خلي بالك: السياسة دي عكس HRRN في الاتجاه. HRRN بيقسّم (wait + service) / service فبيكافئ اللي مستني كتير، أما 1 + (service / waiting) بيكافئ الشغل الكبير اللي لسه جاي وبيعاقب اللي مستني.",
             "q": "رتّب الأربع أنواع من الأفضل للأوحش حسب الأولوية 1 + (service time / waiting time)."
         },
@@ -64,15 +64,15 @@ export const S4: Sheet = {
                 "Case i) lowest level = FCFO (first come first out)",
                 "Case ii) lowest level = Round Robin"
             ],
-            "idea": "الـ starvation بيحصل في المكان اللي العملية بتقعد فيه مستنية ومفيش حد بيضمن لها دور. في multilevel queues المكان ده هو أدنى مستوى.",
+            "idea": "Starvation happens wherever a process can wait with nothing guaranteeing it a turn. In multilevel queues that place is the lowest level.",
             "steps": [
-                "في multilevel queues، المستويات بتتخدم بالأولوية: المستوى الأعلى بيتخدم الأول، والمستوى اللي تحته مش بياخد المعالج غير لما اللي فوقه يفضى.",
-                "أي عملية بتنزل لأدنى مستوى (لأنها استهلكت الـ quantum مرة ورا مرة) بتقعد في آخر الطابور. لو الشغل الجديد بيدخل باستمرار على المستويات العليا، المستويات العليا مش بتفضى أبدًا، وأدنى مستوى مش بيوصل له المعالج.",
-                "الحالة (i) أدنى مستوى FCFO: العملية بتستنى دورها في طابور واحد ملوش سقف زمني، وكل اللي فوقها بياخد الأولوية. النتيجة: ممكن تفضل مستنية للأبد ⇒ starvation واضح.",
-                "الحالة (ii) أدنى مستوى RR: العملية بتاخد شريحة كل مرة يوصل فيها الدور للمستوى ده، فبتتقدم شوية كل دورة. ده بيقلل احتمال الـ starvation، لكنه مش بيمنعه: لو المستويات العليا مش بتفضى أبدًا (strict priority)، مستوى RR برضه مش هيوصله المعالج.",
-                "الحل في الحالتين: aging (الأولوية بتزيد مع الانتظار)، أو time-slicing بين المستويات نفسها، بحيث كل مستوى ياخد نسبة من وقت المعالج."
+                "Levels are served by priority: a lower level only gets the CPU when everything above it is empty.",
+                "A process sinks to the lowest level after using its quantum again and again. If new work keeps arriving at the top, the top never empties and the bottom never runs.",
+                "Case (i), lowest level FCFO: the process waits in one queue with no time bound while everything above it is served first, so it can wait forever.",
+                "Case (ii), lowest level Round Robin: the process gets a slice each time the bottom is reached, so it makes progress; starvation is far less likely but still possible if the upper levels never empty (strict priority).",
+                "Fix in both cases: aging, or time-slicing between the levels so each level gets a share of the CPU."
             ],
-            "answer": "Starvation بيحصل عند أدنى مستوى، لأن المستويات الأعلى بتتخدم بالأولوية وممكن تفضل مشغولة للأبد.\ni) أدنى مستوى FCFO: العملية بتقف في طابور واحد ومفيش ضمان لدور ⇒ ممكن تفضل مستنية للأبد.\nii) أدنى مستوى RR: العملية بتاخد شريحة كل دورة فبتتقدم، فاحتمال الـ starvation أقل، لكنه ممكن لو المستويات العليا مش بتفضى (strict priority).\nالحل: aging أو time-slicing بين المستويات.",
+            "answer": "Starvation happens at the lowest level, because the levels above are served by priority and can stay busy forever.\ni) FCFO at the bottom: one queue, no guaranteed turn, so a process can wait forever.\nii) RR at the bottom: the process gets a slice each round so it makes progress; starvation is unlikely but possible under strict priority.\nFix: aging or time-slicing between levels.",
             "trap": "خلي بالك: RR في أدنى مستوى بيقلل الـ starvation بس مش بيمنعه، لأن المشكلة في إن المستوى نفسه مش بياخد وقت معالج، مش في ترتيب الطابور جواه.",
             "q": "فين وليه ممكن يحصل starvation في multilevel queues، في الحالتين: أدنى مستوى FCFO، وأدنى مستوى RR."
         },
@@ -87,13 +87,13 @@ export const S4: Sheet = {
                 "Process runtime: short, less than 10 ms",
                 "Options: a) tQ = 15 ms   b) tQ = 40 ms   c) tQ = 45 ms   d) tQ = 50 ms"
             ],
-            "idea": "الـ quantum لازم يكون أكبر شوية من الـ CPU burst المعتاد، عشان العملية تخلص في شريحة واحدة. لو أكبر من كده بكتير، كل عملية بتستنى باقي الشريحة في الفاضي.",
+            "idea": "The quantum should be a little larger than the usual CPU burst so a process finishes inside one slice. Much larger, and every process waits out the rest of a slice it does not need.",
             "steps": [
-                "العملية بتشتغل أقل من 10 ms، يعني محتاجة أقل من 10 ms معالج وتخلص.",
-                "لو tQ = 15 ms: العملية بتاخد المعالج في أول شريحة وتخلص قبل ما الشريحة تنتهي، ووقت الانتظار أقل ما يمكن في حدود الاختيارات.",
-                "لو tQ = 40 أو 45 أو 50 ms: العملية بتخلص في نص الشريحة، لكن الشريحة كلها محجوزة لها، فباقي العمليات مستنية وقت أطول بكتير من احتياجها ⇒ زمن استجابة أسوأ.",
-                "الـ quantum الأصغر من الـ burst (مثلاً 5 ms) كان هيقلل زمن الاستجابة أكتر، لكنه مش موجود في الاختيارات، وكمان بيزوّد عدد الـ context switches.",
-                "الأصغر في الاختيارات اللي فوق الـ burst هو 15 ms ⇒ الاختيار a."
+                "The processes run for less than 10 ms, so each needs under 10 ms of CPU to finish.",
+                "With tQ = 15 ms a process gets the CPU and finishes inside its first slice, giving the smallest response time among the choices.",
+                "With 40, 45 or 50 ms the process finishes early in its slice but the slice is held for it, so the others wait far longer than they need.",
+                "A quantum below the burst (say 5 ms) would be better still, but it is not offered and it adds context switches.",
+                "The smallest option above the burst is 15 ms, so the answer is a."
             ],
             "answer": "a) tQ = 15 ms",
             "trap": "خلي بالك: الـ quantum مش الأصغر دايمًا هو الأحسن. لو صغير جدًا، عدد الـ context switches بيكبر والـ overhead ياكل المعالج. القاعدة: quantum أكبر شوية من الـ CPU burst الغالب.",
@@ -108,12 +108,12 @@ export const S4: Sheet = {
                 "i) all service times are equal",
                 "ii) all jobs arrive at the same time"
             ],
-            "idea": "شوف الـ response ratio بيتحول لإيه لما تخلي أحد المتغيرين ثابت: اللي بيفضل متغير هو اللي بيحدد الاختيار، والاختيار ده هو سياسة معروفة.",
+            "idea": "Fix one variable in the response ratio and see which policy the remaining one describes.",
             "steps": [
-                "الحالة (i): لو كل الـ service times متساوية (= S)، يبقى RR = 1 + Wait / S. الـ S ثابت، فالأعلى RR هو الأكبر في الـ Wait ⇒ اللي مستني أطول وقت بياخد المعالج الأول. ده بالظبط FCFS.",
-                "الحالة (ii): لو كل العمليات وصلت في نفس اللحظة، يبقى الـ Wait متساوي لكل اللي في الطابور. RR = 1 + Wait / Service، فالأعلى RR هو الأصغر في الـ Service ⇒ الأقصر بياخد المعالج الأول. ده بالظبط SPN (Shortest Process Next)."
+                "Case (i): with every service time equal to S, RR = 1 + Wait / S. S is constant, so the highest ratio is the largest wait, which is exactly FCFS.",
+                "Case (ii): with every job arriving at the same time the waits are equal, so RR = 1 + Wait / Service is largest for the smallest service, which is exactly SPN."
             ],
-            "answer": "i) FCFS — كل الـ service times متساوية، فالاختيار بيبقى على أساس الأطول انتظارًا.\nii) SPN — كل الـ waiting times متساوية، فالاختيار بيبقى على أساس الأقصر خدمة.",
+            "answer": "i) FCFS — service times are equal, so the choice falls on the longest wait.\nii) SPN — waiting times are equal, so the choice falls on the shortest service.",
             "trap": "خلي بالك: HRRN مش استباقي. لو السؤال قال preemptive، يبقى الاختيار بيتحسب من جديد مع كل وصول، والنتيجة مش FCFS ولا SPN بالضرورة.",
             "q": "HRRN بيشبه أنهي سياسة في الحالتين: كل أزمنة الخدمة متساوية، وكل العمليات وصلت في نفس اللحظة."
         },
@@ -125,14 +125,14 @@ export const S4: Sheet = {
                 "Scheduler: multilevel feedback queue",
                 "Types: processor-bound (CPU-bound) vs I/O-bound"
             ],
-            "idea": "MLFQ بيكافئ اللي بيستخدم المعالج لفترة قصيرة وبعدين يسيب المعالج بسرعة، لأن ده اللي بيخلي المعالج والـ I/O شغالين مع بعض.",
+            "idea": "MLFQ rewards whatever gives up the CPU quickly, because that is what keeps both the CPU and the I/O devices busy.",
             "steps": [
-                "الـ I/O-bound process بتستخدم شريحة صغيرة من المعالج وبعدين تروح تستنى الـ I/O، فمش بتستهلك الـ quantum كامل.",
-                "في MLFQ، العملية اللي بتخلص أو بتسيب المعالج قبل نهاية الشريحة بتفضل في المستوى الأعلى (أعلى أولوية)، فبتتخدم الأول كل مرة ترجع.",
-                "الـ processor-bound process بتستهلك الشريحة كاملة، فبتنزل مستوى تحت كل مرة، وأولويته بتقل.",
-                "النتيجة: الـ I/O-bound بتاخد المعالج بسرعة وترجعه بسرعة، فالـ CPU والـ devices الاتنين شغالين، وزمن الاستجابة للتفاعل قصير."
+                "An I/O-bound process uses a short slice and then blocks for I/O, so it does not consume its quantum.",
+                "In MLFQ a process that leaves the CPU before its quantum ends stays at the top level, so it is served first every time it returns.",
+                "A processor-bound process uses the whole quantum, so it drops a level each time and its priority falls.",
+                "The result is short response times for interactive work and good overlap between CPU and I/O."
             ],
-            "answer": "I/O-bound processes.\nلأنها بتستخدم المعالج في شرائح قصيرة، فبتفضل في المستويات العليا بأولوية عالية وبتتخدم أول ما ترجع من الـ I/O، بينما الـ processor-bound بتستهلك الشريحة كاملة فبتنزل للمستويات الدنيا.",
+            "answer": "I/O-bound processes.\nThey use short slices, stay in the upper levels, and are served first each time they return from I/O, while processor-bound jobs sink to the lower levels.",
             "trap": "خلي بالك: ده مش عدل مطلق. لو الـ processor-bound استمرت تنزل، ممكن يحصل starvation، وعلشان كده MLFQ الحقيقي بيستخدم aging أو حجز نسبة من الوقت للمستويات الدنيا.",
             "q": "أنهي نوع عمليات MLFQ بيفضّله: processor-bound ولا I/O-bound؟ وليه؟"
         },
@@ -148,16 +148,16 @@ export const S4: Sheet = {
                 "E: arrival 8, service 2",
                 "Required per process: Finish, Turnaround = Finish - Arrival, Normalized TA = Turnaround / Service, Wait = Turnaround - Service"
             ],
-            "idea": "نفس الخمس عمليات بتتجدول بخمس سياسات مختلفة. الفرق كله في مين ياخد المعالج في كل لحظة، والحسابات بعد كده واحدة للكل.",
+            "idea": "The same five processes under five policies. What changes is who holds the CPU at each moment; the arithmetic afterwards is identical.",
             "steps": [
-                "1) RR q = 4: A بيشتغل 0-3 (خلص)، B 3-7، C 7-11 (خلص)، D 11-15، B 15-17 (خلص)، E 17-19 (خلص)، D 19-20 (خلص).",
-                "2) SRT: A 0-2، وعند 2 بيوصل B فمفيش استباق (A متبقي 1 و B 6). A 2-3 خلص. B 3-4، عند 4 يوصل C (4) و B متبقي 5 ⇒ C ياخد المعالج 4-8 خلص. عند 8 يوصل E (2) ⇒ E 8-10 خلص. B (5) و D (5) متساويين ⇒ الأقدم وصولاً B ياخد 10-15 خلص. D 15-20 خلص.",
-                "3) FCFS: A 0-3، B 3-9، C 9-13، D 13-18، E 18-20. كل واحد بيكمّل لحد ما يخلص.",
-                "4) SPN: A 0-3، عند 3 الأقصر B (6) لأن C لسه ما وصلش ⇒ B 3-9. عند 9 الموجود C (4) و D (5) و E (2) ⇒ E 9-11، بعدها C 11-15، بعدها D 15-20.",
-                "5) HRRN: A 0-3، عند 3 B بس ⇒ B 3-9. عند 9: RR(C) = (5+4)/4 = 2.25، RR(D) = (3+5)/5 = 1.6، RR(E) = (1+2)/2 = 1.5 ⇒ C 9-13. عند 13: RR(D) = (7+5)/5 = 2.4، RR(E) = (5+2)/2 = 3.5 ⇒ E 13-15. D 15-20.",
-                "بعد كل سياسة، الحسابات بنفس القانون: Turnaround = Finish - Arrival، و Normalized = Turnaround / Service، و Wait = Turnaround - Service."
+                "1) RR q = 4: A 0-3 (finishes), B 3-7, C 7-11 (finishes), D 11-15, B 15-17 (finishes), E 17-19 (finishes), D 19-20 (finishes).",
+                "2) SRT: A 0-2, and at 2 B does not preempt (A has 1 left, B has 6). A finishes at 3. B 3-4; at 4 C arrives with 4 and B has 5 left, so C runs 4-8 and finishes. At 8 E arrives with 2 and runs 8-10. B and D both have 5 left, so the earlier arrival B runs 10-15. D runs 15-20.",
+                "3) FCFS: A 0-3, B 3-9, C 9-13, D 13-18, E 18-20.",
+                "4) SPN: A 0-3; at 3 only B has arrived, so B 3-9; at 9 the shortest of C (4), D (5) and E (2) is E, so E 9-11, then C 11-15, then D 15-20.",
+                "5) HRRN: A 0-3; at 3 only B, so B 3-9. At 9 RR(C) = (5+4)/4 = 2.25, RR(D) = (3+5)/5 = 1.6, RR(E) = (1+2)/2 = 1.5, so C 9-13. At 13 RR(D) = (7+5)/5 = 2.4 and RR(E) = (5+2)/2 = 3.5, so E 13-15. D 15-20.",
+                "Then for every policy: Turnaround = Finish - Arrival, Normalized = Turnaround / Service, Wait = Turnaround - Service."
             ],
-            "answer": "الخمس سياسات بتوصل لنفس مجموع الشغل لكن بأزمنة إنهاء مختلفة:\nRR q=4: A 3، B 17، C 11، D 20، E 19\nSRT: A 3، B 15، C 8، D 20، E 10\nFCFS: A 3، B 9، C 13، D 18، E 20\nSPN: A 3، B 9، C 15، D 20، E 11\nHRRN: A 3، B 9، C 13، D 20، E 15",
+            "answer": "The five policies do the same total work but finish the processes at different times.\nRR q=4: A 3, B 17, C 11, D 20, E 19\nSRT: A 3, B 15, C 8, D 20, E 10\nFCFS: A 3, B 9, C 13, D 18, E 20\nSPN: A 3, B 9, C 15, D 20, E 11\nHRRN: A 3, B 9, C 13, D 20, E 15",
             "answerBlocks": [
                 {
                     "k": "p",
@@ -520,15 +520,15 @@ export const S4: Sheet = {
                 "Arrival times: A 20, B 22, C 24, D 26, E 28",
                 "Target: 40% finish at level 1, 40% at level 2, 20% at level 3"
             ],
-            "idea": "كل مستوى بياخد نفس الشريحة من كل الشغل. فالشريحة اللي بتخلي الشغل الأصغر يخلص هي نفسها اللي بتتخصم من الكبير. احسب المتتبقي بعد كل مستوى واختار الشريحة اللي بتخلي العدد المطلوب يخلص بالظبط.",
+            "idea": "Every level takes the same slice from every job, so the slice that lets the smallest jobs finish is also what is subtracted from the larger ones. Track the remaining time after each level.",
             "steps": [
-                "5 شغلان: 40% = 2 شغلان يخلصوا في المستوى الأول، 40% = 2 في التاني، 20% = 1 في التالت.",
-                "المستوى الأول: عايزين أصغر شغلانتين يخلصوا، والتالتة ما تخلصش. أصغر خدمة: C = 40، بعدها A = 60، بعدها B = 80. يبقى q1 لازم يساوي 60: C و A بيخلصوا، و B (80) بيفضل له 20.",
-                "بعد المستوى الأول كل شغلانة خدت 60: A خلص، C خلص، B متبقي 20، D متبقي 40، E متبقي 60.",
-                "المستوى التاني: عايزين اتنين يخلصوا من التلاتة الباقيين: B (20) و D (40). يبقى q2 = 40: B و D بيخلصوا، و E بيفضل له 20.",
-                "المستوى التالت: E بس الباقي، ومتبقي له 20، فالشريحة q3 = 20 بتخليه يخلص في المستوى ده."
+                "Five jobs: 40% means 2 finish at level 1, another 40% means 2 at level 2, and 20% means 1 at level 3.",
+                "Level 1: the two smallest services are C (40) and A (60), and the third is B (80), so q1 must be 60. C and A finish; B is left with 20.",
+                "After level 1 every job has given 60: A and C are done, B has 20 left, D has 40 left, E has 60 left.",
+                "Level 2: of the three left, B (20) and D (40) must finish, so q2 = 40. E is left with 20.",
+                "Level 3: only E remains with 20 left, so q3 = 20 finishes it."
             ],
-            "answer": "q1 = 60، q2 = 40، q3 = 20.\nالتحقق: المستوى الأول بيخلص C (40) و A (60) = 40%. المستوى التاني بيخلص B (20 متبقي) و D (40 متبقي) = 40%. المستوى التالت بيخلص E (20 متبقي) = 20%.",
+            "answer": "q1 = 60, q2 = 40, q3 = 20.\nCheck: level 1 finishes C (40) and A (60) = 40%; level 2 finishes B (20 left) and D (40 left) = 40%; level 3 finishes E (20 left) = 20%.",
             "answerBlocks": [
                 {
                     "k": "table",
@@ -600,13 +600,13 @@ export const S4: Sheet = {
                 "E: arrival 8, service 3",
                 "Time now = 0"
             ],
-            "idea": "نفس الجدول، تلات سياسات. في SRT القرار بيتاخد مع كل وصول، وفي HRRN و RR القرار بيتاخد عند نقاط محددة: إنهاء عملية أو نهاية شريحة.",
+            "idea": "One table, three policies. SRT decides at every arrival; HRRN and RR decide at fixed points, when a process finishes or a slice ends.",
             "steps": [
-                "(iii) SRT: A 0-2، عند 2 B يوصل (7) و A متبقي 2 ⇒ A يكمل 2-4 ويخلص. عند 4: C (5) أقصر من B (7) ⇒ C 4-9. خلال ده D وصل عند 6 (6) و E عند 8 (3) و C متبقي 1 ⇒ C يكمل. عند 9: E (3) ⇒ 9-12. عند 12: D (6) أقصر من B (7) ⇒ 12-18. عند 18: B ⇒ 18-25.",
-                "(i) HRRN: A 0-4 (لوحده). عند 4: RR(B) = (2+7)/7 = 1.29 و RR(C) = (0+5)/5 = 1 ⇒ B 4-11. عند 11: RR(C) = (7+5)/5 = 2.4، RR(D) = (5+6)/6 = 1.83، RR(E) = (3+3)/3 = 2 ⇒ C 11-16. عند 16: RR(E) = (8+3)/3 = 3.67 و RR(D) = (10+6)/6 = 2.67 ⇒ E 16-19. عند 19: D 19-25.",
-                "(ii) RR q = 4: A 0-4 خلص. B 4-8 (متبقي 3). C 8-12 (متبقي 1). D 12-16 (متبقي 2). E 16-19 خلص. B 19-22 خلص. C 22-23 خلص. D 23-25 خلص."
+                "(iii) SRT: A 0-2; at 2 B arrives with 7 while A has 2 left, so A keeps the CPU and finishes at 4. At 4 C (5) is shorter than B (7), so C 4-9, and C keeps the CPU through D's arrival at 6 and E's at 8. At 9 E (3) runs 9-12, at 12 D (6) beats B (7) and runs 12-18, and B 18-25.",
+                "(i) HRRN: A 0-4 alone. At 4 RR(B) = (2+7)/7 = 1.29 and RR(C) = 1, so B 4-11. At 11 RR(C) = 2.4, RR(D) = 1.83, RR(E) = 2, so C 11-16. At 16 RR(E) = 3.67 beats RR(D) = 2.67, so E 16-19, then D 19-25.",
+                "(ii) RR q = 4: A 0-4 finishes, B 4-8 (3 left), C 8-12 (1 left), D 12-16 (2 left), E 16-19 finishes, B 19-22, C 22-23, D 23-25."
             ],
-            "answer": "(iii) SRT: A 4، B 25، C 9، D 18، E 12\n(i) HRRN: A 4، B 11، C 16، D 25، E 19\n(ii) RR q = 4: A 4، B 22، C 23، D 25، E 19",
+            "answer": "(iii) SRT: A 4, B 25, C 9, D 18, E 12\n(i) HRRN: A 4, B 11, C 16, D 25, E 19\n(ii) RR q = 4: A 4, B 22, C 23, D 25, E 19",
             "answerBlocks": [
                 {
                     "k": "p",
@@ -650,14 +650,14 @@ export const S4: Sheet = {
                 "W: service 70, waiting 70",
                 "Non-preemptive, time now = 0, all jobs already in the ready queue"
             ],
-            "idea": "Time now = 0 وكل الشغل في الطابور يعني الكل وصل خلاص، والـ waiting time المعطى هو انتظاره الحالي. بعد كل عملية، كل اللي مستني انتظاره بيزيد بمقدار الـ service بتاع اللي اشتغل.",
+            "idea": "Time now = 0 with every job already in the queue means all of them have arrived, and the given waiting time is their wait so far. After each job runs, every waiting job's wait grows by that job's service time.",
             "steps": [
-                "عند t = 0: R(X) = (10+20)/10 = 3، R(Y) = (100+300)/100 = 4، R(Z) = (30+120)/30 = 5، R(W) = (70+70)/70 = 2 ⇒ Z يشتغل 0-30.",
-                "عند t = 30: انتظار الكل زاد 30. R(X) = (10+50)/10 = 6، R(Y) = (100+330)/100 = 4.3، R(W) = (70+100)/70 = 2.43 ⇒ X يشتغل 30-40.",
-                "عند t = 40: R(Y) = (100+340)/100 = 4.4، R(W) = (70+110)/70 = 2.57 ⇒ Y يشتغل 40-140.",
-                "عند t = 140: W بس الباقي ⇒ يشتغل 140-210 ويخلص."
+                "At t = 0: R(X) = (10+20)/10 = 3, R(Y) = (100+300)/100 = 4, R(Z) = (30+120)/30 = 5, R(W) = (70+70)/70 = 2, so Z runs 0-30.",
+                "At t = 30 every wait has grown by 30: R(X) = (10+50)/10 = 6, R(Y) = (100+330)/100 = 4.3, R(W) = (70+100)/70 = 2.43, so X runs 30-40.",
+                "At t = 40: R(Y) = (100+340)/100 = 4.4 and R(W) = (70+110)/70 = 2.57, so Y runs 40-140.",
+                "At t = 140 only W is left: W runs 140-210."
             ],
-            "answer": "ترتيب الإنهاء: Z ثم X ثم Y ثم W.\nأزمنة الإنهاء: Z عند 30، X عند 40، Y عند 140، W عند 210.",
+            "answer": "Finishing order: Z, then X, then Y, then W.\nFinish times: Z at 30, X at 40, Y at 140, W at 210.",
             "answerBlocks": [
                 {
                     "k": "table",
@@ -725,15 +725,15 @@ export const S4: Sheet = {
                 "Exponential average: S(n+1) = α·T(n) + (1 - α)·S(n) with α = 0.8",
                 "Simple average: S(n+1) = (1/n)·Σ T(k), k = 1..n"
             ],
-            "idea": "الـ exponential averaging بيدي وزن كبير لآخر burst (0.8) ووزن صغير للتقدير القديم (0.2)، فبيتحرك بسرعة ورا التغيير. الـ simple average بيعطي كل الـ bursts نفس الوزن، فبيتحرك ببطء.",
+            "idea": "Exponential averaging puts most of the weight (0.8) on the last burst and a little (0.2) on the old estimate, so it follows a change quickly. The simple average weights every burst equally, so it moves slowly.",
             "steps": [
-                "Exponential: S2 = 0.8×6 + 0.2×10 = 6.8.",
-                "S3 = 0.8×4 + 0.2×6.8 = 4.56. S4 = 0.8×6 + 0.2×4.56 = 5.71. S5 = 0.8×4 + 0.2×5.71 = 4.34.",
-                "S6 = 0.8×13 + 0.2×4.34 = 11.27. S7 = 0.8×13 + 0.2×11.27 = 12.65.",
-                "Simple average: S2 = 6، S3 = (6+4)/2 = 5، S4 = (6+4+6)/3 = 5.33، S5 = (6+4+6+4)/4 = 5، S6 = (6+4+6+4+13)/5 = 6.6، S7 = 67/6 = 7.67.",
-                "على الرسم: الـ actual بيروح من 4 لـ 13 مرة واحدة عند السابع، الـ exponential بيلحقه بسرعة (11.27 ثم 12.65)، والـ simple average بيفضل واطي (6.6 ثم 7.67)."
+                "Exponential: S2 = 0.8x6 + 0.2x10 = 6.8.",
+                "S3 = 0.8x4 + 0.2x6.8 = 4.56, S4 = 0.8x6 + 0.2x4.56 = 5.71, S5 = 0.8x4 + 0.2x5.71 = 4.34.",
+                "S6 = 0.8x13 + 0.2x4.34 = 11.27, S7 = 0.8x13 + 0.2x11.27 = 12.65.",
+                "Simple average: S2 = 6, S3 = (6+4)/2 = 5, S4 = (6+4+6)/3 = 5.33, S5 = 5, S6 = (6+4+6+4+13)/5 = 6.6, S7 = 67/6 = 7.67.",
+                "On the plot the actual burst jumps to 13 at the sixth point: the exponential estimate chases it (11.27 then 12.65) while the simple average stays low (6.6 then 7.67)."
             ],
-            "answer": "Exponential (α = 0.8): S2 = 6.8، S3 = 4.56، S4 = 5.71، S5 = 4.34، S6 = 11.27، S7 = 12.65\nSimple average: S2 = 6، S3 = 5، S4 = 5.33، S5 = 5، S6 = 6.6، S7 = 7.67",
+            "answer": "Exponential (alpha = 0.8): S2 = 6.8, S3 = 4.56, S4 = 5.71, S5 = 4.34, S6 = 11.27, S7 = 12.65\nSimple average: S2 = 6, S3 = 5, S4 = 5.33, S5 = 5, S6 = 6.6, S7 = 7.67",
             "answerBlocks": [
                 {
                     "k": "table",
@@ -826,21 +826,18 @@ export const S4: Sheet = {
                 "Priority: A > B > C",
                 "Part B: MLFQ with q1 = 3, q2 = 4, q3 = 4, I/O durations unchanged"
             ],
-            "idea": "الشغلان بتسيب المعالج لما تروح I/O وترجع تاني. كل رجوع بتدخل بيه الطابور من جديد، والـ MLFQ بتحاسبها على الشريحة اللي خدتها. المفتاح إنك تمشي على الزمن وتشوف مين موجود في كل لحظة.",
+            "idea": "Jobs leave the CPU for I/O and come back as new arrivals, and MLFQ charges them for the slice they took. Walk the clock and check who is ready at each moment.",
             "steps": [
-                "t = 0: التلاتة موجودين. المستوى الأول: C (6)، B (4)، A (2) بالأولوية A ثم B ثم C، والـ q1 = 3.",
-                "A بتاخد المعالج 0-2 (محتاجة 2 بس) وتخلص الـ CPU الأول وتروح I/O من 2 لـ 4.",
-                "B بتاخد 2-5 (3 من 4)، فبيفضل لها 1 وتنزل للمستوى التاني. C بتاخد 5-8 (3 من 6).",
-                "عند 8: A رجعت من الـ I/O (عند 4) وهي في المستوى الأول، فبتاخد 8-10 (محتاجة 2) وتخلص خالص عند 10.",
-                "B عندها 1 متبقي في المستوى التاني ⇒ 10-11 وتخلص الـ CPU الأول، وتروح I/O من 11 لـ 15.",
-                "C بتاخد 11-14 (3 من 3 المتبقية) وتخلص الـ CPU الأول عند 14، وتروح I/O من 14 لـ 20.",
-                "14-15: مفيش حد جاهز ⇒ المعالج idle لمدة 1.",
-                "B ترجع عند 15 بدفعة CPU جديدة (4) ⇒ 15-18 (3)، وبعدين 18-19 (1) ⇒ B تخلص خالص عند 19.",
-                "19-20: مفيش حد جاهز ⇒ idle لمدة 1.",
-                "C ترجع عند 20 بدفعة CPU جديدة (6) ⇒ 20-23 (3)، و23-26 (3) ⇒ C تخلص خالص عند 26.",
-                "(A) في الـ simple time sharing بنفس الشريحة (3) والكل بنفس الأولوية، الترتيب بيطلع نفسه هنا لأن الشغلان بترجع من الـ I/O بنفس الترتيب: A 10، B 19، C 26."
+                "t = 0: all three are ready. Level 1 holds C (6), B (4) and A (2) in priority order A, B, C, with q1 = 3.",
+                "A runs 0-2 (it needs only 2), finishes its first CPU burst and goes to I/O from 2 to 4.",
+                "B runs 2-5 (3 of 4), so it drops to level 2 with 1 left. C runs 5-8 (3 of 6).",
+                "At 8 A is back from I/O and still at level 1, so A runs 8-10 and finishes.",
+                "B has 1 left at level 2, runs 10-11, and goes to I/O from 11 to 15. C runs 11-14 and goes to I/O from 14 to 20.",
+                "14-15 and 19-20 have nothing ready, so the CPU is idle for one unit each time.",
+                "B returns at 15 with a fresh burst of 4 and runs 15-18 and 18-19. C returns at 20 with 6 and runs 20-23 and 23-26.",
+                "(A) With simple time sharing at the same quantum of 3 and equal priority the order comes out the same, because the jobs return from I/O in the same order: A 10, B 19, C 26."
             ],
-            "answer": "B) MLFQ (q1 = 3، q2 = 4، q3 = 4): A تخلص عند 10، B عند 19، C عند 26.\nA) Simple time sharing (q = 3، أولوية متساوية): نفس الأزمنة — A 10، B 19، C 26.",
+            "answer": "B) MLFQ (q1 = 3, q2 = 4, q3 = 4): A finishes at 10, B at 19, C at 26.\nA) Simple time sharing (q = 3, equal priority): the same finish times, A 10, B 19, C 26.",
             "answerBlocks": [
                 {
                     "k": "code",
@@ -897,15 +894,15 @@ export const S4: Sheet = {
                 "Service times: A 40, B 5, C 10, D 20, E 13, F 2",
                 "All six arrive at time 0, no other jobs arrive"
             ],
-            "idea": "امشي دورة ورا دورة: كل الشغلان بتاخد شريحة المستوى الأول بالترتيب، اللي يخلص يخرج، واللي يفضل ينزل مستوى. بعد كده المستوى التاني بالترتيب، وهكذا.",
+            "idea": "Work round by round: every job takes the level 1 slice in order, the ones that finish leave, and the rest drop a level. Then the level 2 slice, and so on.",
             "steps": [
-                "المستوى الأول (q1 = 5): A 0-5 (فاضل 35)، B 5-10 (خلص)، C 10-15 (فاضل 5)، D 15-20 (فاضل 15)، E 20-25 (فاضل 8)، F 25-30 (خلص).",
-                "اللي فاضل ينزل المستوى التاني بالترتيب: A (35)، C (5)، D (15)، E (8).",
-                "المستوى التاني (q2 = 10): A 30-40 (فاضل 25)، C 40-45 (خلص)، D 45-55 (فاضل 5)، E 55-63 (خلص).",
-                "اللي فاضل ينزل المستوى التالت (بلا نهاية): A (25) 63-88، بعدها D (5) 88-93.",
-                "النتيجة: B خلص عند 10 من المستوى الأول، F عند 30 من المستوى الأول، C عند 45 من التاني، E عند 63 من التاني، A عند 88 من التالت، D عند 93 من التالت."
+                "Level 1 (q1 = 5): A 0-5 (35 left), B 5-10 (finishes), C 10-15 (5 left), D 15-20 (15 left), E 20-25 (8 left), F 25-30 (finishes).",
+                "The rest drop to level 2 in order: A (35), C (5), D (15), E (8).",
+                "Level 2 (q2 = 10): A 30-40 (25 left), C 40-45 (finishes), D 45-55 (5 left), E 55-63 (finishes).",
+                "Level 3 has an infinite quantum: A (25) runs 63-88, then D (5) runs 88-93.",
+                "So B finishes at 10 and F at 30 from level 1, C at 45 and E at 63 from level 2, A at 88 and D at 93 from level 3."
             ],
-            "answer": "B: 10 (level 1)، F: 30 (level 1)، C: 45 (level 2)، E: 63 (level 2)، A: 88 (level 3)، D: 93 (level 3).\nالملاحظة: ترتيب الإنهاء مش مرتبط بزمن الخدمة. F أقصر شغلانة (2) خلصت بعد B (5)، و D (20) خلصت بعد E (13). السبب إن الـ FIFO جوه المستوى بيخلي الشغلانة القصيرة تستنى اللي قبلها في نفس المستوى، والشغلانة الطويلة بتنزل مستوى فبتتأخر أكتر. ده مقبول في التشغيل العام (الشغل القصير بيفضل في المستويات العليا)، بس وحش للشغلانة القصيرة اللي جاية في آخر الطابور.",
+            "answer": "B: 10 (level 1), F: 30 (level 1), C: 45 (level 2), E: 63 (level 2), A: 88 (level 3), D: 93 (level 3).\nObservation: finishing order does not follow service time. F is the shortest job (2) but finishes after B (5), and D (20) finishes after E (13). FIFO inside a level makes a short job wait behind the jobs ahead of it, and a long job sinks a level and waits even longer. That is acceptable for general-purpose work, since short jobs stay at the top levels, but it is bad for a short job that happens to arrive last.",
             "answerBlocks": [
                 {
                     "k": "table",
@@ -998,17 +995,17 @@ export const S4: Sheet = {
                 "Smaller priority number = higher priority",
                 "RR quantum = 30 ms"
             ],
-            "idea": "تلات سياسات على نفس الجدول. في SRT الاختيار مع كل وصول، وفي priority الاختيار عند الإنهاء بس (غير استباقي)، وفي RR الترتيب بالدور مع شريحة 30.",
+            "idea": "Three policies on one table. SRT decides at every arrival, priority is non-preemptive so it decides only when a process finishes, and RR takes turns with a 30 ms slice.",
             "steps": [
-                "SRT: P1 0-20، عند 20 P2 يوصل (20) و P1 فاضل له 30 ⇒ P2 ياخد 20-40 ويخلص. عند 40 P3 يوصل (100) و P1 فاضل 30 ⇒ P1 40-70 ويخلص. عند 70 P4 (40) أقصر من P3 (100) ⇒ P4 70-110. P3 110-210.",
-                "Nonpreemptive priority: P1 لوحده 0-50. عند 50 الموجود P2 (أولوية 1) و P3 (3) ⇒ P2 50-70. عند 70 P4 (2) قبل P3 (3) ⇒ P4 70-110. P3 110-210.",
-                "RR q = 30: P1 0-30 (فاضل 20)، P2 30-50 (خلص)، P3 50-80 (فاضل 70)، P1 80-100 (خلص)، P4 100-130 (خلص)، P3 130-160، 160-190، 190-200 (خلص).",
-                "وقت الانتظار = (وقت الإنهاء - الوصول) - زمن الخدمة.",
-                "SRT: P1 (70-0-50)=20، P2 (40-20-20)=0، P3 (210-40-100)=70، P4 (110-60-40)=10 ⇒ المتوسط 25.",
-                "Priority: P1 0، P2 (70-20-20)=30، P3 70، P4 (110-60-40)=10 ⇒ المتوسط 27.5.",
-                "RR: P1 (100-50)=50، P2 (50-20-20)=10، P3 (200-140)=60، P4 (130-60-40)=30 ⇒ المتوسط 37.5."
+                "SRT: P1 0-20; at 20 P2 arrives with 20 while P1 has 30 left, so P2 runs 20-40 and finishes. At 40 P3 arrives with 100 and P1 has 30 left, so P1 40-70. At 70 P4 (40) beats P3 (100), so P4 70-110, then P3 110-210.",
+                "Non-preemptive priority: P1 alone 0-50. At 50 the ready jobs are P2 (priority 1) and P3 (3), so P2 50-70. At 70 P4 (2) beats P3 (3), so P4 70-110, then P3 110-210.",
+                "RR q = 30: P1 0-30 (20 left), P2 30-50 (finishes), P3 50-80 (70 left), P1 80-100 (finishes), P4 100-130 (finishes), P3 130-160, 160-190, 190-200.",
+                "Wait = (Finish - Arrival) - Service for each process.",
+                "SRT: P1 20, P2 0, P3 70, P4 10, average 25.",
+                "Priority: P1 0, P2 30, P3 70, P4 10, average 27.5.",
+                "RR: P1 50, P2 10, P3 60, P4 30, average 37.5."
             ],
-            "answer": "SRT: P1 70، P2 40، P3 210، P4 110 — متوسط الانتظار 25 ms\nNonpreemptive priority: P1 50، P2 70، P3 210، P4 110 — متوسط الانتظار 27.5 ms\nRR q = 30: P1 100، P2 50، P3 200، P4 130 — متوسط الانتظار 37.5 ms",
+            "answer": "SRT: P1 70, P2 40, P3 210, P4 110 — average wait 25 ms\nNon-preemptive priority: P1 50, P2 70, P3 210, P4 110 — average wait 27.5 ms\nRR q = 30: P1 100, P2 50, P3 200, P4 130 — average wait 37.5 ms",
             "answerBlocks": [
                 {
                     "k": "code",
@@ -1075,15 +1072,15 @@ export const S4: Sheet = {
                 "Context switch = 1 time unit",
                 "Quanta to compare: q = 2, q = 4, q = 8"
             ],
-            "idea": "الـ quantum بيتحدد بعاملين: طول الـ CPU burst الغالب، وسعر الـ context switch. لو صغير جدًا، الـ switches تاكل الوقت. لو كبير جدًا، RR بيقرب من FCFS. والسؤال ده بيوريك الفرق بالأرقام.",
+            "idea": "The quantum is set by two things: the usual CPU burst length and the cost of a context switch. Too small and the switches eat the CPU; too large and RR turns into FCFS. This question shows the difference in numbers.",
             "steps": [
-                "العوامل: (1) طول الـ CPU burst المعتاد للعمليات — الـ quantum لازم يكون أكبر شويه منه. (2) تكلفة الـ context switch — كل ما الـ switch أغلى، الـ quantum لازم يكبر. (3) حجم النظام وعدد العمليات — عدد كبير بيحتاج شرائح أقصر لزمن استجابة أحسن. (4) هدف النظام: زمن استجابة قصير (تفاعلي) ولا throughput أعلى (batch).",
-                "q = 2: كل شريحة بتتوه 1 وحدة switch. الترتيب: P1 0-2، sw، P2 3-5، sw، P1 6-8، sw، P2 9-11، sw، P3 12-14، sw، P1 15-17، sw، P4 18-20، sw، P2 21-23 (خلص)، P3 24-26، P1 27-29، P4 30-32 (خلص)، P3 33-35، P1 36-38، P3 39-41، P1 42-44 (خلص)، P3 45-47، 48-50، 51-53، 54-56، 57-59 (خلص).",
-                "q = 4: P1 0-4، sw، P2 5-9، sw، P1 10-14، sw، P3 15-19، sw، P2 20-22 (خلص)، sw، P4 23-27 (خلص)، sw، P1 28-32 (خلص)، sw، P3 33-37، 38-42، 43-47، 48-50 (خلص).",
-                "q = 8: P1 0-8، sw، P2 9-15 (خلص)، sw، P3 16-24، sw، P1 25-29 (خلص)، sw، P4 30-34 (خلص)، sw، P3 35-43، sw، P3 44-46 (خلص).",
-                "الـ turnaround = وقت الإنهاء - وقت الوصول، والمتوسط = مجموعه ÷ 4."
+                "Factors: (1) the typical CPU burst, which the quantum should slightly exceed; (2) the context switch cost, since a dearer switch needs a larger quantum; (3) the number of processes, since more processes need shorter slices for good response time; (4) the goal of the system, short response time for interactive work versus higher throughput for batch work.",
+                "q = 2, one unit of switch per slice: P1 0-2, P2 3-5, P1 6-8, P2 9-11, P3 12-14, P1 15-17, P4 18-20, P2 21-23 (finishes), P3 24-26, P1 27-29, P4 30-32 (finishes), P3 33-35, P1 36-38, P3 39-41, P1 42-44 (finishes), P3 45-47, 48-50, 51-53, 54-56, 57-59 (finishes).",
+                "q = 4: P1 0-4, P2 5-9, P1 10-14, P3 15-19, P2 20-22 (finishes), P4 23-27 (finishes), P1 28-32 (finishes), P3 33-37, 38-42, 43-47, 48-50 (finishes).",
+                "q = 8: P1 0-8, P2 9-15 (finishes), P3 16-24, P1 25-29 (finishes), P4 30-34 (finishes), P3 35-43, 44-46 (finishes).",
+                "Turnaround = Finish - Arrival, and the average is the sum over the four processes divided by four."
             ],
-            "answer": "q = 2: P1 44، P2 23، P3 59، P4 32 ⇒ متوسط الـ turnaround = 34.5\nq = 4: P1 32، P2 22، P3 50، P4 27 ⇒ المتوسط = 27.75\nq = 8: P1 29، P2 15، P3 46، P4 34 ⇒ المتوسط = 26\nكل ما الـ quantum كبر (في المدى ده) متوسط الـ turnaround قل، لأن الـ context switch (وحدة لكل شريحة) بيبقى نسبة أكبر من الوقت لما الشريحة صغيرة.",
+            "answer": "q = 2: P1 44, P2 23, P3 59, P4 32, average turnaround 34.5\nq = 4: P1 32, P2 22, P3 50, P4 27, average 27.75\nq = 8: P1 29, P2 15, P3 46, P4 34, average 26\nOver this range a larger quantum lowers the average turnaround, because one unit of context switch is a bigger share of a small slice.",
             "answerBlocks": [
                 {
                     "k": "table",
@@ -1144,16 +1141,16 @@ export const S4: Sheet = {
                 "Job C: burst 60 ms",
                 "All three arrive at time 0"
             ],
-            "idea": "دي Round Robin بس الشريحة بتصغر كل دورة. أول دورة الشريحة 40، والتانية 30، والتالتة 20، وبعد كده 10 لحد ما يخلصوا.",
+            "idea": "This is round robin with a shrinking slice: 40 on the first pass, then 30, then 20, then 10 until the jobs finish.",
             "steps": [
-                "الدورة الأولى (q = 40): A 0-40 (فاضل 60)، B 40-80 (فاضل 80)، C 80-120 (فاضل 20).",
-                "الدورة التانية (q = 30): A 120-150 (فاضل 30)، B 150-180 (فاضل 50)، C 180-200 (خلص عند 200).",
-                "الدورة التالتة (q = 20): A 200-220 (فاضل 10)، B 220-240 (فاضل 30).",
-                "الدورة الرابعة (q = 10): A 240-250 (خلص عند 250)، B 250-260 (فاضل 20).",
-                "الدورة الخامسة (q = 10): B 260-270 (فاضل 10)، ثم 270-280 (خلص عند 280).",
-                "المزايا: بيقلل متوسط زمن الاستجابة للشغل القصير (C خلصت قبل A و B)، وبيقلل عدد الشرائح الضايعة في آخر عمر العملية (الشريحة صغيرة في الآخر). العيوب: الشغل الطويل بيتعاقب أكتر من RR العادي (B خلصت عند 280)، وحساب الشريحة لكل عملية بيزوّد تعقيد الـ scheduler."
+                "Pass 1 (q = 40): A 0-40 (60 left), B 40-80 (80 left), C 80-120 (20 left).",
+                "Pass 2 (q = 30): A 120-150 (30 left), B 150-180 (50 left), C 180-200 and finishes.",
+                "Pass 3 (q = 20): A 200-220 (10 left), B 220-240 (30 left).",
+                "Pass 4 (q = 10): A 240-250 and finishes, B 250-260 (20 left).",
+                "Pass 5 (q = 10): B 260-270, then 270-280 and finishes.",
+                "Advantages: short jobs are served sooner (C finishes before A and B) and the small final slices waste less on a job's tail. Disadvantages: long jobs are punished harder than under plain RR (B finishes at 280) and tracking a quantum per process complicates the scheduler."
             ],
-            "answer": "A تخلص عند 250، B عند 280، C عند 200.\nTurnaround: A 250، B 280، C 200 (الكل وصل عند 0).\nالمزايا: عدالة أعلى للشغل القصير، وشرائح صغيرة في آخر عمر العملية. العيوب: الشغل الطويل بيتأخر أكتر، وحساب الـ quantum لكل عملية بيزيد التعقيد.",
+            "answer": "A finishes at 250, B at 280, C at 200 (all arrived at 0, so those are also their turnarounds).\nAdvantages: fairer to short jobs, and small slices near the end of a job's life. Disadvantages: long jobs are delayed further and the per-process quantum adds complexity.",
             "answerBlocks": [
                 {
                     "k": "code",
@@ -1181,15 +1178,15 @@ export const S4: Sheet = {
                 "Ignore process switching overhead",
                 "FCFS order for part c: 15, 9, 3, 6, 12 (i.e. A, B, C, D, E)"
             ],
-            "idea": "نفس الخمس شغلان بأربع سياسات. في RR الشغل بيتوزّع بالتساوي، وفي priority الترتيب بالأولوية، وفي FCFS بالترتيب اللي وصلوا بيه، وفي SJF بالأقصر الأول.",
+            "idea": "Five jobs under four policies. RR spreads the time evenly, priority orders by priority, FCFS follows arrival order and SJF takes the shortest first.",
             "steps": [
-                "RR q = 1: كل دورة بتدي كل شغلانة وحدة. C محتاجة 3 ⇒ بتخلص في الدورة التالتة عند 13. D (6) في الدورة السادسة عند 29. B (9) في الدورة التاسعة عند 42. E (12) في الدورة 12 عند 60. A (15) في الدورة 15 عند 71.",
-                "Priority: الترتيب B (3) ثم E (4) ثم A (6) ثم C (7) ثم D (9): B 0-9، E 9-21، A 21-36، C 36-39، D 39-45.",
-                "FCFS بالترتيب A, B, C, D, E: A 15، B 24، C 27، D 33، E 45.",
-                "SJF: C (3) 0-3، D (6) 3-9، B (9) 9-18، E (12) 18-30، A (15) 30-45.",
-                "الـ turnaround = وقت الإنهاء - وقت الوصول، والكل وصل في نفس اللحظة فبناخد وقت الإنهاء على طول."
+                "RR q = 1: each pass gives every job one unit. C needs 3 and finishes in the third pass at 13. D (6) finishes in the sixth pass at 29, B (9) in the ninth at 42, E (12) in the twelfth at 60, A (15) in the fifteenth at 71.",
+                "Priority order B (3), E (4), A (6), C (7), D (9): B 0-9, E 9-21, A 21-36, C 36-39, D 39-45.",
+                "FCFS in the order A, B, C, D, E: A 15, B 24, C 27, D 33, E 45.",
+                "SJF: C (3) 0-3, D (6) 3-9, B (9) 9-18, E (12) 18-30, A (15) 30-45.",
+                "All five arrive at the same time, so each turnaround equals its finish time."
             ],
-            "answer": "RR q = 1: A 71، B 42، C 13، D 29، E 60 ⇒ المتوسط 43\nPriority: A 36، B 9، C 39، D 45، E 21 ⇒ المتوسط 30\nFCFS: A 15، B 24، C 27، D 33، E 45 ⇒ المتوسط 28.8\nSJF: A 45، B 18، C 3، D 9، E 30 ⇒ المتوسط 21\nSJF هو الأفضل في المتوسط، و RR بـ q = 1 هو الأوحش لأنه بيوزّع الوقت على الكل بدل ما يخلص الشغل القصير الأول.",
+            "answer": "RR q = 1: A 71, B 42, C 13, D 29, E 60, average 43\nPriority: A 36, B 9, C 39, D 45, E 21, average 30\nFCFS: A 15, B 24, C 27, D 33, E 45, average 28.8\nSJF: A 45, B 18, C 3, D 9, E 30, average 21\nSJF has the best average and RR with q = 1 the worst, because RR spreads the CPU instead of finishing the short jobs first.",
             "answerBlocks": [
                 {
                     "k": "table",
@@ -1263,16 +1260,16 @@ export const S4: Sheet = {
                 "W: service 5, arrival 8",
                 "Non-preemptive, time now = 20, no other processes"
             ],
-            "idea": "الوقت الحالي 20 يعني كل الشغلان وصلت خلاص، والانتظار الحقيقي لكل واحدة = 20 - وقت وصولها. بعد كده كل عملية بتشتغل بتزوّد انتظار الباقي بمقدار خدمتها.",
+            "idea": "Time now is 20, so every job has arrived and its real wait is 20 minus its arrival time. After each job runs, the waits of the rest grow by that job's service time.",
             "steps": [
-                "عند t = 20: انتظار X = 20-12 = 8، Y = 20-4 = 16، Z = 20-15 = 5، W = 20-8 = 12.",
-                "RR(X) = (8+8)/8 = 2، RR(Y) = (16+14)/14 = 2.143، RR(Z) = (5+30)/30 = 1.167، RR(W) = (12+5)/5 = 3.4 ⇒ W تاخد 20-25 وتخلص.",
-                "عند 25: انتظار X = 13 ⇒ (13+8)/8 = 2.625، Y = 21 ⇒ (21+14)/14 = 2.5، Z = 10 ⇒ (10+30)/30 = 1.333 ⇒ X تاخد 25-33 وتخلص.",
-                "عند 33: Y = 29 ⇒ (29+14)/14 = 3.07، Z = 18 ⇒ (18+30)/30 = 1.6 ⇒ Y تاخد 33-47.",
-                "بعدها Z لوحدها 47-77.",
-                "(B) الـ HRRN أصلاً بيقلل الـ starvation لأن النسبة بتكبر مع الانتظار، لكن مش بيمنعه تمامًا لو الشغل الجديد بيوصل باستمرار بنسبة أعلى. التعديل: aging — زوّد أولوية العملية بمقدار ثابت كل فترة انتظار (أو حدد حد أقصى للانتظار وبعده تاخد المعالج بالقوة)."
+                "At t = 20: X has waited 20-12 = 8, Y 16, Z 5, W 12.",
+                "RR(X) = (8+8)/8 = 2, RR(Y) = (16+14)/14 = 2.14, RR(Z) = (5+30)/30 = 1.17, RR(W) = (12+5)/5 = 3.4, so W runs 20-25 and finishes.",
+                "At 25: RR(X) = (13+8)/8 = 2.63, RR(Y) = (21+14)/14 = 2.5, RR(Z) = (10+30)/30 = 1.33, so X runs 25-33 and finishes.",
+                "At 33: RR(Y) = (29+14)/14 = 3.07 and RR(Z) = (18+30)/30 = 1.6, so Y runs 33-47.",
+                "Z runs alone 47-77.",
+                "(B) HRRN already reduces starvation because the ratio grows with waiting, but it does not prevent it when new work keeps arriving with a higher ratio. Modify it with aging: raise a process's priority by a fixed amount every interval it waits, or cap the maximum wait and force the oldest job onto the CPU."
             ],
-            "answer": "A) ترتيب الإنهاء: W ثم X ثم Y ثم Z. أزمنة الإنهاء: W 25، X 33، Y 47، Z 77.\nB) تعديل HRRN لمنع الـ starvation: aging — الأولوية (أو النسبة) بتزيد كل ما الانتظار يطول، أو حد أقصى للانتظار (max wait) وبعده العملية تخدم بالقوة، أو خلط HRRN مع استباق بحيث أقدم عملية تاخد المعالج بعد حد معين.",
+            "answer": "A) Finishing order: W, then X, then Y, then Z. Finish times: W 25, X 33, Y 47, Z 77.\nB) Add aging (raise priority as waiting grows), cap the maximum wait so the oldest job is served by force, or add preemption so a process cannot be overtaken indefinitely.",
             "answerBlocks": [
                 {
                     "k": "table",
@@ -1343,16 +1340,16 @@ export const S4: Sheet = {
                 "MLFQ: 2 queues, q1 = 2, q2 = 4",
                 "Context switch = 0.1"
             ],
-            "idea": "نفس الجدول بأربع سياسات، وبعدين نفس الـ RR بس بتحمّل تكلفة الـ switch. الـ switch مش بيغيّر الترتيب، بيأخر كل حاجة بعده بمقدار 0.1.",
+            "idea": "One table under four policies, then the same RR with the switch cost added. The switch does not change the order, it delays everything after it by 0.1.",
             "steps": [
-                "FCFS: A 0-6، B 6-12، C 12-16، D 16-20، E 20-22. أوقات الانتظار: A 0، B 4، C 8، D 7، E 8.",
-                "HRRN: A 0-6 (لوحده). عند 6: RR(B) = (4+6)/6 = 1.67 و RR(C) = (2+4)/4 = 1.5 ⇒ B 6-12. عند 12: RR(C) = (8+4)/4 = 3.0، RR(D) = (3+4)/4 = 1.75، RR(E) = 1.0 ⇒ C 12-16. عند 16: RR(E) = (4+2)/2 = 3.0 و RR(D) = (7+4)/4 = 2.75 ⇒ E 16-18. D 18-22.",
-                "RR q = 2: A 0-2، B 2-4، A 4-6، C 6-8، B 8-10، A 10-12 (خلص)، C 12-14 (خلص)، D 14-16، B 16-18 (خلص)، E 18-20 (خلص)، D 20-22 (خلص).",
-                "MLFQ (q1 = 2، q2 = 4): المستوى الأول بالترتيب A 0-2، B 2-4، C 4-6 (التلاتة نزلوا للمستوى التاني). المستوى التاني: A 6-10 (خلص)، D 10-12 (نزل من المستوى الأول)، E 12-14 (خلص)، B 14-18 (خلص)، C 18-20 (خلص)، D 20-22 (خلص).",
-                "المقارنة: مجموع الخدمة = 22 وحدة. كل السياسات بتشتغل من 0 لـ 22 بدون فترات فراغ ⇒ الـ utilization = 100% في الأربعة. متوسط الانتظار: FCFS 5.4، HRRN 5.0، RR 7.4، MLFQ 7.0.",
-                "(c) بـ switch = 0.1: بعد كل شريحة 0.1 ضايعة. الترتيب زي ما هو، وأوقات الإنهاء بقت: A 12.5، C 14.6، B 18.8، E 20.9، D 23.0. الـ utilization = 22 / 23 = 95.7%، ومتوسط الانتظار = 8.16."
+                "FCFS: A 0-6, B 6-12, C 12-16, D 16-20, E 20-22. Waits: A 0, B 4, C 8, D 7, E 8.",
+                "HRRN: A 0-6 alone. At 6 RR(B) = 1.67 beats RR(C) = 1.5, so B 6-12. At 12 RR(C) = 3.0, RR(D) = 1.75, RR(E) = 1.0, so C 12-16. At 16 RR(E) = 3.0 beats RR(D) = 2.75, so E 16-18, then D 18-22.",
+                "RR q = 2: A 0-2, B 2-4, A 4-6, C 6-8, B 8-10, A 10-12 (finishes), C 12-14 (finishes), D 14-16, B 16-18 (finishes), E 18-20 (finishes), D 20-22 (finishes).",
+                "MLFQ (q1 = 2, q2 = 4): level 1 runs A 0-2, B 2-4 and C 4-6, and all three drop to level 2. Level 2 runs A 6-10 (finishes), D 10-12 (arrived at 9 and dropped), E 12-14 (finishes), B 14-18 (finishes), C 18-20 (finishes), D 20-22 (finishes).",
+                "Comparison: total service is 22 units and every policy runs from 0 to 22 with no idle time, so utilisation is 100% in all four. Average wait: FCFS 5.4, HRRN 5.0, RR 7.4, MLFQ 7.0.",
+                "(c) With a 0.1 switch the order is unchanged but every dispatch costs 0.1: A finishes at 12.5, C at 14.6, B at 18.8, E at 20.9, D at 23.0. Utilisation falls to 22/23 = 95.7% and the average wait rises to 8.16."
             ],
-            "answer": "(a) أوقات الإنهاء — FCFS: A 6، B 12، C 16، D 20، E 22\nHRRN: A 6، B 12، C 16، D 22، E 18\nRR q = 2: A 12، B 18، C 14، D 22، E 20\nMLFQ (q1 = 2، q2 = 4): A 10، B 18، C 20، D 22، E 14\n\n(b) الـ utilization = 100% في الأربعة (الشغل متواصل من 0 لـ 22). متوسط الانتظار: FCFS 5.4، HRRN 5.0، RR 7.4، MLFQ 7.0 — HRRN أحسنهم والأربعة كلهم بيخدموا كل العمليات.\n\n(c) RR بـ context switch 0.1: A 12.5، B 18.8، C 14.6، D 23.0، E 20.9. الـ utilization 95.7%، ومتوسط الانتظار 8.16.",
+            "answer": "(a) Finish times. FCFS: A 6, B 12, C 16, D 20, E 22\nHRRN: A 6, B 12, C 16, D 22, E 18\nRR q = 2: A 12, B 18, C 14, D 22, E 20\nMLFQ (q1 = 2, q2 = 4): A 10, B 18, C 20, D 22, E 14\n\n(b) Utilisation is 100% in all four, since the CPU is busy from 0 to 22. Average wait: FCFS 5.4, HRRN 5.0, RR 7.4, MLFQ 7.0, so HRRN is the best of the four.\n\n(c) RR with a 0.1 context switch: A 12.5, B 18.8, C 14.6, D 23.0, E 20.9. Utilisation 95.7%, average wait 8.16.",
             "answerBlocks": [
                 {
                     "k": "code",
@@ -1423,18 +1420,18 @@ export const S4: Sheet = {
                 "I) RR with q = 2",
                 "II) 3-level multilevel queue with q1 = 2, q2 = 3, q3 = 4; after I/O the process is new (back to level 1)"
             ],
-            "idea": "العملية بتسيب المعالج لما تروح I/O، وبترجع تاني كأنها عملية جديدة. ارسم الزمن وشوف مين جاهز في كل لحظة، وفي MLFQ شوف العملية في أنهي مستوى.",
+            "idea": "A job leaves the CPU for I/O and comes back as a new job. Walk the clock, and in MLFQ track which level each job is on.",
             "steps": [
-                "I) RR q = 2: A 0-2 (فاضل 3)، B 2-4 (خلصت الـ CPU الأول عند 4) ⇒ I/O من 4 لـ 7. A 4-6 (فاضل 1)، A 6-7 (خلصت الـ CPU الأول عند 7) ⇒ I/O من 7 لـ 12.",
-                "B رجعت عند 7: B 7-9، 9-11، 11-13 (A رجعت عند 12 بس B بتكمّل شريحتها). A 13-15، B 15-17، A 17-19، B 19-21 (خلصت خالص)، A 21-22 (خلصت خالص).",
-                "النتيجة: B تخلص عند 21، A عند 22.",
-                "II) MLFQ: المستوى الأول (q1 = 2): A 0-2 (فاضل 3)، B 2-4 (خلصت الـ CPU الأول) ⇒ I/O 4-7. A 4-6 (فاضل 1) ⇒ تنزل المستوى التاني، A 6-7 (خلصت الـ CPU الأول) ⇒ I/O 7-12.",
-                "B رجعت عند 7 كعملية جديدة في المستوى الأول: B 7-9 (فاضل 8) ⇒ المستوى التاني (q2 = 3): B 9-12 (فاضل 5) ⇒ المستوى التالت (q3 = 4).",
-                "A رجعت عند 12 كعملية جديدة في المستوى الأول: A 12-14 (فاضل 3) ⇒ المستوى التاني: A 14-17 (خلصت خالص).",
-                "B تكمل في المستوى التالت: B 17-21 (فاضل 1)، B 21-22 (خلصت خالص).",
-                "النتيجة: A تخلص عند 17، B عند 22."
+                "I) RR q = 2: A 0-2 (3 left), B 2-4 and finishes its first CPU burst at 4, so B is in I/O from 4 to 7. A 4-6 (1 left) and 6-7, finishing its first burst at 7, so A is in I/O from 7 to 12.",
+                "B returns at 7: B 7-9, 9-11, 11-13 (A returns at 12 but B finishes its slice). A 13-15, B 15-17, A 17-19, B 19-21 and finishes, A 21-22 and finishes.",
+                "So B finishes at 21 and A at 22.",
+                "II) MLFQ. Level 1 (q1 = 2): A 0-2 (3 left), B 2-4 finishes its first burst and goes to I/O from 4 to 7. A 4-6 (1 left) drops to level 2, A 6-7 finishes its first burst and goes to I/O from 7 to 12.",
+                "B returns at 7 as a new job at level 1: B 7-9 (8 left) drops to level 2, B 9-12 (5 left) drops to level 3.",
+                "A returns at 12 as a new job at level 1: A 12-14 (3 left) drops to level 2, A 14-17 finishes.",
+                "B continues at level 3: B 17-21 (1 left), B 21-22 finishes.",
+                "So A finishes at 17 and B at 22."
             ],
-            "answer": "I) RR q = 2: B تخلص عند 21، A عند 22.\nII) MLFQ (q1 = 2، q2 = 3، q3 = 4): A تخلص عند 17، B عند 22.",
+            "answer": "I) RR q = 2: B finishes at 21, A at 22.\nII) MLFQ (q1 = 2, q2 = 3, q3 = 4): A finishes at 17, B at 22.",
             "answerBlocks": [
                 {
                     "k": "code",
