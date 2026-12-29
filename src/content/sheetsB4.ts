@@ -1329,6 +1329,87 @@ export const S4: Sheet = {
             ],
             "trap": "خلي بالك: الـ waiting time هنا لازم يتحسب من وقت الوصول الحقيقي (time now - arrival)، مش زي المسألة اللي فاتت اللي كانت بتديك الـ waiting time جاهز. لو حسبتها غلط، Z (خدمة 30) هتطلع أعلى نسبة وتبوّظ الترتيب كله.",
             "q": "رتّب الشغلان بأربعة بترتيب إنهائهم بـ HRRN والوقت الحالي 20، وبعدين قول إزاي تعدّل الخوارزمية علشان تمنع الـ starvation."
+        },
+        {
+            "n": 19,
+            "qEn": "Q6: RR with Context Switch\nQuestion 2:\nFor the following set of processes, their arrival and service time:-\n\nProcess | Arrival time | Service time\nA | 0 | 6\nB | 2 | 6\nC | 4 | 4\nD | 9 | 4\nE | 12 | 2\n\na) Show Time diagrams for the scheduling algorithms:\n   First Come First served FCFS\n   Highest response ratio next HRRN\n   Round Robin with quantum size q = 2\n   Multilevel feedback with 2 queues with quantum sizes 2 & 4\nb) Compare utilization and average waiting time.\nc) For the round robin case, if the context switching time 0.1 (time to pre-empt a process and dispatch another one)",
+            "qWant": "ارسم التنفيذ لأربع سياسات، وقارن الـ utilization ومتوسط الانتظار، وبعدين أعد الـ RR بـ context switch = 0.1.",
+            "qGiven": [
+                "A: arrival 0, service 6",
+                "B: arrival 2, service 6",
+                "C: arrival 4, service 4",
+                "D: arrival 9, service 4",
+                "E: arrival 12, service 2",
+                "MLFQ: 2 queues, q1 = 2, q2 = 4",
+                "Context switch = 0.1"
+            ],
+            "idea": "نفس الجدول بأربع سياسات، وبعدين نفس الـ RR بس بتحمّل تكلفة الـ switch. الـ switch مش بيغيّر الترتيب، بيأخر كل حاجة بعده بمقدار 0.1.",
+            "steps": [
+                "FCFS: A 0-6، B 6-12، C 12-16، D 16-20، E 20-22. أوقات الانتظار: A 0، B 4، C 8، D 7، E 8.",
+                "HRRN: A 0-6 (لوحده). عند 6: RR(B) = (4+6)/6 = 1.67 و RR(C) = (2+4)/4 = 1.5 ⇒ B 6-12. عند 12: RR(C) = (8+4)/4 = 3.0، RR(D) = (3+4)/4 = 1.75، RR(E) = 1.0 ⇒ C 12-16. عند 16: RR(E) = (4+2)/2 = 3.0 و RR(D) = (7+4)/4 = 2.75 ⇒ E 16-18. D 18-22.",
+                "RR q = 2: A 0-2، B 2-4، A 4-6، C 6-8، B 8-10، A 10-12 (خلص)، C 12-14 (خلص)، D 14-16، B 16-18 (خلص)، E 18-20 (خلص)، D 20-22 (خلص).",
+                "MLFQ (q1 = 2، q2 = 4): المستوى الأول بالترتيب A 0-2، B 2-4، C 4-6 (التلاتة نزلوا للمستوى التاني). المستوى التاني: A 6-10 (خلص)، D 10-12 (نزل من المستوى الأول)، E 12-14 (خلص)، B 14-18 (خلص)، C 18-20 (خلص)، D 20-22 (خلص).",
+                "المقارنة: مجموع الخدمة = 22 وحدة. كل السياسات بتشتغل من 0 لـ 22 بدون فترات فراغ ⇒ الـ utilization = 100% في الأربعة. متوسط الانتظار: FCFS 5.4، HRRN 5.0، RR 7.4، MLFQ 7.0.",
+                "(c) بـ switch = 0.1: بعد كل شريحة 0.1 ضايعة. الترتيب زي ما هو، وأوقات الإنهاء بقت: A 12.5، C 14.6، B 18.8، E 20.9، D 23.0. الـ utilization = 22 / 23 = 95.7%، ومتوسط الانتظار = 8.16."
+            ],
+            "answer": "(a) أوقات الإنهاء — FCFS: A 6، B 12، C 16، D 20، E 22\nHRRN: A 6، B 12، C 16، D 22، E 18\nRR q = 2: A 12، B 18، C 14، D 22، E 20\nMLFQ (q1 = 2، q2 = 4): A 10، B 18، C 20، D 22، E 14\n\n(b) الـ utilization = 100% في الأربعة (الشغل متواصل من 0 لـ 22). متوسط الانتظار: FCFS 5.4، HRRN 5.0، RR 7.4، MLFQ 7.0 — HRRN أحسنهم والأربعة كلهم بيخدموا كل العمليات.\n\n(c) RR بـ context switch 0.1: A 12.5، B 18.8، C 14.6، D 23.0، E 20.9. الـ utilization 95.7%، ومتوسط الانتظار 8.16.",
+            "answerBlocks": [
+                {
+                    "k": "code",
+                    "t": "FCFS      A 0-6 | B 6-12 | C 12-16 | D 16-20 | E 20-22\nHRRN      A 0-6 | B 6-12 | C 12-16 | E 16-18 | D 18-22\nRR q=2    A 0-2 | B 2-4 | A 4-6 | C 6-8 | B 8-10 | A 10-12 | C 12-14 | D 14-16 | B 16-18 | E 18-20 | D 20-22\nMLFQ      A 0-2 | B 2-4 | C 4-6 || A 6-10 | D 10-12 | E 12-14 | B 14-18 | C 18-20 | D 20-22\nRR + 0.1  A 0-2 | sw | B 2.1-4.1 | sw | A 4.2-6.2 | sw | C 6.3-8.3 | sw | B 8.4-10.4 | sw |\n          A 10.5-12.5 | sw | C 12.6-14.6 | sw | D 14.7-16.7 | sw | B 16.8-18.8 | sw |\n          E 18.9-20.9 | sw | D 21.0-23.0",
+                    "caption": "Execution pattern"
+                },
+                {
+                    "k": "table",
+                    "head": [
+                        "Policy",
+                        "Avg wait",
+                        "Finish span",
+                        "Utilization"
+                    ],
+                    "rows": [
+                        [
+                            "FCFS",
+                            "5.4",
+                            "22",
+                            "100%"
+                        ],
+                        [
+                            "HRRN",
+                            "5.0",
+                            "22",
+                            "100%"
+                        ],
+                        [
+                            "RR q = 2",
+                            "7.4",
+                            "22",
+                            "100%"
+                        ],
+                        [
+                            "MLFQ (2, 4)",
+                            "7.0",
+                            "22",
+                            "100%"
+                        ],
+                        [
+                            "RR q = 2 + 0.1 switch",
+                            "8.16",
+                            "23",
+                            "95.7%"
+                        ]
+                    ],
+                    "ltr": true
+                },
+                {
+                    "k": "note",
+                    "title": "ملاحظة على الشيت",
+                    "t": "الشيت حلّ الجزء (c) بس (الـ RR مع context switch). الأجزاء (a) و (b) مش محلولة فيه، والحل فوق مشتق بالكامل. أرقام الجزء (c) متطابقة مع الشيت: A عند 12.5 و C عند 14.6.",
+                    "tone": "warning"
+                }
+            ],
+            "trap": "خلي بالك: الـ context switch بيتحسب بعد كل شريحة، حتى لما العملية تخلص قبل نهاية الشريحة. علشان كده A بتخلص عند 12.5 مش 12، والفرق بيتراكم على كل العمليات اللي بعدها.",
+            "q": "ارسم التنفيذ لأربع سياسات، وقارن الـ utilization ومتوسط الانتظار، وبعدين أعد الـ RR بـ context switch = 0.1."
         }
     ]
 };
