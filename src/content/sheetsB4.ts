@@ -886,6 +886,449 @@ export const S4: Sheet = {
             ],
             "trap": "خلي بالك من الـ idle: لما الشغلان كلها تكون في الـ I/O، المعالج بيقف ومحدش بياخد وقته. كمان الشغلان اللي بترجع من الـ I/O بترجع للمستوى الأول تاني، وده اللي بيخلي A تخلص قبل B و C رغم إن CPU بتاعها أقل.",
             "q": "احسب وقت إنهاء التلات شغلان: (A) بالـ simple time sharing، و(B) بـ MLFQ بـ q1 = 3 و q2 = 4 و q3 = 4، مع الحفاظ على أزمنة الـ I/O."
+        },
+        {
+            "n": 13,
+            "qEn": "Q1: MLFQ\nA Multilevel Feedback Queues scheduling system with three levels. At level 1, q1 is 5, at level 2, q2 is 10, and at level 3, the quantum is infinity. The jobs in the queue according to FIFO are A, B, C, D, E, and F. Their service times are 40, 5, 10, 20, 13, and 2 respectively. What is the time at which each will finish, and from which level. No other jobs arrive until these finish. WHAT IS YOUR OBSERVATION REGARDING SERVICE TIMES AND TIMES OF FINISHING. IS THIS GOOD OR BAD? WHY?",
+            "qWant": "احسب وقت إنهاء كل شغلانة والمستوى اللي خلصت منه، وبعدين قول ملاحظتك على علاقة زمن الخدمة بزمن الإنهاء وهل ده كويس ولا وحش.",
+            "qGiven": [
+                "3 levels: q1 = 5, q2 = 10, q3 = infinity",
+                "FIFO order inside each level: A, B, C, D, E, F",
+                "Service times: A 40, B 5, C 10, D 20, E 13, F 2",
+                "All six arrive at time 0, no other jobs arrive"
+            ],
+            "idea": "امشي دورة ورا دورة: كل الشغلان بتاخد شريحة المستوى الأول بالترتيب، اللي يخلص يخرج، واللي يفضل ينزل مستوى. بعد كده المستوى التاني بالترتيب، وهكذا.",
+            "steps": [
+                "المستوى الأول (q1 = 5): A 0-5 (فاضل 35)، B 5-10 (خلص)، C 10-15 (فاضل 5)، D 15-20 (فاضل 15)، E 20-25 (فاضل 8)، F 25-30 (خلص).",
+                "اللي فاضل ينزل المستوى التاني بالترتيب: A (35)، C (5)، D (15)، E (8).",
+                "المستوى التاني (q2 = 10): A 30-40 (فاضل 25)، C 40-45 (خلص)، D 45-55 (فاضل 5)، E 55-63 (خلص).",
+                "اللي فاضل ينزل المستوى التالت (بلا نهاية): A (25) 63-88، بعدها D (5) 88-93.",
+                "النتيجة: B خلص عند 10 من المستوى الأول، F عند 30 من المستوى الأول، C عند 45 من التاني، E عند 63 من التاني، A عند 88 من التالت، D عند 93 من التالت."
+            ],
+            "answer": "B: 10 (level 1)، F: 30 (level 1)، C: 45 (level 2)، E: 63 (level 2)، A: 88 (level 3)، D: 93 (level 3).\nالملاحظة: ترتيب الإنهاء مش مرتبط بزمن الخدمة. F أقصر شغلانة (2) خلصت بعد B (5)، و D (20) خلصت بعد E (13). السبب إن الـ FIFO جوه المستوى بيخلي الشغلانة القصيرة تستنى اللي قبلها في نفس المستوى، والشغلانة الطويلة بتنزل مستوى فبتتأخر أكتر. ده مقبول في التشغيل العام (الشغل القصير بيفضل في المستويات العليا)، بس وحش للشغلانة القصيرة اللي جاية في آخر الطابور.",
+            "answerBlocks": [
+                {
+                    "k": "table",
+                    "head": [
+                        "Job",
+                        "Service",
+                        "Level 1",
+                        "Level 2",
+                        "Level 3",
+                        "Finish",
+                        "Level"
+                    ],
+                    "rows": [
+                        [
+                            "A",
+                            "40",
+                            "0-5 (35 left)",
+                            "30-40 (25 left)",
+                            "63-88",
+                            "88",
+                            "3"
+                        ],
+                        [
+                            "B",
+                            "5",
+                            "5-10",
+                            "-",
+                            "-",
+                            "10",
+                            "1"
+                        ],
+                        [
+                            "C",
+                            "10",
+                            "10-15 (5 left)",
+                            "40-45",
+                            "-",
+                            "45",
+                            "2"
+                        ],
+                        [
+                            "D",
+                            "20",
+                            "15-20 (15 left)",
+                            "45-55 (5 left)",
+                            "88-93",
+                            "93",
+                            "3"
+                        ],
+                        [
+                            "E",
+                            "13",
+                            "20-25 (8 left)",
+                            "55-63",
+                            "-",
+                            "63",
+                            "2"
+                        ],
+                        [
+                            "F",
+                            "2",
+                            "25-30",
+                            "-",
+                            "-",
+                            "30",
+                            "1"
+                        ]
+                    ],
+                    "ltr": true
+                },
+                {
+                    "k": "note",
+                    "title": "الشيت ما فيهوش حل للسؤال ده",
+                    "t": "ده آخر جزء في الشيت عنوانه Problems [without solution]، فمفيش إجابة مطبوعة. الحل فوق مشتق خطوة بخطوة.",
+                    "tone": "warning"
+                }
+            ],
+            "trap": "خلي بالك: الشغلانة بترجع للمستوى الأول كل مرة ترجع من الـ I/O، لكن هنا مفيش I/O خالص، فكل شغلانة بتنزل مستوى مرة واحدة بس في كل شريحة تاخدها. و q3 = infinity معناها إن اللي بيوصلها بيخلص فيها.",
+            "q": "احسب وقت إنهاء كل شغلانة والمستوى اللي خلصت منه، وبعدين قول ملاحظتك على علاقة زمن الخدمة بزمن الإنهاء وهل ده كويس ولا وحش."
+        },
+        {
+            "n": 14,
+            "qEn": "Q2: SRT & RR\n9.1. Consider the following workload:\n\nProcess | Burst Time | Priority | Arrival Time\nP1 | 50 ms | 4 | 0 ms\nP2 | 20 ms | 1 | 20 ms\nP3 | 100 ms | 3 | 40 ms\nP4 | 40 ms | 2 | 60 ms\n\na. Show the schedule using shortest remaining time, nonpreemptive priority (a smaller priority number implies higher priority) and round robin with quantum 30 ms. Use time scale diagram as shown below for the FCFS example to show the schedule for each requested scheduling policy.\nb. What is the average waiting time of the above scheduling policies?",
+            "qWant": "ارسم التنفيذ لـ SRT، والـ nonpreemptive priority، والـ RR بـ q = 30، وبعدين احسب متوسط وقت الانتظار لكل سياسة.",
+            "qGiven": [
+                "P1: burst 50, priority 4, arrival 0",
+                "P2: burst 20, priority 1, arrival 20",
+                "P3: burst 100, priority 3, arrival 40",
+                "P4: burst 40, priority 2, arrival 60",
+                "Smaller priority number = higher priority",
+                "RR quantum = 30 ms"
+            ],
+            "idea": "تلات سياسات على نفس الجدول. في SRT الاختيار مع كل وصول، وفي priority الاختيار عند الإنهاء بس (غير استباقي)، وفي RR الترتيب بالدور مع شريحة 30.",
+            "steps": [
+                "SRT: P1 0-20، عند 20 P2 يوصل (20) و P1 فاضل له 30 ⇒ P2 ياخد 20-40 ويخلص. عند 40 P3 يوصل (100) و P1 فاضل 30 ⇒ P1 40-70 ويخلص. عند 70 P4 (40) أقصر من P3 (100) ⇒ P4 70-110. P3 110-210.",
+                "Nonpreemptive priority: P1 لوحده 0-50. عند 50 الموجود P2 (أولوية 1) و P3 (3) ⇒ P2 50-70. عند 70 P4 (2) قبل P3 (3) ⇒ P4 70-110. P3 110-210.",
+                "RR q = 30: P1 0-30 (فاضل 20)، P2 30-50 (خلص)، P3 50-80 (فاضل 70)، P1 80-100 (خلص)، P4 100-130 (خلص)، P3 130-160، 160-190، 190-200 (خلص).",
+                "وقت الانتظار = (وقت الإنهاء - الوصول) - زمن الخدمة.",
+                "SRT: P1 (70-0-50)=20، P2 (40-20-20)=0، P3 (210-40-100)=70، P4 (110-60-40)=10 ⇒ المتوسط 25.",
+                "Priority: P1 0، P2 (70-20-20)=30، P3 70، P4 (110-60-40)=10 ⇒ المتوسط 27.5.",
+                "RR: P1 (100-50)=50، P2 (50-20-20)=10، P3 (200-140)=60، P4 (130-60-40)=30 ⇒ المتوسط 37.5."
+            ],
+            "answer": "SRT: P1 70، P2 40، P3 210، P4 110 — متوسط الانتظار 25 ms\nNonpreemptive priority: P1 50، P2 70، P3 210، P4 110 — متوسط الانتظار 27.5 ms\nRR q = 30: P1 100، P2 50، P3 200، P4 130 — متوسط الانتظار 37.5 ms",
+            "answerBlocks": [
+                {
+                    "k": "code",
+                    "t": "SRT\n P1 0-20 | P2 20-40 | P1 40-70 | P4 70-110 | P3 110-210\n\nNonpreemptive priority\n P1 0-50 | P2 50-70 | P4 70-110 | P3 110-210\n\nRound Robin q = 30\n P1 0-30 | P2 30-50 | P3 50-80 | P1 80-100 | P4 100-130 | P3 130-160 | P3 160-190 | P3 190-200",
+                    "caption": "Execution pattern"
+                },
+                {
+                    "k": "table",
+                    "head": [
+                        "Policy",
+                        "P1 wait",
+                        "P2 wait",
+                        "P3 wait",
+                        "P4 wait",
+                        "Average"
+                    ],
+                    "rows": [
+                        [
+                            "SRT",
+                            "20",
+                            "0",
+                            "70",
+                            "10",
+                            "25"
+                        ],
+                        [
+                            "Priority",
+                            "0",
+                            "30",
+                            "70",
+                            "10",
+                            "27.5"
+                        ],
+                        [
+                            "RR q = 30",
+                            "50",
+                            "10",
+                            "60",
+                            "30",
+                            "37.5"
+                        ]
+                    ],
+                    "ltr": true
+                },
+                {
+                    "k": "note",
+                    "title": "الشيت ما فيهوش حل للسؤال ده",
+                    "t": "السؤال في الجزء اللي عنوانه Problems [without solution]، فمفيش إجابة مطبوعة. الحل فوق مشتق بالكامل.",
+                    "tone": "warning"
+                }
+            ],
+            "trap": "خلي بالك: الـ priority هنا غير استباقي، فالعملية اللي بتاخد المعالج بتكمّل لحد ما تخلص حتى لو وصلت عملية بأولوية أعلى. كمان في RR لما العملية تخلص قبل نهاية الشريحة، الشريحة بتقطع والعملية اللي بعدها بتبدأ فورًا.",
+            "q": "ارسم التنفيذ لـ SRT، والـ nonpreemptive priority، والـ RR بـ q = 30، وبعدين احسب متوسط وقت الانتظار لكل سياسة."
+        },
+        {
+            "n": 15,
+            "qEn": "Q3: RR\n9.2. What factors determine the time quantum in round robin scheduling? Consider the system:\n\nProcess | Arrival Time | Processing Time\nP1 | 0 | 12\nP2 | 2 | 6\nP3 | 8 | 18\nP4 | 10 | 4\n\nContext switch takes a time of 1 unit. Compute the average turnaround time of the processes for the time quanta q = 2, q = 4, and q = 8 respectively.",
+            "qWant": "قول إيه العوامل اللي بتحدد الـ quantum، وبعدين احسب متوسط الـ turnaround لتلات شرائح q = 2 و 4 و 8 مع context switch = 1.",
+            "qGiven": [
+                "P1: arrival 0, processing 12",
+                "P2: arrival 2, processing 6",
+                "P3: arrival 8, processing 18",
+                "P4: arrival 10, processing 4",
+                "Context switch = 1 time unit",
+                "Quanta to compare: q = 2, q = 4, q = 8"
+            ],
+            "idea": "الـ quantum بيتحدد بعاملين: طول الـ CPU burst الغالب، وسعر الـ context switch. لو صغير جدًا، الـ switches تاكل الوقت. لو كبير جدًا، RR بيقرب من FCFS. والسؤال ده بيوريك الفرق بالأرقام.",
+            "steps": [
+                "العوامل: (1) طول الـ CPU burst المعتاد للعمليات — الـ quantum لازم يكون أكبر شويه منه. (2) تكلفة الـ context switch — كل ما الـ switch أغلى، الـ quantum لازم يكبر. (3) حجم النظام وعدد العمليات — عدد كبير بيحتاج شرائح أقصر لزمن استجابة أحسن. (4) هدف النظام: زمن استجابة قصير (تفاعلي) ولا throughput أعلى (batch).",
+                "q = 2: كل شريحة بتتوه 1 وحدة switch. الترتيب: P1 0-2، sw، P2 3-5، sw، P1 6-8، sw، P2 9-11، sw، P3 12-14، sw، P1 15-17، sw، P4 18-20، sw، P2 21-23 (خلص)، P3 24-26، P1 27-29، P4 30-32 (خلص)، P3 33-35، P1 36-38، P3 39-41، P1 42-44 (خلص)، P3 45-47، 48-50، 51-53، 54-56، 57-59 (خلص).",
+                "q = 4: P1 0-4، sw، P2 5-9، sw، P1 10-14، sw، P3 15-19، sw، P2 20-22 (خلص)، sw، P4 23-27 (خلص)، sw، P1 28-32 (خلص)، sw، P3 33-37، 38-42، 43-47، 48-50 (خلص).",
+                "q = 8: P1 0-8، sw، P2 9-15 (خلص)، sw، P3 16-24، sw، P1 25-29 (خلص)، sw، P4 30-34 (خلص)، sw، P3 35-43، sw، P3 44-46 (خلص).",
+                "الـ turnaround = وقت الإنهاء - وقت الوصول، والمتوسط = مجموعه ÷ 4."
+            ],
+            "answer": "q = 2: P1 44، P2 23، P3 59، P4 32 ⇒ متوسط الـ turnaround = 34.5\nq = 4: P1 32، P2 22، P3 50، P4 27 ⇒ المتوسط = 27.75\nq = 8: P1 29، P2 15، P3 46، P4 34 ⇒ المتوسط = 26\nكل ما الـ quantum كبر (في المدى ده) متوسط الـ turnaround قل، لأن الـ context switch (وحدة لكل شريحة) بيبقى نسبة أكبر من الوقت لما الشريحة صغيرة.",
+            "answerBlocks": [
+                {
+                    "k": "table",
+                    "head": [
+                        "q",
+                        "P1 finish",
+                        "P2 finish",
+                        "P3 finish",
+                        "P4 finish",
+                        "Average TAT"
+                    ],
+                    "rows": [
+                        [
+                            "2",
+                            "44",
+                            "23",
+                            "59",
+                            "32",
+                            "34.5"
+                        ],
+                        [
+                            "4",
+                            "32",
+                            "22",
+                            "50",
+                            "27",
+                            "27.75"
+                        ],
+                        [
+                            "8",
+                            "29",
+                            "15",
+                            "46",
+                            "34",
+                            "26"
+                        ]
+                    ],
+                    "ltr": true
+                },
+                {
+                    "k": "note",
+                    "title": "الشيت ما فيهوش حل للسؤال ده",
+                    "t": "السؤال في جزء Problems [without solution]، فمفيش إجابة مطبوعة. الحساب فوق مشتق بالكامل مع الـ context switch محسوب بعد كل شريحة.",
+                    "tone": "warning"
+                }
+            ],
+            "trap": "خلي بالك من الـ context switch: بيتحسب بعد كل شريحة، حتى لو العملية خلصت قبل نهاية الشريحة، وقبل ما العملية اللي بعدها تبدأ. لو نسيته، كل أزمنة الإنهاء هتطلع أصغر من الصح.",
+            "q": "قول إيه العوامل اللي بتحدد الـ quantum، وبعدين احسب متوسط الـ turnaround لتلات شرائح q = 2 و 4 و 8 مع context switch = 1."
+        },
+        {
+            "n": 16,
+            "qEn": "Q4: RR Variation\n9.11. Consider a variation of round robin scheduling, say NRR scheduling. In NRR scheduling, each process can have its own time quantum, q. The value of q starts out at 40 ms and decreases by 10 ms each time it goes through the round robin queue, until it reaches a minimum of 10 ms. Thus, long jobs get decreasingly shorter time slices. Analyze this scheduling algorithm for three jobs A, B, and C that arrive in the system having estimated burst times of 100 ms, 120 ms, and 60 ms respectively. Also identify some advantages and disadvantages that are associated with this algorithm.",
+            "qWant": "حلّل NRR (الـ quantum بيبدأ 40 وينقص 10 كل دورة لحد 10) لتلات شغلان بأزمنة 100 و 120 و 60، وقول مزايا وعيوب الخوارزمية.",
+            "qGiven": [
+                "NRR: q starts at 40 ms, decreases by 10 ms each pass through the queue, minimum 10 ms",
+                "Job A: burst 100 ms",
+                "Job B: burst 120 ms",
+                "Job C: burst 60 ms",
+                "All three arrive at time 0"
+            ],
+            "idea": "دي Round Robin بس الشريحة بتصغر كل دورة. أول دورة الشريحة 40، والتانية 30، والتالتة 20، وبعد كده 10 لحد ما يخلصوا.",
+            "steps": [
+                "الدورة الأولى (q = 40): A 0-40 (فاضل 60)، B 40-80 (فاضل 80)، C 80-120 (فاضل 20).",
+                "الدورة التانية (q = 30): A 120-150 (فاضل 30)، B 150-180 (فاضل 50)، C 180-200 (خلص عند 200).",
+                "الدورة التالتة (q = 20): A 200-220 (فاضل 10)، B 220-240 (فاضل 30).",
+                "الدورة الرابعة (q = 10): A 240-250 (خلص عند 250)، B 250-260 (فاضل 20).",
+                "الدورة الخامسة (q = 10): B 260-270 (فاضل 10)، ثم 270-280 (خلص عند 280).",
+                "المزايا: بيقلل متوسط زمن الاستجابة للشغل القصير (C خلصت قبل A و B)، وبيقلل عدد الشرائح الضايعة في آخر عمر العملية (الشريحة صغيرة في الآخر). العيوب: الشغل الطويل بيتعاقب أكتر من RR العادي (B خلصت عند 280)، وحساب الشريحة لكل عملية بيزوّد تعقيد الـ scheduler."
+            ],
+            "answer": "A تخلص عند 250، B عند 280، C عند 200.\nTurnaround: A 250، B 280، C 200 (الكل وصل عند 0).\nالمزايا: عدالة أعلى للشغل القصير، وشرائح صغيرة في آخر عمر العملية. العيوب: الشغل الطويل بيتأخر أكتر، وحساب الـ quantum لكل عملية بيزيد التعقيد.",
+            "answerBlocks": [
+                {
+                    "k": "code",
+                    "t": "q = 40:  A 0-40    | B 40-80   | C 80-120\nq = 30:  A 120-150  | B 150-180 | C 180-200  <- C finishes 200\nq = 20:  A 200-220  | B 220-240\nq = 10:  A 240-250  <- A finishes 250\nq = 10:  B 250-260  | B 260-270 | B 270-280  <- B finishes 280",
+                    "caption": "Execution pattern"
+                },
+                {
+                    "k": "note",
+                    "title": "الشيت ما فيهوش حل للسؤال ده",
+                    "t": "السؤال في جزء Problems [without solution]. الحل فوق مشتق خطوة بخطوة.",
+                    "tone": "warning"
+                }
+            ],
+            "trap": "خلي بالك: الشريحة بتصغر كل دورة، لكن بتنقص لحد 10 بس ومش بتنزل تحتها. فالشغل الطويل في آخر عمره بياخد شرائح 10 ثابتة، وده اللي بيمنعه من إنه يخلص بسرعة.",
+            "q": "حلّل NRR (الـ quantum بيبدأ 40 وينقص 10 كل دورة لحد 10) لتلات شغلان بأزمنة 100 و 120 و 60، وقول مزايا وعيوب الخوارزمية."
+        },
+        {
+            "n": 17,
+            "qEn": "Q5: RR & FCFS & SPN\n9.16. Five batch jobs, A through E, arrive at a computer center at essentially the same time. They have an estimated running time of 15, 9, 3, 6, and 12 minutes, respectively. Their (externally defined) priorities are 6, 3, 7, 9, and 4, respectively, with a lower value corresponding to a higher priority. For each of the following scheduling algorithms, determine the turnaround time for each process and the average turnaround for all jobs. Ignore process switching overhead. Explain how you arrived at your answers. In the last three cases, assume only one job at a time runs until it finishes, and all jobs are completely processor bound.\na. round robin with a time quantum of 1 minute\nb. priority scheduling\nc. FCFS (run in order 15, 9, 3, 6, and 12)\nd. shortest job first",
+            "qWant": "احسب الـ turnaround لكل شغلانة والمتوسط لأربع سياسات: RR بـ q = 1، والـ priority، والـ FCFS بالترتيب المعطى، والـ SJF.",
+            "qGiven": [
+                "Jobs and running times: A 15, B 9, C 3, D 6, E 12 minutes",
+                "Priorities: A 6, B 3, C 7, D 9, E 4 (lower value = higher priority)",
+                "All five arrive at essentially the same time",
+                "Ignore process switching overhead",
+                "FCFS order for part c: 15, 9, 3, 6, 12 (i.e. A, B, C, D, E)"
+            ],
+            "idea": "نفس الخمس شغلان بأربع سياسات. في RR الشغل بيتوزّع بالتساوي، وفي priority الترتيب بالأولوية، وفي FCFS بالترتيب اللي وصلوا بيه، وفي SJF بالأقصر الأول.",
+            "steps": [
+                "RR q = 1: كل دورة بتدي كل شغلانة وحدة. C محتاجة 3 ⇒ بتخلص في الدورة التالتة عند 13. D (6) في الدورة السادسة عند 29. B (9) في الدورة التاسعة عند 42. E (12) في الدورة 12 عند 60. A (15) في الدورة 15 عند 71.",
+                "Priority: الترتيب B (3) ثم E (4) ثم A (6) ثم C (7) ثم D (9): B 0-9، E 9-21، A 21-36، C 36-39، D 39-45.",
+                "FCFS بالترتيب A, B, C, D, E: A 15، B 24، C 27، D 33، E 45.",
+                "SJF: C (3) 0-3، D (6) 3-9، B (9) 9-18، E (12) 18-30، A (15) 30-45.",
+                "الـ turnaround = وقت الإنهاء - وقت الوصول، والكل وصل في نفس اللحظة فبناخد وقت الإنهاء على طول."
+            ],
+            "answer": "RR q = 1: A 71، B 42، C 13، D 29، E 60 ⇒ المتوسط 43\nPriority: A 36، B 9، C 39، D 45، E 21 ⇒ المتوسط 30\nFCFS: A 15، B 24، C 27، D 33، E 45 ⇒ المتوسط 28.8\nSJF: A 45، B 18، C 3، D 9، E 30 ⇒ المتوسط 21\nSJF هو الأفضل في المتوسط، و RR بـ q = 1 هو الأوحش لأنه بيوزّع الوقت على الكل بدل ما يخلص الشغل القصير الأول.",
+            "answerBlocks": [
+                {
+                    "k": "table",
+                    "head": [
+                        "Policy",
+                        "A",
+                        "B",
+                        "C",
+                        "D",
+                        "E",
+                        "Average"
+                    ],
+                    "rows": [
+                        [
+                            "RR q = 1",
+                            "71",
+                            "42",
+                            "13",
+                            "29",
+                            "60",
+                            "43"
+                        ],
+                        [
+                            "Priority",
+                            "36",
+                            "9",
+                            "39",
+                            "45",
+                            "21",
+                            "30"
+                        ],
+                        [
+                            "FCFS",
+                            "15",
+                            "24",
+                            "27",
+                            "33",
+                            "45",
+                            "28.8"
+                        ],
+                        [
+                            "SJF",
+                            "45",
+                            "18",
+                            "3",
+                            "9",
+                            "30",
+                            "21"
+                        ]
+                    ],
+                    "ltr": true
+                },
+                {
+                    "k": "note",
+                    "title": "الشيت ما فيهوش حل للسؤال ده",
+                    "t": "السؤال في جزء Problems [without solution]. الأرقام فوق مشتقة بالكامل، ومفيش أي overhead محسوب زي ما السؤال طالب.",
+                    "tone": "warning"
+                }
+            ],
+            "trap": "خلي بالك: في RR بـ q = 1، العملية اللي محتاجة 3 دقايق مش بتخلص عند 3، بتخلص بعد ما كل الشغلان التانية تاخد دورها في كل دورة. علشان كده C بتخلص عند 13 مش عند 3.",
+            "q": "احسب الـ turnaround لكل شغلانة والمتوسط لأربع سياسات: RR بـ q = 1، والـ priority، والـ FCFS بالترتيب المعطى، والـ SJF."
+        },
+        {
+            "n": 18,
+            "qEn": "Q6: HRRN\nA) For the shown jobs in the ready queue of a system using highest response ratio next scheduling, what is the order in which these jobs will finish. The scheduling is non-preemptive. Time now is 20. There are no other processes in the system.\n\nJob | X | Y | Z | W\nService time | 8 | 14 | 30 | 5\nArrival Time | 12 | 4 | 15 | 8\n\nB) How can you modify the HRRN algorithm to avoid starvation?",
+            "qWant": "رتّب الشغلان بأربعة بترتيب إنهائهم بـ HRRN والوقت الحالي 20، وبعدين قول إزاي تعدّل الخوارزمية علشان تمنع الـ starvation.",
+            "qGiven": [
+                "X: service 8, arrival 12",
+                "Y: service 14, arrival 4",
+                "Z: service 30, arrival 15",
+                "W: service 5, arrival 8",
+                "Non-preemptive, time now = 20, no other processes"
+            ],
+            "idea": "الوقت الحالي 20 يعني كل الشغلان وصلت خلاص، والانتظار الحقيقي لكل واحدة = 20 - وقت وصولها. بعد كده كل عملية بتشتغل بتزوّد انتظار الباقي بمقدار خدمتها.",
+            "steps": [
+                "عند t = 20: انتظار X = 20-12 = 8، Y = 20-4 = 16، Z = 20-15 = 5، W = 20-8 = 12.",
+                "RR(X) = (8+8)/8 = 2، RR(Y) = (16+14)/14 = 2.143، RR(Z) = (5+30)/30 = 1.167، RR(W) = (12+5)/5 = 3.4 ⇒ W تاخد 20-25 وتخلص.",
+                "عند 25: انتظار X = 13 ⇒ (13+8)/8 = 2.625، Y = 21 ⇒ (21+14)/14 = 2.5، Z = 10 ⇒ (10+30)/30 = 1.333 ⇒ X تاخد 25-33 وتخلص.",
+                "عند 33: Y = 29 ⇒ (29+14)/14 = 3.07، Z = 18 ⇒ (18+30)/30 = 1.6 ⇒ Y تاخد 33-47.",
+                "بعدها Z لوحدها 47-77.",
+                "(B) الـ HRRN أصلاً بيقلل الـ starvation لأن النسبة بتكبر مع الانتظار، لكن مش بيمنعه تمامًا لو الشغل الجديد بيوصل باستمرار بنسبة أعلى. التعديل: aging — زوّد أولوية العملية بمقدار ثابت كل فترة انتظار (أو حدد حد أقصى للانتظار وبعده تاخد المعالج بالقوة)."
+            ],
+            "answer": "A) ترتيب الإنهاء: W ثم X ثم Y ثم Z. أزمنة الإنهاء: W 25، X 33، Y 47، Z 77.\nB) تعديل HRRN لمنع الـ starvation: aging — الأولوية (أو النسبة) بتزيد كل ما الانتظار يطول، أو حد أقصى للانتظار (max wait) وبعده العملية تخدم بالقوة، أو خلط HRRN مع استباق بحيث أقدم عملية تاخد المعالج بعد حد معين.",
+            "answerBlocks": [
+                {
+                    "k": "table",
+                    "head": [
+                        "Time",
+                        "RR(X)",
+                        "RR(Y)",
+                        "RR(Z)",
+                        "RR(W)",
+                        "Chosen"
+                    ],
+                    "rows": [
+                        [
+                            "20",
+                            "(8+8)/8 = 2",
+                            "(16+14)/14 = 2.14",
+                            "(5+30)/30 = 1.17",
+                            "(12+5)/5 = 3.4",
+                            "W (20-25)"
+                        ],
+                        [
+                            "25",
+                            "(13+8)/8 = 2.63",
+                            "(21+14)/14 = 2.5",
+                            "(10+30)/30 = 1.33",
+                            "-",
+                            "X (25-33)"
+                        ],
+                        [
+                            "33",
+                            "-",
+                            "(29+14)/14 = 3.07",
+                            "(18+30)/30 = 1.6",
+                            "-",
+                            "Y (33-47)"
+                        ],
+                        [
+                            "47",
+                            "-",
+                            "-",
+                            "-",
+                            "-",
+                            "Z (47-77)"
+                        ]
+                    ],
+                    "ltr": true
+                },
+                {
+                    "k": "note",
+                    "title": "الشيت ما فيهوش حل للسؤال ده",
+                    "t": "السؤال في جزء Problems [without solution]. الحل فوق مشتق بالكامل.",
+                    "tone": "warning"
+                }
+            ],
+            "trap": "خلي بالك: الـ waiting time هنا لازم يتحسب من وقت الوصول الحقيقي (time now - arrival)، مش زي المسألة اللي فاتت اللي كانت بتديك الـ waiting time جاهز. لو حسبتها غلط، Z (خدمة 30) هتطلع أعلى نسبة وتبوّظ الترتيب كله.",
+            "q": "رتّب الشغلان بأربعة بترتيب إنهائهم بـ HRRN والوقت الحالي 20، وبعدين قول إزاي تعدّل الخوارزمية علشان تمنع الـ starvation."
         }
     ]
 };
