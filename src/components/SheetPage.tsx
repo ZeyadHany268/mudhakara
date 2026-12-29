@@ -15,7 +15,78 @@ import { AskButton, blocksText } from './AskButton';
  * Every one of those is its own panel, and the traps get a callout of their own
  * so they are never buried inside a paragraph.
  */
+
+/** The previous, flat layout. Kept while the new one is only approved on sheet 1. */
+function LegacySheet({ subject, sheet }: { subject: FullSubject; sheet: Sheet }) {
+    return (
+        <article className="prose">
+            <header className="page-head">
+                <div className="crumb">
+                    <Link to={`/${subject.id}`}>{subject.name}</Link>
+                    <span>/</span>
+                    <Link to={`/${subject.id}/sheets`}>الشيتات</Link>
+                    <span>/</span>
+                    <span>{`شيت ${sheet.num}`}</span>
+                </div>
+                <h1>{sheet.titleAr}</h1>
+                <p className="sub">{sheet.titleEn}</p>
+                <div className="page-meta">
+                    <span>
+                        <b>{sheet.problems.length}</b> مسألة محلولة
+                    </span>
+                </div>
+            </header>
+
+            <div className="callout">
+                <b>المصدر</b>
+                {bidi(`${sheet.source} — ${sheet.covers}`)}
+            </div>
+
+            <nav className="chips" aria-label="مسائل الشيت">
+                {sheet.problems.map((p) => (
+                    <button key={p.n} type="button" className="chip" onClick={() => scrollToId(`p-${p.n}`)}>
+                        {`مسألة ${p.n}`}
+                    </button>
+                ))}
+            </nav>
+
+            {sheet.problems.map((p) => (
+                <section id={`p-${p.n}`} className="section" key={p.n}>
+                    <h2>{`مسألة ${p.n}`}</h2>
+                    <Prose text={p.q} />
+                    {p.qBlocks && <BlockList blocks={p.qBlocks} />}
+                    <p className="idea">{rich(`الفكرة: ${p.idea}`)}</p>
+                    <ol>
+                        {p.steps.map((step, i) => (
+                            <li key={i}>{rich(step)}</li>
+                        ))}
+                    </ol>
+                    <div className="callout">
+                        <b>الإجابة</b>
+                        <Prose text={p.answer} />
+                        {p.answerBlocks && <BlockList blocks={p.answerBlocks} />}
+                    </div>
+                </section>
+            ))}
+
+            <nav className="pager">
+                <Link className="pager-link" to={`/${subject.id}/sheets`}>
+                    <span>رجوع</span>
+                    <b>كل الشيتات</b>
+                </Link>
+                <span />
+            </nav>
+        </article>
+    );
+}
+
 export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: Sheet }) {
+    // The new layout is approved on sheet 1 only until he has seen it.
+    if (sheet.num !== '1') return <LegacySheet subject={subject} sheet={sheet} />;
+    return <SheetPageNew subject={subject} sheet={sheet} />;
+}
+
+function SheetPageNew({ subject, sheet }: { subject: FullSubject; sheet: Sheet }) {
     const [active, setActive] = React.useState<number | null>(null);
 
     React.useEffect(() => {
