@@ -175,9 +175,9 @@ export const S4: Sheet = {
                         "Arrival",
                         "Service",
                         "Finish",
-                        "Turnaround\n= Finish - Arrival",
-                        "Normalized TA\n= Turnaround / Service",
-                        "Wait Time\n= Turnaround - Service"
+                        "Turnaround",
+                        "Norm. TA",
+                        "Wait"
                     ],
                     "rows": [
                         [
@@ -244,9 +244,9 @@ export const S4: Sheet = {
                         "Arrival",
                         "Service",
                         "Finish",
-                        "Turnaround\n= Finish - Arrival",
-                        "Normalized TA\n= Turnaround / Service",
-                        "Wait Time\n= Turnaround - Service"
+                        "Turnaround",
+                        "Norm. TA",
+                        "Wait"
                     ],
                     "rows": [
                         [
@@ -313,9 +313,9 @@ export const S4: Sheet = {
                         "Arrival",
                         "Service",
                         "Finish",
-                        "Turnaround\n= Finish - Arrival",
-                        "Normalized TA\n= Turnaround / Service",
-                        "Wait Time\n= Turnaround - Service"
+                        "Turnaround",
+                        "Norm. TA",
+                        "Wait"
                     ],
                     "rows": [
                         [
@@ -382,9 +382,9 @@ export const S4: Sheet = {
                         "Arrival",
                         "Service",
                         "Finish",
-                        "Turnaround\n= Finish - Arrival",
-                        "Normalized TA\n= Turnaround / Service",
-                        "Wait Time\n= Turnaround - Service"
+                        "Turnaround",
+                        "Norm. TA",
+                        "Wait"
                     ],
                     "rows": [
                         [
@@ -451,9 +451,9 @@ export const S4: Sheet = {
                         "Arrival",
                         "Service",
                         "Finish",
-                        "Turnaround\n= Finish - Arrival",
-                        "Normalized TA\n= Turnaround / Service",
-                        "Wait Time\n= Turnaround - Service"
+                        "Turnaround",
+                        "Norm. TA",
+                        "Wait"
                     ],
                     "rows": [
                         [
@@ -535,9 +535,9 @@ export const S4: Sheet = {
                     "head": [
                         "Job",
                         "Service",
-                        "Remaining after level 1 (q1 = 60)",
-                        "Remaining after level 2 (q2 = 40)",
-                        "Remaining after level 3 (q3 = 20)"
+                        "After L1 (q1 = 60)",
+                        "After L2 (q2 = 40)",
+                        "After L3 (q3 = 20)"
                     ],
                     "rows": [
                         [
@@ -739,10 +739,10 @@ export const S4: Sheet = {
                     "k": "table",
                     "head": [
                         "Prediction",
-                        "Actual T",
-                        "Exponential (α = 0.8)",
-                        "Simple average",
-                        "Burst index"
+                        "Actual",
+                        "Exp. (α = 0.8)",
+                        "Simple avg.",
+                        "Index"
                     ],
                     "rows": [
                         [
