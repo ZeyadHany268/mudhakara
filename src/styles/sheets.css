@@ -605,3 +605,74 @@
         display: none;
     }
 }
+
+/* ---------- tables inside a sheet panel ---------- */
+/* A table sits inside the panel's padding, on an opaque surface, with its own
+   scroll box: the sticky header used elsewhere would only paint its band over
+   part of the row here, and the panel's gradient shows through the cells. */
+.sh-answer .table-wrap,
+.sh-given .table-wrap {
+    margin: 14px 0 0;
+    border: 1px solid color-mix(in oklab, var(--accent) 30%, var(--line));
+    border-radius: 12px;
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.sh-answer .table-wrap .scroll,
+.sh-given .table-wrap .scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.sh-answer table.data,
+.sh-given table.data {
+    width: 100%;
+    background: var(--surface);
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.sh-answer table.data thead th,
+.sh-given table.data thead th {
+    position: static;
+    padding: 10px 12px;
+    background: color-mix(in oklab, var(--accent) 15%, var(--surface));
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.sh-answer table.data tbody td,
+.sh-given table.data tbody td {
+    padding: 10px 12px;
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    font-weight: 500;
+    vertical-align: top;
+}
+
+.sh-answer table.data tbody tr:nth-child(even) td,
+.sh-given table.data tbody tr:nth-child(even) td {
+    background: color-mix(in oklab, var(--accent) 5%, var(--surface));
+}
+
+.sh-answer .table-wrap figcaption,
+.sh-given .table-wrap figcaption {
+    padding: 9px 12px;
+    border-top: 1px solid var(--line-soft);
+    background: color-mix(in oklab, var(--accent) 4%, var(--surface));
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--ink-3);
+}
+
+/* nothing inside a panel may push the card wider than the reading column */
+.sh-answer,
+.sh-given {
+    min-width: 0;
+}
