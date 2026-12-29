@@ -370,6 +370,178 @@ export const S5: Sheet = {
         },
         {
             "n": 5,
+            "qEn": "Q1: Gang Uniform Scheduling & Time Now\nConsider the following information about a set of processes and their threads. Related threads per process are shown. Assume a multi-processor system uses a gang uniform scheduling on THREE CPUs. Time now is 4.\n1. Show the complete execution trace of each CPU?\n2. Calculate the finish time of each thread in each process?\n(Note: during the scheduling of the threads, if more than one processor is available, start from the first one)",
+            "qWant": "تلات معالجات، gang scheduling، والوقت الحالي 4. الـ threads المرتبطة ببعض (اللي بينها قوس) لازم تشتغل مع بعض. اعرض trace كل معالج واحسب وقت إنهاء كل thread.",
+            "qGiven": [
+                "CPUs: 3, gang scheduling, time now 4",
+                "Related threads must run at the same moment; an unbraced thread is a gang of one and can run alone",
+                "P1: arrival 0, gang {T1 service 5, T2 service 3}",
+                "P2: arrival 3, T1 service 2 alone, gang {T2 service 1, T3 service 4}",
+                "P3: arrival 5, gang {T1 service 1, T2 service 2, T3 service 2}, T4 service 3 alone",
+                "P4: arrival 7, T1 service 7 and T2 service 3, no braces so each runs on its own"
+            ],
+            "idea": "A gang starts only when all of its threads can start at the same moment on free CPUs, and the process keeps those CPUs until its longest thread in that gang ends. Threads without a brace are scheduled on their own like load sharing.",
+            "steps": [
+                "At 4 the ready gangs are P1's gang (2 CPUs, threads 5 and 3), P2T1 (1 CPU, 2) and P2's gang (2 CPUs, threads 1 and 4). P1 arrived first, so its gang takes CPU1 and CPU2 from 4; P2T1 takes CPU3 from 4 to 6.",
+                "P2's gang needs 2 CPUs and only one is free (CPU3 from 6), so it waits. P1T2 ends at 7 but P1's gang keeps its two CPUs until P1T1 ends at 9.",
+                "At 9 P1's gang ends and all three CPUs are free. P2's gang starts on CPU1 and CPU2: T2 9-10, T3 9-13. CPU3 goes to the next process in arrival order, P3, and the only part of P3 that fits in one CPU is T4 (its other three threads are a gang of 3): T4 9-12.",
+                "At 12 P3T4 ends, but P3's gang of 3 still cannot start while P2's gang holds two CPUs. At 13 P2's gang ends, so P3's gang runs 13-15: T1 ends at 14, T2 and T3 at 15.",
+                "At 15 P4's two threads start on two CPUs: T2 15-18 and T1 15-22."
+            ],
+            "answer": "P1: T1 = 9, T2 = 7.  P2: T1 = 6, T2 = 10, T3 = 13.  P3: T1 = 14, T2 = 15, T3 = 15, T4 = 12.  P4: T1 = 22, T2 = 18.\nThe sheet leaves the answer empty, so this is derived: gang starts at 4 (P1), 9 (P2), 13 (P3) and 15 (P4).",
+            "answerBlocks": [
+                {
+                    "k": "table",
+                    "head": [
+                        "CPU",
+                        "Thread",
+                        "Time"
+                    ],
+                    "rows": [
+                        [
+                            "CPU1",
+                            "P1T1",
+                            "4 - 9"
+                        ],
+                        [
+                            "CPU1",
+                            "P2T3",
+                            "9 - 13"
+                        ],
+                        [
+                            "CPU1",
+                            "P3T1",
+                            "13 - 14"
+                        ],
+                        [
+                            "CPU1",
+                            "P4T1",
+                            "15 - 22"
+                        ],
+                        [
+                            "CPU2",
+                            "P1T2",
+                            "4 - 7"
+                        ],
+                        [
+                            "CPU2",
+                            "P2T2",
+                            "9 - 10"
+                        ],
+                        [
+                            "CPU2",
+                            "P3T2",
+                            "13 - 15"
+                        ],
+                        [
+                            "CPU2",
+                            "P4T2",
+                            "15 - 18"
+                        ],
+                        [
+                            "CPU3",
+                            "P2T1",
+                            "4 - 6"
+                        ],
+                        [
+                            "CPU3",
+                            "P3T4",
+                            "9 - 12"
+                        ],
+                        [
+                            "CPU3",
+                            "P3T3",
+                            "13 - 15"
+                        ]
+                    ],
+                    "ltr": true,
+                    "caption": "Execution pattern"
+                },
+                {
+                    "k": "table",
+                    "head": [
+                        "Process",
+                        "Thread",
+                        "Service",
+                        "Finish"
+                    ],
+                    "rows": [
+                        [
+                            "P1",
+                            "T1",
+                            "5",
+                            "9"
+                        ],
+                        [
+                            "P1",
+                            "T2",
+                            "3",
+                            "7"
+                        ],
+                        [
+                            "P2",
+                            "T1",
+                            "2",
+                            "6"
+                        ],
+                        [
+                            "P2",
+                            "T2",
+                            "1",
+                            "10"
+                        ],
+                        [
+                            "P2",
+                            "T3",
+                            "4",
+                            "13"
+                        ],
+                        [
+                            "P3",
+                            "T1",
+                            "1",
+                            "14"
+                        ],
+                        [
+                            "P3",
+                            "T2",
+                            "2",
+                            "15"
+                        ],
+                        [
+                            "P3",
+                            "T3",
+                            "2",
+                            "15"
+                        ],
+                        [
+                            "P3",
+                            "T4",
+                            "3",
+                            "12"
+                        ],
+                        [
+                            "P4",
+                            "T1",
+                            "7",
+                            "22"
+                        ],
+                        [
+                            "P4",
+                            "T2",
+                            "3",
+                            "18"
+                        ]
+                    ],
+                    "ltr": true,
+                    "caption": "Finish time of each thread"
+                }
+            ],
+            "trap": "خد بالك: الـ gang مش بس على الـ threads اللي بينها قوس. T1 في P2 و T4 في P3 مالهمش قوس، فبيشتغلوا لوحدهم على معالج واحد. لو حسبتهم جوه الـ gang، P3 كانت هتستنى لحد 15 ومش هتشتغل خالص بدري.",
+            "q": "تلات معالجات، gang scheduling، والوقت الحالي 4. الـ threads المرتبطة ببعض (اللي بينها قوس) لازم تشتغل مع بعض. اعرض trace كل معالج واحسب وقت إنهاء كل thread."
+        },
+        {
+            "n": 6,
             "qEn": "Q2: load-share (FCFS)\nConsider the following information about a set of processes and their threads. Assume a multi-processor system uses a load-sharing scheduling on FOUR CPUs. The scheduling scheme is first come first serve (FCFS). Time now is 0. Calculate the finish time of each thread in each process?\n(Note: during the thread scheduling, if more than one processor is available, schedule on the first one)",
             "qWant": "أربع معالجات، load sharing، والسياسة FCFS، والوقت الحالي 0. احسب وقت إنهاء كل thread في كل عملية.",
             "qGiven": [
@@ -531,7 +703,7 @@ export const S5: Sheet = {
             "q": "أربع معالجات، load sharing، والسياسة FCFS، والوقت الحالي 0. احسب وقت إنهاء كل thread في كل عملية."
         },
         {
-            "n": 6,
+            "n": 7,
             "qEn": "Q3: Gang Weighted Scheduling\nConsider the following information about a set of processes and their threads. Assume a multi-processor system uses a gang weighted scheduling on FOUR CPUs. For each process, consider all threads to be related together. The scheduling scheme is first come first serve (FCFS). Time now is 0. Calculate the finish time of each thread in each process? (Note: during the thread scheduling, if more than one processor is available, schedule on the first one)",
             "qWant": "أربع معالجات، gang weighted scheduling، وكل الـ threads في العملية الواحدة مرتبطة ببعض، والسياسة FCFS، والوقت الحالي 0. احسب وقت إنهاء كل thread.",
             "qGiven": [
@@ -599,7 +771,7 @@ export const S5: Sheet = {
             "q": "أربع معالجات، gang weighted scheduling، وكل الـ threads في العملية الواحدة مرتبطة ببعض، والسياسة FCFS، والوقت الحالي 0. احسب وقت إنهاء كل thread."
         },
         {
-            "n": 7,
+            "n": 8,
             "qEn": "Q4: Load-share (SPN)\nConsider the following information about a set of processes and their threads. Assume a multi-processor system uses a load-sharing scheduling on TWO CPUs. The scheduling scheme is shortest process next (SPN). Time now is 0. Calculate the finish time of each thread in each process? (Note: during the thread scheduling, if more than one processor is available, schedule on the first one)",
             "qWant": "معالجين، load sharing، والسياسة SPN، والوقت الحالي 0. احسب وقت إنهاء كل thread.",
             "qGiven": [
@@ -761,7 +933,7 @@ export const S5: Sheet = {
             "q": "معالجين، load sharing، والسياسة SPN، والوقت الحالي 0. احسب وقت إنهاء كل thread."
         },
         {
-            "n": 8,
+            "n": 9,
             "qEn": "Q5: Time now & load-share (FCFS)\nConsider the following information about a set of processes and their threads. Assume a multi-processor system uses a load-sharing scheduling on FOUR CPUs. The scheduling scheme is first come first serve (FCFS). Time now is 5. Calculate the finish time of each thread in each process? (Note: during the thread scheduling, if more than one processor is available, schedule on the first one)",
             "qWant": "أربع معالجات، load sharing، FCFS، والوقت الحالي 5، وخمس عمليات. احسب وقت إنهاء كل thread.",
             "qGiven": [
@@ -858,7 +1030,7 @@ export const S5: Sheet = {
             "q": "أربع معالجات، load sharing، FCFS، والوقت الحالي 5، وخمس عمليات. احسب وقت إنهاء كل thread."
         },
         {
-            "n": 9,
+            "n": 10,
             "qEn": "Q6: load-share (Round Robin)\nConsider the following information about a set of processes and their threads. Assume a multi-processor system with dynamic assignment uses a load-share thread scheduling on TWO processors. The scheduling scheme is round robin (RR) with quantum equals 2. Time now at which the CPUs available is 0.\n1. Calculate the finish time of each thread in each process?\n2. Calculate the total wait time of each process?\nNote#1: threads of each process are placed in the ready queue in their order (i.e. T1 first, then T2, ...etc).\nNote#2: during the thread scheduling, if more than one processor is available, schedule on the first one.",
             "qWant": "معالجين، load sharing، RR بـ quantum = 2، والوقت الحالي 0. احسب وقت إنهاء كل thread، ومجموع زمن الانتظار لكل عملية.",
             "qGiven": [
@@ -997,7 +1169,7 @@ export const S5: Sheet = {
             "q": "معالجين، load sharing، RR بـ quantum = 2، والوقت الحالي 0. احسب وقت إنهاء كل thread، ومجموع زمن الانتظار لكل عملية."
         },
         {
-            "n": 10,
+            "n": 11,
             "qEn": "Q7: Load-share (HRRN) & Time Now\nConsider the following information about a set of processes and their threads. Assume a multi-processor system uses a load-sharing scheduling on THREE CPUs. The scheduling scheme is highest response ratio next (HRRN). Time now is 7.\n1. Show the complete execution trace of each CPU?\n2. Calculate the finish time of each thread in each process?",
             "qWant": "تلات معالجات، load sharing، HRRN، والوقت الحالي 7. اعرض trace كل معالج، واحسب وقت إنهاء كل thread.",
             "qGiven": [
