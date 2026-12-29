@@ -679,3 +679,16 @@
 .sh-given {
     min-width: 0;
 }
+
+/* Trace tables inside a sheet card: 33 references per row have to fit the
+   reading column, so the mono slab runs smaller here than in a lesson. */
+.sh-q .code-block pre {
+    font-size: 11px;
+    line-height: 1.65;
+    padding: 12px;
+    letter-spacing: 0;
+}
+
+.sh-q .code-block {
+    margin: 16px 0;
+}
