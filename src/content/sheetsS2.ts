@@ -82,7 +82,7 @@ export const S2: Sheet = {
                 "Page table entry: 6 bytes"
             ],
             "q": "8.10. Suppose the virtual space accessed by memory is 6 GB, the page size is 8 KB, and each page table entry is 6 bytes. Compute the number of virtual pages that is implied. Also, compute the space required for the whole page table.",
-            "idea": "Pages = virtual space / page size, and the table size = number of pages x entry size.",
+            "idea": "The sheet prints this question with no answer under it, so the working below is done here. Pages = virtual space / page size, and the table size = number of pages x entry size.",
             "steps": [
                 "6 GB = 6 x 2^30 bytes, and the page is 8 KB = 2^13 bytes.",
                 "Pages = 6 x 2^30 / 2^13 = 6 x 2^17 = 786,432 pages.",
