@@ -99,7 +99,7 @@ function SourceLine({ source }: { source: string }) {
 
 export function SheetPage({ subject, sheet }: { subject: FullSubject; sheet: Sheet }) {
     // Sheets move over to the new layout as their content is rewritten in it.
-    const NEW_SHAPE = new Set(['1', '2', '3', '4']);
+    const NEW_SHAPE = new Set(['1', '2', '3', '4', '5']);
     if (!NEW_SHAPE.has(sheet.num)) return <LegacySheet subject={subject} sheet={sheet} />;
     return <SheetPageNew subject={subject} sheet={sheet} />;
 }
