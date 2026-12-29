@@ -597,6 +597,541 @@ export const S5: Sheet = {
             ],
             "trap": "خد بالك: العملية اللي محتاجة 3 أو 4 معالجات مش بتقدر تبدأ على معالجين فاضيين وتستنى التالت، لازم كل الـ threads تبدأ في نفس اللحظة. عشان كده P2 مستنية من 3 لـ 5 والوقت ده ضايع.",
             "q": "أربع معالجات، gang weighted scheduling، وكل الـ threads في العملية الواحدة مرتبطة ببعض، والسياسة FCFS، والوقت الحالي 0. احسب وقت إنهاء كل thread."
+        },
+        {
+            "n": 7,
+            "qEn": "Q4: Load-share (SPN)\nConsider the following information about a set of processes and their threads. Assume a multi-processor system uses a load-sharing scheduling on TWO CPUs. The scheduling scheme is shortest process next (SPN). Time now is 0. Calculate the finish time of each thread in each process? (Note: during the thread scheduling, if more than one processor is available, schedule on the first one)",
+            "qWant": "معالجين، load sharing، والسياسة SPN، والوقت الحالي 0. احسب وقت إنهاء كل thread.",
+            "qGiven": [
+                "CPUs: 2, load-sharing, scheme SPN, time now 0",
+                "P1: arrival 0, T1 service 5, T2 service 3",
+                "P2: arrival 3, T1 service 2, T2 service 1, T3 service 4",
+                "P3: arrival 5, T1 service 1, T2 service 2, T3 service 3",
+                "P4: arrival 7, T1 service 7, T2 service 3"
+            ],
+            "idea": "Each thread is its own job in the ready queue, and a free CPU always takes the shortest remaining service time among the ready threads.",
+            "steps": [
+                "At 0 the two threads of P1 are the only ones ready, so the shorter goes first on CPU1: P1T2 0-3, and P1T1 runs 0-5 on CPU2.",
+                "At 3 P1T2 ends and P2's three threads arrive. The shortest is P2T2 (1), so it runs 3-4; then P2T1 (2) runs 4-6.",
+                "At 5 P1T1 ends and P3 arrives. The ready set is P2T3 (4), P3T1 (1), P3T2 (2), P3T3 (3), so CPU2 takes P3T1 (5-6).",
+                "At 6 both CPUs free at once. The shortest are P3T2 (2) and P3T3 (3): P3T2 6-8, P3T3 6-9.",
+                "At 7 P4 arrives (T1 7, T2 3) and waits. At 8 P3T2 ends, and the shortest ready is P4T2 (3), so it runs 8-11.",
+                "At 9 P3T3 ends, and the shortest ready is P2T3 (4) against P4T1 (7), so P2T3 runs 9-13.",
+                "At 11 P4T2 ends, so P4T1 runs 11-18."
+            ],
+            "answer": "Finish times: P1T1 = 5, P1T2 = 3, P2T1 = 6, P2T2 = 4, P2T3 = 13, P3T1 = 6, P3T2 = 8, P3T3 = 9, P4T1 = 18, P4T2 = 11.\nThis matches the sheet's own answer table exactly.",
+            "answerBlocks": [
+                {
+                    "k": "table",
+                    "head": [
+                        "CPU",
+                        "Thread",
+                        "Time"
+                    ],
+                    "rows": [
+                        [
+                            "CPU1",
+                            "P1T2",
+                            "0 - 3"
+                        ],
+                        [
+                            "CPU1",
+                            "P2T2",
+                            "3 - 4"
+                        ],
+                        [
+                            "CPU1",
+                            "P2T1",
+                            "4 - 6"
+                        ],
+                        [
+                            "CPU1",
+                            "P3T2",
+                            "6 - 8"
+                        ],
+                        [
+                            "CPU1",
+                            "P4T2",
+                            "8 - 11"
+                        ],
+                        [
+                            "CPU1",
+                            "P4T1",
+                            "11 - 18"
+                        ],
+                        [
+                            "CPU2",
+                            "P1T1",
+                            "0 - 5"
+                        ],
+                        [
+                            "CPU2",
+                            "P3T1",
+                            "5 - 6"
+                        ],
+                        [
+                            "CPU2",
+                            "P3T3",
+                            "6 - 9"
+                        ],
+                        [
+                            "CPU2",
+                            "P2T3",
+                            "9 - 13"
+                        ]
+                    ],
+                    "ltr": true,
+                    "caption": "Execution pattern"
+                },
+                {
+                    "k": "table",
+                    "head": [
+                        "Process",
+                        "Thread",
+                        "Service",
+                        "Finish"
+                    ],
+                    "rows": [
+                        [
+                            "P1",
+                            "T1",
+                            "5",
+                            "5"
+                        ],
+                        [
+                            "P1",
+                            "T2",
+                            "3",
+                            "3"
+                        ],
+                        [
+                            "P2",
+                            "T1",
+                            "2",
+                            "6"
+                        ],
+                        [
+                            "P2",
+                            "T2",
+                            "1",
+                            "4"
+                        ],
+                        [
+                            "P2",
+                            "T3",
+                            "4",
+                            "13"
+                        ],
+                        [
+                            "P3",
+                            "T1",
+                            "1",
+                            "6"
+                        ],
+                        [
+                            "P3",
+                            "T2",
+                            "2",
+                            "8"
+                        ],
+                        [
+                            "P3",
+                            "T3",
+                            "3",
+                            "9"
+                        ],
+                        [
+                            "P4",
+                            "T1",
+                            "7",
+                            "18"
+                        ],
+                        [
+                            "P4",
+                            "T2",
+                            "3",
+                            "11"
+                        ]
+                    ],
+                    "ltr": true,
+                    "caption": "Finish time of each thread"
+                }
+            ],
+            "trap": "خد بالك: P4T1 خدمتها 7، وبتستنى من 7 لحد 11 مع إن في thread أقصر منها بياخد المعالج قبلها. ده طبيعي في SPN: العملية الطويلة بتتأجل كل ما يظهر أقصر منها، وده اللي بيخليها معرّضة للـ starvation.",
+            "q": "معالجين، load sharing، والسياسة SPN، والوقت الحالي 0. احسب وقت إنهاء كل thread."
+        },
+        {
+            "n": 8,
+            "qEn": "Q5: Time now & load-share (FCFS)\nConsider the following information about a set of processes and their threads. Assume a multi-processor system uses a load-sharing scheduling on FOUR CPUs. The scheduling scheme is first come first serve (FCFS). Time now is 5. Calculate the finish time of each thread in each process? (Note: during the thread scheduling, if more than one processor is available, schedule on the first one)",
+            "qWant": "أربع معالجات، load sharing، FCFS، والوقت الحالي 5، وخمس عمليات. احسب وقت إنهاء كل thread.",
+            "qGiven": [
+                "CPUs: 4, load-sharing, scheme FCFS, time now 5",
+                "P1: arrival 0, T1 service 5, T2 service 3",
+                "P2: arrival 3, T1 service 2, T2 service 1, T3 service 4",
+                "P3: arrival 5, T1 service 1, T2 service 2, T3 service 2, T4 service 3",
+                "P4: arrival 7, T1 service 7, T2 service 3",
+                "P5: arrival 10, T1 service 7"
+            ],
+            "idea": "Time now is 5 means the schedule starts at 5 with every thread that has arrived by then already in the ready queue, in arrival order. P4 and P5 arrive later and join the queue at their own times.",
+            "steps": [
+                "At 5 the queue in order is P1T1, P1T2, P2T1, P2T2, P2T3, P3T1, P3T2, P3T3, P3T4. Four CPUs take the first four: P1T1 5-10, P1T2 5-8, P2T1 5-7, P2T2 5-6.",
+                "At 6 P2T2 ends and P2T3 takes the CPU: 6-10.",
+                "At 7 P2T1 ends and P3T1 takes the CPU: 7-8. At 8 P3T1 ends and P3T3 takes it: 8-10, and P3T2 also runs 8-10.",
+                "At 10 all four CPUs are free at the same moment, so the next four threads in the queue start together: P3T4 (10-13), P4T1 (10-17), P4T2 (10-13) and P5T1 (10-17)."
+            ],
+            "answer": "Finish times: P1T1 = 10, P1T2 = 8, P2T1 = 7, P2T2 = 6, P2T3 = 10, P3T1 = 8, P3T2 = 10, P3T3 = 10, P3T4 = 13, P4T1 = 17, P4T2 = 13, P5T1 = 17.\nThis matches the sheet's own answer table exactly.",
+            "answerBlocks": [
+                {
+                    "k": "table",
+                    "head": [
+                        "CPU",
+                        "Thread",
+                        "Time"
+                    ],
+                    "rows": [
+                        [
+                            "CPU1",
+                            "P1T1",
+                            "5 - 10"
+                        ],
+                        [
+                            "CPU1",
+                            "P3T4",
+                            "10 - 13"
+                        ],
+                        [
+                            "CPU2",
+                            "P1T2",
+                            "5 - 8"
+                        ],
+                        [
+                            "CPU2",
+                            "P3T2",
+                            "8 - 10"
+                        ],
+                        [
+                            "CPU2",
+                            "P4T2",
+                            "10 - 13"
+                        ],
+                        [
+                            "CPU3",
+                            "P2T1",
+                            "5 - 7"
+                        ],
+                        [
+                            "CPU3",
+                            "P3T1",
+                            "7 - 8"
+                        ],
+                        [
+                            "CPU3",
+                            "P3T3",
+                            "8 - 10"
+                        ],
+                        [
+                            "CPU3",
+                            "P4T1",
+                            "10 - 17"
+                        ],
+                        [
+                            "CPU4",
+                            "P2T2",
+                            "5 - 6"
+                        ],
+                        [
+                            "CPU4",
+                            "P2T3",
+                            "6 - 10"
+                        ],
+                        [
+                            "CPU4",
+                            "P5T1",
+                            "10 - 17"
+                        ]
+                    ],
+                    "ltr": true,
+                    "caption": "Execution pattern"
+                }
+            ],
+            "trap": "خد بالك: P5T1 بتوصل عند 10 بس مفيش معالج فاضي وقتها (أربع معالجات كلهم شغالين)، فبتستنى لأول لحظة يفضى فيها معالج. الوقت الحالي 5 مش معناه إن كل حاجة بتبدأ من 0، ولا إن اللي وصل قبل 5 خلص.",
+            "q": "أربع معالجات، load sharing، FCFS، والوقت الحالي 5، وخمس عمليات. احسب وقت إنهاء كل thread."
+        },
+        {
+            "n": 9,
+            "qEn": "Q6: load-share (Round Robin)\nConsider the following information about a set of processes and their threads. Assume a multi-processor system with dynamic assignment uses a load-share thread scheduling on TWO processors. The scheduling scheme is round robin (RR) with quantum equals 2. Time now at which the CPUs available is 0.\n1. Calculate the finish time of each thread in each process?\n2. Calculate the total wait time of each process?\nNote#1: threads of each process are placed in the ready queue in their order (i.e. T1 first, then T2, ...etc).\nNote#2: during the thread scheduling, if more than one processor is available, schedule on the first one.",
+            "qWant": "معالجين، load sharing، RR بـ quantum = 2، والوقت الحالي 0. احسب وقت إنهاء كل thread، ومجموع زمن الانتظار لكل عملية.",
+            "qGiven": [
+                "CPUs: 2, load-sharing, scheme RR, quantum = 2, time now 0",
+                "P1: arrival 0, T1 service 5",
+                "P2: arrival 3, T1 service 2, T2 service 1, T3 service 3",
+                "P3: arrival 8, T1 service 2, T2 service 2",
+                "Threads enter the ready queue in their order inside the process (T1, then T2, ...)"
+            ],
+            "idea": "Every thread gets at most 2 units of CPU, then goes to the back of the queue. A free CPU takes the thread at the head of the queue.",
+            "steps": [
+                "At 0 only P1T1 is ready, so it runs 0-2 and then goes back to the queue with 3 left; it is still the only thread, so it runs 2-4 and 4-6 and ends at 6.",
+                "At 3 P2's threads join the queue and CPU2 takes P2T1 (2 units): 3-5.",
+                "At 4 P1T1's slice ends and CPU1 takes P2T2 (1 unit): 4-5.",
+                "At 5 both P2T1 and P2T2 end. CPU1 takes P1T1 (1 left): 5-6, and CPU2 takes P2T3 (2 of its 3 units): 5-7.",
+                "At 7 P2T3's slice ends with 1 left; it is alone in the queue, so it runs 7-8 and ends at 8.",
+                "At 8 P3's threads arrive and both CPUs are free: P3T1 runs 8-10 and P3T2 runs 8-10."
+            ],
+            "answer": "Finish times: P1T1 = 6, P2T1 = 5, P2T2 = 5, P2T3 = 8, P3T1 = 10, P3T2 = 10.\nTotal wait time: P1 = 1, P2 = 3, P3 = 0.\nAll of this matches the sheet's own answer.",
+            "answerBlocks": [
+                {
+                    "k": "table",
+                    "head": [
+                        "CPU",
+                        "Thread",
+                        "Time"
+                    ],
+                    "rows": [
+                        [
+                            "CPU1",
+                            "P1T1",
+                            "0 - 2"
+                        ],
+                        [
+                            "CPU1",
+                            "P1T1",
+                            "2 - 4"
+                        ],
+                        [
+                            "CPU1",
+                            "P2T2",
+                            "4 - 5"
+                        ],
+                        [
+                            "CPU1",
+                            "P1T1",
+                            "5 - 6"
+                        ],
+                        [
+                            "CPU1",
+                            "P3T1",
+                            "8 - 10"
+                        ],
+                        [
+                            "CPU2",
+                            "P2T1",
+                            "3 - 5"
+                        ],
+                        [
+                            "CPU2",
+                            "P2T3",
+                            "5 - 7"
+                        ],
+                        [
+                            "CPU2",
+                            "P2T3",
+                            "7 - 8"
+                        ],
+                        [
+                            "CPU2",
+                            "P3T2",
+                            "8 - 10"
+                        ]
+                    ],
+                    "ltr": true,
+                    "caption": "Execution pattern"
+                },
+                {
+                    "k": "table",
+                    "head": [
+                        "Process",
+                        "Thread",
+                        "Service",
+                        "Finish",
+                        "Wait"
+                    ],
+                    "rows": [
+                        [
+                            "P1",
+                            "T1",
+                            "5",
+                            "6",
+                            "1"
+                        ],
+                        [
+                            "P2",
+                            "T1",
+                            "2",
+                            "5",
+                            "0"
+                        ],
+                        [
+                            "P2",
+                            "T2",
+                            "1",
+                            "5",
+                            "1"
+                        ],
+                        [
+                            "P2",
+                            "T3",
+                            "3",
+                            "8",
+                            "2"
+                        ],
+                        [
+                            "P3",
+                            "T1",
+                            "2",
+                            "10",
+                            "0"
+                        ],
+                        [
+                            "P3",
+                            "T2",
+                            "2",
+                            "10",
+                            "0"
+                        ]
+                    ],
+                    "ltr": true,
+                    "caption": "Finish time and waiting time per thread"
+                }
+            ],
+            "trap": "خد بالك: الـ quantum بيتحسب لكل thread لوحده، والـ wait لكل عملية هو مجموع waits الـ threads بتاعتها (P2 = 0 + 1 + 2 = 3). ولو الـ queue فيها thread واحد بس، بيكمل شغل عادي من غير ما تخصم منه حاجة، زي P1T1 من 0 لـ 6.",
+            "q": "معالجين، load sharing، RR بـ quantum = 2، والوقت الحالي 0. احسب وقت إنهاء كل thread، ومجموع زمن الانتظار لكل عملية."
+        },
+        {
+            "n": 10,
+            "qEn": "Q7: Load-share (HRRN) & Time Now\nConsider the following information about a set of processes and their threads. Assume a multi-processor system uses a load-sharing scheduling on THREE CPUs. The scheduling scheme is highest response ratio next (HRRN). Time now is 7.\n1. Show the complete execution trace of each CPU?\n2. Calculate the finish time of each thread in each process?",
+            "qWant": "تلات معالجات، load sharing، HRRN، والوقت الحالي 7. اعرض trace كل معالج، واحسب وقت إنهاء كل thread.",
+            "qGiven": [
+                "CPUs: 3, load-sharing, scheme HRRN, time now 7",
+                "Response ratio = (waiting time + service time) / service time",
+                "P1: arrival 0, T1 service 5, T2 service 3",
+                "P2: arrival 3, T1 service 2, T2 service 1, T3 service 4",
+                "P3: arrival 5, T1 service 1, T2 service 2, T3 service 2, T4 service 3",
+                "P4: arrival 7, T1 service 7, T2 service 3"
+            ],
+            "idea": "HRRN picks the thread with the highest (wait + service) / service, so waiting longer raises a thread's priority. Recompute the ratio for every ready thread at each moment a CPU frees.",
+            "steps": [
+                "At 7 the ratios are P2T2 = 5/1 = 5 (highest), P1T2 = 10/3 = 3.33, and a tie at 3 between P2T1 (6/2) and P3T1 (3/1). The three CPUs take P2T2, P1T2 and P2T1; P3T1 waits only one unit.",
+                "At 8 P2T2 ends. The best ratio now is P3T1 = 4/1 = 4, so it runs 8-9. P1T2 still runs 7-10 and P2T1 7-9.",
+                "At 9 two CPUs free. Ratios: P1T1 = 16/5 = 3.2, P3T2 = 6/2 = 3, P3T3 = 6/2 = 3, P2T3 = 10/4 = 2.5. So P1T1 runs 9-14 and P3T2 runs 9-11.",
+                "At 10 P1T2 ends and the best ratio is P3T3 = 7/2 = 3.5, so it runs 10-12. This is the step where the sheet's first solution slips.",
+                "At 11 P3T2 ends. Ratios: P2T3 = 12/4 = 3 and P3T4 = 9/3 = 3 tie at the top, then P4T2 = 7/3 = 2.33 and P4T1 = 11/7 = 1.57. One CPU is free, so queue order gives it to P2T3: 11-15.",
+                "At 12 P3T3 ends and P3T4 has the best ratio (10/3 = 3.33), so it runs 12-15.",
+                "At 14 P1T1 ends, so P4T1 starts 14-21. At 15 P2T3 and P3T4 end together, so P4T2 runs 15-18."
+            ],
+            "answer": "Finish times: P1T1 = 14, P1T2 = 10, P2T1 = 9, P2T2 = 8, P2T3 = 15, P3T1 = 9, P3T2 = 11, P3T3 = 12, P3T4 = 15, P4T1 = 21, P4T2 = 18.\nThe sheet prints two solutions that disagree with each other. The first one has a real slip at t = 10: it runs P2T3 with ratio 2.5 while P3T3 has 3.5, and every finish time after that follows from the wrong choice. The second solution is consistent with HRRN at every step, except that at t = 7 it breaks the tie between P2T1 and P3T1 (both 3) in favour of P3T1. This page breaks that tie in queue order (P2T1 first), which is why P1T1 ends at 14 here and at 13 in Sol.2, and P4T1 at 21 here and 22 there.",
+            "answerBlocks": [
+                {
+                    "k": "table",
+                    "head": [
+                        "CPU",
+                        "Thread",
+                        "Time"
+                    ],
+                    "rows": [
+                        [
+                            "CPU1",
+                            "P2T2",
+                            "7 - 8"
+                        ],
+                        [
+                            "CPU1",
+                            "P3T1",
+                            "8 - 9"
+                        ],
+                        [
+                            "CPU1",
+                            "P1T1",
+                            "9 - 14"
+                        ],
+                        [
+                            "CPU1",
+                            "P4T1",
+                            "14 - 21"
+                        ],
+                        [
+                            "CPU2",
+                            "P1T2",
+                            "7 - 10"
+                        ],
+                        [
+                            "CPU2",
+                            "P3T3",
+                            "10 - 12"
+                        ],
+                        [
+                            "CPU2",
+                            "P3T4",
+                            "12 - 15"
+                        ],
+                        [
+                            "CPU3",
+                            "P2T1",
+                            "7 - 9"
+                        ],
+                        [
+                            "CPU3",
+                            "P3T2",
+                            "9 - 11"
+                        ],
+                        [
+                            "CPU3",
+                            "P2T3",
+                            "11 - 15"
+                        ],
+                        [
+                            "CPU3",
+                            "P4T2",
+                            "15 - 18"
+                        ]
+                    ],
+                    "ltr": true,
+                    "caption": "Execution trace derived here"
+                },
+                {
+                    "k": "table",
+                    "head": [
+                        "t",
+                        "Best ratios",
+                        "Chosen"
+                    ],
+                    "rows": [
+                        [
+                            "7",
+                            "P2T2 5 | P1T2 3.33 | P2T1 3 | P3T1 3",
+                            "P2T2, P1T2, P2T1"
+                        ],
+                        [
+                            "8",
+                            "P3T1 4",
+                            "P3T1"
+                        ],
+                        [
+                            "9",
+                            "P1T1 3.2 | P3T2 3 | P3T3 3",
+                            "P1T1, P3T2"
+                        ],
+                        [
+                            "10",
+                            "P3T3 3.5 | P2T3 2.5",
+                            "P3T3 (the sheet's Sol.1 picked P2T3 here)"
+                        ],
+                        [
+                            "12",
+                            "P3T4 3 | P2T3 3.25 | P4T2 2.67",
+                            "P2T3, then P3T4"
+                        ],
+                        [
+                            "14",
+                            "P4T1 2",
+                            "P4T1"
+                        ]
+                    ],
+                    "ltr": true,
+                    "caption": "Ratio at each decision point"
+                }
+            ],
+            "trap": "خد بالك: الشيت فيه حلين متضاربين، وSol.1 بيختار P2T3 عند t = 10 رغم إن نسبة P3T3 أعلى (3.5 مقابل 2.5). لما تحسب النسبة بنفسك في كل لحظة، الأرقام اللي بتطلع هي اللي في Sol.2.",
+            "q": "تلات معالجات، load sharing، HRRN، والوقت الحالي 7. اعرض trace كل معالج، واحسب وقت إنهاء كل thread."
         }
     ]
 };
