@@ -1,6 +1,7 @@
 import type { Sheet } from './types';
 
 import { S5 } from './sheetsB5';
+import { S6N } from './sheetsB6';
 export { S5 };
 
 import { S6 } from './sheetsS6';
@@ -158,4 +159,4 @@ export const S7: Sheet = {
         ],
 };
 
-export const sheetsC: Sheet[] = [S5, S6Full, S7];
+export const sheetsC: Sheet[] = [S5, S6N, S7];
