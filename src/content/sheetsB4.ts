@@ -1410,6 +1410,72 @@ export const S4: Sheet = {
             ],
             "trap": "خلي بالك: الـ context switch بيتحسب بعد كل شريحة، حتى لما العملية تخلص قبل نهاية الشريحة. علشان كده A بتخلص عند 12.5 مش 12، والفرق بيتراكم على كل العمليات اللي بعدها.",
             "q": "ارسم التنفيذ لأربع سياسات، وقارن الـ utilization ومتوسط الانتظار، وبعدين أعد الـ RR بـ context switch = 0.1."
+        },
+        {
+            "n": 20,
+            "qEn": "Q5: RR & MLFQ\nIn the following two diagrams, job A's and job B's cpu and I/O requirements are shown. The arrival time for both jobs is 0. Priority (A) is greater than priority (B). Calculate the time at which job A will finish, and the time at which job B will finish for the following cases:\nI) Round robin with quantum = 2\nII) Multi level queues, quantum 1 is 2 time units, quantum 2 is 3, and quantum 3 is 4. After an I/O activity, consider the process to be new.",
+            "qWant": "احسب وقت إنهاء A و B في الحالتين: RR بـ q = 2، و multilevel queues بـ 2 و 3 و 4 مع اعتبار العملية جديدة بعد الـ I/O.",
+            "qGiven": [
+                "Job A: CPU 0-5, I/O 5-10, CPU 10-15  (two CPU bursts of 5, one I/O of 5)",
+                "Job B: CPU 0-2, I/O 2-5, CPU 5-15   (CPU bursts of 2 and 10, one I/O of 3)",
+                "Both jobs arrive at time 0",
+                "Priority: A > B",
+                "I) RR with q = 2",
+                "II) 3-level multilevel queue with q1 = 2, q2 = 3, q3 = 4; after I/O the process is new (back to level 1)"
+            ],
+            "idea": "العملية بتسيب المعالج لما تروح I/O، وبترجع تاني كأنها عملية جديدة. ارسم الزمن وشوف مين جاهز في كل لحظة، وفي MLFQ شوف العملية في أنهي مستوى.",
+            "steps": [
+                "I) RR q = 2: A 0-2 (فاضل 3)، B 2-4 (خلصت الـ CPU الأول عند 4) ⇒ I/O من 4 لـ 7. A 4-6 (فاضل 1)، A 6-7 (خلصت الـ CPU الأول عند 7) ⇒ I/O من 7 لـ 12.",
+                "B رجعت عند 7: B 7-9، 9-11، 11-13 (A رجعت عند 12 بس B بتكمّل شريحتها). A 13-15، B 15-17، A 17-19، B 19-21 (خلصت خالص)، A 21-22 (خلصت خالص).",
+                "النتيجة: B تخلص عند 21، A عند 22.",
+                "II) MLFQ: المستوى الأول (q1 = 2): A 0-2 (فاضل 3)، B 2-4 (خلصت الـ CPU الأول) ⇒ I/O 4-7. A 4-6 (فاضل 1) ⇒ تنزل المستوى التاني، A 6-7 (خلصت الـ CPU الأول) ⇒ I/O 7-12.",
+                "B رجعت عند 7 كعملية جديدة في المستوى الأول: B 7-9 (فاضل 8) ⇒ المستوى التاني (q2 = 3): B 9-12 (فاضل 5) ⇒ المستوى التالت (q3 = 4).",
+                "A رجعت عند 12 كعملية جديدة في المستوى الأول: A 12-14 (فاضل 3) ⇒ المستوى التاني: A 14-17 (خلصت خالص).",
+                "B تكمل في المستوى التالت: B 17-21 (فاضل 1)، B 21-22 (خلصت خالص).",
+                "النتيجة: A تخلص عند 17، B عند 22."
+            ],
+            "answer": "I) RR q = 2: B تخلص عند 21، A عند 22.\nII) MLFQ (q1 = 2، q2 = 3، q3 = 4): A تخلص عند 17، B عند 22.",
+            "answerBlocks": [
+                {
+                    "k": "code",
+                    "t": "I) Round Robin q = 2\n A 0-2 | B 2-4 | A 4-6 | A 6-7 | B 7-9 | B 9-11 | B 11-13 | A 13-15 | B 15-17 |\n A 17-19 | B 19-21 | A 21-22\n\n B: CPU1 2 (done 4) -> I/O 4-7 | CPU2 10 -> 7-9, 9-11, 11-13, 15-17, 19-21 -> done 21\n A: CPU1 5 -> 0-2, 4-6, 6-7 (done 7) -> I/O 7-12 | CPU2 5 -> 13-15, 17-19, 21-22 -> done 22",
+                    "caption": "Execution pattern"
+                },
+                {
+                    "k": "code",
+                    "t": "II) MLFQ  q1 = 2, q2 = 3, q3 = 4   (after I/O the process is new)\n L1: A 0-2 | B 2-4\n L1: A 4-6   -> L2\n L2: A 6-7   (CPU1 done, I/O 7-12)\n L1: B 7-9   (new after I/O)  -> L2\n L2: B 9-12  -> L3\n L1: A 12-14 (new after I/O)  -> L2\n L2: A 14-17 (done 17)\n L3: B 17-21 | B 21-22 (done 22)",
+                    "caption": "Execution pattern"
+                },
+                {
+                    "k": "table",
+                    "head": [
+                        "Case",
+                        "A finishes",
+                        "B finishes"
+                    ],
+                    "rows": [
+                        [
+                            "I) RR q = 2",
+                            "22",
+                            "21"
+                        ],
+                        [
+                            "II) MLFQ (2, 3, 4)",
+                            "17",
+                            "22"
+                        ]
+                    ],
+                    "ltr": true
+                },
+                {
+                    "k": "note",
+                    "title": "ملاحظة على الشيت",
+                    "t": "حل الشيت مكتوب بخط اليد، وبيه تريسة كاملة للـ MLFQ، والنتيجة المكتوبة فيه (A عند 17 و B عند 22) مطابقة للحساب فوق. تريسة الـ RR في الشيت مش واضحة، والحل فوق مشتق بالكامل وطلع B عند 21 و A عند 22.",
+                    "tone": "warning"
+                }
+            ],
+            "trap": "خلي بالك: في الـ MLFQ العملية اللي بترجع من الـ I/O بتبدأ من المستوى الأول تاني (زي ما السؤال قال consider the process to be new). لو رجّعتها للمستوى اللي كانت فيه، A هتتأخر و B هتخلص بدري، والأرقام كلها تتغير.",
+            "q": "احسب وقت إنهاء A و B في الحالتين: RR بـ q = 2، و multilevel queues بـ 2 و 3 و 4 مع اعتبار العملية جديدة بعد الـ I/O."
         }
     ]
 };
