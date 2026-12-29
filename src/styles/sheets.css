@@ -627,6 +627,7 @@
 
 .sh-answer table.data,
 .sh-given table.data {
+    display: table;
     width: 100%;
     background: var(--surface);
     border-collapse: collapse;
