@@ -367,6 +367,236 @@ export const S5: Sheet = {
             ],
             "trap": "خد بالك: C في الشيت ده عندها CPU أول 3 وحدات (3-6) مش 4 زي Q2 و Q3. لو خدتها 4، C تبدأ 5-9 وكل الأرقام اللي بعدها تتغير. وبرضه: A بتستنى من 5 لـ 8 رغم إنها وصلت من 0، لأن SPN بياخد الأقصر.",
             "q": "معالجين، SPN، والوقت الحالي 5، وتلات عمليات برسومات. احسب وقت إنهاء كل عملية، وقول مين شغال على كل معالج عند الزمن 6."
+        },
+        {
+            "n": 5,
+            "qEn": "Q2: load-share (FCFS)\nConsider the following information about a set of processes and their threads. Assume a multi-processor system uses a load-sharing scheduling on FOUR CPUs. The scheduling scheme is first come first serve (FCFS). Time now is 0. Calculate the finish time of each thread in each process?\n(Note: during the thread scheduling, if more than one processor is available, schedule on the first one)",
+            "qWant": "أربع معالجات، load sharing، والسياسة FCFS، والوقت الحالي 0. احسب وقت إنهاء كل thread في كل عملية.",
+            "qGiven": [
+                "CPUs: 4, load-sharing (every thread is scheduled on its own, threads of a process are not tied together)",
+                "Scheme: FCFS, time now 0",
+                "P1: arrival 0, threads T1 service 5, T2 service 3",
+                "P2: arrival 3, threads T1 service 2, T2 service 1, T3 service 4",
+                "P3: arrival 5, threads T1 service 1, T2 service 2, T3 service 2, T4 service 3",
+                "P4: arrival 10, thread T1 service 7"
+            ],
+            "idea": "Load sharing means the unit of scheduling is the thread, not the process: each thread joins the ready queue at its process's arrival time and takes any free CPU in arrival order.",
+            "steps": [
+                "At 0 only P1's two threads are ready, so T1 runs 0-5 and T2 runs 0-3 on two of the four CPUs.",
+                "At 3 P1T2 finishes and frees a CPU, and P2's three threads arrive. Three CPUs are free, so P2T1 runs 3-5, P2T2 runs 3-4, P2T3 runs 3-7.",
+                "At 4 P2T2 finishes, so three CPUs are free at 5 when P1T1 and P2T1 finish and P3's four threads arrive.",
+                "FCFS gives P3T1 (5-6), P3T2 (5-7) and P3T3 (5-7) the three free CPUs; P3T4 waits.",
+                "At 6 P3T1 finishes and frees a CPU, so P3T4 runs 6-9. Only P2T3 (3-7) is still running from before.",
+                "At 10 P4T1 arrives with every other thread finished, so it runs 10-17 on the first CPU."
+            ],
+            "answer": "Finish times: P1T1 = 5, P1T2 = 3, P2T1 = 5, P2T2 = 4, P2T3 = 7, P3T1 = 6, P3T2 = 7, P3T3 = 7, P3T4 = 9, P4T1 = 17.\nThis matches the sheet's own answer table exactly.",
+            "answerBlocks": [
+                {
+                    "k": "table",
+                    "head": [
+                        "CPU",
+                        "Thread",
+                        "Time"
+                    ],
+                    "rows": [
+                        [
+                            "CPU1",
+                            "P1T1",
+                            "0 - 5"
+                        ],
+                        [
+                            "CPU2",
+                            "P1T2",
+                            "0 - 3"
+                        ],
+                        [
+                            "CPU2",
+                            "P2T2",
+                            "3 - 4"
+                        ],
+                        [
+                            "CPU2",
+                            "P3T3",
+                            "5 - 7"
+                        ],
+                        [
+                            "CPU3",
+                            "P2T1",
+                            "3 - 5"
+                        ],
+                        [
+                            "CPU3",
+                            "P3T2",
+                            "5 - 7"
+                        ],
+                        [
+                            "CPU4",
+                            "P2T3",
+                            "3 - 7"
+                        ],
+                        [
+                            "CPU1",
+                            "P3T1",
+                            "5 - 6"
+                        ],
+                        [
+                            "CPU1",
+                            "P3T4",
+                            "6 - 9"
+                        ],
+                        [
+                            "CPU1",
+                            "P4T1",
+                            "10 - 17"
+                        ]
+                    ],
+                    "ltr": true,
+                    "caption": "Execution pattern"
+                },
+                {
+                    "k": "table",
+                    "head": [
+                        "Process",
+                        "Thread",
+                        "Service",
+                        "Finish"
+                    ],
+                    "rows": [
+                        [
+                            "P1",
+                            "T1",
+                            "5",
+                            "5"
+                        ],
+                        [
+                            "P1",
+                            "T2",
+                            "3",
+                            "3"
+                        ],
+                        [
+                            "P2",
+                            "T1",
+                            "2",
+                            "5"
+                        ],
+                        [
+                            "P2",
+                            "T2",
+                            "1",
+                            "4"
+                        ],
+                        [
+                            "P2",
+                            "T3",
+                            "4",
+                            "7"
+                        ],
+                        [
+                            "P3",
+                            "T1",
+                            "1",
+                            "6"
+                        ],
+                        [
+                            "P3",
+                            "T2",
+                            "2",
+                            "7"
+                        ],
+                        [
+                            "P3",
+                            "T3",
+                            "2",
+                            "7"
+                        ],
+                        [
+                            "P3",
+                            "T4",
+                            "3",
+                            "9"
+                        ],
+                        [
+                            "P4",
+                            "T1",
+                            "7",
+                            "17"
+                        ]
+                    ],
+                    "ltr": true,
+                    "caption": "Finish time of each thread"
+                }
+            ],
+            "trap": "خد بالك: في load sharing الـ threads مالهاش علاقة ببعض، فكل واحد بياخد معالج لوحده في أي وقت. عشان كده P1T2 بتخلص عند 3 و P1T1 عند 5، ومش لازم الاتنين يخلصوا مع بعض.",
+            "q": "أربع معالجات، load sharing، والسياسة FCFS، والوقت الحالي 0. احسب وقت إنهاء كل thread في كل عملية."
+        },
+        {
+            "n": 6,
+            "qEn": "Q3: Gang Weighted Scheduling\nConsider the following information about a set of processes and their threads. Assume a multi-processor system uses a gang weighted scheduling on FOUR CPUs. For each process, consider all threads to be related together. The scheduling scheme is first come first serve (FCFS). Time now is 0. Calculate the finish time of each thread in each process? (Note: during the thread scheduling, if more than one processor is available, schedule on the first one)",
+            "qWant": "أربع معالجات، gang weighted scheduling، وكل الـ threads في العملية الواحدة مرتبطة ببعض، والسياسة FCFS، والوقت الحالي 0. احسب وقت إنهاء كل thread.",
+            "qGiven": [
+                "CPUs: 4, gang scheduling, all threads of one process are related and must run at the same time",
+                "Scheme: FCFS between processes, time now 0",
+                "P1: arrival 0, T1 service 5, T2 service 3",
+                "P2: arrival 3, T1 service 2, T2 service 1, T3 service 2",
+                "P3: arrival 5, T1 service 1, T2 service 2, T3 service 2, T4 service 3",
+                "P4: arrival 7, T1 service 7, T2 service 3"
+            ],
+            "idea": "Gang scheduling runs all threads of a process at the same time, so a process starts only when enough CPUs are free for all of its threads at once. Weighted means the processes have different numbers of threads, so each one takes a different number of CPUs.",
+            "steps": [
+                "P1 has 2 threads and arrives at 0, so its gang starts at 0 on two CPUs. Its threads run 0-5 and 0-3, and the process holds its slot until the longer thread T1 ends at 5.",
+                "P2 has 3 threads and arrives at 3. Only 2 CPUs are free (P1 still holds two), and 3 are needed, so P2 waits even though there is free CPU time.",
+                "At 5 P1 ends and 4 CPUs are free, so P2's gang runs 5-7: T1 ends at 7, T2 at 6, T3 at 7.",
+                "P3 has 4 threads, so it needs all 4 CPUs. It arrived at 5 and starts at 7 when P2 ends: T1 7-8, T2 7-9, T3 7-9, T4 7-10.",
+                "P4 has 2 threads and arrived at 7. It starts at 10 when P3 ends: T1 10-17, T2 10-13."
+            ],
+            "answer": "P1: T1 = 5, T2 = 3.  P2: T1 = 7, T2 = 6, T3 = 7.  P3: T1 = 8, T2 = 9, T3 = 9, T4 = 10.  P4: T1 = 17, T2 = 13.\nThe sheet leaves the answer column empty, so this is derived: gang starts at 0, 5, 7 and 10.",
+            "answerBlocks": [
+                {
+                    "k": "table",
+                    "head": [
+                        "Gang",
+                        "CPUs needed",
+                        "Starts",
+                        "Ends",
+                        "Why it starts there"
+                    ],
+                    "rows": [
+                        [
+                            "P1 (T1, T2)",
+                            "2",
+                            "0",
+                            "5",
+                            "arrives at 0, CPUs free"
+                        ],
+                        [
+                            "P2 (T1, T2, T3)",
+                            "3",
+                            "5",
+                            "7",
+                            "needs 3, only 2 free until P1 ends"
+                        ],
+                        [
+                            "P3 (T1..T4)",
+                            "4",
+                            "7",
+                            "10",
+                            "needs all 4 CPUs, P2 ends at 7"
+                        ],
+                        [
+                            "P4 (T1, T2)",
+                            "2",
+                            "10",
+                            "17",
+                            "arrives at 7, waits for P3 to end"
+                        ]
+                    ],
+                    "ltr": true,
+                    "caption": "Gang starts"
+                }
+            ],
+            "trap": "خد بالك: العملية اللي محتاجة 3 أو 4 معالجات مش بتقدر تبدأ على معالجين فاضيين وتستنى التالت، لازم كل الـ threads تبدأ في نفس اللحظة. عشان كده P2 مستنية من 3 لـ 5 والوقت ده ضايع.",
+            "q": "أربع معالجات، gang weighted scheduling، وكل الـ threads في العملية الواحدة مرتبطة ببعض، والسياسة FCFS، والوقت الحالي 0. احسب وقت إنهاء كل thread."
         }
     ]
 };
