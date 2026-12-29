@@ -11,83 +11,83 @@ export const S1: Sheet = {
         {
             "n": 1,
             "q": "المعطى:\nنظام **Buddy System** بيبدأ بـ 16 ميجا.\nالطلبات اللي جت بالترتيب: تخصيص 7 ميجا لعملية A، وبعدها تخصيص 1 ميجا لعملية B، وبعدها تخصيص 5 ميجا لعملية C، وبعدها تحرير العملية A، وبعدها تخصيص 3 ميجا لعملية D.\n\nالمطلوب:\nكل طلب بيتقبل ولا لأ؟ ولو اتقبل، إيه عنوان البداية بتاعه؟",
-            "idea": "الـ **Buddy System** بيقسّم الذاكرة لقوى من 2، والطلب بياخد أصغر بلوك قوة 2 يكفيه، والتحرير بيرجّع البلوك ويحاول يدمجه مع الـ **buddy** بتاعه.",
+            "idea": "**Buddy System** splits memory into power-of-two blocks. Each request takes the smallest block that fits, and a freed block merges with its own buddy only.",
             "steps": [
-                "الطلب 1: 7 ميجا تتقرب لـ 8، والذاكرة 16 تتقسم 8 + 8، وA ياخد أول 8 من العنوان 0",
-                "الطلب 2: 1 ميجا، فالـ 8 التانية تتقسم 4 + 4 ثم 2 + 2 ثم 1 + 1، وB ياخد أول 1 من العنوان 8",
-                "المتاح بعد كده: 1 ميجا عند 9، و2 ميجا عند 10، و4 ميجا عند 12",
-                "الطلب 3: 5 ميجا محتاجة بلوك 8، ومفيش بلوك 8 فاضي، فالطلب يترفض.",
-                "الطلب 4: تحرير A بيرجّع 8 ميجا من 0، والدمج مع الـ buddy بيفشل لأن الـ 8 التانية مش فاضية كلها.",
-                "الطلب 5: 3 ميجا محتاجة 4، والمتاح فيه 4 عند 12 و8 عند 0، فبياخد الأصغر اللي يكفي: 4 من 12"
+                "Request 1: 7 MB rounds up to 8 MB. Memory 16 MB splits into 8 + 8, and A takes the first 8 MB at address 0.",
+                "Request 2: 1 MB, so the second 8 MB splits into 4 + 4, then 2 + 2, then 1 + 1. B takes the first 1 MB at address 8.",
+                "Free list after that: 1 MB at 9, 2 MB at 10, 4 MB at 12.",
+                "Request 3: 5 MB needs an 8 MB block. No 8 MB block is free, so the request is rejected.",
+                "Request 4: freeing A returns 8 MB at address 0, but the merge fails because the second 8 MB block is not entirely free.",
+                "Request 5: 3 MB needs a 4 MB block. Free blocks are 4 MB at 12 and 8 MB at 0, so it takes the smallest one that fits: 4 MB at 12."
             ],
-            "answer": "A: يتقبل، يبدأ من 0 ميجا. B: يتقبل، يبدأ من 8 ميجا. C: يترفض، مفيش بلوك 8 ميجا فاضي. بعد تحرير A: D يتقبل ويبدأ من 12 ميجا.",
+            "answer": "A: accepted, starts at 0 MB.\nB: accepted, starts at 8 MB.\nC: rejected, no free 8 MB block.\nAfter freeing A: D is accepted and starts at 12 MB.",
             "trap": "التحرير في الـ **Buddy** بيدمج مع الـ buddy المباشر بس، ومش أي بلوك فاضي جنبه.",
             "answerBlocks": [
                 {
                     "k": "table",
                     "head": [
-                        "الطلب",
-                        "هل يتقبل؟",
-                        "عنوان البداية"
+                        "Request",
+                        "Accepted?",
+                        "Start address"
                     ],
                     "rows": [
                         [
-                            "7 ميجا — A",
-                            "نعم",
-                            "0 ميجا"
+                            "7 MB - A",
+                            "yes",
+                            "0 MB"
                         ],
                         [
-                            "1 ميجا — B",
-                            "نعم",
-                            "8 ميجا"
+                            "1 MB - B",
+                            "yes",
+                            "8 MB"
                         ],
                         [
-                            "5 ميجا — C",
-                            "لا",
-                            "—"
+                            "5 MB - C",
+                            "no",
+                            "-"
                         ],
                         [
-                            "تحرير A",
-                            "—",
-                            "—"
+                            "free A",
+                            "-",
+                            "-"
                         ],
                         [
-                            "3 ميجا — D",
-                            "نعم",
-                            "12 ميجا"
+                            "3 MB - D",
+                            "yes",
+                            "12 MB"
                         ]
                     ],
-                    "caption": "إجابة الشيت نفسها في جدول."
+                    "caption": "The sheet's own answer, as a table."
                 }
             ]
         },
         {
             "n": 2,
             "q": "المعطى:\nمساحة العناوين المنطقية فيها 32 صفحة، وكل صفحة 2 كيلو، ومربوطة بذاكرة فيزيائية 1 ميجا.\n\nالمطلوب:\n(1) شكل العنوان المنطقي.\n(2) طول **page table** وعرضه، من غير بتات الصلاحيات.\n(3) لو الذاكرة الفيزيائية اتقللت للنص، إيه اللي يحصل في الجدول؟",
-            "idea": "عدد الصفحات بيحدد بتات **page number**، وحجم الصفحة بيحدد بتات الـ **offset**، وحجم الذاكرة الفيزيائية بيحدد بتات **frame number**.",
+            "idea": "The number of pages sets the **page number** bits, the page size sets the **offset** bits, and the physical memory size sets the **frame number** bits.",
             "steps": [
-                "رقم الصفحة: 32 = 2 أس 5 → 5 بتات.",
-                "الإزاحة: 2 كيلو = 2 أس 11 → 11 بت، فالعنوان المنطقي 16 بت = 5 + 11",
-                "طول الجدول = عدد المدخلات = 32 مدخل.",
-                "عرض الجدول = بتات رقم الإطار: 1 ميجا ÷ 2 كيلو = 2 أس 20 ÷ 2 أس 11 = 2 أس 9 = 512 إطار → 9 بتات.",
-                "لو الذاكرة الفيزيائية اتقللت للنص: 2 أس 19 ÷ 2 أس 11 = 2 أس 8 = 256 إطار → العرض 8 بتات."
+                "Page number: 32 = 2^5 -> 5 bits.",
+                "Offset: 2 KB = 2^11 -> 11 bits, so the logical address is 16 bits = 5 + 11.",
+                "Table length = number of entries = 32 entries.",
+                "Table width = frame number bits: 1 MB / 2 KB = 2^20 / 2^11 = 2^9 = 512 frames -> 9 bits.",
+                "With the physical memory halved: 2^19 / 2^11 = 2^8 = 256 frames -> 8 bits."
             ],
-            "answer": "العنوان المنطقي 16 بت: 5 بتات **page number** + 11 بت **offset**.\nالجدول 32 مدخل × 9 بت.\nولو الذاكرة الفيزيائية اتقللت للنص، العرض ينزل لـ 8 بتات والطول يفضل 32",
+            "answer": "Logical address: 16 bits = 5 bits page number + 11 bits offset.\nPage table: 32 entries x 9 bits.\nWith the physical memory halved, the width drops to 8 bits and the length stays 32.",
             "trap": "طول الجدول = عدد الصفحات، وعرضه = بتات رقم الإطار؛ الاتنين مش نفس الحاجة.",
         },
         {
             "n": 3,
             "q": "المعطى:\nنظام أقصى رقم إطار فيه 127، وحجم الصفحة 4 كيلو.\nعنوان منطقي معطى: 101 1111 0000 1010.\nوفيه مستخدم تاني عنده عنوان 14 بت، وعايز يشارك المستخدم الأول في صفحة.\n\nالمطلوب:\nأقل حجم ممكن للذاكرة الرئيسية، والعنوان الفيزيائي، وجدول صفحات المستخدم التاني.",
-            "idea": "أقصى رقم إطار بيحدد أقل عدد إطارات، وحجم الصفحة بيدينا بتات الإزاحة، والباقي بيتقسم لرقم الصفحة ورقم الإطار.",
+            "idea": "The maximum frame number fixes the minimum number of frames. The page size gives the offset bits, and what is left splits into page number and frame number.",
             "steps": [
-                "أقصى رقم إطار 127 معناه إن الذاكرة فيها 128 إطار على الأقل (من 0 لـ 127)",
-                "أقل حجم ذاكرة رئيسية = 128 × 4 كيلو = 512 كيلو.",
-                "حجم الصفحة 4 كيلو → الإزاحة 12 بت، والذاكرة 512 كيلو = 2 أس 19 → العنوان الفيزيائي 19 بت.",
-                "العنوان المنطقي 15 بت (3 بت رقم صفحة + 12 بت إزاحة): رقم الصفحة 101 = 5، والإزاحة 1111 0000 1010 = 3850",
-                "الصفحة 5 → الإطار 31، فالعنوان الفيزيائي 19 بت = 0011111 (7 بت) + 1111 0000 1010",
-                "المستخدم التاني: 14 بت = 16 كيلو = 4 صفحات، وبيشارك صفحة المستخدم الأول رقم 3 (إطار 15)، فالإطار 15 لازم يظهر في جدوله، والباقي من القائمة الحرة."
+                "Max frame number 127 means at least 128 frames, numbered 0 to 127.",
+                "Minimum main memory = 128 x 4 KB = 512 KB.",
+                "Page size 4 KB -> offset 12 bits. Memory 512 KB = 2^19 -> physical address 19 bits.",
+                "Logical address 15 bits = 3 bits page number + 12 bits offset. Page number 101 = 5, offset 1111 0000 1010 = 3850.",
+                "Page 5 -> frame 31, so the physical address is 19 bits = 0011111 (7 bits) + 1111 0000 1010.",
+                "Second user: 14 bits = 16 KB = 4 pages, and it shares page 3 of the first user (frame 15). So frame 15 must appear in its table and the rest come from the free list."
             ],
-            "answer": "أقل ذاكرة رئيسية = 512 كيلو.\nالعنوان المنطقي 15 بت: 101 صفحة 5، و1111 0000 1010 إزاحة 3850\nالعنوان الفيزيائي 19 بت = 0011111 111100001010 = 130826 (الإطار 31 + الإزاحة 3850)\nجدول المستخدم التاني:\n1) صفحته 0 على الإطار 15 المشترك\n2) صفحته 1 على الإطار 112\n3) صفحته 2 على الإطار 100\n4) صفحته 3 على الإطار 45",
+            "answer": "Minimum main memory = 512 KB.\nLogical address 15 bits: page 101 = 5, offset 1111 0000 1010 = 3850.\nPhysical address 19 bits = 0011111 111100001010 = 130826 (frame 31 + offset 3850).\nSecond user's table:\n1) page 0 -> shared frame 15\n2) page 1 -> frame 112\n3) page 2 -> frame 100\n4) page 3 -> frame 45",
             "trap": "أقصى رقم إطار 127 معناه 128 إطار (من 0 لـ 127)، فأقل ذاكرة = 128 × حجم الصفحة.",
             "answerBlocks": [
                 {
@@ -108,22 +108,22 @@ export const S1: Sheet = {
                             "45"
                         ]
                     ],
-                    "caption": "جدول صفحات المستخدم التاني زي ما في الشيت: الصفحة 3 بتاعته بتشاور على إطار 15 المشترك."
+                    "caption": "Second user's page table as in the sheet: its page 3 points to the shared frame 15."
                 }
             ]
         },
         {
             "n": 4,
             "q": "المعطى:\nنظام **virtual paging**: الصفحة 4 كيلو، ومساحة العملية الوهمية 32 كيلو، والذاكرة الفيزيائية 1 ميجا.\nجدول صفحات العملية A: الصفحة 0 على الإطار 10، والصفحة 1 على 20، والصفحة 2 على 30، والصفحة 3 على 40.\nقائمة الفريمات الحرة: 50، 60، 70، 80، والتخصيص بيبدأ من أولها.\n\nالمطلوب:\n(1) العنوان الفيزيائي اللي يقابل العنوان الوهمي 000 0100 0000 0000.\n(2) العملية B حجمها 6 كيلو وبتتحمّل كاملة، وبتشارك A في صفحتها رقم 0 — اعمل جدول صفحات B.",
-            "idea": "رقم الصفحة من أول بتات العنوان (عدد الصفحات 8 → 3 بتات)، والإزاحة من الباقي، والعنوان الفيزيائي = رقم الإطار × حجم الصفحة + الإزاحة.",
+            "idea": "The page number comes from the leading bits of the address (8 pages -> 3 bits) and the offset from the rest. Physical address = frame number x page size + offset.",
             "steps": [
-                "مساحة العملية 32 كيلو ÷ 4 كيلو = 8 صفحات → رقم الصفحة 3 بتات، والإزاحة 12 بت (15 بت للعنوان)",
-                "العنوان 000 0100 0000 0000: رقم الصفحة 000 = 0، والإزاحة 0100 0000 0000 = 1024",
-                "الصفحة 0 → الإطار 10، فالعنوان الفيزيائي = 10 × 4096 + 1024 = 41984 = 41 كيلو.",
-                "العملية B حجمها 6 كيلو = صفحتين (8 كيلو محجوزة)",
-                "صفحة B رقم 0 بتشارك A في صفحته رقم 0 → نفس الإطار 10، وصفحة B رقم 1 تاخد أول فريم حر = 50"
+                "Process space 32 KB / 4 KB = 8 pages -> page number 3 bits, offset 12 bits (address 15 bits).",
+                "Address 000 0100 0000 0000: page number 000 = 0, offset 0100 0000 0000 = 1024.",
+                "Page 0 -> frame 10, so physical address = 10 x 4096 + 1024 = 41984 = 41 KB.",
+                "Process B is 6 KB = 2 pages (8 KB reserved).",
+                "B page 0 shares A page 0 -> same frame 10, and B page 1 takes the first free frame = 50."
             ],
-            "answer": "1) العنوان الفيزيائي = 41 كيلو = 0000 1010 0100 0000 0000\n2) جدول صفحات B: صفحته 0 على الإطار 10 المشترك مع A\n3) صفحته 1 على الإطار 50",
+            "answer": "1) Physical address = 41 KB = 0000 1010 0100 0000 0000\n2) B page table: page 0 -> frame 10, shared with A\n3) page 1 -> frame 50",
             "trap": "العنوان هنا 15 بت (3 رقم صفحة + 12 إزاحة)؛ لو حسبت الإزاحة غلط الإجابة كلها تتغير.",
             "answerBlocks": [
                 {
@@ -140,22 +140,22 @@ export const S1: Sheet = {
                             "50"
                         ]
                     ],
-                    "caption": "جدول B: صفحة 0 مشتركة مع A، وصفحة 1 من أول الفريمات الحرة."
+                    "caption": "B's table: page 0 shared with A, page 1 from the first free frame."
                 }
             ]
         },
         {
             "n": 5,
             "q": "المعطى:\nنظام بيستخدم **paging**، وحجم الصفحة 4 كيلو، والذاكرة الرئيسية 1 ميجا.\nالمستخدم 1 طلب 14 كيلو، وجدول صفحاته: 0→31، و1→12، و2→60، و3→4.\n\nالمطلوب:\n(i) عدد الفريمات.\n(ii) نوع التجزئة اللي حصلت، وحجمها.\n(iii) العنوان الفيزيائي اللي يقابل العنوان المنطقي 01010101010111.\n(iv) جدول صفحات المستخدم 2، اللي بيشارك المستخدم 1 في صفحته رقم 2، وحجمه 16 كيلو، وباقي الفريمات حرة.",
-            "idea": "الذاكرة ÷ حجم الصفحة = عدد الفريمات. ولو الحجم المطلوب مش مضاعف لحجم الصفحة، الفرق بيتحجز ومش بيتستخدم = **internal fragmentation**.",
+            "idea": "Memory / page size = number of frames. If the requested size is not a multiple of the page size, the extra is reserved and never used: **internal fragmentation**.",
             "steps": [
-                "عدد الفريمات = 1 ميجا ÷ 4 كيلو = 256 فريم.",
-                "14 كيلو محتاجة 4 صفحات = 16 كيلو محجوزة، والفرق 2 كيلو بضاعت جوه آخر صفحة → **internal fragmentation** بحجم 2 كيلو.",
-                "العنوان المنطقي 14 بت: 2 بت رقم صفحة + 12 بت إزاحة. 01 = صفحة 1، والإزاحة 010101010111 = 1367",
-                "الصفحة 1 → الإطار 12، فالعنوان = 12 × 4096 + 1367 = 50519 = 1100 0101 0101 0111 (20 بت مع الإطار في 8 بت)",
-                "المستخدم 2 عنده 16 كيلو = 4 صفحات، وصفحته رقم 2 لازم تشاور على نفس إطار المستخدم 1 (60)، والباقي فريمات حرة."
+                "Number of frames = 1 MB / 4 KB = 256 frames.",
+                "14 KB needs 4 pages = 16 KB reserved, so 2 KB is lost inside the last page -> **internal fragmentation** of 2 KB.",
+                "Logical address 14 bits = 2 bits page number + 12 bits offset. 01 = page 1, offset 010101010111 = 1367.",
+                "Page 1 -> frame 12, so address = 12 x 4096 + 1367 = 50519 = 1100 0101 0101 0111 (20 bits, frame in 8 bits).",
+                "User 2 has 16 KB = 4 pages. Its page 2 must point to the same frame as user 1 (60), and the rest are free frames."
             ],
-            "answer": "(i) 256 فريم.\n(ii) **internal fragmentation** بحجم 2 كيلو.\n(iii) 50519 = 0000 1100 0101 0101 0111 (الإطار 12 + الإزاحة 1367)\n(iv) جدول المستخدم 2: صفحته 2 على الإطار 60 المشترك، والباقي فريمات حرة زي 1 و2 و3",
+            "answer": "(i) 256 frames.\n(ii) **internal fragmentation** of 2 KB.\n(iii) 50519 = 0000 1100 0101 0101 0111 (frame 12 + offset 1367)\n(iv) User 2 table: page 2 -> shared frame 60, pages 0, 1, 3 are free frames",
             "trap": "14 كيلو = 4 صفحات، والـ 2 كيلو الزيادة تفتيت داخلي، مش صفحة كمان.",
             "answerBlocks": [
                 {
@@ -176,106 +176,106 @@ export const S1: Sheet = {
                             "3"
                         ]
                     ],
-                    "caption": "جدول المستخدم 2: الصفحة 2 هي المشتركة مع المستخدم 1 (إطار 60)، والباقي من الفريمات الحرة."
+                    "caption": "User 2 table: page 2 is the one shared with user 1 (frame 60), the rest are free frames."
                 }
             ]
         },
         {
             "n": 6,
             "q": "المعطى:\nنظام **paging**، الذاكرة الفيزيائية 2 جيجا ومقسّمة على صفحات 8 كيلو، ومساحة العناوين المنطقية لكل عملية 256 ميجا بس.\n\nالمطلوب:\n(a) عدد بتات العنوان الفيزيائي.\n(b) عدد بتات رقم الإطار، وعدد بتات الـ **offset**.\n(c) عدد الفريمات.\n(d) شكل العنوان المنطقي.",
-            "idea": "كل حاجة بتتحسب بالأس: عدد البتات = لوغاريتم الحجم للأساس 2، ورقم الإطار = الذاكرة ÷ حجم الصفحة.",
+            "idea": "Everything is a power of two: bits = log2(size), and frame number = memory / page size.",
             "steps": [
-                "(a) 2 جيجا = 2 أس 31 → العنوان الفيزيائي 31 بت.",
-                "(b) الإزاحة = 8 كيلو = 2 أس 13 → 13 بت، ورقم الإطار = 31 − 13 = 18 بت.",
-                "(c) عدد الفريمات = 2 أس 18 = 262144 فريم.",
-                "(d) 256 ميجا ÷ 8 كيلو = 2 أس 28 ÷ 2 أس 13 = 2 أس 15 → رقم صفحة 15 بت + إزاحة 13 بت = 28 بت."
+                "(a) 2 GB = 2^31 -> physical address 31 bits.",
+                "(b) Offset = 8 KB = 2^13 -> 13 bits, so frame number = 31 - 13 = 18 bits.",
+                "(c) Number of frames = 2^18 = 262144 frames.",
+                "(d) 256 MB / 8 KB = 2^28 / 2^13 = 2^15 -> page number 15 bits + offset 13 bits = 28 bits."
             ],
-            "answer": "(a) 31 بت.\n(b) 18 بت للإطار و13 بت للإزاحة.\n(c) 262144 فريم.\n(d) العنوان المنطقي 28 بت: 15 بت **page number** + 13 بت **offset**.",
+            "answer": "(a) 31 bits.\n(b) 18 bits for the frame number and 13 bits for the offset.\n(c) 262144 frames.\n(d) Logical address 28 bits = 15 bits page number + 13 bits offset.",
             "trap": "الـ 256 ميجا مساحة منطقية → 28 بت، مش 31؛ الـ 31 بت للعنوان الفيزيائي.",
         },
         {
             "n": 7,
             "q": "المعطى:\nعنوان منطقي: 0011000000110011.\nنظام **paging**، وحجم الصفحة فيه 512 عنوان، وجدول الصفحات رقم الإطار فيه بيطلع نص رقم الصفحة بالظبط.\n\nالمطلوب:\nالترجمة الثنائية للعنوان، مع شرح كل خطوة.",
-            "idea": "حجم الصفحة 512 = 2 أس 9 → الإزاحة 9 بت، ورقم الصفحة باقي البتات. ورقم الإطار هنا مش بيتقسم على حجم الصفحة، هو علاقة رمزية في المسألة: الإطار = الصفحة ÷ 2",
+            "idea": "Page size 512 = 2^9 -> offset 9 bits, and the page number is the remaining bits. The frame number here is not a division of the page number: the problem states it is simply half of it.",
             "steps": [
-                "العنوان المنطقي 16 بت = 0011 0000 0011 0011",
-                "الإزاحة 9 بت → آخر 9 بتات: 000110011 = 51",
-                "رقم الصفحة 7 بت → أول 7 بتات: 0011000 = 24",
-                "الإطار = 24 ÷ 2 = 12 = 0001100 (7 بت)",
-                "العنوان الفيزيائي = 0001100 + 000110011 = 0001 1000 0011 0011 = 0x1833"
+                "Logical address 16 bits = 0011 0000 0011 0011.",
+                "Offset 9 bits -> last 9 bits: 000110011 = 51.",
+                "Page number 7 bits -> first 7 bits: 0011000 = 24.",
+                "Frame number = 24 / 2 = 12 = 0001100 (7 bits).",
+                "Physical address = 0001100 + 000110011 = 0001 1000 0011 0011 = 0x1833."
             ],
-            "answer": "التقسيم: 0011000 | 000110011 → صفحة 24 وإزاحة 51\nالإطار 12، والعنوان الفيزيائي 0001100 000110011 = 0x1833",
+            "answer": "Split: 0011000 | 000110011 -> page 24, offset 51.\nFrame 12, physical address 0001100 000110011 = 0x1833.",
             "trap": "الإطار هنا نص رقم الصفحة، مش رقم الصفحة × حجم الصفحة.",
             "answerBlocks": [
                 {
                     "k": "table",
                     "head": [
-                        "الجزء",
-                        "البتات",
-                        "القيمة"
+                        "Part",
+                        "Bits",
+                        "Value"
                     ],
                     "rows": [
                         [
-                            "رقم الصفحة",
-                            "0011000 (7 بت)",
+                            "Page number",
+                            "0011000 (7 bits)",
                             "24"
                         ],
                         [
-                            "الإزاحة",
-                            "000110011 (9 بت)",
+                            "Offset",
+                            "000110011 (9 bits)",
                             "51"
                         ],
                         [
-                            "رقم الإطار",
-                            "0001100 (7 بت)",
+                            "Frame number",
+                            "0001100 (7 bits)",
                             "12"
                         ],
                         [
-                            "العنوان الفيزيائي",
+                            "Physical address",
                             "0001100000110011",
                             "0x1833"
                         ]
                     ],
-                    "caption": "كل جزء لوحده، من غير ما نكتب الإجابة النهائية بس."
+                    "caption": "Each part on its own."
                 }
             ]
         },
         {
             "n": 8,
             "q": "المعطى:\nنظام **segmentation** بسيط، وجدول المقاطع: المقطع 0 بدايته 660 وطوله 248، والمقطع 1 بدايته 1752 وطوله 422، والمقطع 2 بدايته 222 وطوله 198، والمقطع 3 بدايته 996 وطوله 604.\n\nالمطلوب:\nلكل عنوان منطقي (رقم المقطع، الإزاحة): العنوان الفيزيائي، أو **segment fault** لو العنوان مش قانوني.",
-            "idea": "العنوان الفيزيائي = بداية المقطع + الإزاحة، بشرط إن الإزاحة أقل من طول المقطع. لو الإزاحة ≥ الطول → **segment fault**.",
+            "idea": "Physical address = segment base + offset, valid only while offset < segment length. If offset >= length -> **segment fault**.",
             "steps": [
-                "1) (0، 198): 198 < 248 → فيزيائي = 660 + 198 = 858",
-                "2) (2، 156): 156 < 198 → فيزيائي = 222 + 156 = 378",
-                "3) (1، 530): 530 > 422 → **segment fault**.",
-                "4) أقل عدد بتات للإزاحة: أطول مقطع 604 بايت، و604 < 2 أس 10 = 1024 → 10 بتات."
+                "1) (0, 198): 198 < 248 -> physical = 660 + 198 = 858.",
+                "2) (2, 156): 156 < 198 -> physical = 222 + 156 = 378.",
+                "3) (1, 530): 530 > 422 -> **segment fault**.",
+                "4) Bits needed for the offset: the longest segment is 604 bytes, and 604 < 2^10 = 1024 -> 10 bits."
             ],
-            "answer": "1) 858 → (b)\n2) 378 → (c)\n3) **segment fault** → (d)\n4) أقل عدد بتات للإزاحة 10، والإجابة (a)",
+            "answer": "1) 858 -> (b)\n2) 378 -> (c)\n3) **segment fault** -> (d)\n4) 10 bits for the offset -> (a)",
             "trap": "الإزاحة ≥ طول المقطع = **segment fault**، حتى لو الناتج طلع رقم معقول.",
         },
         {
             "n": 9,
             "q": "المعطى:\nجدول المقاطع: المقطع 0 بدايته 1024 وطوله 512، والمقطع 1 بدايته 0 وطوله 128، والمقطع 2 بدايته 256 وطوله 512، والمقطع 3 بدايته 2048 وطوله 2048.\nوعنوانين منطقيين: 0101000111 و1010001111.\n\nالمطلوب:\nشكل الذاكرة المنطقية والفيزيائية. وهل العنوانين قانونيين؟ ولو أيوه، إيه العنوان الفيزيائي؟",
-            "idea": "رقم المقطع من عدد المقاطع، والإزاحة من أكبر مقطع، والتحقق إن الإزاحة جوه حدود المقطع.",
+            "idea": "The segment number comes from the number of segments and the offset from the largest segment, then the offset is checked against the segment length.",
             "steps": [
-                "عدد المقاطع 4 → رقم المقطع 2 بت، وأكبر مقطع 2048 → الإزاحة 11 بت، فالعنوان المنطقي 13 بت.",
-                "العنوان الأول 0101000111 → 000 01,0100,0111: المقطع 00 = 0، والإزاحة 001 0100 0111 = 327",
-                "طول المقطع 0 = 512، والإزاحة 327 جواه → قانوني، والعنوان = 1024 + 327 = 1351",
-                "العنوان التاني 1010001111 → 000 10,1000,1111: المقطع 00 = 0، والإزاحة 0 1010 0011 11 = 655",
-                "655 > 512 → بره حدود المقطع 0 → غير قانوني."
+                "4 segments -> segment number 2 bits. Largest segment 2048 -> offset 11 bits, so the logical address is 13 bits.",
+                "First address 0101000111 -> 000 01,0100,0111: segment 00 = 0, offset 001 0100 0111 = 327.",
+                "Segment 0 length = 512 and offset 327 is inside it -> valid, address = 1024 + 327 = 1351.",
+                "Second address 1010001111 -> 000 10,1000,1111: segment 00 = 0, offset 0 1010 0011 11 = 655.",
+                "655 > 512 -> outside segment 0 -> not valid."
             ],
-            "answer": "1) الأول قانوني: مقطع 0، إزاحة 327، عنوان فيزيائي 1351\n2) التاني غير قانوني: مقطع 0، إزاحة 655 أكبر من طول المقطع 512",
+            "answer": "1) First address valid: segment 0, offset 327, physical address 1351.\n2) Second address not valid: segment 0, offset 655 is larger than the segment length 512.",
             "trap": "لازم تكمّل العنوان لـ 13 بت (2 مقطع + 11 إزاحة) قبل ما تفصل المقطع.",
             "answerBlocks": [
                 {
                     "k": "table",
                     "head": [
                         "#",
-                        "البتات بعد التكميل",
-                        "المقطع",
-                        "الإزاحة",
-                        "الحكم",
-                        "العنوان الفيزيائي"
+                        "Bits after padding",
+                        "Segment",
+                        "Offset",
+                        "Verdict",
+                        "Physical address"
                     ],
                     "rows": [
                         [
@@ -283,7 +283,7 @@ export const S1: Sheet = {
                             "000 01,0100,0111",
                             "0",
                             "327",
-                            "قانوني",
+                            "valid",
                             "1351"
                         ],
                         [
@@ -291,26 +291,26 @@ export const S1: Sheet = {
                             "000 10,1000,1111",
                             "0",
                             "655",
-                            "غير قانوني",
-                            "—"
+                            "not valid",
+                            "-"
                         ]
                     ],
-                    "caption": "التحقق لكل عنوان: المقطع والإزاحة والحكم."
+                    "caption": "The check for each address: segment, offset, verdict."
                 }
             ]
         },
         {
             "n": 10,
             "q": "المعطى:\nعنوان منطقي: 0011000000110011.\nنظام **segmentation**، وأقصى حجم مقطع فيه 2048 عنوان، وجدول المقاطع بيحط القواعد على عناوين حقيقية منتظمة بالصيغة اللي تحت.\n\nالمطلوب:\nالترجمة الثنائية للعنوان، مع شرح كل خطوة.",
-            "idea": "أقصى حجم مقطع 2048 = 2 أس 11 → الإزاحة 11 بت، ورقم المقطع باقي البتات. والعنوان الفيزيائي = قاعدة المقطع + الإزاحة.",
+            "idea": "Maximum segment size 2048 = 2^11 -> offset 11 bits, and the segment number is the remaining bits. Physical address = segment base + offset.",
             "steps": [
-                "العنوان المنطقي 16 بت = 0011 0000 0011 0011",
-                "الإزاحة 11 بت → آخر 11 بت: 00000110011 = 51",
-                "رقم المقطع 5 بت → أول 5 بتات: 00110 = 6",
-                "السؤال نفسه بيقول إن القواعد موضوعة بانتظام على العناوين الحقيقية بالشكل: رقم المقطع + 20 + الإزاحة + 4,096. فالـ 20 والـ 4,096 ثابتين من نص السؤال، مش محسوبين من العنوان.",
-                "قاعدة المقطع 6 = 4,096 + 20 + 6 = 4,122، والعنوان الفيزيائي = القاعدة + الإزاحة = 4,122 + 51 = 4,173"
+                "Logical address 16 bits = 0011 0000 0011 0011.",
+                "Offset 11 bits -> last 11 bits: 00000110011 = 51.",
+                "Segment number 5 bits -> first 5 bits: 00110 = 6.",
+                "The question says the bases are laid out regularly as: segment number + 20 + offset + 4,096. So 20 and 4,096 are constants from the question, not computed from the address.",
+                "Base of segment 6 = 4,096 + 20 + 6 = 4,122, and physical address = base + offset = 4,122 + 51 = 4,173."
             ],
-            "answer": "التقسيم: 00110 | 00000110011 → مقطع 6 وإزاحة 51\nقاعدة المقطع 6 من صيغة السؤال: 4,096 + 20 + 6 = 4,122 (الـ 4,096 والـ 20 ثابتين في الصيغة)\nالعنوان الفيزيائي = 4,122 + 51 = 4,173",
+            "answer": "Split: 00110 | 00000110011 -> segment 6, offset 51.\nBase of segment 6 from the question's formula: 4,096 + 20 + 6 = 4,122 (4,096 and 20 are constants of the formula).\nPhysical address = 4,122 + 51 = 4,173.",
             "trap": "الـ 20 والـ 4096 ثوابت من صيغة السؤال، مش محسوبين من العنوان.",
             "qBlocks": [
                 {
@@ -323,49 +323,49 @@ export const S1: Sheet = {
                 {
                     "k": "table",
                     "head": [
-                        "الجزء",
-                        "البتات",
-                        "القيمة"
+                        "Part",
+                        "Bits",
+                        "Value"
                     ],
                     "rows": [
                         [
-                            "رقم المقطع",
-                            "00110 (5 بت)",
+                            "Segment number",
+                            "00110 (5 bits)",
                             "6"
                         ],
                         [
-                            "الإزاحة",
-                            "00000110011 (11 بت)",
+                            "Offset",
+                            "00000110011 (11 bits)",
                             "51"
                         ],
                         [
-                            "القاعدة",
+                            "Base",
                             "6 + 20 + 4096",
                             "4122"
                         ],
                         [
-                            "العنوان الفيزيائي",
+                            "Physical address",
                             "1000001001101",
                             "4173"
                         ]
                     ],
-                    "caption": "كل جزء لوحده."
+                    "caption": "Each part on its own."
                 }
             ]
         },
         {
             "n": 11,
             "q": "المعطى:\nالشكل بيمثل ذاكرة مقسّمة **dynamic partitioning** بعد عمليات تحميل وإخراج. العناوين من الشمال لليمين، والرمادي محجوز والأبيض فاضي.\nآخر عملية اتحطت حجمها 2 ميجا ومعلّمة بـ X، وبعدها عملية واحدة بس خرجت من الذاكرة.\n\nالمطلوب:\n(a) أكبر حجم ممكن للعملية اللي خرجت.\n(b) حجم البلوك الفاضي قبل ما X يقسّمه.\n(c) لو جه طلب جديد 3 ميجا، هيتحط فين مع **best-fit** و**first-fit** و**next-fit** و**worst-fit**؟",
-            "idea": "كل خوارزمية بتختار بلوك فاضي مختلف: **best-fit** الأصغر اللي يكفي، **first-fit** أول واحد من الشمال، **next-fit** أول واحد بعد آخر تخصيص، و**worst-fit** الأكبر.",
+            "idea": "Each algorithm picks a different free block: **best-fit** the smallest that fits, **first-fit** the first from the left, **next-fit** the first after the last allocation, and **worst-fit** the largest.",
             "steps": [
-                "قائمة البلوكات الفاضية من الشمال لليمين: 4، 1، 5، 8، 2، 4، 3 ميجا.",
-                "X حجمه 2 ميجا، والتخصيص بياخد من أول البلوك الفاضي ويسيب الباقي بعده، فالبلوك اللي اتقسم = 2 + 5 = 7 ميجا.",
-                "أكبر بلوك فاضي في الشكل 8 ميجا، وهو أقصى حجم ممكن تكون العملية اللي اتخرجت سيبته.",
-                "**best-fit** لطلب 3: أصغر بلوك ≥ 3 هو 3 نفسه → يتاخد كله ويتبقى صفر.",
-                "**first-fit**: أول بلوك ≥ 3 من الشمال هو 4 → يفضل 1. **worst-fit**: الأكبر 8 → يفضل 5",
-                "**next-fit**: بعد آخر تخصيص (عند X) أول بلوك ≥ 3 هو 5 → يفضل 2"
+                "Free blocks left to right: 4, 1, 5, 8, 2, 4, 3 MB.",
+                "X is 2 MB. An allocation takes from the start of a free block and leaves the remainder after it, so the block X split = 2 + 5 = 7 MB.",
+                "The largest free block in the figure is 8 MB, the most a single process that left could have released.",
+                "**best-fit** for a 3 MB request: the smallest block >= 3 is 3 itself -> taken whole, 0 left.",
+                "**first-fit**: the first block >= 3 from the left is 4 -> 1 left. **worst-fit**: the largest is 8 -> 5 left.",
+                "**next-fit**: after the last allocation (at X) the first block >= 3 is 5 -> 2 left."
             ],
-            "answer": "الشيت مش بيحط إجابة لهذا السؤال، واللي جاي مقروء من الستريب نفسه.\nأكبر عملية اتخرجت: أكبر بلوك فاضي 8 ميجا، وما دامت عملية واحدة بس اتخرجت بعد X فده أقصى حجم ممكن تكون سيبته.\nالبلوك اللي X قسمه: التخصيص بياخد من أول البلوك الفاضي ويسيب الباقي بعده، وX قاعد قبل بلوك 5 ميجا فاضي، فالبلوك كان 2 + 5 = 7 ميجا. ولو كان التخصيص بياخد من آخر البلوك كان هيبقى 2 + 1 = 3 ميجا، والشكل لوحده مش بيقول إيه اللي حصل بالظبط.\nالطلب الجديد 3 ميجا:\n1) **best-fit** في بلوك 3\n2) **first-fit** في بلوك 4 (يفضل 1)\n3) **next-fit** في بلوك 5 (يفضل 2)\n4) **worst-fit** في بلوك 8 (يفضل 5)",
+            "answer": "The sheet gives no answer for this question, so what follows is read from the strip itself.\nLargest process that left: the largest free block is 8 MB, and since only one process left after X, that is the most it could have released.\nBlock X split: an allocation takes from the start of the block and leaves the rest after it, and X sits just before a free 5 MB block, so the block was 2 + 5 = 7 MB. If allocations took from the end of the block it would be 2 + 1 = 3 MB, and the figure alone does not say which happened.\nNew 3 MB request:\n1) **best-fit** -> the 3 MB block\n2) **first-fit** -> the 4 MB block (1 left)\n3) **next-fit** -> the 5 MB block (2 left)\n4) **worst-fit** -> the 8 MB block (5 left)",
             "trap": "الشكل لوحده مش بيقول التخصيص من أول البلوك ولا من آخره — اذكر افتراضك.",
             "qBlocks": [
                 {
@@ -378,71 +378,71 @@ export const S1: Sheet = {
                 {
                     "k": "table",
                     "head": [
-                        "الخوارزمية",
-                        "البلوك المختار",
-                        "الباقي"
+                        "Algorithm",
+                        "Block chosen",
+                        "Left over"
                     ],
                     "rows": [
                         [
                             "best-fit",
-                            "3 ميجا",
+                            "3 MB",
                             "0"
                         ],
                         [
                             "first-fit",
-                            "4 ميجا",
-                            "1 ميجا"
+                            "4 MB",
+                            "1 MB"
                         ],
                         [
                             "next-fit",
-                            "5 ميجا",
-                            "2 ميجا"
+                            "5 MB",
+                            "2 MB"
                         ],
                         [
                             "worst-fit",
-                            "8 ميجا",
-                            "5 ميجا"
+                            "8 MB",
+                            "5 MB"
                         ]
                     ],
-                    "caption": "مكان الطلب الجديد (3 ميجا) في كل خوارزمية."
+                    "caption": "Where the new 3 MB request goes under each algorithm."
                 }
             ]
         },
         {
             "n": 12,
             "q": "المعطى:\nجدول فيه تلات أسئلة على طريقتين لإدارة الذاكرة: **Paging** و**Segmentation**.\n\nالمطلوب:\nجاوب بـ نعم/لأ: هل الطريقة بتدعم حماية العملية ككل؟ هل محتاجة **compaction**؟ هل عدد العمليات المحمّلة ثابت؟",
-            "idea": "**Paging** بيقسّم العملية لصفحات متفرقة، فمحتاجش ضغط لكن مش بيحمي العملية ككل. **Segmentation** بيحفظ كيان المقطع فبيدعم الحماية، لكنه بيحتاج ضغط.",
+            "idea": "**Paging** splits a process into scattered pages, so it needs no compaction but does not protect the process as a whole. **Segmentation** keeps each segment as one entity, so it protects the process but needs compaction.",
             "steps": [
-                "**Paging** بيحمي على مستوى الصفحة مش العملية ككل، ومش محتاج **compaction** لأن الصفحات متفرقة أصلاً.",
-                "**Segmentation** بيدعم حماية العملية ككل لأن المقاطع كيانات منطقية، وبيحتاج **compaction** لأن البلوكات بتتفرتق.",
-                "الاتنين عدد العمليات المحمّلة فيهم مش ثابت، لأن الذاكرة بتتوزع على حسب الحجم."
+                "**Paging** protects at page level, not process level, and needs no **compaction** because pages are scattered anyway.",
+                "**Segmentation** protects the process as a whole because segments are logical entities, and it needs **compaction** because blocks become fragmented.",
+                "Neither has a fixed number of loaded processes, because memory is handed out by size."
             ],
-            "answer": "**Paging**: لا لحماية العملية ككل / لا للضغط / لا لثبات العدد.\n**Segmentation**: نعم للحماية / نعم للضغط / لا لثبات العدد.",
+            "answer": "**Paging**: no process-level protection / no compaction / no fixed number.\n**Segmentation**: yes process-level protection / yes compaction / no fixed number.",
             "trap": "**Paging** بيحمي على مستوى الصفحة مش العملية ككل، ومش محتاج **compaction**.",
             "answerBlocks": [
                 {
                     "k": "table",
                     "head": [
-                        "الطريقة",
-                        "حماية العملية ككل",
-                        "ضغط الذاكرة",
-                        "عدد العمليات الثابت"
+                        "Method",
+                        "Process-level protection",
+                        "Compaction",
+                        "Fixed number of processes"
                     ],
                     "rows": [
                         [
                             "Paging",
-                            "لا",
-                            "لا",
-                            "لا"
+                            "no",
+                            "no",
+                            "no"
                         ],
                         [
                             "Segmentation",
-                            "نعم",
-                            "نعم",
-                            "لا"
+                            "yes",
+                            "yes",
+                            "no"
                         ]
                     ],
-                    "caption": "جدول الشيت زي ما هو."
+                    "caption": "The sheet's own table."
                 }
             ]
         }

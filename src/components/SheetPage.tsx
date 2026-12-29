@@ -180,13 +180,13 @@ function SheetPageNew({ subject, sheet }: { subject: FullSubject; sheet: Sheet }
                         </div>
                     ) : null}
 
-                    <div className="sh-idea">
-                        <p className="sh-label">الطريقة</p>
+                    <div className="sh-idea" dir="ltr">
+                        <p className="sh-label">Approach</p>
                         <p>{rich(p.idea)}</p>
                     </div>
 
-                    <div className="sh-steps-wrap">
-                        <p className="sh-label">الحل خطوة بخطوة</p>
+                    <div className="sh-steps-wrap" dir="ltr">
+                        <p className="sh-label">Step-by-step solution</p>
                         <ol className="sh-steps">
                             {p.steps.map((step, i) => (
                                 <li key={i}>
@@ -197,14 +197,14 @@ function SheetPageNew({ subject, sheet }: { subject: FullSubject; sheet: Sheet }
                         </ol>
                     </div>
 
-                    <div className="sh-answer">
-                        <p className="sh-answer-label">الإجابة النهائية</p>
+                    <div className="sh-answer" dir="ltr">
+                        <p className="sh-answer-label">Final answer</p>
                         <Prose text={p.answer} />
                         {p.answerBlocks && <BlockList blocks={p.answerBlocks} />}
                     </div>
 
                     {p.trap ? (
-                        <div className="sh-trap">
+                        <div className="sh-trap" dir="rtl">
                             <p className="sh-trap-label">خد بالك</p>
                             <p>{rich(p.trap)}</p>
                         </div>
