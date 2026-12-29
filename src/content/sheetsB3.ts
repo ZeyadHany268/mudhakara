@@ -1,5 +1,9 @@
 import type { Sheet } from './types';
 
+/**
+ * Sheet 3: the doctor's question in English, the given data itemised in English,
+ * what is wanted in one line of Arabic, and the whole working in English.
+ */
 export const S3: Sheet = {
     "slug": "vm-os",
     "num": "3",
@@ -10,40 +14,58 @@ export const S3: Sheet = {
     "problems": [
         {
             "n": 1,
-            "q": "عملية عندها 8 صفحات وهمية على الديسك، ومخصص لها 4 فريمات ثابتة في الذاكرة الرئيسية. الـ **page trace**:\n1، 0، 2، 2، 1، 7، 6، 7، 0، 1، 2، 0، 3، 0، 4، 5، 1، 5، 2، 4، 5، 6، 7، 6، 7، 2، 4، 2، 7، 3، 3، 2، 3\nأ) ارسم محتوى الفريمات الأربع مع **LRU** واحسب الـ **hit ratio**، والفريمات فاضية في البداية.\nب) كرر نفس الحاجة مع **FIFO**.\nج) قارن الـ **hit ratio** للاتنين، وهل **FIFO** بيقرّب **LRU** في الـ trace دي؟",
-            "idea": "**LRU** بيطرد الصفحة الأقدم في الاستخدام، و**FIFO** بيطرد الأقدم في التحميل. الفرق بيظهر لما الصفحة الأقدم في التحميل تكون لسه بتتستخدم.",
-            "steps": [
-                "**LRU**: أول مرجع لصفحة جديدة بياخد فريم فاضي، ولما الفريمات تتملي بيتطرد الأقل استخدامًا.",
-                "**FIFO**: نفس الفكرة بس الطرد لأقدم صفحة اتحمّلت، من غير ما نبص على استخدامها.",
-                "كل مرجع لصفحة موجودة = **hit**، وكل مرجع لصفحة مش موجودة = **fault** وبيدخل مكان حد.",
-                "33 مرجع على 4 فريمات: عدد الـ **hits** هو اللي بيدينا الـ **hit ratio** = hits ÷ 33."
+            "qEn": "8.6. A process contains eight virtual pages on disk and is assigned a fixed allocation of four page frames in main memory. The following page trace occurs: 1, 0, 2, 2, 1, 7, 6, 7, 0, 1, 2, 0, 3, 0, 4, 5, 1, 5, 2, 4, 5, 6, 7, 6, 7, 2, 4, 2, 7, 3, 3, 2, 3. a. Show the successive pages residing in the four frames using the LRU replacement policy. Compute the hit ratio in main memory. Assume the frames are initially empty. b. Repeat part (a) for the FIFO replacement policy. c. Compare the two hit ratios and comment on the effectiveness of using FIFO to approximate LRU with respect to this particular trace.",
+            "qWant": "محتوى الفريمات الأربع مع LRU وFIFO، ونسبة الإصابة في كل واحدة، وهل FIFO بيقرّب LRU على الـ trace دي.",
+            "qGiven": [
+                "Eight virtual pages on disk",
+                "Fixed allocation of four page frames in main memory",
+                "Page trace: 1, 0, 2, 2, 1, 7, 6, 7, 0, 1, 2, 0, 3, 0, 4, 5, 1, 5, 2, 4, 5, 6, 7, 6, 7, 2, 4, 2, 7, 3, 3, 2, 3",
+                "Frames start empty"
             ],
-            "answer": "**LRU** = 16/33 و**FIFO** = 16/33، الاتنين 17 **fault** و16 **hit**، لكن القرارات مش واحدة: **LRU** بيسيب الصفحة 1 في الذاكرة لحد المرجع 14 لأنها اتستخدمت في المرجع 5، و**FIFO** بيطردها عند المرجع 7 لأنها أقدم صفحة اتحمّلت. الـ **faults** حصلت عند مراجع مختلفة في الحالتين (LRU: 9 و11 و26، وFIFO: 10 و12 و32) والعدد طلع متساوي بالصدفة على الـ trace دي. يعني **FIFO** قرّب **LRU** هنا من غير أي خسارة، وده مش قاعدة: على trace تانية **FIFO** ممكن يطرد صفحة بتتستخدم باستمرار ويسوأ.",
+            "q": "8.6. A process contains eight virtual pages on disk and is assigned a fixed allocation of four page frames in main memory. The following page trace occurs: 1, 0, 2, 2, 1, 7, 6, 7, 0, 1, 2, 0, 3, 0, 4, 5, 1, 5, 2, 4, 5, 6, 7, 6, 7, 2, 4, 2, 7, 3, 3, 2, 3. a. Show the successive pages residing in the four frames using the LRU replacement policy. Compute the hit ratio in main memory. Assume the frames are initially empty. b. Repeat part (a) for the FIFO replacement policy. c. Compare the two hit ratios and comment on the effectiveness of using FIFO to approximate LRU with respect to this particular trace.",
+            "idea": "LRU evicts the page used longest ago; FIFO evicts the page that was loaded longest ago. They differ only when the oldest loaded page is still in use.",
+            "steps": [
+                "LRU: a first reference to a new page takes a free frame, and once the frames are full the least recently used page leaves.",
+                "FIFO: the same, except the page that was loaded first leaves, whatever its use.",
+                "A reference to a page already in memory is a hit; a reference to any other page is a fault and takes someone's frame.",
+                "33 references on 4 frames: the hit ratio is hits / 33."
+            ],
+            "answer": "LRU = 16/33 and FIFO = 16/33: both have 17 faults and 16 hits, but the decisions differ. LRU keeps page 1 until reference 14 because it was used at reference 5, while FIFO evicts it at reference 7 as the oldest loaded page. The faults land on different references (LRU: 9, 11, 26 and FIFO: 10, 12, 32) and the totals happen to match on this trace. FIFO approximated LRU here at no cost, which is not a rule: on another trace FIFO can evict a page that is still in constant use and do worse.",
             "answerBlocks": [
                 {
                     "k": "code",
                     "t": "LRU\n       1 0 2 2 1 7 6 7 0 1 2 0 3 0 4 5 1 5 2 4 5 6 7 6 7 2 4 2 7 3 3 2 3\nF1     1 1 1 1 1 1 1 1 1 1 1 1 1 1 4 4 4 4 4 4 4 4 4 4 4 2 2 2 2 2 2 2 2\nF2     - 0 0 0 0 0 6 6 6 6 2 2 2 2 2 5 5 5 5 5 5 5 5 5 5 5 4 4 4 4 4 4 4\nF3     - - 2 2 2 2 2 2 0 0 0 0 0 0 0 0 0 0 2 2 2 2 7 7 7 7 7 7 7 7 7 7 7\nF4     - - - - - 7 7 7 7 7 7 7 3 3 3 3 1 1 1 1 1 6 6 6 6 6 6 6 6 3 3 3 3\nF      F F F     F F   F   F   F   F F F   F     F F     F F     F      \nfaults = 17   hits = 16   hit ratio = 16/33",
-                    "caption": "جدول LRU: كل عمود مرجع، وF = fault."
+                    "caption": "LRU trace: one column per reference, F = fault."
                 },
                 {
                     "k": "code",
                     "t": "FIFO\n       1 0 2 2 1 7 6 7 0 1 2 0 3 0 4 5 1 5 2 4 5 6 7 6 7 2 4 2 7 3 3 2 3\nF1     1 1 1 1 1 1 6 6 6 6 6 6 6 6 4 4 4 4 4 4 4 6 6 6 6 6 6 6 6 6 6 2 2\nF2     - 0 0 0 0 0 0 0 0 1 1 1 1 1 1 5 5 5 5 5 5 5 7 7 7 7 7 7 7 7 7 7 7\nF3     - - 2 2 2 2 2 2 2 2 2 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 4 4 4 4 4 4 4\nF4     - - - - - 7 7 7 7 7 7 7 3 3 3 3 3 3 2 2 2 2 2 2 2 2 2 2 2 3 3 3 3\nF      F F F     F F     F   F F   F F F   F     F F       F     F   F  \nfaults = 17   hits = 16   hit ratio = 16/33",
-                    "caption": "جدول FIFO على نفس الـ trace."
+                    "caption": "FIFO trace on the same reference string."
                 }
-            ]
+            ],
+            "trap": "الشيت بيطلّع 16/33 للاتنين، بس ده مش معناه إن FIFO زي LRU دايمًا: الـ faults وقعت في مراجع مختلفة، والاتفاق هنا بالصدفة."
         },
         {
             "n": 2,
-            "q": "برنامج حجمه 460 بايت، وحجم الصفحة 100 بايت، والذاكرة الفيزيائية 200 بايت. الـ **virtual addresses** بالترتيب:\n10، 11، 104، 170، 73، 309، 185، 245، 246، 434، 358، 54\nالمطلوب: (1) **page number** و**offset** لكل عنوان، (2) **trace** الصفحات، (3) محتوى الفريمات والـ **faults** مع **LRU** و**OPT** و**Clock**، والسهم عند مؤشر الـ **Clock** والنجمة عند **use bit** = 1.",
-            "idea": "رقم الصفحة = العنوان ÷ حجم الصفحة، والإزاحة = الباقي. وعدد الفريمات = حجم الذاكرة الفيزيائية ÷ حجم الصفحة.",
-            "steps": [
-                "460 ÷ 100 = 5 صفحات، والصفحة 4 بتمسك من العنوان 400 لـ 460.",
-                "الذاكرة الفيزيائية 200 بايت ÷ 100 = فريمين بس، فأي صفحة جديدة لازم تطرد واحدة من الاتنين.",
-                "**OPT** بيطرد الصفحة اللي أبعد استخدام في المستقبل، والـ **Clock** بيدّي كل صفحة فرصة تانية لو الـ **use bit** بتاعها = 1.",
-                "الـ **Clock** بيمشي بالسهم: لو الـ bit = 1 بيخليه 0 ويكمّل، ولو 0 بيحلّ محل الصفحة ويحط الـ bit = 1.",
-                "الـ **trace** الناتجة: 0، 0، 1، 1، 0، 3، 1، 2، 2، 4، 3، 0."
+            "qEn": "b) Consider the following sequence of virtual addresses (in decimals) from a 460 byte program: 10, 11, 104, 170, 73, 309, 185, 245, 246, 434, 358, 54. Assume we use the paging scheme and the page size is 100 B. - Give the logical address (page #, offset) values for each of the above addresses assuming that we start page numbering from 0. - Trace the content of memory frames and find the faults for each of the following replacement algorithms: Least Recently Used (LRU), Optimal and Clock (explain the pointer position by arrow and the use by *). Given that the physical memory size is 200 B.",
+            "qWant": "رقم الصفحة والإزاحة لكل عنوان، ثم محتوى الفريمات والـ faults مع LRU وOPT وClock.",
+            "qGiven": [
+                "Program size: 460 bytes",
+                "Page size: 100 bytes",
+                "Physical memory: 200 bytes",
+                "Virtual addresses: 10, 11, 104, 170, 73, 309, 185, 245, 246, 434, 358, 54",
+                "Page numbering starts from 0"
             ],
-            "answer": "**LRU**: 8 **faults** و4 **hits** (4/12). **OPT**: 7 **faults** و5 **hits**. **Clock**: 7 **faults** و5 **hits**، وطلع نفس محتوى فريمات **OPT** في الـ trace دي. صف الـ **F** في جدول الشيت بيعلّم الـ faults اللي بعد ما الذاكرة اتملت بس، فالعدّ هنا بيحسب أول تحميل للصفحات كمان.",
+            "q": "b) Consider the following sequence of virtual addresses (in decimals) from a 460 byte program: 10, 11, 104, 170, 73, 309, 185, 245, 246, 434, 358, 54. Assume we use the paging scheme and the page size is 100 B. - Give the logical address (page #, offset) values for each of the above addresses assuming that we start page numbering from 0. - Trace the content of memory frames and find the faults for each of the following replacement algorithms: Least Recently Used (LRU), Optimal and Clock (explain the pointer position by arrow and the use by *). Given that the physical memory size is 200 B.",
+            "idea": "Page number = address / page size and offset = the remainder; frames = physical memory / page size.",
+            "steps": [
+                "460 / 100 = 5 pages, with page 4 covering addresses 400 to 460.",
+                "Physical memory 200 bytes / 100 = 2 frames, so every new page has to push one of the two out.",
+                "OPT evicts the page whose next use is furthest away; Clock gives a page with use bit 1 a second chance.",
+                "Clock walks with its pointer: a use bit of 1 becomes 0 and the pointer moves on, a use bit of 0 is replaced and set to 1.",
+                "The page trace: 0, 0, 1, 1, 0, 3, 1, 2, 2, 4, 3, 0."
+            ],
+            "answer": "LRU: 8 faults and 4 hits (4/12). OPT: 6 faults and 6 hits. Clock: 7 faults and 5 hits, one more than OPT: at reference 10 its second chance kept page 3, and page 3 was needed again at reference 11. The sheet's F row marks faults only after memory is full, so the counts here include the first load of each page.",
             "answerBlocks": [
                 {
                     "k": "table",
@@ -114,113 +136,171 @@ export const S3: Sheet = {
                             "54"
                         ]
                     ],
-                    "caption": "تحويل العناوين: 12 عنوان على 5 صفحات."
+                    "caption": "Address translation: 12 addresses over 5 pages."
                 },
                 {
                     "k": "code",
                     "t": "LRU\n        0   0   1   1   0   3   1   2   2   4   3   0\nF1      0   0   0   0   0   0   1   1   1   4   4   0\nF2      -   -   1   1   1   3   3   2   2   2   3   3\nF       F       F           F   F   F       F   F   F\nfaults = 8   hits = 4",
-                    "caption": "LRU على فريمين."
+                    "caption": "LRU on two frames."
                 },
                 {
                     "k": "code",
                     "t": "OPT\n        0   0   1   1   0   3   1   2   2   4   3   0\nF1      0   0   0   0   0   3   3   3   3   3   3   0\nF2      -   -   1   1   1   1   1   2   2   4   4   4\nF       F       F           F       F       F       F\nfaults = 6   hits = 6",
-                    "caption": "OPT على فريمين."
+                    "caption": "OPT on two frames."
                 },
                 {
                     "k": "code",
                     "t": "Clock  (* = use bit 1,  > = pointer)\n        0   0   1   1   0   3   1   2   2   4   3   0\nF1     0*  0* >0* >0* >0*  3*  3* >3  >3   4* >4   0*\nF2     >-  >-  1*  1*  1* >1  >1*  2*  2* >2*  3* >3*\nF       F       F           F       F       F   F   F\nfaults = 7   hits = 5",
-                    "caption": "Clock: النجمة = use bit 1، والسهم = مؤشر الاستبدال."
+                    "caption": "Clock: * = use bit 1, > = replacement pointer."
                 }
-            ]
+            ],
+            "trap": "الشيت بيعلّم الـ F بعد ما الذاكرة تتملي بس، فالعدّ الكامل بيشمل أول تحميل لكل صفحة."
         },
         {
             "n": 3,
-            "q": "نظام **virtual paging**: حجم الصفحة 1 كيلو، مساحة البرنامج الوهمية 1 جيجا، والذاكرة الفيزيائية 16 ميجا. سياسة الجلب **pre-paging**، والـ **resident set** ثابت بـ 4 صفحات لكل برنامج، والاستبدال محلي بـ **LRU**. الصفحات اللي اتحمّلت مقدماً: 1 و2 و3. برنامج حجمه 7 كيلو ومراجعه:\n7916 (r)، 3285 (r)، 3736 (r)، 1986 (w)، 3945 (w)، 6923 (r)، 4315 (w)، 5615 (r)، 3388 (w)\nالمطلوب: محتوى الـ **resident set** بعد المرجع الخامس وبعد آخر مرجع، وعدد الـ **faults** الكلي.",
-            "idea": "مع **pre-paging** الصفحات 1 و2 و3 بتبقى في الذاكرة قبل ما البرنامج يبدأ، وفيه فريم رابع فاضي، فأول مرجع لصفحة جديدة مش بيطرد حاجة.",
-            "steps": [
-                "رقم الصفحة = العنوان ÷ 1024: 7916→7، 3285→3، 3736→3، 1986→1، 3945→3، 6923→6، 4315→4، 5615→5، 3388→3.",
-                "البداية {1، 2، 3} وفريم فاضي. المرجع 7 = **fault** وياخد الفريم الفاضي.",
-                "المراجع 3 و3 و1 و3 كلها **hits** لأن الصفحات موجودة، وبعد المرجع الخامس الـ resident set = {1، 2، 3، 7}.",
-                "6 = **fault** ويطرد 2 (الأقل استخدامًا)، 4 = **fault** ويطرد 7، 5 = **fault** ويطرد 1، والمرجع الأخير 3 = **hit**."
+            "qEn": "In a system using a virtual paging, the page size is 1 KB, the program virtual memory size is 1 GB and the physical memory size is 16 MB. Assume that the fetch policy is pre-paging and a fixed size resident set with local replacement is used. The resident set size is 4 pages per program. The pre-paged pages are 1, 2 and 3. Consider a program of size 7 KB has the following sequence of virtual addresses: 7916 (r), 3285 (r), 3736 (r), 1986 (w), 3945 (w), 6923 (r), 4315 (w), 5615 (r), 3388 (w). Answer the following questions: Using a LRU replacement, what's the content of the resident set after the 5th reference? after the last reference? What's the total number of page faults?",
+            "qWant": "محتوى الـ resident set بعد المرجع الخامس وبعد الأخير، وعدد الـ faults الكلي مع LRU.",
+            "qGiven": [
+                "Page size: 1 KB",
+                "Program virtual memory: 1 GB",
+                "Physical memory: 16 MB",
+                "Fetch policy: pre-paging, fixed resident set of 4 pages, local replacement",
+                "Pre-paged pages: 1, 2 and 3",
+                "Program size: 7 KB",
+                "References: 7916 (r), 3285 (r), 3736 (r), 1986 (w), 3945 (w), 6923 (r), 4315 (w), 5615 (r), 3388 (w)"
             ],
-            "answer": "بعد المرجع الخامس: 1، 2، 3، 7. بعد آخر مرجع: 3، 6، 4، 5. إجمالي الـ **faults** = 4، والتلاتة الأخيرة بتحصل بعد ما الفريمات اتملت."
+            "q": "In a system using a virtual paging, the page size is 1 KB, the program virtual memory size is 1 GB and the physical memory size is 16 MB. Assume that the fetch policy is pre-paging and a fixed size resident set with local replacement is used. The resident set size is 4 pages per program. The pre-paged pages are 1, 2 and 3. Consider a program of size 7 KB has the following sequence of virtual addresses: 7916 (r), 3285 (r), 3736 (r), 1986 (w), 3945 (w), 6923 (r), 4315 (w), 5615 (r), 3388 (w). Answer the following questions: Using a LRU replacement, what's the content of the resident set after the 5th reference? after the last reference? What's the total number of page faults?",
+            "idea": "With pre-paging, pages 1, 2 and 3 are already in memory before the program starts and a fourth frame is free, so the first reference to a new page evicts nothing.",
+            "steps": [
+                "Page number = address / 1024: 7916 -> 7, 3285 -> 3, 3736 -> 3, 1986 -> 1, 3945 -> 3, 6923 -> 6, 4315 -> 4, 5615 -> 5, 3388 -> 3.",
+                "Start {1, 2, 3} plus one free frame. Reference 7 is a fault and takes the free frame.",
+                "References 3, 3, 1, 3 are all hits, so after the fifth reference the resident set is {1, 2, 3, 7}.",
+                "6 faults and evicts 2, the least recently used; 4 faults and evicts 7; 5 faults and evicts 1; the last reference 3 is a hit."
+            ],
+            "answer": "After the 5th reference: 1, 2, 3, 7. After the last reference: 3, 6, 4, 5. Total faults = 4, the last three after the frames were full.",
+            "trap": "الصفحات 1 و2 و3 محمّلة قبل أول مرجع بفضل الـ pre-paging، فمتعدّهمش faults."
         },
         {
             "n": 4,
-            "q": "نظام **virtual paging**: حجم الصفحة 4 ميجا، مساحة البرنامج 4 تيرا، والذاكرة الفيزيائية 1 جيجا. **demand paging**، والـ **resident set** = صفحتين، والاستبدال **LRU** مع **page buffering**. قائمة الفريمات الحرة: (10، 20، 30، 40، 50)، والتخصيص من أول القائمة، والفريم المتحرر بيتضاف في آخرها. المراجع:\n3 (r)، 2 (r)، 3 (w)، 1 (w)، 0 (w)، 3 (r)\nالمطلوب: محتوى الـ **resident set** بعد المرجع التالت وبعد الأخير، وعدد الـ **faults** (بارد وساخن)، ومحتوى القائمة الحرة والـ **modified list** في الآخر، وعدد مرات الوصول للهارد (قراءة وكتابة).",
-            "idea": "**Page buffering** بيحتفظ بالصفحة المطرودة في فريمها (في القائمة الحرة لو نضيفة، وفي الـ **modified list** لو متعدلة)، فلو رجعت بسرعة بترجع من غير قراءة من الهارد.",
-            "steps": [
-                "3 (r) = **fault** وياخد فريم 10، و2 (r) = **fault** وياخد فريم 20، والذاكرة اتملت.",
-                "3 (w) = **hit**، والصفحة بقت **modified**.",
-                "1 (w) = **fault**: بيطرد 2 (نضيفة) → فريمها 20 يروح آخر القائمة الحرة وهو شايل P# 2، والصفحة الجديدة تاخد فريم 30.",
-                "0 (w) = **fault**: بيطرد 3 (متعدلة) → فريمها 10 يروح الـ **modified list**، والصفحة الجديدة تاخد فريم 40.",
-                "3 (r) = **fault** بس مش قراءة: الصفحة لسه في الـ **modified list**، فبترجع من غير كتابة على الهارد، والـ resident set بيطرد 1 (متعدلة) لفريم 30."
+            "qEn": "In a system using a virtual paging, the page size is 4 MB, the program virtual memory size is 4 TB and the physical memory size is 1 GB. Assume that the fetch policy is demand paging and the resident set size is 2 pages per program. The replacement policy is Least Recently Used (LRU) with Page Buffering. The free frame list is (10, 20, 30, 40, 50). Frames allocation will be done from the list head (left most). De-allocated frames will be added to the list tail (right most). Consider a program with the following sequence of page references: 3 (r), 2 (r), 3 (w), 1 (w), 0 (w), 3 (r). Answer the following questions: What's the content of the resident set after the 3rd reference [3 (w)]? What's the content of the resident set after the LAST reference? What's the total number of page faults (cold and warm)? What's the final content of the free frame list after the last reference? What's the final content of the modified list after the last reference? BONUS: how many times the H.D.D is accessed?",
+            "qWant": "محتوى الـ resident set بعد المرجع التالت وبعد الأخير، وعدد الـ faults، والقائمة الحرة والـ modified list في الآخر، وعدد مرات الوصول للهارد.",
+            "qGiven": [
+                "Page size: 4 MB",
+                "Program virtual memory: 4 TB",
+                "Physical memory: 1 GB",
+                "Demand paging, resident set of 2 pages, LRU with page buffering",
+                "Free frame list: 10, 20, 30, 40, 50, allocated from the head, freed frames go to the tail",
+                "References: 3 (r), 2 (r), 3 (w), 1 (w), 0 (w), 3 (r)"
             ],
-            "answer": "بعد المرجع التالت: 3، 2. بعد الأخير: 0، 3. الـ **faults** = 5 (اتنين **cold** وتلاتة **warm**). القائمة الحرة: F# 50 (P# -، B = 0) وF# 20 (P# 2، B = 1). الـ **modified list**: F# 30 (P# 1، B = 1). الهارد: **4 reads** و**0 writes**، لأن الصفحة 3 اترجعت من الـ buffer قبل ما تتكتب."
+            "q": "In a system using a virtual paging, the page size is 4 MB, the program virtual memory size is 4 TB and the physical memory size is 1 GB. Assume that the fetch policy is demand paging and the resident set size is 2 pages per program. The replacement policy is Least Recently Used (LRU) with Page Buffering. The free frame list is (10, 20, 30, 40, 50). Frames allocation will be done from the list head (left most). De-allocated frames will be added to the list tail (right most). Consider a program with the following sequence of page references: 3 (r), 2 (r), 3 (w), 1 (w), 0 (w), 3 (r). Answer the following questions: What's the content of the resident set after the 3rd reference [3 (w)]? What's the content of the resident set after the LAST reference? What's the total number of page faults (cold and warm)? What's the final content of the free frame list after the last reference? What's the final content of the modified list after the last reference? BONUS: how many times the H.D.D is accessed?",
+            "idea": "Page buffering keeps an evicted page in its frame, on the free list when it is clean and on the modified list when it is dirty, so a quick return to it costs no disk read.",
+            "steps": [
+                "3 (r) faults and takes frame 10; 2 (r) faults and takes frame 20; memory is now full.",
+                "3 (w) is a hit and the page becomes modified.",
+                "1 (w) faults and evicts 2, which is clean: its frame 20 goes to the tail of the free list still holding page 2, and the new page takes frame 30.",
+                "0 (w) faults and evicts 3, which is modified: its frame 10 goes to the modified list, and the new page takes frame 40.",
+                "3 (r) is a warm fault, not a read: page 3 is still in the modified list, so it comes back without touching the disk, and the resident set evicts 1 (modified) into frame 30."
+            ],
+            "answer": "After the 3rd reference: 3, 2. After the last: 0, 3. Faults = 5 (two cold and three warm). Free list: frame 50 (no page, B = 0) then frame 20 (page 2, B = 1). Modified list: frame 30 (page 1, B = 1). Disk: 4 reads and 0 writes, because page 3 came back from the buffer before it was ever written.",
+            "trap": "الفريم المتحرر بيروح آخر القائمة، والفريم الجديد بيتاخد من أولها، فمتبدّلش الاتجاه."
         },
         {
             "n": 5,
-            "q": "نظام **virtual paging**: حجم الصفحة 1 كيلو، والعنوان الوهمي 32 بت، وكل مدخل في الـ **page table** = 16 بت. العملية A شغالة، واللقطة الحالية: الـ **TLB** فيه صفحة 20 → إطار 200 (used = 1، modified = 0) وصفحة 10 → إطار 100 (used = 1، modified = 1)، وأحدث صفحة هي 20. الـ **resident set** بتاع A فيه 3 صفحات، وقائمة الفريمات الحرة (10، 20، 30، 40) والتخصيص من أولها. الاستبدال **modified clock**، والمراجع الجاية:\n10 (r)، 40 (r)، 10 (w)، 30 (r)\nالمطلوب: محتوى الـ **resident set** في الآخر، وعدد **TLB hits**، ومحتوى الـ **TLB** في الآخر.",
-            "idea": "**Modified clock** بيدّي كل صفحة فرصة تانية لو الـ **use bit** = 1، وبيفضّل يطرد صفحة نضيفة قبل المتعدلة عشان يقلل الكتابة على الهارد.",
-            "steps": [
-                "المرجع 10 موجود في الـ **TLB** = **hit**، وبعده 10 (w) = **hit** تاني، والصفحة بقت **modified**.",
-                "40 مش في الذاكرة = **fault**، وبتتحمّل في فريم من أول القائمة الحرة.",
-                "40 بيدخل في أول فريم حر (10) وبيطرد الصفحة 30 لأن الـ **use bit** بتاعها 0.",
-                "بعدين 30 (r) بترجع = **fault** تاني، وبتاخد الفريم الحر اللي بعده (20)، وعشان كده آخر TLB فيه 30 → إطار 20.",
-                "الـ **TLB** بيمسك آخر صفحتين اتستخدموا، فاللي بيفضل فيه 30 و10."
+            "qEn": "In a system using a virtual paging, the page size is 1 KB and the virtual address is 32 bits. Each page table entry requires 16 bits. Assume process A is currently executed and the following snapshot is taken: TLB contains page 20 -> frame 200 (used 1, modified 0) and page 10 -> frame 100 (used 1, modified 1), and the most recent page is page 20. Process A resident set holds 3 pages (used, modified): 100,1 / 300,1 / 201,0, with the clock pointer marked by the arrow. The free frame list is (10, 20, 30, 40), allocation from the head and freed frames added to the tail. Assume the replacement policy is modified clock, and process A will next request the following sequence of page references: 10 (r), 40 (r), 10 (w), 30 (r). Answer the following questions: 1. What is the final content of Process A resident set? 2. How many TLB hits occur? 3. What is the final content of TLB?",
+            "qWant": "محتوى الـ resident set في الآخر، وعدد TLB hits، ومحتوى الـ TLB في الآخر.",
+            "qGiven": [
+                "Page size: 1 KB",
+                "Virtual address: 32 bits",
+                "Page table entry: 16 bits",
+                "TLB: page 20 -> frame 200 (used 1, modified 0), page 10 -> frame 100 (used 1, modified 1), most recent page is 20",
+                "Process A resident set: 3 pages, (used, modified) = 100,1 / 300,1 / 201,0, clock pointer marked",
+                "Free frame list: 10, 20, 30, 40, allocation from the head, freed frames to the tail",
+                "References: 10 (r), 40 (r), 10 (w), 30 (r)"
             ],
-            "answer": "الـ **resident set** في الآخر: صفحة 10 (used = 0، modified = 1)، وصفحة 40 (used = 0، modified = 0)، وصفحة 30 (used = 1، modified = 0). **TLB hits** = 2، والاتنين على الصفحة 10 (مرة r ومرة w). الـ **TLB** في الآخر: صفحة 30 → إطار 20 (used = 1، modified = 0)، وصفحة 10 → إطار 100 (used = 1، modified = 1)."
+            "q": "In a system using a virtual paging, the page size is 1 KB and the virtual address is 32 bits. Each page table entry requires 16 bits. Assume process A is currently executed and the following snapshot is taken: TLB contains page 20 -> frame 200 (used 1, modified 0) and page 10 -> frame 100 (used 1, modified 1), and the most recent page is page 20. Process A resident set holds 3 pages (used, modified): 100,1 / 300,1 / 201,0, with the clock pointer marked by the arrow. The free frame list is (10, 20, 30, 40), allocation from the head and freed frames added to the tail. Assume the replacement policy is modified clock, and process A will next request the following sequence of page references: 10 (r), 40 (r), 10 (w), 30 (r). Answer the following questions: 1. What is the final content of Process A resident set? 2. How many TLB hits occur? 3. What is the final content of TLB?",
+            "idea": "Modified clock gives a page with use bit 1 a second chance and prefers a clean page over a modified one, to cut writes to disk.",
+            "steps": [
+                "Reference 10 is in the TLB, a hit; 10 (w) is another hit and the page becomes modified.",
+                "40 is not in memory, a fault, and it loads from the head of the free list.",
+                "40 takes frame 10 and evicts page 30, whose use bit is 0.",
+                "30 (r) then faults and takes the next free frame 20, which is why the final TLB has page 30 in frame 20.",
+                "The TLB keeps the last two pages used, so it ends with pages 30 and 10."
+            ],
+            "answer": "Final resident set: page 10 (used 0, modified 1), page 40 (used 0, modified 0), page 30 (used 1, modified 0). TLB hits = 2, both on page 10, once for the read and once for the write. Final TLB: page 30 -> frame 20 (used 1, modified 0) and page 10 -> frame 100 (used 1, modified 1).",
+            "trap": "الـ TLB بيمسك آخر صفحتين اتستخدموا، مش آخر صفحتين اتحمّلوا."
         },
         {
             "n": 6,
-            "q": "برنامج بيعمل جمع مصفوفتين على مصفوفة تالتة، وحجم المصفوفة 64×64 وكل عنصر **int** = 4 بايت، وحجم الصفحة 1 كيلو. النظام **demand paging**، والـ **working set** 4 صفحات: واحدة للبرنامج (مقفولة) وتلاتة للبيانات، والاستبدال **FIFO**. المطلوب: عدد الـ **faults**، وعدد الكتابات على الهارد، وهل تعديل البرنامج بيقلل الـ **faults**، وهل تغيير السياسة لـ **LRU** بيغيّر النتيجة؟",
-            "idea": "كل مصفوفة 64×64×4 بايت = 16 كيلو = 16 صفحة، وكل صفحة بتمسك 4 صفوف من المصفوفة. الـ **faults** بتيجي من إن الترتيب بيخلّي كل عنصر يلمس صفحة مختلفة في كل خطوة.",
-            "steps": [
-                "البرنامج بيلف على j في الحلقة الخارجية وi في الداخلية، فكل وصول C[i][j] بينط بين صفوف المصفوفة بدل ما يمشي ورا بعضه.",
-                "الصفحة الواحدة فيها 4 صفوف، فالحلقة الداخلية بتخلص الـ 64 قيمة من 16 صفحة، ومع 3 فريمات بيانات بس بيحصل **fault** لكل صفحة في كل لفة.",
-                "عدد الـ **faults** = 1 (صفحة البرنامج) + 3 × (64 ÷ 4) × 64 = 3073.",
-                "الكتابات على الهارد = الصفحات المتعدلة اللي بتتطرد = (64 ÷ 4) × 64 − 1 = 1023 (أو 1024 لو حسبنا آخر صفحة).",
-                "لو عكسنا الحلقتين، كل صفحة بتتقرأ مرة واحدة وتخلص: 1 + 3 × (64 ÷ 4) = 49 **fault**."
+            "qEn": "Consider the following program: #define Size 64 / int A[Size][Size], B[Size][Size], C[Size][Size]; / int i, j; / for (j = 0; j < Size; j++) for (i = 0; i < Size; i++) C[i][j] = A[i][j] + B[i][j]; Assume that the program is running on a system using demand paging and the page size is 1 KB. Each integer is 4 bytes long. It is clear that each array requires a 16-page space. As an example, A[0,0]-A[0,63], A[1,0]-A[1,63], A[2,0]-A[2,63] and A[3,0]-A[3,63] will be stored in the first data page. A similar storage pattern can be derived for the rest of array A and for arrays B and C. Assume that the system allocates a 4-page working set for this process. One of the pages will be used by the program and three pages can be used for the data. Also, two index registers are assigned for i and j (so no memory accesses are needed for references to these two variables). Assume the page replacement algorithm is first in first out (FIFO) and the page of the program is locked. 1. Calculate how many page faults would occur? 2. Calculate the number of page-writes to the hard disk (H.D.D) in this case? 3. Is it possible to modify the program to minimize the number of page faults? If yes, write the modified code and calculate the number of page faults. If no, explain why. 4. Does changing the replacement policy to LRU affect the number of page faults in point #1? If yes, calculate the number of page faults. If no, explain why.",
+            "qWant": "عدد الـ page faults، وعدد الكتابات على الهارد، وهل تعديل البرنامج بيقلل الـ faults، وهل LRU بيغيّر النتيجة.",
+            "qGiven": [
+                "Page size: 1 KB",
+                "Each integer: 4 bytes",
+                "Array size: 64 x 64, three arrays A, B, C",
+                "Each array needs 16 pages, and one page holds 4 rows",
+                "Working set: 4 pages, one locked for the program and three for data",
+                "i and j live in registers",
+                "Replacement: FIFO"
             ],
-            "answer": "1) 3073 **fault**. 2) 1023 **write** (أو 1024). 3) أيوه، بتبديل الحلقتين العدد ينزل لـ 49 **fault**. 4) لأ، **LRU** مش هتغيّر العدد في الحالة الأولى: التلات صفحات بتتطرد مع بعض في كل مرة حسب ترتيب استخدامها، فمفيش صفحة بتفضل أكتر من غيرها.",
+            "q": "Consider the following program: #define Size 64 / int A[Size][Size], B[Size][Size], C[Size][Size]; / int i, j; / for (j = 0; j < Size; j++) for (i = 0; i < Size; i++) C[i][j] = A[i][j] + B[i][j]; Assume that the program is running on a system using demand paging and the page size is 1 KB. Each integer is 4 bytes long. It is clear that each array requires a 16-page space. As an example, A[0,0]-A[0,63], A[1,0]-A[1,63], A[2,0]-A[2,63] and A[3,0]-A[3,63] will be stored in the first data page. A similar storage pattern can be derived for the rest of array A and for arrays B and C. Assume that the system allocates a 4-page working set for this process. One of the pages will be used by the program and three pages can be used for the data. Also, two index registers are assigned for i and j (so no memory accesses are needed for references to these two variables). Assume the page replacement algorithm is first in first out (FIFO) and the page of the program is locked. 1. Calculate how many page faults would occur? 2. Calculate the number of page-writes to the hard disk (H.D.D) in this case? 3. Is it possible to modify the program to minimize the number of page faults? If yes, write the modified code and calculate the number of page faults. If no, explain why. 4. Does changing the replacement policy to LRU affect the number of page faults in point #1? If yes, calculate the number of page faults. If no, explain why.",
             "qBlocks": [
                 {
                     "k": "code",
                     "t": "#define Size 64\nint A[Size][Size], B[Size][Size], C[Size][Size];\nint i, j;\n\nfor (j = 0; j < Size; j++)\n    for (i = 0; i < Size; i++)\n        C[i][j] = A[i][j] + B[i][j];",
-                    "caption": "كود البرنامج زي ما هو في الشيت."
+                    "caption": "The program as it appears on the sheet."
                 }
             ],
-            "answerBlocks": [
-                {
-                    "k": "code",
-                    "t": "for (i = 0; i < Size; i++)\n    for (j = 0; j < Size; j++)\n        C[i][j] = A[i][j] + B[i][j];",
-                    "caption": "التعديل: تبديل الحلقتين عشان الوصول يمشي على الصف."
-                }
-            ]
+            "idea": "Each array is 64 x 64 x 4 bytes = 16 KB = 16 pages, and one page holds 4 rows. The faults come from the loop order making every access jump to a different page.",
+            "steps": [
+                "The outer loop runs over j and the inner over i, so each C[i][j] access jumps between rows instead of walking along one.",
+                "A page holds 4 rows, so the inner loop touches 16 pages for its 64 values, and with only 3 data frames a page is replaced before it is used again.",
+                "Faults = 1 for the program page + 3 x (64 / 4) x 64 = 3,073.",
+                "Writes = the modified pages that are evicted = (64 / 4) x 64 - 1 = 1,023, or 1,024 counting the last page.",
+                "Swapping the loops lets each page be read once and finished: 1 + 3 x (64 / 4) = 49 faults."
+            ],
+            "answer": "1) 3,073 faults.\n2) 1,023 writes (or 1,024).\n3) Yes: swapping the two loops brings it to 49 faults.\n4) No: LRU changes nothing in case 1, because the three data pages are replaced together each time in the order they are used, so no page stays longer than another.",
+            "trap": "الـ 49 fault في التعديل جاية من إن كل صفحة بتتقرأ مرة وتخلص؛ الفرق كله في ترتيب الحلقتين."
         },
         {
             "n": 7,
-            "q": "نظام **virtual paging** بمستوى واحد، والسياسة **Working Set (Variable Allocation, Local Scope)**. أقصى **resident set** = 5 صفحات، وحجم الـ **working set** = 4، والفحص الدوري كل 6 وحدات زمن وهمية. مراجع العملية A:\n1: 24، 2: 15، 3: 18، 4: 23، 5: 24، 6: 17، 7: 18، 8: 24، 9: 18، 10: 17، 11: 17، 12: 15، 13: 24، 14: 17، 15: 24، 16: 18\nالمطلوب: محتوى الـ **resident set** بعد الوقت 4، وبعد الوقت 6 وقبل أول فحص، وبعد أول فحص، وبعد تاني فحص، وكام مرة الـ **resident set** امتلأ، وإيه أصغر حجم وصله.",
-            "idea": "في **Working Set** الصفحة اللي بقالها 4 وحدات زمن من غير استخدام بتطلع من الذاكرة، والفحص الدوري بيشيل كل اللي بره الـ **window** مرة واحدة.",
-            "steps": [
-                "لحد الوقت 6 الـ **faults** بتتضاف والفريمات بتتملي لأن الـ resident set أصغر من 5: {24، 15، 18، 23} وبعدها 17.",
-                "أول فحص عند 6: الـ **window** هو آخر 4 مراجع (18، 23، 24، 17)، فـ 15 بتطلع.",
-                "من 7 لـ 11 كلهم **hits**. عند 12: 15 ترجع بـ **fault**، والـ resident set يوصل 5 تاني.",
-                "تاني فحص عند 12: آخر 4 مراجع (18، 17، 17، 15)، فالباقي {18، 17، 15}.",
-                "بعد كده 24 و17 و24 و18: 24 = **fault** وباقي المراجع **hits**، فالـ resident set يوصل 4 صفحات."
+            "qEn": "In a single-level virtual paging system, the replacement policy is Working Set (Variable Allocation, Local Scope). The max resident set size is 5 pages per process while the working set size is 4. The periodical checking is done every 6 virtual time units. Consider process A with the following sequence of page references: virtual time 1 to 16 -> 24, 15, 18, 23, 24, 17, 18, 24, 18, 17, 17, 15, 24, 17, 24, 18. 1. What's the content of the resident set after virtual time 4? 2. What's the content of the resident set after virtual time 6 and before the first periodical checking? 3. What's the content of the resident set after the first periodical checking? 4. What's the content of the resident set after the second periodical checking? 5. During the entire execution, how many times does the resident set become FULL (5 pages)? What's the min size it reached?",
+            "qWant": "محتوى الـ resident set بعد الوقت 4، وبعد 6 وقبل أول فحص، وبعد أول فحص، وبعد تاني فحص، وكام مرة امتلأ وأصغر حجم وصله.",
+            "qGiven": [
+                "Replacement: Working Set, variable allocation, local scope",
+                "Max resident set: 5 pages",
+                "Working set window: 4",
+                "Periodical checking every 6 virtual time units",
+                "References by time: 1:24, 2:15, 3:18, 4:23, 5:24, 6:17, 7:18, 8:24, 9:18, 10:17, 11:17, 12:15, 13:24, 14:17, 15:24, 16:18"
             ],
-            "answer": "1) 24، 15، 18، 23. 2) 24، 15، 18، 23، 17. 3) 18، 23، 24، 17. 4) 18، 17، 15. 5) امتلأ مرتين، وأصغر حجم وصله 3 صفحات."
+            "q": "In a single-level virtual paging system, the replacement policy is Working Set (Variable Allocation, Local Scope). The max resident set size is 5 pages per process while the working set size is 4. The periodical checking is done every 6 virtual time units. Consider process A with the following sequence of page references: virtual time 1 to 16 -> 24, 15, 18, 23, 24, 17, 18, 24, 18, 17, 17, 15, 24, 17, 24, 18. 1. What's the content of the resident set after virtual time 4? 2. What's the content of the resident set after virtual time 6 and before the first periodical checking? 3. What's the content of the resident set after the first periodical checking? 4. What's the content of the resident set after the second periodical checking? 5. During the entire execution, how many times does the resident set become FULL (5 pages)? What's the min size it reached?",
+            "idea": "In a working set policy a page that has gone 4 time units unused leaves memory, and the periodical check removes everything outside the window at once.",
+            "steps": [
+                "Up to time 6 the faults fill frames because the resident set is smaller than 5: {24, 15, 18, 23} and then 17.",
+                "The first check at time 6: the window is the last 4 references (18, 23, 24, 17), so 15 leaves.",
+                "Times 7 to 11 are all hits. At 12, page 15 returns with a fault and the resident set reaches 5 again.",
+                "The second check at time 12: the last 4 references are (18, 17, 17, 15), leaving {18, 17, 15}.",
+                "Then 24, 17, 24, 18: 24 faults and the rest hit, so the resident set reaches 4 pages."
+            ],
+            "answer": "1) 24, 15, 18, 23.\n2) 24, 15, 18, 23, 17.\n3) 18, 23, 24, 17.\n4) 18, 17, 15.\n5) It became full twice, and the smallest size it reached was 3 pages.",
+            "trap": "الفحص الدوري كل 6 وحدات بيشيل كل اللي بره الـ window مرة واحدة، مش صفحة صفحة."
         },
         {
             "n": 8,
-            "q": "مراجع الصفحات:\nA، B، B، C، A، E، D، B، D، E، A، C، E، B، A، C، A، F، D، F\nوالاستبدال **working set strategy**. المطلوب: محتوى الـ **working set** في كل خطوة لـ **window size** = 2 و3 و4.",
-            "idea": "الـ **working set** عند أي لحظة = الصفحات المختلفة اللي اتقرأت في آخر Δ مرجع، والمرجع الحالي داخل في الحساب.",
-            "steps": [
-                "Δ = 2: كل خطوة بتشيل المرجع اللي قبلها بخطوتين، فالمجموعة صفحة أو صفحتين.",
-                "Δ = 3 و4: المجموعة بتكبر لأقصى Δ صفحات، وبتفضل صغيرة لما الصفحات تتكرر زي B B أو A بعد A.",
-                "كل ما Δ تكبر الـ **working set** بيكبر، وده معناه ذاكرة أكتر لكل عملية."
+            "qEn": "8.18. Consider the following sequence of page references: A, B, B, C, A, E, D, B, D, E, A, C, E, B, A, C, A, F, D, F and consider that a working set strategy is used for page replacement. What will the contents of the working set at each stage be for the following? a. Window Size = 2 b. Window Size = 3 c. Window Size = 4",
+            "qWant": "محتوى الـ working set عند كل مرجع للتلات أحجام نافذة.",
+            "qGiven": [
+                "References: A, B, B, C, A, E, D, B, D, E, A, C, E, B, A, C, A, F, D, F",
+                "Replacement: working set strategy",
+                "Window sizes: 2, 3 and 4"
             ],
-            "answer": "الجدول تحت بيقارن التلاتة خطوة بخطوة. عند Δ = 2 أقصى حجم صفحتين، وعند Δ = 3 تلاتة، وعند Δ = 4 أربعة — والحجم بيصغر كل ما المراجع اتكررت جوه الـ **window**.",
+            "q": "8.18. Consider the following sequence of page references: A, B, B, C, A, E, D, B, D, E, A, C, E, B, A, C, A, F, D, F and consider that a working set strategy is used for page replacement. What will the contents of the working set at each stage be for the following? a. Window Size = 2 b. Window Size = 3 c. Window Size = 4",
+            "idea": "The sheet prints this question with no answer, so the table below is worked out here. The working set at any moment is the distinct pages read in the last Δ references, with the current one included.",
+            "steps": [
+                "Δ = 2: each step drops the reference from two steps back, so the set holds one or two pages.",
+                "Δ = 3 and Δ = 4: the set grows to at most Δ pages and stays small when references repeat, as with B B or A right after A.",
+                "The larger Δ is, the larger the working set, which means more memory per process."
+            ],
+            "answer": "The table compares the three window sizes step by step. At Δ = 2 the largest set is 2 pages, at Δ = 3 it is 3, and at Δ = 4 it is 4. The set shrinks whenever references repeat inside the window.",
             "answerBlocks": [
                 {
                     "k": "table",
@@ -242,151 +322,160 @@ export const S3: Sheet = {
                         [
                             "2",
                             "B",
-                            "{A،B}",
-                            "{A،B}",
-                            "{A،B}"
+                            "{A,B}",
+                            "{A,B}",
+                            "{A,B}"
                         ],
                         [
                             "3",
                             "B",
                             "{B}",
-                            "{A،B}",
-                            "{A،B}"
+                            "{A,B}",
+                            "{A,B}"
                         ],
                         [
                             "4",
                             "C",
-                            "{B،C}",
-                            "{B،C}",
-                            "{A،B،C}"
+                            "{B,C}",
+                            "{B,C}",
+                            "{A,B,C}"
                         ],
                         [
                             "5",
                             "A",
-                            "{A،C}",
-                            "{A،B،C}",
-                            "{A،B،C}"
+                            "{A,C}",
+                            "{A,B,C}",
+                            "{A,B,C}"
                         ],
                         [
                             "6",
                             "E",
-                            "{A،E}",
-                            "{A،C،E}",
-                            "{A،B،C،E}"
+                            "{A,E}",
+                            "{A,C,E}",
+                            "{A,B,C,E}"
                         ],
                         [
                             "7",
                             "D",
-                            "{D،E}",
-                            "{A،D،E}",
-                            "{A،C،D،E}"
+                            "{D,E}",
+                            "{A,D,E}",
+                            "{A,C,D,E}"
                         ],
                         [
                             "8",
                             "B",
-                            "{B،D}",
-                            "{B،D،E}",
-                            "{A،B،D،E}"
+                            "{B,D}",
+                            "{B,D,E}",
+                            "{A,B,D,E}"
                         ],
                         [
                             "9",
                             "D",
-                            "{B،D}",
-                            "{B،D}",
-                            "{B،D،E}"
+                            "{B,D}",
+                            "{B,D}",
+                            "{B,D,E}"
                         ],
                         [
                             "10",
                             "E",
-                            "{D،E}",
-                            "{B،D،E}",
-                            "{B،D،E}"
+                            "{D,E}",
+                            "{B,D,E}",
+                            "{B,D,E}"
                         ],
                         [
                             "11",
                             "A",
-                            "{A،E}",
-                            "{A،D،E}",
-                            "{A،B،D،E}"
+                            "{A,E}",
+                            "{A,D,E}",
+                            "{A,B,D,E}"
                         ],
                         [
                             "12",
                             "C",
-                            "{A،C}",
-                            "{A،C،E}",
-                            "{A،C،D،E}"
+                            "{A,C}",
+                            "{A,C,E}",
+                            "{A,C,D,E}"
                         ],
                         [
                             "13",
                             "E",
-                            "{C،E}",
-                            "{A،C،E}",
-                            "{A،C،E}"
+                            "{C,E}",
+                            "{A,C,E}",
+                            "{A,C,E}"
                         ],
                         [
                             "14",
                             "B",
-                            "{B،E}",
-                            "{B،C،E}",
-                            "{A،B،C،E}"
+                            "{B,E}",
+                            "{B,C,E}",
+                            "{A,B,C,E}"
                         ],
                         [
                             "15",
                             "A",
-                            "{A،B}",
-                            "{A،B،E}",
-                            "{A،B،C،E}"
+                            "{A,B}",
+                            "{A,B,E}",
+                            "{A,B,C,E}"
                         ],
                         [
                             "16",
                             "C",
-                            "{A،C}",
-                            "{A،B،C}",
-                            "{A،B،C،E}"
+                            "{A,C}",
+                            "{A,B,C}",
+                            "{A,B,C,E}"
                         ],
                         [
                             "17",
                             "A",
-                            "{A،C}",
-                            "{A،C}",
-                            "{A،B،C}"
+                            "{A,C}",
+                            "{A,C}",
+                            "{A,B,C}"
                         ],
                         [
                             "18",
                             "F",
-                            "{A،F}",
-                            "{A،C،F}",
-                            "{A،C،F}"
+                            "{A,F}",
+                            "{A,C,F}",
+                            "{A,C,F}"
                         ],
                         [
                             "19",
                             "D",
-                            "{D،F}",
-                            "{A،D،F}",
-                            "{A،C،D،F}"
+                            "{D,F}",
+                            "{A,D,F}",
+                            "{A,C,D,F}"
                         ],
                         [
                             "20",
                             "F",
-                            "{D،F}",
-                            "{D،F}",
-                            "{A،D،F}"
+                            "{D,F}",
+                            "{D,F}",
+                            "{A,D,F}"
                         ]
                     ],
-                    "caption": "الـ working set عند كل مرجع للتلات أحجام."
+                    "caption": "The working set at each reference for the three window sizes."
                 }
-            ]
+            ],
+            "trap": "الشيت مبيحلّش السؤال ده، فالجدول تحت محلول هنا. المرجع الحالي داخل في الـ window."
         },
         {
             "n": 9,
-            "q": "المراجع:\n1، 2، 3، 4، 5، 2، 1، 3، 3، 2، 3، 4، 5، 4، 5، 1، 1، 3، 2، 5\nوالتعريفات:\ns_k(Δ) = (1 ÷ k) × Σ |W(t، Δ)|\nm_k(Δ) = (1 ÷ k) × Σ F(t، Δ)\nوF(t، Δ) = 1 لو حصل **fault** عند الوقت t، و0 غير كده.\nالمطلوب: (أ) رسم زي **Figure 8.17** للـ Δ = 1 لـ 6، (ب) رسم s_20(Δ)، (ج) رسم m_20(Δ).",
-            "idea": "s_k هو متوسط حجم الـ **working set**، وm_k هو متوسط نسبة الـ **faults**. الاتنين بيتقاسوا على نفس الـ **window**، فكل ما Δ تكبر الحجم يكبر والـ faults تقل.",
-            "steps": [
-                "لكل Δ: الـ **working set** عند t = الصفحات المختلفة في آخر Δ مرجع.",
-                "الـ **fault** عند t بيتحسب لو الصفحة مش موجودة في الـ working set بتاع t − 1.",
-                "بنجمع على 20 مرجع ونقسم على 20، فكل قيمة في الجدول تحت هي متوسط."
+            "qEn": "8.15. Consider the following sequence of page references (each element in the sequence represents a page number): 1, 2, 3, 4, 5, 2, 1, 3, 3, 2, 3, 4, 5, 4, 5, 1, 1, 3, 2, 5. Define the mean working set size after the kth reference as s_k(Δ) = (1/k) x Σ|W(t, Δ)| and define the missing page probability after the kth reference as m_k(Δ) = (1/k) x ΣF(t, Δ), where F(t, Δ) = 1 if a page fault occurs at virtual time t and 0 otherwise. a. Draw a diagram similar to that of Figure 8.17 for the reference sequence just defined for the values Δ = 1, 2, 3, 4, 5, 6. b. Plot s_20(Δ) as a function of Δ. c. Plot m_20(Δ) as a function of Δ.",
+            "qWant": "متوسط حجم الـ working set ومتوسط نسبة الـ faults عند k = 20 لكل Δ من 1 لـ 6.",
+            "qGiven": [
+                "References: 1, 2, 3, 4, 5, 2, 1, 3, 3, 2, 3, 4, 5, 4, 5, 1, 1, 3, 2, 5",
+                "s_k(Δ) = mean working set size after k references",
+                "m_k(Δ) = mean missing page probability after k references",
+                "Values of Δ: 1, 2, 3, 4, 5, 6"
             ],
-            "answer": "الجدول تحت: عند Δ = 1 متوسط الحجم 1.00 ونسبة الـ **faults** 0.90، وعند Δ = 6 بيبقوا 3.90 و0.50. الرسمين اتجاههم عكسي: حجم الذاكرة المطلوب بيزيد مع Δ، والـ **faults** بتقل، والنزول بيبطأ بعد Δ = 4.",
+            "q": "8.15. Consider the following sequence of page references (each element in the sequence represents a page number): 1, 2, 3, 4, 5, 2, 1, 3, 3, 2, 3, 4, 5, 4, 5, 1, 1, 3, 2, 5. Define the mean working set size after the kth reference as s_k(Δ) = (1/k) x Σ|W(t, Δ)| and define the missing page probability after the kth reference as m_k(Δ) = (1/k) x ΣF(t, Δ), where F(t, Δ) = 1 if a page fault occurs at virtual time t and 0 otherwise. a. Draw a diagram similar to that of Figure 8.17 for the reference sequence just defined for the values Δ = 1, 2, 3, 4, 5, 6. b. Plot s_20(Δ) as a function of Δ. c. Plot m_20(Δ) as a function of Δ.",
+            "idea": "The sheet prints this question with no answer, so both tables below are worked out here. s_k is the average working set size and m_k the average fault rate, both measured over the same window: as Δ grows the set grows and the faults fall.",
+            "steps": [
+                "For each Δ, the working set at time t is the distinct pages in the last Δ references.",
+                "A fault at t counts when the page is not in the working set at t - 1.",
+                "Summing over the 20 references and dividing by 20 gives each average in the tables below."
+            ],
+            "answer": "At Δ = 1 the average set size is 1.00 and the fault rate 0.90; at Δ = 6 they are 3.90 and 0.50. The two curves move in opposite directions: the memory the process needs rises with Δ while the faults fall, and the fall slows after Δ = 4.",
             "answerBlocks": [
                 {
                     "k": "table",
@@ -581,7 +670,7 @@ export const S3: Sheet = {
                             "4"
                         ]
                     ],
-                    "caption": "حجم الـ working set |W(t، Δ)| عند كل مرجع."
+                    "caption": "Working set size |W(t, Δ)| at each reference."
                 },
                 {
                     "k": "table",
@@ -614,20 +703,29 @@ export const S3: Sheet = {
                             "0.50"
                         ]
                     ],
-                    "caption": "المتوسطات عند k = 20."
+                    "caption": "The averages at k = 20."
                 }
-            ]
+            ],
+            "trap": "الشيت مبيحلّش السؤال ده، والجدولين محلولين هنا؛ الـ fault بيتحسب لو الصفحة مش في الـ working set اللي قبله."
         },
         {
             "n": 10,
-            "q": "مراجع صفحة لعملية عندها **working set** من 4 فريمات، فاضية في البداية. طول سلسلة المراجع 20، وفيها 6 أرقام صفحات مختلفة. لأي خوارزمية استبدال:\n(أ) إيه أقل عدد **faults** ممكن؟ وعلّل.\n(ب) إيه أكبر عدد **faults** ممكن؟ وعلّل.",
-            "idea": "الحد الأدنى بيتحدد بعدد الصفحات المختلفة، والحد الأعلى بيتحدد بطول السلسلة: أسوأ حالة إن كل مرجع يعمل **fault**.",
-            "steps": [
-                "أقل عدد: كل صفحة من الستة لازم تتحمّل مرة على الأقل، فالأقل = 6 لو كل صفحة اتقرأت مرة واحدة والباقي **hits**.",
-                "أكبر عدد: 20، لو الخوارزمية طردت الصفحة اللي هتتطلب تاني — بيحصل مع دورة من 5 صفحات مختلفة على 4 فريمات.",
-                "الحالة دي مش بتعتمد على ذكاء الخوارزمية: السؤال بيقول لأي خوارزمية استبدال، فالحد الأعلى هو طول السلسلة."
+            "qEn": "8.12. Consider a page reference string for a process with a working set of four frames, initially all empty. The page reference string is of length 20 with six distinct page numbers in it. For any page replacement algorithm, a. What is the lower bound on the number of page faults? Justify your answer. b. What is the upper bound on the number of page faults? Justify your answer.",
+            "qWant": "أقل وأكبر عدد faults ممكن، مع التعليل.",
+            "qGiven": [
+                "Working set: 4 frames, all empty at the start",
+                "Reference string: length 20, with 6 distinct page numbers",
+                "Question is for any page replacement algorithm"
             ],
-            "answer": "(أ) 6 **faults**، بعدد الصفحات المختلفة في السلسلة. (ب) 20 **fault**، لأن سلسلة من 5 صفحات بتتكرر على 4 فريمات بتخلي كل مرجع **fault** مهما كانت الخوارزمية."
-        }
-    ]
+            "q": "8.12. Consider a page reference string for a process with a working set of four frames, initially all empty. The page reference string is of length 20 with six distinct page numbers in it. For any page replacement algorithm, a. What is the lower bound on the number of page faults? Justify your answer. b. What is the upper bound on the number of page faults? Justify your answer.",
+            "idea": "The sheet prints this question with no answer; the bounds are worked out here. The lower bound comes from the distinct pages and the upper bound from the length of the string.",
+            "steps": [
+                "Lower bound: each of the six distinct pages has to be loaded at least once, so the minimum is 6, reached when every other reference hits.",
+                "Upper bound: 20, if the algorithm evicts the page that is needed again next, which happens with a cycle of 5 pages on 4 frames.",
+                "The question asks about any algorithm, so the upper bound is the whole string, not what a good policy would do."
+            ],
+            "answer": "(a) 6 faults, one per distinct page in the string.\n(b) 20 faults, because a cycle of 5 pages over 4 frames faults on every reference whatever the algorithm.",
+            "trap": "الشيت مبيحلّش السؤال ده. الحد الأعلى هو طول السلسلة لأن السؤال بيسأل عن أي خوارزمية، مش عن أحسنها."
+        },
+    ],
 };
