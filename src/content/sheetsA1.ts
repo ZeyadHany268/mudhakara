@@ -105,18 +105,18 @@ export const S1: Sheet = {
                 "Second user: 14-bit address, shares user 1 page 3",
                 "Free frame list: 112, 100, 45, 102, 2, 13, 33, 98, 63, 62, 61"
             ],
-            "q": "المعطى:\nنظام أقصى رقم إطار فيه 127، وحجم الصفحة 4 كيلو.\nعنوان منطقي معطى: 101 1111 0000 1010.\nوفيه مستخدم تاني عنده عنوان 14 بت، وعايز يشارك المستخدم الأول في صفحة.\n\nالمطلوب:\nأقل حجم ممكن للذاكرة الرئيسية، والعنوان الفيزيائي، وجدول صفحات المستخدم التاني.",
+            "q": "المعطى:\nنظام أقصى رقم إطار فيه 127، وحجم الصفحة 4 كيلو.\nعنوان منطقي معطى: 10111100001010 (14 بت).\nوفيه مستخدم تاني عنده عنوان 14 بت، وعايز يشارك المستخدم الأول في صفحة.\n\nالمطلوب:\nأقل حجم ممكن للذاكرة الرئيسية، والعنوان الفيزيائي، وجدول صفحات المستخدم التاني.",
             "idea": "The maximum frame number fixes the minimum number of frames. The page size gives the offset bits, and what is left splits into page number and frame number.",
             "steps": [
                 "Max frame number 127 means at least 128 frames, numbered 0 to 127.",
                 "Minimum main memory = 128 x 4 KB = 512 KB.",
                 "Page size 4 KB -> offset 12 bits. Memory 512 KB = 2^19 -> physical address 19 bits.",
-                "Logical address 15 bits = 3 bits page number + 12 bits offset. Page number 101 = 5, offset 1111 0000 1010 = 3850.",
-                "Page 5 -> frame 31, so the physical address is 19 bits = 0011111 (7 bits) + 1111 0000 1010.",
+                "The printed address is 10111100001010, 14 bits: 12042. Page number = 12042 / 4096 = 2, and the offset = 12042 - 2 x 4096 = 3850 (1111 0000 1010).",
+                "Page 2 -> frame 40, so the physical address is 19 bits = 0101000 (7 bits) + 1111 0000 1010 = 167,690.",
                 "Second user: 14 bits = 16 KB = 4 pages, and it shares page 3 of the first user (frame 15). So frame 15 must appear in its table and the rest come from the free list."
             ],
-            "answer": "Minimum main memory = 512 KB.\nLogical address 15 bits: page 101 = 5, offset 1111 0000 1010 = 3850.\nPhysical address 19 bits = 0011111 111100001010 = 130826 (frame 31 + offset 3850).\nSecond user's table:\n1) page 0 -> shared frame 15\n2) page 1 -> frame 112\n3) page 2 -> frame 100\n4) page 3 -> frame 45",
-            "trap": "أقصى رقم إطار 127 معناه 128 إطار (من 0 لـ 127)، فأقل ذاكرة = 128 × حجم الصفحة.",
+            "answer": "Minimum main memory = 512 KB.\nAddress 10111100001010 = 12042 -> page 2, offset 3850 (1111 0000 1010).\nPhysical address 19 bits = 0101000 111100001010 = 167,690 (frame 40 + offset 3850).\nSecond user's table:\n1) page 0 -> shared frame 15\n2) page 1 -> frame 112\n3) page 2 -> frame 100\n4) page 3 -> frame 45",
+            "trap": "الشيت بيقسم العنوان 3 + 12 بت ويطلّع صفحة 5، والعنوان المطبوع 14 بت بس: 12042 ÷ 4096 = صفحة 2 والباقي 3850، والصفحة 2 في الإطار 40.",
             "answerBlocks": [
                 {
                     "k": "table",
@@ -197,12 +197,12 @@ export const S1: Sheet = {
             "steps": [
                 "Number of frames = 1 MB / 4 KB = 256 frames.",
                 "14 KB needs 4 pages = 16 KB reserved, so 2 KB is lost inside the last page -> **internal fragmentation** of 2 KB.",
-                "Logical address 14 bits = 2 bits page number + 12 bits offset. 01 = page 1, offset 010101010111 = 1367.",
-                "Page 1 -> frame 12, so address = 12 x 4096 + 1367 = 50519 = 1100 0101 0101 0111 (20 bits, frame in 8 bits).",
+                "The printed address is 010101010111, 12 bits, value 1367, and it is smaller than one 4 KB page, so it is page 0 with offset 1367. Padding it to the 14-bit user address (00 010101010111) gives the same split: page 0, offset 1367.",
+                "Page 0 -> frame 31, so address = 31 x 4096 + 1367 = 128,343 = 0011111 0101 0101 0111 (19 bits: 7-bit frame + 12-bit offset).",
                 "User 2 has 16 KB = 4 pages. Its page 2 must point to the same frame as user 1 (60), and the rest are free frames."
             ],
-            "answer": "(i) 256 frames.\n(ii) **internal fragmentation** of 2 KB.\n(iii) 50519 = 0000 1100 0101 0101 0111 (frame 12 + offset 1367)\n(iv) User 2 table: page 2 -> shared frame 60, pages 0, 1, 3 are free frames",
-            "trap": "14 كيلو = 4 صفحات، والـ 2 كيلو الزيادة تفتيت داخلي، مش صفحة كمان.",
+            "answer": "(i) 256 frames.\n(ii) **internal fragmentation** of 2 KB.\n(iii) page 0, frame 31: 128,343 = 0011111 0101 0101 0111\n(iv) User 2 table: page 2 -> shared frame 60, and pages 0, 1, 3 take the first free frames (0, 1, 3 if the lowest free frames are used).",
+            "trap": "العنوان المطبوع 12 بت = 1367، أصغر من صفحة واحدة، فهو صفحة 0 مش صفحة 1: الإطار 31 مش 12.",
             "answerBlocks": [
                 {
                     "k": "table",
@@ -391,11 +391,11 @@ export const S1: Sheet = {
                 "Logical address 16 bits = 0011 0000 0011 0011.",
                 "Offset 11 bits -> last 11 bits: 00000110011 = 51.",
                 "Segment number 5 bits -> first 5 bits: 00110 = 6.",
-                "The question says the bases are laid out regularly as: segment number + 20 + offset + 4,096. So 20 and 4,096 are constants from the question, not computed from the address.",
-                "Base of segment 6 = 4,096 + 20 + 6 = 4,122, and physical address = base + offset = 4,122 + 51 = 4,173."
+                "The bases are laid out regularly: base = 20 + 4,096 x segment number. The sheet prints that line garbled as \"segment # + 20 + offset + 4,096\", which reads the same way: 20 is a constant offset and 4,096 is the gap between consecutive bases.",
+                "Base of segment 6 = 20 + 4,096 x 6 = 24,596, and physical address = base + offset = 24,596 + 51 = 24,647 = 0110 0000 0100 0111."
             ],
-            "answer": "Split: 00110 | 00000110011 -> segment 6, offset 51.\nBase of segment 6 from the question's formula: 4,096 + 20 + 6 = 4,122 (4,096 and 20 are constants of the formula).\nPhysical address = 4,122 + 51 = 4,173.",
-            "trap": "الـ 20 والـ 4096 ثوابت من صيغة السؤال، مش محسوبين من العنوان.",
+            "answer": "Split: 00110 | 00000110011 -> segment 6, offset 51.\nBase of segment 6 = 20 + 4,096 x 6 = 24,596.\nPhysical address = 24,596 + 51 = 24,647 = 0110 0000 0100 0111.",
+            "trap": "الصيغة في الشيت مطبوعة مقلوبة: القاعدة = 20 + 4096 × رقم المقطع، يعني 4096 بتتضرب في رقم المقطع مش بتتجمع معاه.",
             "qBlocks": [
                 {
                     "k": "code",
