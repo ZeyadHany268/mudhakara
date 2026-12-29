@@ -644,7 +644,9 @@
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.04em;
-    white-space: nowrap;
+    /* the header wraps instead of widening the table past the panel */
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .sh-answer table.data tbody td,
