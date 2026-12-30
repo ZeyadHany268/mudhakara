@@ -151,7 +151,8 @@ export const S2: Sheet = {
                 "Virtual address 6 KB: page 1 (4 KB to 8 KB), offset 2 KB. Page 1 is in frame 20 -> 20 x 4 + 2 = 82 KB.",
                 "Frame bits: 1 MB / 4 KB = 256 frames = 8 bits, plus 2 bits (P and M) = 10 bits = 2 bytes.",
                 "Max entries in a one-page table = 4 KB / 2 bytes = 2,048 = 2^11 -> 11 bits per level. The page number is 20 bits -> 2 levels (11 + 9).",
-                "Internal fragmentation inside the tables = 4 KB - (2 x 2 KB) = 3 KB."
+                "Level 1 covers 11 bits = 2,048 entries x 2 bytes = 4,096 bytes, exactly one page, so there is no internal fragmentation in it.",
+                "Level 2 covers the remaining 9 bits = 512 entries x 2 bytes = 1,024 bytes, held in a 4 KB page, so 4 KB - 1 KB = 3 KB is wasted. A's pages 0, 1 and 2 all fall in the same level-2 table, so only one such table is allocated, which makes 3 KB the minimum."
             ],
             "answer": "a) Pages 0, 1, 2 -> frames 10, 20, 30.\nb) 82 KB.\nc) 10 bits = 2 bytes.\nd) 2 levels.\ne) 3 KB.",
             "answerBlocks": [
